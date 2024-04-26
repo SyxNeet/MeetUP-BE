@@ -1,0 +1,32 @@
+import { AuthService } from './auth.service';
+import { RequestWithUser } from 'src/types/requests.type';
+import { SignUpDto } from './dto/sign-up.dto';
+export declare class AuthController {
+    private readonly auth_service;
+    constructor(auth_service: AuthService);
+    signUp(sign_up_dto: SignUpDto): Promise<{
+        access_token: string;
+        refresh_token: string;
+    }>;
+    signIn(request: RequestWithUser): Promise<{
+        access_token: string;
+        refresh_token: string;
+    }>;
+    refreshAccessToken(request: RequestWithUser): Promise<{
+        access_token: string;
+    }>;
+    profile(request: RequestWithUser): Promise<{
+        first_name: string;
+        last_name: string;
+        email: string;
+        interested_languages: import("../../types/common.type").LANGUAGES[];
+        username: string;
+        avatar: string;
+        price: number;
+        role: import("../user-roles/entities/user-role.entity").UserRole;
+        stripe_customer_id: string;
+        address: import("../users/entities/address.entity").Address[];
+        created_at: Date;
+        updated_at: Date;
+    }>;
+}

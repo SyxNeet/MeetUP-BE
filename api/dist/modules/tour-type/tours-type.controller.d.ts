@@ -1,0 +1,10 @@
+import { ToursTypeService } from './tours-type.service';
+import { CreateTourTypeDto } from './dto/create-tour-type.dto';
+import { TourType } from './entities/tour.type.entity';
+export declare class ToursTypeController {
+    private readonly mainService;
+    constructor(mainService: ToursTypeService);
+    findAll(query: any, req: any): Promise<any>;
+    create(body: CreateTourTypeDto, req: any): Promise<TourType>;
+    update(id: string, body: CreateTourTypeDto, req: any): Promise<boolean>;
+}

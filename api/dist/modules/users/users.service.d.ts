@@ -1,0 +1,16 @@
+import { BaseServiceAbstract } from 'src/services/base/base.abstract.service';
+import { User } from './entities/user.entity';
+import { UsersRepositoryInterface } from './interfaces/users.interface';
+import { CreateUserDto } from './dto/create-user.dto';
+import { UserRolesService } from '@modules/user-roles/user-roles.service';
+import { FindAllResponse } from 'src/types/common.type';
+export declare class UsersService extends BaseServiceAbstract<User> {
+    private readonly users_repository;
+    private readonly user_roles_service;
+    constructor(users_repository: UsersRepositoryInterface, user_roles_service: UserRolesService);
+    create(create_dto: CreateUserDto): Promise<User>;
+    findAll(filter?: object, projection?: string): Promise<FindAllResponse<User>>;
+    getUserByEmail(email: string): Promise<User>;
+    getUserWithRole(user_id: string): Promise<User>;
+    setCurrentRefreshToken(id: string, hashed_token: string): Promise<void>;
+}

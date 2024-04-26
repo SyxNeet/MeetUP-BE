@@ -1,0 +1,71 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.AppModule = void 0;
+const common_1 = require("@nestjs/common");
+const config_1 = require("@nestjs/config");
+const mongoose_1 = require("@nestjs/mongoose");
+const Joi = require("joi");
+const auth_module_1 = require("./modules/auth/auth.module");
+const tours_type_module_1 = require("./modules/tour-type/tours-type.module");
+const tours_module_1 = require("./modules/tours/tours.module");
+const user_roles_module_1 = require("./modules/user-roles/user-roles.module");
+const users_module_1 = require("./modules/users/users.module");
+const configuration_config_1 = require("./configs/configuration.config");
+const casl_module_1 = require("./casl/casl.module");
+let AppModule = class AppModule {
+};
+exports.AppModule = AppModule;
+exports.AppModule = AppModule = __decorate([
+    (0, common_1.Module)({
+        imports: [
+            config_1.ConfigModule.forRoot({
+                validationSchema: Joi.object({
+                    NODE_ENV: Joi.string()
+                        .valid('development', 'production', 'test', 'provision')
+                        .default('development'),
+                    PORT: Joi.number().port().required(),
+                    DATABASE_PORT: Joi.number().port().required(),
+                    DATABASE_USERNAME: Joi.string().min(4).required(),
+                    DATABASE_PASSWORD: Joi.string().min(4).required(),
+                    DATABASE_HOST: Joi.string().required(),
+                    DATABASE_URI: Joi.string().required(),
+                }),
+                validationOptions: {
+                    abortEarly: false,
+                },
+                load: [configuration_config_1.database_config],
+                isGlobal: true,
+                cache: true,
+                expandVariables: true,
+                envFilePath: process.env.NODE_ENV === 'development' ? '.env.dev' : '.env',
+            }),
+            mongoose_1.MongooseModule.forRootAsync({
+                imports: [config_1.ConfigModule],
+                useFactory: async (configService) => ({
+                    uri: configService.get('DATABASE_URI'),
+                    dbName: configService.get('DATABASE_NAME'),
+                    connectionFactory: (connection) => {
+                        connection.plugin(require('mongoose-autopopulate'), require('mongoose-cast-aggregation'));
+                        return connection;
+                    }
+                }),
+                inject: [config_1.ConfigService],
+            }),
+            casl_module_1.CaslModule,
+            auth_module_1.AuthModule,
+            users_module_1.UsersModule,
+            user_roles_module_1.UserRolesModule,
+            tours_module_1.ToursModule,
+            tours_type_module_1.TourTypeModule
+        ],
+        controllers: [],
+        providers: [],
+    })
+], AppModule);
+//# sourceMappingURL=app.module.js.map
