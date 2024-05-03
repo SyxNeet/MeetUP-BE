@@ -15,17 +15,14 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ToursTypeService = void 0;
 const common_1 = require("@nestjs/common");
 const tour_type_entity_1 = require("./entities/tour.type.entity");
-const base_abstract_service_1 = require("../../services/base/base.abstract.service");
+const base_abstract_service_1 = require("../shared/services/base.abstract.service");
 const casl_ability_factory_1 = require("../../casl/casl-ability.factory");
-const common_type_1 = require("../../types/common.type");
+const common_type_1 = require("../shared/types/common.type");
 let ToursTypeService = class ToursTypeService extends base_abstract_service_1.BaseServiceAbstract {
     constructor(main_repository, caslAbilityFactory) {
         super(main_repository);
         this.main_repository = main_repository;
         this.caslAbilityFactory = caslAbilityFactory;
-    }
-    async findAll(filter, projection) {
-        return [];
     }
     async create(create_dto) {
         try {
@@ -36,13 +33,52 @@ let ToursTypeService = class ToursTypeService extends base_abstract_service_1.Ba
             throw error;
         }
     }
-    async update_by(id, create_dto, user) {
+    async update_by(id, update_dto, user) {
         try {
             const ability = this.caslAbilityFactory.createForUser(user);
             const tour = await this.main_repository.findOneById(id);
             const tour_check = new tour_type_entity_1.TourType();
-            tour_check.author = tour.author + '';
-            return ability.can(common_type_1.Action.Update, tour_check);
+            tour_check.author = tour.author;
+            if (ability.can(common_type_1.Action.Update, tour_check)) {
+                return this.main_repository.update(id, update_dto);
+            }
+            else {
+                throw new common_1.BadRequestException('Wrong permission!!', 'not-permission');
+            }
+        }
+        catch (error) {
+            throw error;
+        }
+    }
+    async delete(id, user) {
+        try {
+            const ability = this.caslAbilityFactory.createForUser(user);
+            const tour = await this.main_repository.findOneById(id);
+            const tour_check = new tour_type_entity_1.TourType();
+            tour_check.author = tour.author;
+            if (ability.can(common_type_1.Action.Delete, tour_check)) {
+                return this.main_repository.softDelete(id);
+            }
+            else {
+                throw new common_1.BadRequestException('Wrong permission!!', 'not-permission');
+            }
+        }
+        catch (error) {
+            throw error;
+        }
+    }
+    async permanentlyDelete(id, user) {
+        try {
+            const ability = this.caslAbilityFactory.createForUser(user);
+            const tour = await this.main_repository.findOneById(id);
+            const tour_check = new tour_type_entity_1.TourType();
+            tour_check.author = tour.author;
+            if (ability.can(common_type_1.Action.PerDelete, tour_check)) {
+                return this.main_repository.permanentlyDelete(id);
+            }
+            else {
+                throw new common_1.BadRequestException('Wrong permission!!', 'not-permission');
+            }
         }
         catch (error) {
             throw error;

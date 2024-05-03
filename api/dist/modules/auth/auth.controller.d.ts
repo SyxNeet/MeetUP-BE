@@ -1,5 +1,5 @@
 import { AuthService } from './auth.service';
-import { RequestWithUser } from 'src/types/requests.type';
+import { RequestWithUser } from '@modules/shared/types/requests.type';
 import { SignUpDto } from './dto/sign-up.dto';
 export declare class AuthController {
     private readonly auth_service;
@@ -19,7 +19,7 @@ export declare class AuthController {
         first_name: string;
         last_name: string;
         email: string;
-        interested_languages: import("../../types/common.type").LANGUAGES[];
+        interested_languages: import("../shared/types/common.type").LANGUAGES[];
         username: string;
         avatar: string;
         price: number;

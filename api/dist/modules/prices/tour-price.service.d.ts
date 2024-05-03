@@ -1,0 +1,16 @@
+import { CaslAbilityFactory } from '@Acl/casl-ability.factory';
+import { BaseServiceAbstract } from 'src/services/base/base.abstract.service';
+import { IdMongodb } from 'src/types/common.type';
+import { CreateTourScheduleDto } from './dto/create-tour-price.dto';
+import { UpdateTourScheduleDto } from './dto/update-tour-price.dto';
+import { TourSchedule } from './entities/tour.schedule.entity';
+import { TourScheduleRepositoryInterface } from './interfaces/tour-schedule.interface';
+export declare class TourScheduleService extends BaseServiceAbstract<TourSchedule> {
+    private readonly main_repository;
+    private caslAbilityFactory;
+    constructor(main_repository: TourScheduleRepositoryInterface, caslAbilityFactory: CaslAbilityFactory);
+    createBy(idTour: IdMongodb, create_dto: CreateTourScheduleDto, user: any): Promise<TourSchedule>;
+    update_by(id: IdMongodb, update_dto: UpdateTourScheduleDto, user: any): Promise<any>;
+    delete(id: IdMongodb, user: any): Promise<any>;
+    permanentlyDelete(id: IdMongodb, user: any): Promise<any>;
+}

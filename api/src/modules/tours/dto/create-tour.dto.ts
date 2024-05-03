@@ -15,30 +15,42 @@ import {
 	ValidateNested,
 } from 'class-validator';
 import { TourType } from '../../tour-type/entities/tour.type.entity';
-import { TourPrice } from '../entities/tour.price.schema';
-import { TourSchedule } from '../entities/tour.schedule.schema';
-import { TourHighlight } from '../entities/tour.highlight.schema';
+import { TourPrice } from '../../tour-prices/entities/tour.price.entity';
+import { TourSchedule } from '../../tour-schedule/entities/tour.schedule.entity';
+import { TourHighlight } from '../../tour-higlights/entities/tour.highlight.entity';
 import { User } from '@modules/users/entities/user.entity';
-import { TravelType } from 'src/schemas/travel.type.schema';
-import { Image } from 'src/schemas/images.schema';
-import { Lang } from 'src/schemas/lang.schame';
+import { TravelType } from '@modules/travel-type/entities/travel.type.entity';
+import { Image } from '@modules/shared/entities/images.schema';
+import { Lang } from '@modules/shared/entities/lang.entity';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { CreateTourContentDto } from '../../tour-content/dto/create-content.dto';
+import { CreateTourScheduleDto } from './create-tour-schedule.dto';
+import { CreateTourPriceDto } from './create-tour-price.dto';
 
 export class CreateTourDto {
 	@IsNotEmpty()
-	@MaxLength(50)
-	location_go: string;
+	@IsArray()
+	location_go: string[];
 
 	@IsNotEmpty()
-	@MaxLength(50)
-	destination: string;
-
-	@IsNotEmpty()
-	@IsNumber()
-	max_client: string;
+	@IsArray()
+	destination: string[];
 
 	@IsNotEmpty()
 	@IsNumber()
-	min_client: string;
+	numberOfDays: number;
+
+	@IsNotEmpty()
+	@IsNumber()
+	numberOfNights: number;
+
+	@IsNotEmpty()
+	@IsNumber()
+	max_client: number;
+
+	@IsNotEmpty()
+	@IsNumber()
+	min_client: number;
 
 	@IsNotEmpty()
 	@IsArray()
@@ -76,16 +88,36 @@ export class CreateTourDto {
 
 	@IsOptional()
 	@IsArray()
-	price?: TourPrice[];
+	@ArrayMinSize(1)
+	@ValidateNested({ each: true })
+	@Type(() => CreateTourPriceDto)
+	price?: CreateTourPriceDto[];
+
+	@IsNotEmpty()
+	@IsArray()
+	@ArrayMinSize(1)
+	@ValidateNested({ each: true })
+	@Type(() => CreateTourScheduleDto)
+	schedule?: CreateTourScheduleDto[];
+
+	@IsOptional()
+	author?: IdMongodb;
+
+	@IsNotEmpty()
+	@IsString()
+	name: string
+
+	@IsNotEmpty()
+	@IsString()
+	description: string
+
+	@IsNotEmpty()
+	@IsString()
+	content: string
 
 	@IsOptional()
 	@IsArray()
-	schedule?: TourSchedule[];
+	highlight: string[]
 
-	@IsOptional()
-	@IsArray()
-	highlight?: TourHighlight[];
 
-	@IsOptional()
-	author?: User;
 }

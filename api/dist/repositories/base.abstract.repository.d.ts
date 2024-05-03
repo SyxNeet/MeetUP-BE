@@ -25,7 +25,7 @@
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { FilterQuery, Model, QueryOptions } from 'mongoose';
 import { FindAllResponse } from 'src/types/common.type';
-import { BaseRepositoryInterface } from './base/base.interface.repository';
+import { BaseRepositoryInterface } from '../modules/shared/base/base.interface.repository';
 export declare abstract class BaseRepositoryAbstract<T extends BaseEntity> implements BaseRepositoryInterface<T> {
     private readonly model;
     protected constructor(model: Model<T>);
@@ -33,6 +33,7 @@ export declare abstract class BaseRepositoryAbstract<T extends BaseEntity> imple
     findOneById(id: string, projection?: string, options?: QueryOptions<T>): Promise<T>;
     findOneByCondition(condition?: {}): Promise<T>;
     findAll(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<FindAllResponse<T>>;
+    findAllNoCount(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<T[]>;
     update(id: string, dto: Partial<T>): Promise<T>;
     softDelete(id: string): Promise<boolean>;
     permanentlyDelete(id: string): Promise<boolean>;

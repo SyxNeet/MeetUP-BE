@@ -11,11 +11,10 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateTourTypeDto = void 0;
 const openapi = require("@nestjs/swagger");
-const user_entity_1 = require("../../users/entities/user.entity");
 const class_validator_1 = require("class-validator");
 class CreateTourTypeDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String, maxLength: 50 }, slug: { required: false, type: () => String, minLength: 50 }, content: { required: false, type: () => String }, description: { required: false, type: () => String }, author: { required: false, type: () => require("../../users/entities/user.entity").User } };
+        return { name: { required: true, type: () => String, maxLength: 50 }, slug: { required: false, type: () => String, minLength: 50 }, content: { required: false, type: () => String }, description: { required: false, type: () => String }, author: { required: false, type: () => Object } };
     }
 }
 exports.CreateTourTypeDto = CreateTourTypeDto;
@@ -39,6 +38,6 @@ __decorate([
 ], CreateTourTypeDto.prototype, "description", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", user_entity_1.User)
+    __metadata("design:type", Object)
 ], CreateTourTypeDto.prototype, "author", void 0);
 //# sourceMappingURL=create-tour-type.dto.js.map

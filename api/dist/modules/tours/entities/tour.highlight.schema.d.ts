@@ -23,7 +23,7 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
 import mongoose, { HydratedDocument } from 'mongoose';
-import { Lang } from '../../../schemas/lang.schame';
+import { Lang } from '../../../schemas/lang.entity';
 import { User } from '@modules/users/entities/user.entity';
 export type TourHighlightDocument = HydratedDocument<TourHighlight>;
 export declare class TourHighlight {

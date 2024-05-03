@@ -25,7 +25,7 @@ export class CreateAddressDto {
 
 	@IsOptional()
 	@IsNumberString()
-	@IsPostalCode('US')
+	// @IsPostalCode('US')
 	postal_code: number;
 
 	@IsNotEmpty()

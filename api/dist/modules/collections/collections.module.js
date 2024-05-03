@@ -12,7 +12,7 @@ const collections_service_1 = require("./collections.service");
 const collections_controller_1 = require("./collections.controller");
 const mongoose_1 = require("@nestjs/mongoose");
 const collection_entity_1 = require("./entities/collection.entity");
-const collection_repository_1 = require("../../repositories/collection.repository");
+const collection_repository_1 = require("../shared/repositories/collection.repository");
 let CollectionsModule = class CollectionsModule {
 };
 exports.CollectionsModule = CollectionsModule;

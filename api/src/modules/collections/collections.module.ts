@@ -3,7 +3,7 @@ import { CollectionsService } from './collections.service';
 import { CollectionsController } from './collections.controller';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Collection, CollectionSchema } from './entities/collection.entity';
-import { CollectionRepository } from '@repositories/collection.repository';
+import { CollectionRepository } from '@modules/shared/repositories/collection.repository';
 
 @Module({
 	imports: [

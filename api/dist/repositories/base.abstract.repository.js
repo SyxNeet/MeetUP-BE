@@ -32,6 +32,9 @@ class BaseRepositoryAbstract {
             items,
         };
     }
+    async findAllNoCount(condition, projection, options) {
+        return await this.model.find({ ...condition, deleted_at: null }, projection, options);
+    }
     async update(id, dto) {
         await this.model
             .updateOne({ _id: id, deleted_at: null }, dto, { new: true })

@@ -17,7 +17,7 @@ const mongoose_2 = require("mongoose");
 const address_entity_1 = require("./address.entity");
 const base_entity_1 = require("../../shared/base/base.entity");
 const user_role_entity_1 = require("../../user-roles/entities/user-role.entity");
-const common_type_1 = require("../../../types/common.type");
+const common_type_1 = require("../../shared/types/common.type");
 var GENDER;
 (function (GENDER) {
     GENDER["MALE"] = "Male";
@@ -37,7 +37,7 @@ let User = class User extends base_entity_1.BaseEntity {
         return `${this.first_name} ${this.last_name}`;
     }
     static _OPENAPI_METADATA_FACTORY() {
-        return { first_name: { required: true, type: () => String }, last_name: { required: true, type: () => String }, username: { required: true, type: () => String, nullable: true }, phone: { required: true, type: () => String, nullable: true }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, email_verified_at: { required: true, type: () => String, nullable: true }, address: { required: true, type: () => [require("./address.entity").Address] }, is_active: { required: true, enum: require("./user.entity").EStatus }, price: { required: true, type: () => Number }, gender: { required: true, enum: require("./user.entity").GENDER }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, avatar: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../../types/common.type").LANGUAGES, isArray: true }, stripe_customer_id: { required: true, type: () => String }, current_refresh_token: { required: true, type: () => String } };
+        return { first_name: { required: true, type: () => String }, last_name: { required: true, type: () => String }, username: { required: true, type: () => String, nullable: true }, phone: { required: true, type: () => String, nullable: true }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, email_verified_at: { required: true, type: () => String, nullable: true }, address: { required: true, type: () => [require("./address.entity").Address] }, is_active: { required: true, enum: require("./user.entity").EStatus }, price: { required: true, type: () => Number }, gender: { required: true, enum: require("./user.entity").GENDER }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, avatar: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, stripe_customer_id: { required: true, type: () => String }, current_refresh_token: { required: true, type: () => String } };
     }
 };
 exports.User = User;

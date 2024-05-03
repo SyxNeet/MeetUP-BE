@@ -28,7 +28,7 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { COLLECTION_LEVEL } from './entities/collection.entity';
 import { JwtAccessTokenGuard } from '@modules/auth/guards/jwt-access-token.guard';
-import { RequestWithUser } from 'src/types/requests.type';
+import { RequestWithUser } from '@modules/shared/types/requests.type';
 import {
 	ApiBodyWithSingleFile,
 	ApiDocsPagination,

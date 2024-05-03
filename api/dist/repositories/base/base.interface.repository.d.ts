@@ -23,13 +23,14 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
 import { FilterQuery, QueryOptions } from 'mongoose';
-import { FindAllResponse } from 'src/types/common.type';
+import { FindAllResponse, IdMongodb } from 'src/types/common.type';
 export interface BaseRepositoryInterface<T> {
     create(dto: T | any): Promise<T>;
-    findOneById(id: string, projection?: string, option?: object): Promise<T>;
+    findOneById(id: IdMongodb, projection?: string, option?: object): Promise<T>;
     findOneByCondition(condition?: object, projection?: string): Promise<T>;
     findAll(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<FindAllResponse<T>>;
-    update(id: string, dto: Partial<T>): Promise<T>;
-    softDelete(id: string): Promise<boolean>;
-    permanentlyDelete(id: string): Promise<boolean>;
+    findAllNoCount(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<T[]>;
+    update(id: IdMongodb, dto: Partial<T>): Promise<T>;
+    softDelete(id: IdMongodb): Promise<boolean>;
+    permanentlyDelete(id: IdMongodb): Promise<boolean>;
 }

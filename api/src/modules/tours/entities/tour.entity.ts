@@ -1,15 +1,17 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import mongoose, { HydratedDocument, Model } from 'mongoose';
-import { Image } from '../../../schemas/images.schema';
-import { Lang } from '../../../schemas/lang.schame';
-import { TourHighlight } from './tour.highlight.schema';
+import mongoose, { HydratedDocument, Model, SchemaTypes } from 'mongoose';
+import { Image } from '../../shared/entities/images.schema';
+import { Lang } from '../../shared/entities/lang.entity';
+import { TourHighlight, TourHighlightSchema } from '../../tour-higlights/entities/tour.highlight.entity';
 import { TourType } from '../../tour-type/entities/tour.type.entity';
-import { TravelType } from '../../../schemas/travel.type.schema';
-import { TourPrice } from './tour.price.schema';
-import { TourSchedule } from './tour.schedule.schema';
+import { TravelType } from '../../travel-type/entities/travel.type.entity';
+import { TourPrice, TourPriceSchema } from '../../tour-prices/entities/tour.price.entity';
+import { TourSchedule, TourScheduleSchema } from '../../tour-schedule/entities/tour.schedule.entity';
 import { NextFunction } from 'express';
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { User } from '@modules/users/entities/user.entity';
+import { Exclude, Expose, Transform, Type } from 'class-transformer';
+import { IdMongodb } from '@modules/shared/types/common.type';
 
 export type TourDocument = HydratedDocument<Tour>;
 
@@ -28,10 +30,10 @@ export class Tour extends BaseEntity {
     slug: string;
 
     @Prop()
-    location_go: string;
+    location_go: string[];
 
     @Prop()
-    destination: string;
+    destination: string[];
 
     @Prop()
     max_client: number;
@@ -39,15 +41,36 @@ export class Tour extends BaseEntity {
     @Prop()
     min_client: number;
 
-    @Prop({
-        type: [
-            {
-                type: mongoose.Schema.Types.ObjectId,
-                ref: Lang.name,
-            }
-        ]
-    })
-    lang: Lang[];
+    @Prop()
+    numberOfDays: number;
+
+    @Prop()
+    numberOfNights: number;
+
+    @Prop()
+    sale_price: number;
+
+    @Prop()
+    regular_price: number;
+
+    // @Prop({
+    //     type: [
+    //         {
+    //             type: String,
+    //             ref: Lang.name,
+    //             localField: 'lang',
+    //             foreignField: 'slug',
+    //             autopopulate: true,
+    //         }
+    //     ]
+    // })
+    // @Type(() => Lang)
+    @Prop()
+    @Exclude()
+    lang: string[];
+
+    @Type(() => Lang)
+    langs: string[];
 
     @Prop()
     accept_cancel: Boolean;
@@ -63,21 +86,23 @@ export class Tour extends BaseEntity {
             {
                 type: mongoose.Schema.Types.ObjectId,
                 ref: Image.name,
+                autopopulate: true,
             }
         ]
-
     })
     images: Image[];
 
     @Prop({
         type: mongoose.Schema.Types.ObjectId,
         ref: TourType.name,
+        autopopulate: true,
     })
     type: TourType
 
     @Prop({
         type: mongoose.Schema.Types.ObjectId,
         ref: TravelType.name,
+        autopopulate: true,
     })
     travel_type: TravelType
 
@@ -86,47 +111,93 @@ export class Tour extends BaseEntity {
 
     @Prop()
     exclusionUtility: String[];
+    
+
+    // @Prop({
+    //     type: [
+    //         {
+    //             type: mongoose.Schema.Types.ObjectId,
+    //             ref: TourPrice.name,
+    //             autopopulate: true,
+    //         }
+    //     ]
+    // })
+    // // @Prop({
+    // //     type: [
+    // //         {
+    // //             type: TourPriceSchema,
+    // //         },
+    // //     ],
+    // // })
+    // // @Type(() => TourPrice)
+    // price: TourPrice[];
+
+    // @Prop({
+    //     type: [
+    //         {
+    //             type: mongoose.Schema.Types.ObjectId,
+    //             ref: TourSchedule.name,
+    //             autopopulate: true,
+    //         }
+    //     ]
+    // })
+    // // @Prop({
+    // //     type: [
+    // //         {
+    // //             type: TourScheduleSchema,
+    // //         },
+    // //     ],
+    // // })
+    // // @Type(() => TourSchedule)
+    // schedule: TourSchedule[]
+
+    // @Prop({
+    //     type: [
+    //         {
+    //             type: mongoose.Schema.Types.ObjectId,
+    //             ref: Image.name,
+    //             autopopulate: true,
+    //         }
+    //     ]
+    // })
+    // // @Prop({
+    // //     type: [
+    // //         {
+    // //             type: TourHighlightSchema,
+    // //         },
+    // //     ],
+    // // })
+    // // @Type(() => TourHighlight)
+    // highlight: TourHighlight[];
 
     @Prop({
-        type: [
-            {
-                type: mongoose.Schema.Types.ObjectId,
-                ref: TourPrice.name,
-            }
-        ]
+        type: SchemaTypes.Mixed,
+        required: true
     })
-    price: TourPrice[];
+    content: Record<string, any>;
 
     @Prop({
-        type: [
-            {
-                type: mongoose.Schema.Types.ObjectId,
-                ref: TourSchedule.name,
-            }
-        ]
-    })
-    schedule: TourSchedule[]
-
-    @Prop({
-        type: [
-            {
-                type: mongoose.Schema.Types.ObjectId,
-                ref: Image.name,
-            }
-        ]
-
-    })
-    highlight: TourHighlight[];
-
-    @Prop({
+        required: true,
         type: mongoose.Schema.Types.ObjectId,
         ref: User.name,
     })
-    author: User;
+    @Type(() => User)
+    @Transform(
+        (value) => value.obj.id,
+        { toClassOnly: true },
+    )
+    author: IdMongodb;
 }
 
 export const TourSchema = SchemaFactory.createForClass(Tour);
+TourSchema.virtual('langs', {
+    ref: Lang.name,
+    localField: 'lang',
+    foreignField: 'slug',
+    autopopulate: true,
+});
 export const TourSchemaFactory = (
+
 ) => {
     const tour_schema = TourSchema;
     tour_schema.pre('findOneAndDelete', async function (next: NextFunction) {

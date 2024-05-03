@@ -4,7 +4,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { TourType, TourTypeSchemaFactory } from './entities/tour.type.entity';
 import { ToursTypeService } from './tours-type.service';
 import { ToursTypeController } from './tours-type.controller';
-import { TourTypeRepository } from '@repositories/tour-type.repository';
+import { TourTypeRepository } from '@modules/shared/repositories/tour-type.repository';
 
 @Module({
     imports: [

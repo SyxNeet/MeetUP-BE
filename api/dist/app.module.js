@@ -7,18 +7,25 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
+const casl_module_1 = require("./casl/casl.module");
+const configuration_config_1 = require("./configs/configuration.config");
+const travel_type_module_1 = require("./modules/travel-type/travel-type.module");
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const mongoose_1 = require("@nestjs/mongoose");
 const Joi = require("joi");
+const nestjs_i18n_1 = require("nestjs-i18n");
+const path = require("path");
 const auth_module_1 = require("./modules/auth/auth.module");
 const tours_type_module_1 = require("./modules/tour-type/tours-type.module");
 const tours_module_1 = require("./modules/tours/tours.module");
 const user_roles_module_1 = require("./modules/user-roles/user-roles.module");
 const users_module_1 = require("./modules/users/users.module");
-const configuration_config_1 = require("./configs/configuration.config");
-const casl_module_1 = require("./casl/casl.module");
+const i18n_middleware_1 = require("./middlewares/i18n.middleware");
 let AppModule = class AppModule {
+    configure(consumer) {
+        consumer.apply(i18n_middleware_1.I18nMiddleware).forRoutes('*');
+    }
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
@@ -41,7 +48,7 @@ exports.AppModule = AppModule = __decorate([
                 },
                 load: [configuration_config_1.database_config],
                 isGlobal: true,
-                cache: true,
+                cache: false,
                 expandVariables: true,
                 envFilePath: process.env.NODE_ENV === 'development' ? '.env.dev' : '.env',
             }),
@@ -57,12 +64,28 @@ exports.AppModule = AppModule = __decorate([
                 }),
                 inject: [config_1.ConfigService],
             }),
+            nestjs_i18n_1.I18nModule.forRootAsync({
+                useFactory: (configService) => ({
+                    fallbackLanguage: configService.getOrThrow('FALLBACK_LANGUAGE'),
+                    loaderOptions: {
+                        path: path.join(__dirname, '/i18n/'),
+                        watch: true,
+                    },
+                }),
+                resolvers: [
+                    { use: nestjs_i18n_1.QueryResolver, options: ['lang'] },
+                    nestjs_i18n_1.AcceptLanguageResolver,
+                    new nestjs_i18n_1.HeaderResolver(['x-lang']),
+                ],
+                inject: [config_1.ConfigService],
+            }),
             casl_module_1.CaslModule,
             auth_module_1.AuthModule,
             users_module_1.UsersModule,
             user_roles_module_1.UserRolesModule,
             tours_module_1.ToursModule,
-            tours_type_module_1.TourTypeModule
+            tours_type_module_1.TourTypeModule,
+            travel_type_module_1.TravelTypeModule,
         ],
         controllers: [],
         providers: [],

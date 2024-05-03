@@ -12,7 +12,7 @@ const flash_cards_service_1 = require("./flash-cards.service");
 const flash_cards_controller_1 = require("./flash-cards.controller");
 const mongoose_1 = require("@nestjs/mongoose");
 const flash_card_entity_1 = require("./entities/flash-card.entity");
-const flash_cards_repository_1 = require("../../repositories/flash-cards.repository");
+const flash_cards_repository_1 = require("../shared/repositories/flash-cards.repository");
 let FlashCardsModule = class FlashCardsModule {
 };
 exports.FlashCardsModule = FlashCardsModule;

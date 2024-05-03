@@ -13,7 +13,7 @@ const mongoose_1 = require("@nestjs/mongoose");
 const tour_type_entity_1 = require("./entities/tour.type.entity");
 const tours_type_service_1 = require("./tours-type.service");
 const tours_type_controller_1 = require("./tours-type.controller");
-const tour_type_repository_1 = require("../../repositories/tour-type.repository");
+const tour_type_repository_1 = require("../shared/repositories/tour-type.repository");
 let TourTypeModule = class TourTypeModule {
 };
 exports.TourTypeModule = TourTypeModule;

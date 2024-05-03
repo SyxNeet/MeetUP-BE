@@ -29,7 +29,7 @@ __decorate([
         type: mongoose_2.default.Schema.Types.ObjectId,
         ref: user_entity_1.User.name,
     }),
-    __metadata("design:type", user_entity_1.User)
+    __metadata("design:type", Object)
 ], Lang.prototype, "author", void 0);
 exports.Lang = Lang = __decorate([
     (0, mongoose_1.Schema)({ timestamps: true })

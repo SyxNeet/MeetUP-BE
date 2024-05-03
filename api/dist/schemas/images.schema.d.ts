@@ -22,18 +22,19 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-import mongoose, { HydratedDocument } from 'mongoose';
+import { BaseEntity } from '@modules/shared/base/base.entity';
 import { User } from '@modules/users/entities/user.entity';
+import mongoose, { HydratedDocument } from 'mongoose';
 export type ImageDocument = HydratedDocument<Image>;
-export declare class Image {
+export declare class Image extends BaseEntity {
     url: string;
     slug: string;
     type: string;
     alt: string;
     author: User;
 }
-export declare const ImageSchema: mongoose.Schema<Image, mongoose.Model<Image, any, any, any, mongoose.Document<unknown, any, Image> & Image & {
-    _id: mongoose.Types.ObjectId;
-}, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Image, mongoose.Document<unknown, {}, mongoose.FlatRecord<Image>> & mongoose.FlatRecord<Image> & {
-    _id: mongoose.Types.ObjectId;
-}>;
+export declare const ImageSchema: mongoose.Schema<Image, mongoose.Model<Image, any, any, any, mongoose.Document<unknown, any, Image> & Image & Required<{
+    _id: string | mongoose.Schema.Types.ObjectId;
+}>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Image, mongoose.Document<unknown, {}, mongoose.FlatRecord<Image>> & mongoose.FlatRecord<Image> & Required<{
+    _id: string | mongoose.Schema.Types.ObjectId;
+}>>;

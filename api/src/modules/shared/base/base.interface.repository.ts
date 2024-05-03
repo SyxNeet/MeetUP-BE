@@ -1,0 +1,28 @@
+import { FilterQuery, QueryOptions } from 'mongoose';
+import { FindAllResponse, IdMongodb } from '@modules/shared/types/common.type';
+
+export interface BaseRepositoryInterface<T> {
+	create(dto: T | any): Promise<T>;
+
+	findOneById(id: IdMongodb, projection?: string, option?: object): Promise<T>;
+
+	findOneByCondition(condition?: object, projection?: string): Promise<T>;
+
+	findAll(
+		condition: FilterQuery<T>,
+		projection?: string | object,
+		options?: QueryOptions<T>,
+	): Promise<FindAllResponse<T>>;
+
+	findAllNoCount(
+		condition: FilterQuery<T>,
+		projection?: string | object,
+		options?: QueryOptions<T>,
+	): Promise<T[]>;
+
+	update(id: IdMongodb, dto: Partial<T>): Promise<T>;
+
+	softDelete(id: IdMongodb): Promise<boolean>;
+
+	permanentlyDelete(id: IdMongodb): Promise<boolean>;
+}

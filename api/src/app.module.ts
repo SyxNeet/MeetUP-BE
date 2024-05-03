@@ -1,14 +1,23 @@
-import { Module } from '@nestjs/common';
+import { CaslModule } from '@Acl/casl.module';
+import { database_config } from '@configs/configuration.config';
+import { TravelTypeModule } from '@modules/travel-type/travel-type.module';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import * as Joi from 'joi';
+import { AcceptLanguageResolver, HeaderResolver, I18nModule, QueryResolver } from 'nestjs-i18n';
+import * as path from 'path';
 import { AuthModule } from './modules/auth/auth.module';
 import { TourTypeModule } from './modules/tour-type/tours-type.module';
 import { ToursModule } from './modules/tours/tours.module';
 import { UserRolesModule } from './modules/user-roles/user-roles.module';
 import { UsersModule } from './modules/users/users.module';
-import { database_config } from '@configs/configuration.config';
-import { CaslModule } from '@Acl/casl.module';
+import { APP_GUARD } from '@nestjs/core';
+import { I18nGuard } from '@modules/auth/guards/i18n.guard';
+import { I18nMiddleware } from './middlewares/i18n.middleware';
+import { TourScheduleModule } from '@modules/tour-schedule/tour-schedule.module';
+import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
+import { TourHiglightModule } from '@modules/tour-higlights/tour-highlight.module';
 
 @Module({
   imports: [
@@ -17,6 +26,7 @@ import { CaslModule } from '@Acl/casl.module';
     //   limit: 1000,
     // }),
     // DatabaseModule,
+
     ConfigModule.forRoot({
       validationSchema: Joi.object({
         NODE_ENV: Joi.string()
@@ -34,7 +44,7 @@ import { CaslModule } from '@Acl/casl.module';
       },
       load: [database_config],
       isGlobal: true,
-      cache: true,
+      cache: false, // true
       expandVariables: true,
       envFilePath: process.env.NODE_ENV === 'development' ? '.env.dev' : '.env',
     }),
@@ -53,18 +63,46 @@ import { CaslModule } from '@Acl/casl.module';
       }),
       inject: [ConfigService],
     }),
-    
+    I18nModule.forRootAsync({
+      useFactory: (configService: ConfigService) => ({
+        fallbackLanguage: configService.getOrThrow('FALLBACK_LANGUAGE'),
+        loaderOptions: {
+          path: path.join(__dirname, '/i18n/'),
+          watch: true,
+        },
+      }),
+      resolvers: [
+        { use: QueryResolver, options: ['lang'] },
+        AcceptLanguageResolver,
+        new HeaderResolver(['x-lang']),
+      ],
+      inject: [ConfigService],
+    }),
+
     // Modules
     CaslModule,
     AuthModule,
     UsersModule,
     UserRolesModule,
     ToursModule,
-    TourTypeModule
+    TourTypeModule,
+    TravelTypeModule,
+    // TourScheduleModule,
+    // TourPriceModule,
+    // TourHiglightModule,
     // Kafka
     // KafkaModule
   ],
   controllers: [],
-  providers: [],
+  providers: [
+    // {
+    //   provide: APP_GUARD,
+    //   useClass: I18nGuard,
+    // },
+  ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(I18nMiddleware).forRoutes('*');
+  }
+}

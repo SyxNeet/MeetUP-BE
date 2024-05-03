@@ -22,7 +22,7 @@ export declare class AuthService {
         first_name: string;
         last_name: string;
         email: string;
-        interested_languages: import("../../types/common.type").LANGUAGES[];
+        interested_languages: import("../shared/types/common.type").LANGUAGES[];
         username: string;
         avatar: string;
         price: number;

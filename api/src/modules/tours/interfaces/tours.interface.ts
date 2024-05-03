@@ -1,6 +1,6 @@
-import { BaseRepositoryInterface } from '@repositories/base/base.interface.repository';
+import { BaseRepositoryInterface } from '@modules/shared/base/base.interface.repository';
 import { FilterQuery, PopulateOptions } from 'mongoose';
-import { FindAllResponse } from 'src/types/common.type';
+import { FindAllResponse, IdMongodb } from '@modules/shared/types/common.type';
 import { Tour, TourDocument } from '../entities/tour.entity';
 
 export interface ToursRepositoryInterface extends BaseRepositoryInterface<Tour> {
@@ -12,4 +12,6 @@ export interface ToursRepositoryInterface extends BaseRepositoryInterface<Tour> 
 	): Promise<FindAllResponse<Tour>>;
 
 	getUserWithRole(user_id: string): Promise<Tour>;
+
+	updateMo(id: IdMongodb, dto);
 }

@@ -1,5 +1,5 @@
 import { CreateAddressDto } from './create-address.dto';
-import { LANGUAGES } from 'src/types/common.type';
+import { LANGUAGES } from '@modules/shared/types/common.type';
 export declare class CreateUserDto {
     first_name: string;
     last_name: string;

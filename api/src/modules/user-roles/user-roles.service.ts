@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { BaseServiceAbstract } from 'src/services/base/base.abstract.service';
+import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.service';
 import { UserRole } from './entities/user-role.entity';
 import { UserRolesRepositoryInterface } from './interfaces/user-roles.interface';
 

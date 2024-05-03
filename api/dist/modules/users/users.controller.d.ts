@@ -7,7 +7,7 @@ export declare class UsersController {
     private readonly users_service;
     constructor(users_service: UsersService);
     create(create_user_dto: CreateUserDto): Promise<User>;
-    findAll(): Promise<import("../../types/common.type").FindAllResponse<User>>;
+    findAll(): Promise<import("../shared/types/common.type").FindAllResponse<User>>;
     findOne(id: string): Promise<User>;
     updateStudentCard(files: Array<Express.Multer.File>): string[];
     update(id: string, update_user_dto: UpdateUserDto): Promise<User>;

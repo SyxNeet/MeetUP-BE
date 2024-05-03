@@ -22,5 +22,6 @@ var Action;
     Action["Read"] = "read";
     Action["Update"] = "update";
     Action["Delete"] = "delete";
+    Action["PerDelete"] = "permanentlyDelete";
 })(Action || (exports.Action = Action = {}));
 //# sourceMappingURL=common.type.js.map

@@ -12,7 +12,7 @@ import {
 	ValidateNested,
 } from 'class-validator';
 import { CreateAddressDto } from './create-address.dto';
-import { LANGUAGES } from 'src/types/common.type';
+import { LANGUAGES } from '@modules/shared/types/common.type';
 
 export class CreateUserDto {
 	@IsNotEmpty()

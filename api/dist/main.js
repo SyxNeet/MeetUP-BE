@@ -7,17 +7,19 @@ const app_module_1 = require("./app.module");
 const path_1 = require("path");
 const app_routes_1 = require("./configs/app.routes");
 const AllExceptionsFilter_1 = require("./utils/exception/AllExceptionsFilter");
+const nestjs_i18n_1 = require("nestjs-i18n");
 async function bootstrap() {
-    const app = await core_1.NestFactory.create(app_module_1.AppModule, {
-        cors: true,
-    });
-    app.useGlobalFilters(new AllExceptionsFilter_1.AllExceptionsFilter());
+    const app = await core_1.NestFactory.create(app_module_1.AppModule);
     app.useStaticAssets((0, path_1.join)(__dirname, '..', 'public'), {
         prefix: '/public/',
     });
     app.setGlobalPrefix(`api/${app_routes_1.version}`);
     app.useGlobalPipes(new common_1.ValidationPipe({
         whitelist: true,
+        transform: true
+    }), new nestjs_i18n_1.I18nValidationPipe());
+    app.useGlobalFilters(new AllExceptionsFilter_1.AllExceptionsFilter(), new nestjs_i18n_1.I18nValidationExceptionFilter({
+        detailedErrors: false,
     }));
     const config = new swagger_1.DocumentBuilder()
         .setTitle('Sotu')

@@ -14,7 +14,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FlashCardsService = void 0;
 const common_1 = require("@nestjs/common");
-const base_abstract_service_1 = require("../../services/base/base.abstract.service");
+const base_abstract_service_1 = require("../shared/services/base.abstract.service");
 let FlashCardsService = class FlashCardsService extends base_abstract_service_1.BaseServiceAbstract {
     constructor(flash_cards_repository) {
         super(flash_cards_repository);

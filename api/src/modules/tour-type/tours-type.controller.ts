@@ -1,8 +1,11 @@
 import {
     Body,
     Controller,
+    Delete,
     Get,
     Param,
+    ParseIntPipe,
+    Patch,
     Post,
     Query,
     Request,
@@ -21,7 +24,8 @@ import { HttpExceptionFilter } from 'src/utils/exception/http-exception.filter';
 import { AllExceptionsFilter } from 'src/utils/exception/AllExceptionsFilter';
 import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/Policies.guard';
 import { AppAbility } from '@Acl/casl-ability.factory';
-import { Action } from 'src/types/common.type';
+import { Action, IdMongodb } from '@modules/shared/types/common.type';
+import { skip } from 'node:test';
 
 const className = 'tour-type';
 @ApiTags(className)
@@ -32,9 +36,25 @@ export class ToursTypeController {
     ) { }
     @Get()
     // @ApiBearerAuth()
-    // @UseGuards(JwtAuthGuard)
-    async findAll(@Query() query: any, @Request() req): Promise<any> {
-        return this.mainService.findAll(query, req.user);
+    // @UseGuards(JwtAccessTokenGuard)
+    async findAll(
+        @Query('offset', ParseIntPipe) offset: number,
+        @Query('limit', ParseIntPipe) limit: number,
+        @Query() query: any, @Request() req
+    ): Promise<any> {
+        return this.mainService.findAll({}, null, {
+            skip: offset,
+            limit: limit
+        });
+    }
+
+    @Get(':id')
+    // @ApiBearerAuth()
+    // @UseGuards(JwtAccessTokenGuard)
+    async GetById(
+        @Param('id') id: IdMongodb
+    ): Promise<any> {
+        return this.mainService.findOne(id);
     }
 
 
@@ -43,7 +63,7 @@ export class ToursTypeController {
     // @Roles(className + '_create')
     // @UseGuards(JwtAccessTokenGuard, RolesGuard)
     @UseGuards(PoliciesGuard)
-    @CheckPolicies((ability: AppAbility) => ability.can(Action.Read, TourType))
+    @CheckPolicies((ability: AppAbility) => ability.can(Action.Create, TourType))
     @UseGuards(JwtAccessTokenGuard)
     // @UseFilters(new AllExceptionsFilter())
     async create(@Body() body: CreateTourTypeDto, @Request() req): Promise<TourType> {
@@ -55,7 +75,7 @@ export class ToursTypeController {
     }
 
 
-    @Post(':id')
+    @Patch(':id')
     @ApiBearerAuth()
     @UseGuards(PoliciesGuard)
     @CheckPolicies((ability: AppAbility) => ability.can(Action.Update, TourType))
@@ -64,7 +84,23 @@ export class ToursTypeController {
         return this.mainService.update_by(id, {
             ...body
         }, req.user);
-        
-        return true;
+    }
+
+    @Delete(':id')
+    @ApiBearerAuth()
+    @UseGuards(PoliciesGuard)
+    @CheckPolicies((ability: AppAbility) => ability.can(Action.Delete, TourType))
+    @UseGuards(JwtAccessTokenGuard)
+    async delete(@Param('id') id: string, @Request() req) {
+        return this.mainService.delete(id, req.user);
+    }
+
+    @Delete('permanently/:id')
+    @ApiBearerAuth()
+    @UseGuards(PoliciesGuard)
+    @CheckPolicies((ability: AppAbility) => ability.can(Action.Delete, TourType))
+    @UseGuards(JwtAccessTokenGuard)
+    async permanentlyDelete(@Param('id') id: string, @Request() req) {
+        return this.mainService.permanentlyDelete(id, req.user);
     }
 }

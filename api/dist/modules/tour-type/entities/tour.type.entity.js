@@ -18,7 +18,7 @@ const user_entity_1 = require("../../users/entities/user.entity");
 const class_transformer_1 = require("class-transformer");
 let TourType = class TourType extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, slug: { required: true, type: () => String }, content: { required: true, type: () => String }, description: { required: true, type: () => String }, author: { required: true, type: () => String } };
+        return { name: { required: true, type: () => String }, slug: { required: true, type: () => String }, content: { required: true, type: () => String }, description: { required: true, type: () => String }, author: { required: true, type: () => Object } };
     }
 };
 exports.TourType = TourType;
@@ -49,7 +49,7 @@ __decorate([
     }),
     (0, class_transformer_1.Type)(() => user_entity_1.User),
     (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),
-    __metadata("design:type", String)
+    __metadata("design:type", Object)
 ], TourType.prototype, "author", void 0);
 exports.TourType = TourType = __decorate([
     (0, mongoose_1.Schema)({

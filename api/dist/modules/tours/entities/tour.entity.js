@@ -13,17 +13,16 @@ exports.TourSchemaFactory = exports.TourSchema = exports.Tour = void 0;
 const openapi = require("@nestjs/swagger");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
-const images_schema_1 = require("../../../schemas/images.schema");
-const lang_schame_1 = require("../../../schemas/lang.schame");
+const images_schema_1 = require("../../shared/entities/images.schema");
+const lang_entity_1 = require("../../shared/entities/lang.entity");
 const tour_type_entity_1 = require("../../tour-type/entities/tour.type.entity");
-const travel_type_schema_1 = require("../../../schemas/travel.type.schema");
-const tour_price_schema_1 = require("./tour.price.schema");
-const tour_schedule_schema_1 = require("./tour.schedule.schema");
+const travel_type_entity_1 = require("../../travel-type/entities/travel.type.entity");
 const base_entity_1 = require("../../shared/base/base.entity");
 const user_entity_1 = require("../../users/entities/user.entity");
+const class_transformer_1 = require("class-transformer");
 let Tour = class Tour extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { slug: { required: true, type: () => String }, location_go: { required: true, type: () => String }, destination: { required: true, type: () => String }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, lang: { required: true, type: () => [require("../../../schemas/lang.schame").Lang] }, accept_cancel: { required: true, type: () => Object }, cancel_before_day: { required: true, type: () => Object }, video: { required: true, type: () => Object }, images: { required: true, type: () => [require("../../../schemas/images.schema").Image] }, type: { required: true, type: () => require("../../tour-type/entities/tour.type.entity").TourType }, travel_type: { required: true, type: () => require("../../../schemas/travel.type.schema").TravelType }, utilitiesIncluded: { required: true, type: () => [Object] }, exclusionUtility: { required: true, type: () => [Object] }, price: { required: true, type: () => [require("./tour.price.schema").TourPrice] }, schedule: { required: true, type: () => [require("./tour.schedule.schema").TourSchedule] }, highlight: { required: true, type: () => [require("./tour.highlight.schema").TourHighlight] }, author: { required: true, type: () => require("../../users/entities/user.entity").User } };
+        return { slug: { required: true, type: () => String }, location_go: { required: true, type: () => [String] }, destination: { required: true, type: () => [String] }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, sale_price: { required: true, type: () => Number }, regular_price: { required: true, type: () => Number }, lang: { required: true, type: () => [String] }, langs: { required: true, type: () => [String] }, accept_cancel: { required: true, type: () => Object }, cancel_before_day: { required: true, type: () => Object }, video: { required: true, type: () => Object }, images: { required: true, type: () => [require("../../shared/entities/images.schema").Image] }, type: { required: true, type: () => require("../../tour-type/entities/tour.type.entity").TourType }, travel_type: { required: true, type: () => require("../../travel-type/entities/travel.type.entity").TravelType }, utilitiesIncluded: { required: true, type: () => [Object] }, exclusionUtility: { required: true, type: () => [Object] }, content: { required: true, type: () => Object }, author: { required: true, type: () => Object } };
     }
 };
 exports.Tour = Tour;
@@ -33,11 +32,11 @@ __decorate([
 ], Tour.prototype, "slug", void 0);
 __decorate([
     (0, mongoose_1.Prop)(),
-    __metadata("design:type", String)
+    __metadata("design:type", Array)
 ], Tour.prototype, "location_go", void 0);
 __decorate([
     (0, mongoose_1.Prop)(),
-    __metadata("design:type", String)
+    __metadata("design:type", Array)
 ], Tour.prototype, "destination", void 0);
 __decorate([
     (0, mongoose_1.Prop)(),
@@ -48,16 +47,30 @@ __decorate([
     __metadata("design:type", Number)
 ], Tour.prototype, "min_client", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({
-        type: [
-            {
-                type: mongoose_2.default.Schema.Types.ObjectId,
-                ref: lang_schame_1.Lang.name,
-            }
-        ]
-    }),
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", Number)
+], Tour.prototype, "numberOfDays", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", Number)
+], Tour.prototype, "numberOfNights", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", Number)
+], Tour.prototype, "sale_price", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", Number)
+], Tour.prototype, "regular_price", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    (0, class_transformer_1.Exclude)(),
     __metadata("design:type", Array)
 ], Tour.prototype, "lang", void 0);
+__decorate([
+    (0, class_transformer_1.Type)(() => lang_entity_1.Lang),
+    __metadata("design:type", Array)
+], Tour.prototype, "langs", void 0);
 __decorate([
     (0, mongoose_1.Prop)(),
     __metadata("design:type", Boolean)
@@ -76,6 +89,7 @@ __decorate([
             {
                 type: mongoose_2.default.Schema.Types.ObjectId,
                 ref: images_schema_1.Image.name,
+                autopopulate: true,
             }
         ]
     }),
@@ -85,15 +99,17 @@ __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
         ref: tour_type_entity_1.TourType.name,
+        autopopulate: true,
     }),
     __metadata("design:type", tour_type_entity_1.TourType)
 ], Tour.prototype, "type", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
-        ref: travel_type_schema_1.TravelType.name,
+        ref: travel_type_entity_1.TravelType.name,
+        autopopulate: true,
     }),
-    __metadata("design:type", travel_type_schema_1.TravelType)
+    __metadata("design:type", travel_type_entity_1.TravelType)
 ], Tour.prototype, "travel_type", void 0);
 __decorate([
     (0, mongoose_1.Prop)(),
@@ -105,43 +121,20 @@ __decorate([
 ], Tour.prototype, "exclusionUtility", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
-        type: [
-            {
-                type: mongoose_2.default.Schema.Types.ObjectId,
-                ref: tour_price_schema_1.TourPrice.name,
-            }
-        ]
+        type: mongoose_2.SchemaTypes.Mixed,
+        required: true
     }),
-    __metadata("design:type", Array)
-], Tour.prototype, "price", void 0);
+    __metadata("design:type", Object)
+], Tour.prototype, "content", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
-        type: [
-            {
-                type: mongoose_2.default.Schema.Types.ObjectId,
-                ref: tour_schedule_schema_1.TourSchedule.name,
-            }
-        ]
-    }),
-    __metadata("design:type", Array)
-], Tour.prototype, "schedule", void 0);
-__decorate([
-    (0, mongoose_1.Prop)({
-        type: [
-            {
-                type: mongoose_2.default.Schema.Types.ObjectId,
-                ref: images_schema_1.Image.name,
-            }
-        ]
-    }),
-    __metadata("design:type", Array)
-], Tour.prototype, "highlight", void 0);
-__decorate([
-    (0, mongoose_1.Prop)({
+        required: true,
         type: mongoose_2.default.Schema.Types.ObjectId,
         ref: user_entity_1.User.name,
     }),
-    __metadata("design:type", user_entity_1.User)
+    (0, class_transformer_1.Type)(() => user_entity_1.User),
+    (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),
+    __metadata("design:type", Object)
 ], Tour.prototype, "author", void 0);
 exports.Tour = Tour = __decorate([
     (0, mongoose_1.Schema)({
@@ -156,6 +149,12 @@ exports.Tour = Tour = __decorate([
     })
 ], Tour);
 exports.TourSchema = mongoose_1.SchemaFactory.createForClass(Tour);
+exports.TourSchema.virtual('langs', {
+    ref: lang_entity_1.Lang.name,
+    localField: 'lang',
+    foreignField: 'slug',
+    autopopulate: true,
+});
 const TourSchemaFactory = () => {
     const tour_schema = exports.TourSchema;
     tour_schema.pre('findOneAndDelete', async function (next) {

@@ -14,10 +14,10 @@ const openapi = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const create_address_dto_1 = require("./create-address.dto");
-const common_type_1 = require("../../../types/common.type");
+const common_type_1 = require("../../shared/types/common.type");
 class CreateUserDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { first_name: { required: true, type: () => String, maxLength: 50 }, last_name: { required: true, type: () => String, maxLength: 50 }, email: { required: true, type: () => String, maxLength: 50 }, username: { required: true, type: () => String, maxLength: 50 }, phone_number: { required: false, type: () => String }, password: { required: true, type: () => String }, address: { required: false, type: () => [require("./create-address.dto").CreateAddressDto] }, interested_languages: { required: false, enum: require("../../../types/common.type").LANGUAGES, isArray: true } };
+        return { first_name: { required: true, type: () => String, maxLength: 50 }, last_name: { required: true, type: () => String, maxLength: 50 }, email: { required: true, type: () => String, maxLength: 50 }, username: { required: true, type: () => String, maxLength: 50 }, phone_number: { required: false, type: () => String }, password: { required: true, type: () => String }, address: { required: false, type: () => [require("./create-address.dto").CreateAddressDto] }, interested_languages: { required: false, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true } };
     }
 }
 exports.CreateUserDto = CreateUserDto;

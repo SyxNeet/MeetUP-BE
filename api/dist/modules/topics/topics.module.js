@@ -12,7 +12,7 @@ const topics_service_1 = require("./topics.service");
 const topics_controller_1 = require("./topics.controller");
 const mongoose_1 = require("@nestjs/mongoose");
 const topic_entity_1 = require("./entities/topic.entity");
-const topics_repository_1 = require("../../repositories/topics.repository");
+const topics_repository_1 = require("../shared/repositories/topics.repository");
 let TopicsModule = class TopicsModule {
 };
 exports.TopicsModule = TopicsModule;

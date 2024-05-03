@@ -1,4 +1,4 @@
-import { BaseServiceAbstract } from 'src/services/base/base.abstract.service';
+import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.service';
 import { Collection } from './entities/collection.entity';
 import { CollectionRepositoryInterface } from './interfaces/collections.interface';
 export declare class CollectionsService extends BaseServiceAbstract<Collection> {

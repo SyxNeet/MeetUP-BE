@@ -12,8 +12,12 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.TourContentSchema = exports.TourContent = void 0;
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
-const lang_schame_1 = require("../../../schemas/lang.schame");
-let TourContent = class TourContent {
+const lang_entity_1 = require("../../../schemas/lang.entity");
+const tour_entity_1 = require("./tour.entity");
+const user_entity_1 = require("../../users/entities/user.entity");
+const base_entity_1 = require("../../shared/base/base.entity");
+const class_transformer_1 = require("class-transformer");
+let TourContent = class TourContent extends base_entity_1.BaseEntity {
 };
 exports.TourContent = TourContent;
 __decorate([
@@ -31,12 +35,38 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
-        ref: lang_schame_1.Lang.name,
+        ref: lang_entity_1.Lang.name,
     }),
-    __metadata("design:type", lang_schame_1.Lang)
+    __metadata("design:type", lang_entity_1.Lang)
 ], TourContent.prototype, "lang", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: mongoose_2.default.Schema.Types.ObjectId,
+        ref: tour_entity_1.Tour.name,
+    }),
+    __metadata("design:type", Object)
+], TourContent.prototype, "tourId", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: mongoose_2.default.Schema.Types.ObjectId,
+        ref: user_entity_1.User.name,
+    }),
+    (0, class_transformer_1.Type)(() => user_entity_1.User),
+    (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),
+    __metadata("design:type", Object)
+], TourContent.prototype, "author", void 0);
 exports.TourContent = TourContent = __decorate([
-    (0, mongoose_1.Schema)({ timestamps: true })
+    (0, mongoose_1.Schema)({
+        timestamps: {
+            createdAt: 'created_at',
+            updatedAt: 'updated_at',
+        },
+        toJSON: {
+            getters: true,
+            virtuals: true,
+        },
+    })
 ], TourContent);
 exports.TourContentSchema = mongoose_1.SchemaFactory.createForClass(TourContent);
 //# sourceMappingURL=tour.content.schema.js.map

@@ -28,7 +28,7 @@ import { BaseEntity } from '@modules/shared/base/base.entity';
 import { UserRole } from '@modules/user-roles/entities/user-role.entity';
 import { FlashCardDocument } from '@modules/flash-cards/entities/flash-card.entity';
 import { CollectionDocument } from '@modules/collections/entities/collection.entity';
-import { LANGUAGES } from 'src/types/common.type';
+import { LANGUAGES } from '@modules/shared/types/common.type';
 export declare enum GENDER {
     MALE = "Male",
     FEMALE = "Female",

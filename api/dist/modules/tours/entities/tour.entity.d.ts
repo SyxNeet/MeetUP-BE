@@ -23,23 +23,24 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
 import mongoose, { HydratedDocument } from 'mongoose';
-import { Image } from '../../../schemas/images.schema';
-import { Lang } from '../../../schemas/lang.schame';
-import { TourHighlight } from './tour.highlight.schema';
+import { Image } from '../../shared/entities/images.schema';
 import { TourType } from '../../tour-type/entities/tour.type.entity';
-import { TravelType } from '../../../schemas/travel.type.schema';
-import { TourPrice } from './tour.price.schema';
-import { TourSchedule } from './tour.schedule.schema';
+import { TravelType } from '../../travel-type/entities/travel.type.entity';
 import { BaseEntity } from '@modules/shared/base/base.entity';
-import { User } from '@modules/users/entities/user.entity';
+import { IdMongodb } from '@modules/shared/types/common.type';
 export type TourDocument = HydratedDocument<Tour>;
 export declare class Tour extends BaseEntity {
     slug: string;
-    location_go: string;
-    destination: string;
+    location_go: string[];
+    destination: string[];
     max_client: number;
     min_client: number;
-    lang: Lang[];
+    numberOfDays: number;
+    numberOfNights: number;
+    sale_price: number;
+    regular_price: number;
+    lang: string[];
+    langs: string[];
     accept_cancel: Boolean;
     cancel_before_day: Number;
     video: String;
@@ -48,10 +49,8 @@ export declare class Tour extends BaseEntity {
     travel_type: TravelType;
     utilitiesIncluded: String[];
     exclusionUtility: String[];
-    price: TourPrice[];
-    schedule: TourSchedule[];
-    highlight: TourHighlight[];
-    author: User;
+    content: Record<string, any>;
+    author: IdMongodb;
 }
 export declare const TourSchema: mongoose.Schema<Tour, mongoose.Model<Tour, any, any, any, mongoose.Document<unknown, any, Tour> & Tour & Required<{
     _id: string | mongoose.Schema.Types.ObjectId;

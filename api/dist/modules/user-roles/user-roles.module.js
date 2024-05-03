@@ -11,7 +11,7 @@ const common_1 = require("@nestjs/common");
 const mongoose_1 = require("@nestjs/mongoose");
 const user_role_entity_1 = require("./entities/user-role.entity");
 const user_roles_service_1 = require("./user-roles.service");
-const user_roles_repository_1 = require("../../repositories/user-roles.repository");
+const user_roles_repository_1 = require("../shared/repositories/user-roles.repository");
 let UserRolesModule = class UserRolesModule {
 };
 exports.UserRolesModule = UserRolesModule;

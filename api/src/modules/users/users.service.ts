@@ -1,11 +1,11 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { BaseServiceAbstract } from 'src/services/base/base.abstract.service';
+import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.service';
 import { User } from './entities/user.entity';
 import { UsersRepositoryInterface } from './interfaces/users.interface';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UserRolesService } from '@modules/user-roles/user-roles.service';
 import { USER_ROLE } from '@modules/user-roles/entities/user-role.entity';
-import { FindAllResponse } from 'src/types/common.type';
+import { FindAllResponse } from '@modules/shared/types/common.type';
 
 @Injectable()
 export class UsersService extends BaseServiceAbstract<User> {

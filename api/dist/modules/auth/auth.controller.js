@@ -44,7 +44,7 @@ let AuthController = class AuthController {
     }
     async profile(request) {
         const { user } = request;
-        return this.auth_service.get_profile(user);
+        return await this.auth_service.get_profile(user);
     }
 };
 exports.AuthController = AuthController;

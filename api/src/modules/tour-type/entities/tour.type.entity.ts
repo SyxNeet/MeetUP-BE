@@ -1,12 +1,13 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import mongoose, { HydratedDocument } from 'mongoose';
-import { Image } from '../../../schemas/images.schema';
-import { Lang } from '../../../schemas/lang.schame';
-import { TourHighlight } from '../../tours/entities/tour.highlight.schema';
+import mongoose, { HydratedDocument, ObjectId } from 'mongoose';
+import { Image } from '../../shared/entities/images.schema';
+import { Lang } from '../../shared/entities/lang.entity';
+import { TourHighlight } from '../../tour-higlights/entities/tour.highlight.entity';
 import { NextFunction } from 'express';
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { User } from '@modules/users/entities/user.entity';
 import { Transform, Type } from 'class-transformer';
+import { IdMongodb } from '@modules/shared/types/common.type';
 
 export type TourTypeDocument = HydratedDocument<TourType>;
 
@@ -46,7 +47,7 @@ export class TourType extends BaseEntity {
     (value) => value.obj.id,
     { toClassOnly: true },
   )
-  author: string;
+  author: IdMongodb;
 }
 
 export const TourTypeSchema = SchemaFactory.createForClass(TourType);

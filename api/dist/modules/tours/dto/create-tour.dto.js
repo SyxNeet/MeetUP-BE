@@ -11,35 +11,47 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateTourDto = void 0;
 const openapi = require("@nestjs/swagger");
+const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const tour_type_entity_1 = require("../../tour-type/entities/tour.type.entity");
-const user_entity_1 = require("../../users/entities/user.entity");
-const travel_type_schema_1 = require("../../../schemas/travel.type.schema");
+const travel_type_entity_1 = require("../../travel-type/entities/travel.type.entity");
+const create_tour_schedule_dto_1 = require("./create-tour-schedule.dto");
+const create_tour_price_dto_1 = require("./create-tour-price.dto");
 class CreateTourDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { location_go: { required: true, type: () => String, maxLength: 50 }, destination: { required: true, type: () => String, maxLength: 50 }, max_client: { required: true, type: () => String }, min_client: { required: true, type: () => String }, lang: { required: true, type: () => [require("../../../schemas/lang.schame").Lang] }, accept_cancel: { required: true, type: () => Object }, cancel_before_day: { required: false, type: () => Object }, video: { required: false, type: () => Object }, images: { required: false, type: () => [require("../../../schemas/images.schema").Image] }, type: { required: true, type: () => require("../../tour-type/entities/tour.type.entity").TourType }, travel_type: { required: true, type: () => require("../../../schemas/travel.type.schema").TravelType }, utilitiesIncluded: { required: false, type: () => [Object] }, exclusionUtility: { required: false, type: () => [Object] }, price: { required: false, type: () => [require("../entities/tour.price.schema").TourPrice] }, schedule: { required: false, type: () => [require("../entities/tour.schedule.schema").TourSchedule] }, highlight: { required: false, type: () => [require("../entities/tour.highlight.schema").TourHighlight] }, author: { required: false, type: () => require("../../users/entities/user.entity").User } };
+        return { location_go: { required: true, type: () => [String] }, destination: { required: true, type: () => [String] }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, lang: { required: true, type: () => [require("../../shared/entities/lang.entity").Lang] }, accept_cancel: { required: true, type: () => Object }, cancel_before_day: { required: false, type: () => Object }, video: { required: false, type: () => Object }, images: { required: false, type: () => [require("../../shared/entities/images.schema").Image] }, type: { required: true, type: () => require("../../tour-type/entities/tour.type.entity").TourType }, travel_type: { required: true, type: () => require("../../travel-type/entities/travel.type.entity").TravelType }, utilitiesIncluded: { required: false, type: () => [Object] }, exclusionUtility: { required: false, type: () => [Object] }, price: { required: false, type: () => [require("./create-tour-price.dto").CreateTourPriceDto] }, schedule: { required: false, type: () => [require("./create-tour-schedule.dto").CreateTourScheduleDto] }, author: { required: false, type: () => Object }, name: { required: true, type: () => String }, description: { required: true, type: () => String }, content: { required: true, type: () => String }, highlight: { required: true, type: () => [String] } };
     }
 }
 exports.CreateTourDto = CreateTourDto;
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.MaxLength)(50),
-    __metadata("design:type", String)
+    (0, class_validator_1.IsArray)(),
+    __metadata("design:type", Array)
 ], CreateTourDto.prototype, "location_go", void 0);
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.MaxLength)(50),
-    __metadata("design:type", String)
+    (0, class_validator_1.IsArray)(),
+    __metadata("design:type", Array)
 ], CreateTourDto.prototype, "destination", void 0);
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsNumber)(),
-    __metadata("design:type", String)
+    __metadata("design:type", Number)
+], CreateTourDto.prototype, "numberOfDays", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsNumber)(),
+    __metadata("design:type", Number)
+], CreateTourDto.prototype, "numberOfNights", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsNumber)(),
+    __metadata("design:type", Number)
 ], CreateTourDto.prototype, "max_client", void 0);
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsNumber)(),
-    __metadata("design:type", String)
+    __metadata("design:type", Number)
 ], CreateTourDto.prototype, "min_client", void 0);
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
@@ -72,7 +84,7 @@ __decorate([
 ], CreateTourDto.prototype, "type", void 0);
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
-    __metadata("design:type", travel_type_schema_1.TravelType)
+    __metadata("design:type", travel_type_entity_1.TravelType)
 ], CreateTourDto.prototype, "travel_type", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
@@ -87,20 +99,41 @@ __decorate([
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.ArrayMinSize)(1),
+    (0, class_validator_1.ValidateNested)({ each: true }),
+    (0, class_transformer_1.Type)(() => create_tour_price_dto_1.CreateTourPriceDto),
     __metadata("design:type", Array)
 ], CreateTourDto.prototype, "price", void 0);
 __decorate([
-    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.ArrayMinSize)(1),
+    (0, class_validator_1.ValidateNested)({ each: true }),
+    (0, class_transformer_1.Type)(() => create_tour_schedule_dto_1.CreateTourScheduleDto),
     __metadata("design:type", Array)
 ], CreateTourDto.prototype, "schedule", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], CreateTourDto.prototype, "author", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateTourDto.prototype, "name", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateTourDto.prototype, "description", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateTourDto.prototype, "content", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsArray)(),
     __metadata("design:type", Array)
 ], CreateTourDto.prototype, "highlight", void 0);
-__decorate([
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", user_entity_1.User)
-], CreateTourDto.prototype, "author", void 0);
 //# sourceMappingURL=create-tour.dto.js.map

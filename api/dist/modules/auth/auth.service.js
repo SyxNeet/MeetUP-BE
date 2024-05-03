@@ -74,18 +74,18 @@ let AuthService = class AuthService {
         try {
             const usera = await this.users_service.getUserWithRole(user?._id);
             return {
-                first_name: user?.first_name,
-                last_name: user?.last_name,
-                email: user?.email,
-                interested_languages: user?.interested_languages,
-                username: user?.username,
-                avatar: user?.avatar,
-                price: user?.price,
-                role: user?.role,
-                stripe_customer_id: user?.stripe_customer_id,
-                address: user?.address,
-                created_at: user?.created_at,
-                updated_at: user?.updated_at,
+                first_name: usera?.first_name,
+                last_name: usera?.last_name,
+                email: usera?.email,
+                interested_languages: usera?.interested_languages,
+                username: usera?.username,
+                avatar: usera?.avatar,
+                price: usera?.price,
+                role: usera?.role,
+                stripe_customer_id: usera?.stripe_customer_id,
+                address: usera?.address,
+                created_at: usera?.created_at,
+                updated_at: usera?.updated_at,
             };
         }
         catch (error) {

@@ -1,8 +1,8 @@
-import { User } from '@modules/users/entities/user.entity';
+import { IdMongodb } from '@modules/shared/types/common.type';
 export declare class CreateTourTypeDto {
     name: string;
     slug?: string;
     content?: string;
     description?: string;
-    author?: User;
+    author?: IdMongodb;
 }

@@ -7,7 +7,7 @@ export declare class TopicsController {
     private readonly topicsService;
     constructor(topicsService: TopicsService);
     create(images: Express.Multer.File, createTopicDto: CreateTopicDto): Promise<Topic>;
-    findAll(): Promise<import("../../types/common.type").FindAllResponse<Topic>>;
+    findAll(): Promise<import("../shared/types/common.type").FindAllResponse<Topic>>;
     findOne(id: string): Promise<Topic>;
     update(id: string, updateTopicDto: UpdateTopicDto): Promise<Topic>;
     remove(id: string): Promise<boolean>;

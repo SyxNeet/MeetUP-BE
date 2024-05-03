@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LocalAuthGuard } from './guards/local.guard';
-import { RequestWithUser } from 'src/types/requests.type';
+import { RequestWithUser } from '@modules/shared/types/requests.type';
 import { JwtRefreshTokenGuard } from './guards/jwt-refresh-token.guard'; 
 import { SignUpDto } from './dto/sign-up.dto';
 import {
@@ -184,6 +184,6 @@ export class AuthController {
   @Get('profile')
   async profile(@Req() request: RequestWithUser) {
     const { user } = request;
-    return this.auth_service.get_profile(user);
+    return await this.auth_service.get_profile(user);
   }
 }

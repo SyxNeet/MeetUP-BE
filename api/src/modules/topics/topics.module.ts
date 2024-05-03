@@ -3,7 +3,7 @@ import { TopicsService } from './topics.service';
 import { TopicsController } from './topics.controller';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Topic, TopicSchema } from './entities/topic.entity';
-import { TopicsRepository } from '@repositories/topics.repository';
+import { TopicsRepository } from '@modules/shared/repositories/topics.repository';
 
 @Module({
 	imports: [

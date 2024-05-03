@@ -22,7 +22,7 @@ import {
 	ApiTags,
 } from '@nestjs/swagger';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { RequestWithUser } from 'src/types/requests.type';
+import { RequestWithUser } from '@modules/shared/types/requests.type';
 import { JwtAccessTokenGuard } from '@modules/auth/guards/jwt-access-token.guard';
 import { SwaggerArrayConversion } from 'src/interceptors/swagger-array-conversion.interceptor';
 

@@ -22,13 +22,13 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-import { User } from '@modules/users/entities/user.entity';
 import mongoose, { HydratedDocument } from 'mongoose';
+import { IdMongodb } from 'src/types/common.type';
 export type LangDocument = HydratedDocument<Lang>;
 export declare class Lang {
     slug: string;
     name: string;
-    author: User;
+    author: IdMongodb;
 }
 export declare const LangSchema: mongoose.Schema<Lang, mongoose.Model<Lang, any, any, any, mongoose.Document<unknown, any, Lang> & Lang & {
     _id: mongoose.Types.ObjectId;
