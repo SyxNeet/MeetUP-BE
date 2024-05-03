@@ -1,1 +1,0 @@
-{"version":3,"file":"casl.module.js","sourceRoot":"","sources":["../../src/casl/casl.module.ts"],"names":[],"mappings":";;;;;;;;;AAAA,2CAAgD;AAEhD,iEAA+D;AAWxD,IAAM,UAAU,GAAhB,MAAM,UAAU;CAAI,CAAA;AAAd,gCAAU;qBAAV,UAAU;IATtB,IAAA,eAAM,GAAE;IACR,IAAA,eAAM,EAAC;QACJ,SAAS,EAAE;YACP,yCAAkB;SACrB;QACD,OAAO,EAAE;YACL,yCAAkB;SACrB;KACJ,CAAC;GACW,UAAU,CAAI"}
