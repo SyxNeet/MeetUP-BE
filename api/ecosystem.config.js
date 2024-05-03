@@ -1,6 +1,6 @@
 module.exports = {
     apps: [{
-        name: 'Api',
+        name: 'MeetUp-Api',
         script: './dist/main.js',
         // Options reference: https://pm2.io/doc/en/runtime/reference/ecosystem-file/
         args: 'one two three',
