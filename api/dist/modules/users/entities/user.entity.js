@@ -1,0 +1,212 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.UserSchemaFactory = exports.UserSchema = exports.User = exports.EStatus = exports.GENDER = void 0;
+const openapi = require("@nestjs/swagger");
+const mongoose_1 = require("@nestjs/mongoose");
+const class_transformer_1 = require("class-transformer");
+const mongoose_2 = require("mongoose");
+const address_entity_1 = require("./address.entity");
+const base_entity_1 = require("../../shared/base/base.entity");
+const user_role_entity_1 = require("../../user-roles/entities/user-role.entity");
+const common_type_1 = require("../../shared/types/common.type");
+var GENDER;
+(function (GENDER) {
+    GENDER["MALE"] = "Male";
+    GENDER["FEMALE"] = "Female";
+    GENDER["OTHER"] = "Other";
+})(GENDER || (exports.GENDER = GENDER = {}));
+var EStatus;
+(function (EStatus) {
+    EStatus["waitingForApproval"] = "waitingForApproval";
+    EStatus["verifying"] = "verifying";
+    EStatus["approved"] = "approved";
+    EStatus["disbursed"] = "disbursed";
+    EStatus["finish"] = "finish";
+})(EStatus || (exports.EStatus = EStatus = {}));
+let User = class User extends base_entity_1.BaseEntity {
+    get fullName() {
+        return `${this.first_name} ${this.last_name}`;
+    }
+    static _OPENAPI_METADATA_FACTORY() {
+        return { first_name: { required: true, type: () => String }, last_name: { required: true, type: () => String }, username: { required: true, type: () => String, nullable: true }, phone: { required: true, type: () => String, nullable: true }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, email_verified_at: { required: true, type: () => String, nullable: true }, address: { required: true, type: () => [require("./address.entity").Address] }, is_active: { required: true, enum: require("./user.entity").EStatus }, price: { required: true, type: () => Number }, gender: { required: true, enum: require("./user.entity").GENDER }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, avatar: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, stripe_customer_id: { required: true, type: () => String }, current_refresh_token: { required: true, type: () => String } };
+    }
+};
+exports.User = User;
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        minlength: 2,
+        maxlength: 60,
+        set: (first_name) => {
+            return first_name.trim();
+        },
+    }),
+    __metadata("design:type", String)
+], User.prototype, "first_name", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        minlength: 2,
+        maxlength: 60,
+        set: (last_name) => {
+            return last_name.trim();
+        },
+    }),
+    __metadata("design:type", String)
+], User.prototype, "last_name", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        unique: true,
+    }),
+    __metadata("design:type", String)
+], User.prototype, "username", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        match: /^([+]\d{2})?\d{10}$/,
+        get: (phone_number) => {
+            if (!phone_number) {
+                return;
+            }
+            const last_four_digits = phone_number.slice(phone_number.length - 4);
+            return `***-***-${last_four_digits}`;
+        },
+    }),
+    __metadata("design:type", String)
+], User.prototype, "phone", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        unique: true,
+        match: /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
+    }),
+    __metadata("design:type", String)
+], User.prototype, "email", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+    }),
+    (0, class_transformer_1.Exclude)(),
+    __metadata("design:type", String)
+], User.prototype, "password", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", String)
+], User.prototype, "email_verified_at", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: [
+            {
+                type: address_entity_1.AddressSchema,
+            },
+        ],
+    }),
+    (0, class_transformer_1.Type)(() => address_entity_1.Address),
+    __metadata("design:type", Array)
+], User.prototype, "address", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String,
+        enum: EStatus,
+        default: EStatus.waitingForApproval,
+    }),
+    __metadata("design:type", String)
+], User.prototype, "is_active", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ default: 0 }),
+    __metadata("design:type", Number)
+], User.prototype, "price", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        enum: GENDER,
+    }),
+    __metadata("design:type", String)
+], User.prototype, "gender", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: mongoose_2.default.Schema.Types.ObjectId,
+        ref: user_role_entity_1.UserRole.name,
+    }),
+    (0, class_transformer_1.Type)(() => user_role_entity_1.UserRole),
+    (0, class_transformer_1.Transform)((value) => value.obj?.role?.name, { toClassOnly: true }),
+    __metadata("design:type", user_role_entity_1.UserRole)
+], User.prototype, "role", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        default: 'https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png',
+    }),
+    __metadata("design:type", String)
+], User.prototype, "avatar", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: [String],
+        enum: common_type_1.LANGUAGES,
+    }),
+    __metadata("design:type", Array)
+], User.prototype, "interested_languages", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        default: 'cus_mock_id',
+    }),
+    (0, class_transformer_1.Exclude)(),
+    __metadata("design:type", String)
+], User.prototype, "stripe_customer_id", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    (0, class_transformer_1.Exclude)(),
+    __metadata("design:type", String)
+], User.prototype, "current_refresh_token", void 0);
+__decorate([
+    (0, class_transformer_1.Expose)({ name: 'full_name' }),
+    __metadata("design:type", String),
+    __metadata("design:paramtypes", [])
+], User.prototype, "fullName", null);
+exports.User = User = __decorate([
+    (0, mongoose_1.Schema)({
+        timestamps: {
+            createdAt: 'created_at',
+            updatedAt: 'updated_at',
+        },
+        toJSON: {
+            getters: true,
+            virtuals: true,
+        },
+    })
+], User);
+exports.UserSchema = mongoose_1.SchemaFactory.createForClass(User);
+const UserSchemaFactory = (flash_card_model, collection_model) => {
+    const user_schema = exports.UserSchema;
+    user_schema.pre('findOneAndDelete', async function (next) {
+        const user = await this.model.findOne(this.getFilter());
+        await Promise.all([
+            flash_card_model
+                .deleteMany({
+                user: user._id,
+            })
+                .exec(),
+            collection_model
+                .deleteMany({
+                user: user._id,
+            })
+                .exec(),
+        ]);
+        return next();
+    });
+    user_schema.virtual('default_address').get(function () {
+        if (this.address.length) {
+            return `${(this.address[0].street && ' ') || ''}${this.address[0].city} ${this.address[0].state} ${this.address[0].country}`;
+        }
+    });
+    return user_schema;
+};
+exports.UserSchemaFactory = UserSchemaFactory;
+//# sourceMappingURL=user.entity.js.map

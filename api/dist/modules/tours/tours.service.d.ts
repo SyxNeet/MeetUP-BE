@@ -1,0 +1,24 @@
+import { Tour } from './entities/tour.entity';
+import { ToursRepositoryInterface } from './interfaces/tours.interface';
+import { CreateTourDto } from './dto/create-tour.dto';
+import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.service';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { UpdateTourDto } from './dto/update-tour.dto';
+import { CaslAbilityFactory } from '@Acl/casl-ability.factory';
+import { TourContentService } from '@modules/tour-content/tour.content.service';
+import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.service';
+import { TourPriceService } from '@modules/tour-prices/tour-price.service';
+export declare class ToursService extends BaseServiceAbstract<Tour> {
+    private readonly main_repository;
+    private caslAbilityFactory;
+    private readonly content_service;
+    private readonly schedule_service;
+    private readonly price_service;
+    constructor(main_repository: ToursRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, content_service: TourContentService, schedule_service: TourScheduleService, price_service: TourPriceService);
+    findOne(id: IdMongodb): Promise<any>;
+    create(create_dto: CreateTourDto): Promise<Tour>;
+    update_by(id: IdMongodb, update_dto: UpdateTourDto, user: any): Promise<any>;
+    delete(id: IdMongodb, user: any): Promise<boolean>;
+    permanentlyDelete(id: IdMongodb, user: any): Promise<boolean>;
+    genContent(id: IdMongodb, lang: string): Promise<any>;
+}
