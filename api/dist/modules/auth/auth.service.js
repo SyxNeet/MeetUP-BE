@@ -87,7 +87,7 @@ let AuthService = class AuthService {
                         user_info = existed_user;
                     }
                     else {
-                        const hashed_password = await bcrypt.hash(Math.floor(Math.random() * 1000000), this.SALT_ROUND);
+                        const hashed_password = await bcrypt.hash((Math.floor(Math.random() * 1000000)).toString(), this.SALT_ROUND);
                         const user = await this.users_service.create({
                             first_name: name,
                             last_name: " ",

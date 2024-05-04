@@ -102,7 +102,7 @@ export class AuthService {
             user_info = existed_user;
           } else {
             const hashed_password = await bcrypt.hash(
-              Math.floor(Math.random() * 1000000),
+              (Math.floor(Math.random() * 1000000)).toString(),
               this.SALT_ROUND,
             );
             const user = await this.users_service.create({
