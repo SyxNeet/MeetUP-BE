@@ -144,7 +144,6 @@ export class AuthController {
     return await this.auth_service.logout(user);
   }
 
-  @UseGuards(LocalAuthGuard)
   @Post('sign-in')
   @ApiBody({
     type: SignInDto,
@@ -176,6 +175,7 @@ export class AuthController {
       },
     },
   })
+  @UseGuards(LocalAuthGuard)
   async signIn(@Req() request: RequestWithUser) {
     const { user } = request;
     return await this.auth_service.signIn(user._id.toString(), user);
