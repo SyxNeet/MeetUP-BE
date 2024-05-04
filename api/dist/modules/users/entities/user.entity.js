@@ -53,14 +53,7 @@ __decorate([
     __metadata("design:type", String)
 ], User.prototype, "first_name", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({
-        required: true,
-        minlength: 2,
-        maxlength: 60,
-        set: (last_name) => {
-            return last_name.trim();
-        },
-    }),
+    (0, mongoose_1.Prop)({}),
     __metadata("design:type", String)
 ], User.prototype, "last_name", void 0);
 __decorate([

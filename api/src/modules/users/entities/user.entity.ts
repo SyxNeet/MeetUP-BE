@@ -45,12 +45,12 @@ export class User extends BaseEntity {
   first_name: string;
 
   @Prop({
-    required: true,
-    minlength: 2,
-    maxlength: 60,
-    set: (last_name: string) => {
-      return last_name.trim();
-    },
+    // required: true,
+    // minlength: 2,
+    // maxlength: 60,
+    // set: (last_name: string) => {
+    //   return last_name.trim();
+    // },
   })
   last_name: string;
 

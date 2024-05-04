@@ -107,7 +107,7 @@ export class AuthService {
             );
             const user = await this.users_service.create({
               first_name: name,
-              last_name: " ",
+              last_name: "  ",
               email: email,
               google: {
                 uid: uid,

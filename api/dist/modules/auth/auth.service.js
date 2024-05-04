@@ -90,7 +90,7 @@ let AuthService = class AuthService {
                         const hashed_password = await bcrypt.hash((Math.floor(Math.random() * 1000000)).toString(), this.SALT_ROUND);
                         const user = await this.users_service.create({
                             first_name: name,
-                            last_name: " ",
+                            last_name: "  ",
                             email: email,
                             google: {
                                 uid: uid,
