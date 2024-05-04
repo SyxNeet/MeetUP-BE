@@ -59,6 +59,10 @@ export declare class User extends BaseEntity {
     interested_languages: LANGUAGES[];
     stripe_customer_id: string;
     current_refresh_token: string;
+    google: Record<string, any>;
+    facebook: Record<string, any>;
+    whatsapp: Record<string, any>;
+    wechat: Record<string, any>;
     get fullName(): string;
 }
 export declare const UserSchema: mongoose.Schema<User, mongoose.Model<User, any, any, any, mongoose.Document<unknown, any, User> & User & Required<{

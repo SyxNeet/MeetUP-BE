@@ -4,13 +4,20 @@ import { JwtService } from '@nestjs/jwt';
 import { TokenPayload } from './interfaces/token.interface';
 import { ConfigService } from '@nestjs/config';
 import { SignUpDto } from './dto/sign-up.dto';
+import { FontEndSignUpDto } from './dto/font-end-sign-up.dto';
+import { HttpService } from '@nestjs/axios';
 export declare class AuthService {
     private config_service;
     private readonly users_service;
     private readonly jwt_service;
+    private readonly httpService;
     private SALT_ROUND;
-    constructor(config_service: ConfigService, users_service: UsersService, jwt_service: JwtService);
+    constructor(config_service: ConfigService, users_service: UsersService, jwt_service: JwtService, httpService: HttpService);
     signUp(sign_up_dto: SignUpDto): Promise<{
+        access_token: string;
+        refresh_token: string;
+    }>;
+    signUpFontend(sign_up_dto: FontEndSignUpDto): Promise<import("rxjs").Observable<import("axios").AxiosResponse<any, any>> | {
         access_token: string;
         refresh_token: string;
     }>;

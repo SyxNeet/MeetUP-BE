@@ -16,11 +16,16 @@ const jwt_1 = require("@nestjs/jwt");
 const config_1 = require("@nestjs/config");
 const bcrypt = require("bcryptjs");
 const jwt_constraint_1 = require("../../constraints/jwt.constraint");
+const rxjs_1 = require("rxjs");
+const font_end_sign_up_dto_1 = require("./dto/font-end-sign-up.dto");
+const axios_1 = require("@nestjs/axios");
+const auth_1 = require("firebase-admin/auth");
 let AuthService = class AuthService {
-    constructor(config_service, users_service, jwt_service) {
+    constructor(config_service, users_service, jwt_service, httpService) {
         this.config_service = config_service;
         this.users_service = users_service;
         this.jwt_service = jwt_service;
+        this.httpService = httpService;
         this.SALT_ROUND = 11;
     }
     async signUp(sign_up_dto) {
@@ -47,6 +52,82 @@ let AuthService = class AuthService {
                 }),
                 refresh_token,
             };
+        }
+        catch (error) {
+            throw error;
+        }
+    }
+    async signUpFontend(sign_up_dto) {
+        try {
+            let user_info = {};
+            if (sign_up_dto?.type === font_end_sign_up_dto_1.TYPEFONTENDLOGIN.FireBase_Google) {
+                const info = await (0, auth_1.getAuth)()
+                    .verifyIdToken(sign_up_dto.token)
+                    .then((decodedToken) => {
+                    return decodedToken;
+                })
+                    .catch((error) => {
+                    return false;
+                });
+                if (typeof info === 'object') {
+                    const { exp, email, name, picture, user_id, uid } = info;
+                    const existed_user = await this.users_service.findOneByCondition({
+                        email: email,
+                    });
+                    if (existed_user) {
+                        if (!existed_user?.google?.uid) {
+                            this.users_service.update(existed_user?.id, {
+                                google: {
+                                    uid: uid,
+                                    user_id: user_id,
+                                    email: email,
+                                }
+                            });
+                        }
+                        user_info = existed_user;
+                    }
+                    else {
+                        const hashed_password = await bcrypt.hash(Math.floor(Math.random() * 1000000), this.SALT_ROUND);
+                        const user = await this.users_service.create({
+                            first_name: name,
+                            last_name: " ",
+                            email: email,
+                            google: {
+                                uid: uid,
+                                user_id: user_id,
+                                email: email,
+                            },
+                            avatar: picture,
+                            username: `${email.split('@')[0]}${Math.floor(10 + Math.random() * (999 - 10))}`,
+                            password: hashed_password,
+                        });
+                        user_info = user;
+                    }
+                }
+                else {
+                    throw new common_1.BadRequestException('Wrong credentials!!');
+                }
+            }
+            else if (sign_up_dto?.type === font_end_sign_up_dto_1.TYPEFONTENDLOGIN.Client_Google) {
+                return this.httpService.get('https://www.googleapis.com/oauth2/v3/userinfo?access_token=' + sign_up_dto.token).pipe((0, rxjs_1.catchError)((error) => {
+                    throw 'An error happened!';
+                }));
+            }
+            if (user_info) {
+                const refresh_token = this.generateRefreshToken({
+                    user_id: user_info._id.toString(),
+                });
+                await this.storeRefreshToken(user_info._id.toString(), refresh_token);
+                return {
+                    access_token: this.generateAccessToken({
+                        user_id: user_info._id.toString(),
+                    }),
+                    refresh_token,
+                };
+            }
+            else {
+                throw new common_1.BadRequestException('Wrong credentials!!');
+            }
         }
         catch (error) {
             throw error;
@@ -152,6 +233,7 @@ exports.AuthService = AuthService = __decorate([
     (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [config_1.ConfigService,
         users_service_1.UsersService,
-        jwt_1.JwtService])
+        jwt_1.JwtService,
+        axios_1.HttpService])
 ], AuthService);
 //# sourceMappingURL=auth.service.js.map

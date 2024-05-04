@@ -15,7 +15,14 @@ import {
   refresh_token_private_key,
 } from 'src/constraints/jwt.constraint';
 import { SignUpDto } from './dto/sign-up.dto';
-import { first } from 'rxjs';
+import { catchError, first } from 'rxjs';
+import { FontEndSignUpDto, TYPEFONTENDLOGIN } from './dto/font-end-sign-up.dto';
+import axios, { AxiosError } from 'axios';
+import { HttpService } from '@nestjs/axios';
+
+import * as admin from 'firebase-admin';
+import { getAppCheck } from "firebase-admin/app-check";
+import { DecodedIdToken, getAuth } from "firebase-admin/auth";
 
 @Injectable()
 export class AuthService {
@@ -24,6 +31,7 @@ export class AuthService {
     private config_service: ConfigService,
     private readonly users_service: UsersService,
     private readonly jwt_service: JwtService,
+    private readonly httpService: HttpService
   ) { }
 
   async signUp(sign_up_dto: SignUpDto) {
@@ -55,6 +63,89 @@ export class AuthService {
         }),
         refresh_token,
       };
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  async signUpFontend(sign_up_dto: FontEndSignUpDto) {
+    try {
+      let user_info: any = {};
+      if (sign_up_dto?.type === TYPEFONTENDLOGIN.FireBase_Google) {
+        const info = await getAuth()
+          .verifyIdToken(sign_up_dto.token)
+          .then((decodedToken) => {
+            return decodedToken;
+            // ...
+          })
+          .catch((error) => {
+            // Handle error
+            // throw error;
+            return false
+          });
+        if (typeof info === 'object') {
+          const { exp, email, name, picture, user_id, uid } = info;
+          const existed_user = await this.users_service.findOneByCondition({
+            email: email,
+          });
+          if (existed_user) {
+            // throw new ConflictException('Email already existed!!');
+            if (!existed_user?.google?.uid) {
+              this.users_service.update(existed_user?.id, {
+                google: {
+                  uid: uid,
+                  user_id: user_id,
+                  email: email,
+                }
+              });
+            }
+            user_info = existed_user;
+          } else {
+            const hashed_password = await bcrypt.hash(
+              Math.floor(Math.random() * 1000000),
+              this.SALT_ROUND,
+            );
+            const user = await this.users_service.create({
+              first_name: name,
+              last_name: " ",
+              email: email,
+              google: {
+                uid: uid,
+                user_id: user_id,
+                email: email,
+              },
+              avatar: picture,
+              username: `${email.split('@')[0]}${Math.floor(
+                10 + Math.random() * (999 - 10),
+              )}`, // Random username
+              password: hashed_password,
+            } as any);
+            user_info = user;
+          }
+        } else {
+          throw new BadRequestException('Wrong credentials!!');
+        }
+      } else if (sign_up_dto?.type === TYPEFONTENDLOGIN.Client_Google) {
+        return this.httpService.get('https://www.googleapis.com/oauth2/v3/userinfo?access_token=' + sign_up_dto.token).pipe(
+          catchError((error: AxiosError) => {
+            throw 'An error happened!';
+          }));
+        // console.log('req_google_verify_token', req_google_verify_token);
+      }
+      if (user_info) {
+        const refresh_token = this.generateRefreshToken({
+          user_id: user_info._id.toString(),
+        });
+        await this.storeRefreshToken(user_info._id.toString(), refresh_token);
+        return {
+          access_token: this.generateAccessToken({
+            user_id: user_info._id.toString(),
+          }),
+          refresh_token,
+        };
+      } else {
+        throw new BadRequestException('Wrong credentials!!');
+      }
     } catch (error) {
       throw error;
     }

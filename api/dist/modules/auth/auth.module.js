@@ -16,6 +16,7 @@ const jwt_refresh_token_strategy_1 = require("./strategies/jwt-refresh-token.str
 const local_strategy_1 = require("./strategies/local.strategy");
 const auth_controller_1 = require("./auth.controller");
 const passport_1 = require("@nestjs/passport");
+const axios_1 = require("@nestjs/axios");
 let AuthModule = class AuthModule {
 };
 exports.AuthModule = AuthModule;
@@ -24,6 +25,7 @@ exports.AuthModule = AuthModule = __decorate([
         imports: [
             users_module_1.UsersModule,
             passport_1.PassportModule,
+            axios_1.HttpModule,
             jwt_1.JwtModule.register({}),
         ],
         controllers: [auth_controller_1.AuthController],

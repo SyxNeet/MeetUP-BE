@@ -8,6 +8,9 @@ import { version } from './configs/app.routes';
 import { AllExceptionsFilter } from './utils/exception/AllExceptionsFilter';
 import { I18nValidationExceptionFilter, I18nValidationPipe } from 'nestjs-i18n';
 import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
+// Import firebase-admin
+import * as admin from 'firebase-admin';
+import { firebase_config } from '@configs/configuration.config';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -30,11 +33,22 @@ async function bootstrap() {
   );
   // app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
   app.useGlobalFilters(
-    new AllExceptionsFilter(),
+    // new AllExceptionsFilter(),
     new I18nValidationExceptionFilter({
       detailedErrors: false,
     }),
   );
+
+  const adminConfig: admin.ServiceAccount = {
+    "projectId": firebase_config.project_id,
+    "privateKey": firebase_config.private_key,
+    "clientEmail": firebase_config.client_email,
+  };
+  admin.initializeApp({
+    credential: admin.credential.cert(firebase_config as any),
+    // databaseURL: "https://xxxxx.firebaseio.com",
+  });
+
   const config = new DocumentBuilder()
     .setTitle('Sotu')
     .setDescription('Dự án đang phát triển')

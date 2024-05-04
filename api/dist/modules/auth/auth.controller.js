@@ -22,12 +22,16 @@ const sign_up_dto_1 = require("./dto/sign-up.dto");
 const swagger_1 = require("@nestjs/swagger");
 const sign_in_dto_1 = require("./dto/sign-in.dto");
 const jwt_access_token_guard_1 = require("./guards/jwt-access-token.guard");
+const font_end_sign_up_dto_1 = require("./dto/font-end-sign-up.dto");
 let AuthController = class AuthController {
     constructor(auth_service) {
         this.auth_service = auth_service;
     }
     async signUp(sign_up_dto) {
         return await this.auth_service.signUp(sign_up_dto);
+    }
+    async signUpFontend(sign_up_dto) {
+        return await this.auth_service.signUpFontend(sign_up_dto);
     }
     async signIn(request) {
         const { user } = request;
@@ -159,6 +163,13 @@ __decorate([
     __metadata("design:paramtypes", [sign_up_dto_1.SignUpDto]),
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "signUp", null);
+__decorate([
+    (0, common_1.Post)('font-end-sign-up'),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [font_end_sign_up_dto_1.FontEndSignUpDto]),
+    __metadata("design:returntype", Promise)
+], AuthController.prototype, "signUpFontend", null);
 __decorate([
     (0, common_1.UseGuards)(local_guard_1.LocalAuthGuard),
     (0, common_1.Post)('sign-in'),

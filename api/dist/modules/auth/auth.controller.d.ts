@@ -1,10 +1,15 @@
 import { AuthService } from './auth.service';
 import { RequestWithUser } from '@modules/shared/types/requests.type';
 import { SignUpDto } from './dto/sign-up.dto';
+import { FontEndSignUpDto } from './dto/font-end-sign-up.dto';
 export declare class AuthController {
     private readonly auth_service;
     constructor(auth_service: AuthService);
     signUp(sign_up_dto: SignUpDto): Promise<{
+        access_token: string;
+        refresh_token: string;
+    }>;
+    signUpFontend(sign_up_dto: FontEndSignUpDto): Promise<import("rxjs").Observable<import("axios").AxiosResponse<any, any>> | {
         access_token: string;
         refresh_token: string;
     }>;

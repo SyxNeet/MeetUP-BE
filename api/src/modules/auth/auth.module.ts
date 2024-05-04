@@ -7,12 +7,14 @@ import { JwtRefreshTokenStrategy } from './strategies/jwt-refresh-token.strategy
 import { LocalStrategy } from './strategies/local.strategy';
 import { AuthController } from './auth.controller';
 import { PassportModule } from '@nestjs/passport';
+import { HttpModule } from '@nestjs/axios';
 
 
 @Module({
   imports: [
     UsersModule,
     PassportModule,
+    HttpModule,
     JwtModule.register({}),
   ],
   controllers: [AuthController],

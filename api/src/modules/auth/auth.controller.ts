@@ -15,6 +15,7 @@ import {
 } from '@nestjs/swagger';
 import { SignInDto } from './dto/sign-in.dto';
 import { JwtAccessTokenGuard } from './guards/jwt-access-token.guard';
+import { FontEndSignUpDto } from './dto/font-end-sign-up.dto';
 
 @Controller('auth')
 @ApiTags('auth')
@@ -129,6 +130,11 @@ export class AuthController {
   })
   async signUp(@Body() sign_up_dto: SignUpDto) {
     return await this.auth_service.signUp(sign_up_dto);
+  }
+
+  @Post('font-end-sign-up')
+  async signUpFontend(@Body() sign_up_dto: FontEndSignUpDto) {
+    return await this.auth_service.signUpFontend(sign_up_dto);
   }
 
   @UseGuards(LocalAuthGuard)

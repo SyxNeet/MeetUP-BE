@@ -11,8 +11,8 @@ import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { paths } from 'src/routes/paths';
-import { RouterLink } from 'src/routes/components';
+// import { paths } from 'src/routes/paths';
+// import { RouterLink } from 'src/routes/components';
 import { useRouter, useSearchParams } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -25,7 +25,14 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
+import { signInWithPopup } from 'firebase/auth';
+
+import { auth, googleProvider } from 'src/firebase';
+
+// ----------------------------------------------------------------------
+
 export default function JwtLoginView() {
+
   const { login } = useAuthContext();
 
   const router = useRouter();
@@ -73,17 +80,30 @@ export default function JwtLoginView() {
 
   const renderHead = (
     <Stack spacing={2} sx={{ mb: 5 }}>
-      <Typography variant="h4">Sign in to Minimal</Typography>
+      <Typography variant="h4">Sign in to MeetUp Travel</Typography>
 
-      <Stack direction="row" spacing={0.5}>
+      {/* <Stack direction="row" spacing={0.5}>
         <Typography variant="body2">New user?</Typography>
 
         <Link component={RouterLink} href={paths.auth.jwt.register} variant="subtitle2">
           Create an account
         </Link>
-      </Stack>
+      </Stack> */}
     </Stack>
   );
+
+  const loginWithUsernameAndPassword = async (e: any) => {
+    // e.preventDefault();
+    console.log('12124');
+
+    try {
+      const res = await signInWithPopup(auth, googleProvider);
+      console.log('res', res);
+
+    } catch (error) {
+      console.error("Error signing in with Google:", error);
+    }
+  }
 
   const renderForm = (
     <Stack spacing={2.5}>
@@ -107,17 +127,37 @@ export default function JwtLoginView() {
       <Link variant="body2" color="inherit" underline="always" sx={{ alignSelf: 'flex-end' }}>
         Forgot password?
       </Link>
-
       <LoadingButton
         fullWidth
-        color="inherit"
+        color="success"
         size="large"
         type="submit"
         variant="contained"
         loading={isSubmitting}
+        sx={{
+          justifyContent: "space-between"
+        }}
       >
         Login
+        <Iconify icon="eva:arrow-ios-forward-fill" width={24} />
       </LoadingButton>
+
+      <LoadingButton
+        fullWidth
+        color="success"
+        size="large"
+        type="button"
+        variant="contained"
+        loading={isSubmitting}
+        sx={{
+          justifyContent: "space-between"
+        }}
+        onClick={loginWithUsernameAndPassword}
+      >
+        Google
+        <Iconify icon="eva:arrow-ios-forward-fill" width={24} />
+      </LoadingButton>
+
     </Stack>
   );
 
@@ -125,9 +165,9 @@ export default function JwtLoginView() {
     <>
       {renderHead}
 
-      <Alert severity="info" sx={{ mb: 3 }}>
+      {/* <Alert severity="info" sx={{ mb: 3 }}>
         Use email : <strong>demo@minimals.cc</strong> / password :<strong> demo1234</strong>
-      </Alert>
+      </Alert> */}
 
       {!!errorMsg && (
         <Alert severity="error" sx={{ mb: 3 }}>

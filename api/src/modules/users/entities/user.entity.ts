@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Exclude, Expose, Transform, Type } from 'class-transformer';
-import mongoose, { Document, HydratedDocument, Model } from 'mongoose';
+import mongoose, { Document, HydratedDocument, Model, SchemaTypes } from 'mongoose';
 import { Address, AddressSchema } from './address.entity';
 import { NextFunction } from 'express';
 import { BaseEntity } from '@modules/shared/base/base.entity';
@@ -147,6 +147,26 @@ export class User extends BaseEntity {
   @Prop()
   @Exclude()
   current_refresh_token: string;
+
+  @Prop({
+    type: SchemaTypes.Mixed,
+  })
+  google: Record<string, any>;
+
+  @Prop({
+    type: SchemaTypes.Mixed,
+  })
+  facebook: Record<string, any>;
+
+  @Prop({
+    type: SchemaTypes.Mixed,
+  })
+  whatsapp: Record<string, any>;
+
+  @Prop({
+    type: SchemaTypes.Mixed,
+  })
+  wechat: Record<string, any>;
 
   @Expose({ name: 'full_name' })
   get fullName(): string {

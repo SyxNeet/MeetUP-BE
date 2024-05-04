@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
+// import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -63,22 +63,36 @@ export default function AuthClassicLayout({ children, image, title }: Props) {
         }),
       }}
     >
-      <Typography variant="h3" sx={{ maxWidth: 480, textAlign: 'center' }}>
+      {/* <Typography variant="h3" sx={{ maxWidth: 480, textAlign: 'center' }}>
         {title || 'Hi, Welcome back'}
-      </Typography>
-
+      </Typography> */}
       <Box
-        component="img"
-        alt="auth"
-        src={image || '/assets/illustrations/illustration_dashboard.png'}
-        sx={{
-          maxWidth: {
-            xs: 480,
-            lg: 560,
-            xl: 720,
-          },
-        }}
-      />
+        component="div"
+        height="100%"
+        width="100%"
+        padding="16px"
+      >
+        <Box
+          component="div"
+          // component="img"
+          // alt="auth"
+          sx={{
+            backgroundImage: `URL(${image || '/assets/background/overlay_5.png'})`,
+            backgroundRepeat: "no-repeat",
+            backgroundSize: "cover",
+          }}
+          height="100%"
+          width="100%"
+        // sx={{
+        //   maxWidth: {
+        //     xs: 480,
+        //     lg: 560,
+        //     xl: 720,
+        //   },
+        // }}
+        />
+      </Box>
+
     </Stack>
   );
 
@@ -92,9 +106,10 @@ export default function AuthClassicLayout({ children, image, title }: Props) {
     >
       {renderLogo}
 
+      {renderContent}
+
       {mdUp && renderSection}
 
-      {renderContent}
     </Stack>
   );
 }
