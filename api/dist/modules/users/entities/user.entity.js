@@ -37,7 +37,7 @@ let User = class User extends base_entity_1.BaseEntity {
         return `${this.first_name} ${this.last_name}`;
     }
     static _OPENAPI_METADATA_FACTORY() {
-        return { first_name: { required: true, type: () => String }, last_name: { required: true, type: () => String }, username: { required: true, type: () => String, nullable: true }, phone: { required: true, type: () => String, nullable: true }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, email_verified_at: { required: true, type: () => String, nullable: true }, address: { required: true, type: () => [require("./address.entity").Address] }, is_active: { required: true, enum: require("./user.entity").EStatus }, price: { required: true, type: () => Number }, gender: { required: true, enum: require("./user.entity").GENDER }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, avatar: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, stripe_customer_id: { required: true, type: () => String }, current_refresh_token: { required: true, type: () => String }, google: { required: true, type: () => Object }, facebook: { required: true, type: () => Object }, whatsapp: { required: true, type: () => Object }, wechat: { required: true, type: () => Object } };
+        return { first_name: { required: true, type: () => String }, last_name: { required: true, type: () => String }, username: { required: true, type: () => String, nullable: true }, phone: { required: true, type: () => String, nullable: true }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, email_verified_at: { required: true, type: () => String, nullable: true }, address: { required: true, type: () => [require("./address.entity").Address] }, is_active: { required: true, enum: require("./user.entity").EStatus }, price: { required: true, type: () => Number }, gender: { required: true, enum: require("./user.entity").GENDER }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, avatar: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, stripe_customer_id: { required: true, type: () => String }, current_refresh_token: { required: true, type: () => String }, google: { required: true, type: () => Object }, facebook: { required: true, type: () => Object }, whatsapp: { required: true, type: () => Object }, wechat: { required: true, type: () => Object }, last_logout: { required: true, type: () => Date }, last_login: { required: true, type: () => Date } };
     }
 };
 exports.User = User;
@@ -182,6 +182,14 @@ __decorate([
     }),
     __metadata("design:type", Object)
 ], User.prototype, "wechat", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ default: null }),
+    __metadata("design:type", Date)
+], User.prototype, "last_logout", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ default: null }),
+    __metadata("design:type", Date)
+], User.prototype, "last_login", void 0);
 __decorate([
     (0, class_transformer_1.Expose)({ name: 'full_name' }),
     __metadata("design:type", String),

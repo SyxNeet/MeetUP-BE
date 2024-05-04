@@ -25,6 +25,7 @@ export declare class AuthService {
         access_token: string;
         refresh_token: string;
     }>;
+    logout(user: User): Promise<boolean>;
     get_profile(user: User): Promise<{
         first_name: string;
         last_name: string;
@@ -45,4 +46,5 @@ export declare class AuthService {
     generateAccessToken(payload: TokenPayload): string;
     generateRefreshToken(payload: TokenPayload): string;
     storeRefreshToken(user_id: string, token: string): Promise<void>;
+    parseName(input: string): any;
 }

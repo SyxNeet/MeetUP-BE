@@ -168,6 +168,12 @@ export class User extends BaseEntity {
   })
   wechat: Record<string, any>;
 
+  @Prop({ default: null })
+	last_logout: Date;
+
+  @Prop({ default: null })
+	last_login: Date;
+
   @Expose({ name: 'full_name' })
   get fullName(): string {
     return `${this.first_name} ${this.last_name}`;

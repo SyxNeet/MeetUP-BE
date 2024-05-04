@@ -13,6 +13,7 @@ export declare class AuthController {
         access_token: string;
         refresh_token: string;
     }>;
+    logout(request: RequestWithUser): Promise<boolean>;
     signIn(request: RequestWithUser): Promise<{
         access_token: string;
         refresh_token: string;

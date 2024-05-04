@@ -88,9 +88,10 @@ let AuthService = class AuthService {
                     }
                     else {
                         const hashed_password = await bcrypt.hash((Math.floor(Math.random() * 1000000)).toString(), this.SALT_ROUND);
+                        const namefull_info = this.parseName(name);
                         const user = await this.users_service.create({
-                            first_name: name,
-                            last_name: "  ",
+                            first_name: namefull_info.name + (namefull_info?.middleName ? namefull_info?.middleName : ""),
+                            last_name: namefull_info?.lastName ? namefull_info?.lastName : "",
                             email: email,
                             google: {
                                 uid: uid,
@@ -146,6 +147,17 @@ let AuthService = class AuthService {
                 access_token,
                 refresh_token,
             };
+        }
+        catch (error) {
+            throw error;
+        }
+    }
+    async logout(user) {
+        try {
+            await this.users_service.update(user.id, {
+                last_logout: new Date()
+            });
+            return true;
         }
         catch (error) {
             throw error;
@@ -226,6 +238,27 @@ let AuthService = class AuthService {
         catch (error) {
             throw error;
         }
+    }
+    parseName(input) {
+        var fullName = input || "";
+        var result = {};
+        if (fullName.length > 0) {
+            var nameTokens = fullName.match(/(?:(?:[A-ZÁ-ÚÑÜ][a-zá-úñü]+){1,2})|(?:(?:[aeodlsz]{1,3}[ ]){0,2}[A-ZÁ-ÚÑÜ][a-zá-úñü]+)/gms) || [];
+            switch (nameTokens.length) {
+                case 1:
+                    [result.name] = nameTokens;
+                    break;
+                case 2:
+                    [result.name, result.lastName] = nameTokens;
+                    break;
+                case 3:
+                    [result.name, result.lastName, result.secondLastName] = nameTokens;
+                    break;
+                default:
+                    [result.name, result.middleName, result.lastName, result.secondLastName] = nameTokens;
+            }
+        }
+        return result;
     }
 };
 exports.AuthService = AuthService;

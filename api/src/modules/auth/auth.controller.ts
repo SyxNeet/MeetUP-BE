@@ -2,7 +2,7 @@ import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LocalAuthGuard } from './guards/local.guard';
 import { RequestWithUser } from '@modules/shared/types/requests.type';
-import { JwtRefreshTokenGuard } from './guards/jwt-refresh-token.guard'; 
+import { JwtRefreshTokenGuard } from './guards/jwt-refresh-token.guard';
 import { SignUpDto } from './dto/sign-up.dto';
 import {
   ApiBadRequestResponse,
@@ -20,7 +20,7 @@ import { FontEndSignUpDto } from './dto/font-end-sign-up.dto';
 @Controller('auth')
 @ApiTags('auth')
 export class AuthController {
-  constructor(private readonly auth_service: AuthService) {}
+  constructor(private readonly auth_service: AuthService) { }
 
   @Post('sign-up')
   @ApiOperation({
@@ -137,6 +137,13 @@ export class AuthController {
     return await this.auth_service.signUpFontend(sign_up_dto);
   }
 
+  @Post('logout')
+  @UseGuards(JwtAccessTokenGuard)
+  async logout(@Req() request: RequestWithUser) {
+    const { user } = request;
+    return await this.auth_service.logout(user);
+  }
+
   @UseGuards(LocalAuthGuard)
   @Post('sign-in')
   @ApiBody({
@@ -174,8 +181,8 @@ export class AuthController {
     return await this.auth_service.signIn(user._id.toString(), user);
   }
 
-  @UseGuards(JwtRefreshTokenGuard)
   @Post('refresh')
+  @UseGuards(JwtRefreshTokenGuard)
   async refreshAccessToken(@Req() request: RequestWithUser) {
     const { user } = request;
     const access_token = this.auth_service.generateAccessToken({
@@ -186,8 +193,8 @@ export class AuthController {
     };
   }
 
-  @UseGuards(JwtAccessTokenGuard)
   @Get('profile')
+  @UseGuards(JwtAccessTokenGuard)
   async profile(@Req() request: RequestWithUser) {
     const { user } = request;
     return await this.auth_service.get_profile(user);

@@ -63,6 +63,8 @@ export declare class User extends BaseEntity {
     facebook: Record<string, any>;
     whatsapp: Record<string, any>;
     wechat: Record<string, any>;
+    last_logout: Date;
+    last_login: Date;
     get fullName(): string;
 }
 export declare const UserSchema: mongoose.Schema<User, mongoose.Model<User, any, any, any, mongoose.Document<unknown, any, User> & User & Required<{

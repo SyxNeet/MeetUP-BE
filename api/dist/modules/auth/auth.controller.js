@@ -33,6 +33,10 @@ let AuthController = class AuthController {
     async signUpFontend(sign_up_dto) {
         return await this.auth_service.signUpFontend(sign_up_dto);
     }
+    async logout(request) {
+        const { user } = request;
+        return await this.auth_service.logout(user);
+    }
     async signIn(request) {
         const { user } = request;
         return await this.auth_service.signIn(user._id.toString(), user);
@@ -171,6 +175,15 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "signUpFontend", null);
 __decorate([
+    (0, common_1.Post)('logout'),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 201, type: Boolean }),
+    __param(0, (0, common_1.Req)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], AuthController.prototype, "logout", null);
+__decorate([
     (0, common_1.UseGuards)(local_guard_1.LocalAuthGuard),
     (0, common_1.Post)('sign-in'),
     (0, swagger_1.ApiBody)({
@@ -210,8 +223,8 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "signIn", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_refresh_token_guard_1.JwtRefreshTokenGuard),
     (0, common_1.Post)('refresh'),
+    (0, common_1.UseGuards)(jwt_refresh_token_guard_1.JwtRefreshTokenGuard),
     openapi.ApiResponse({ status: 201 }),
     __param(0, (0, common_1.Req)()),
     __metadata("design:type", Function),
@@ -219,8 +232,8 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "refreshAccessToken", null);
 __decorate([
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     (0, common_1.Get)('profile'),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200 }),
     __param(0, (0, common_1.Req)()),
     __metadata("design:type", Function),
