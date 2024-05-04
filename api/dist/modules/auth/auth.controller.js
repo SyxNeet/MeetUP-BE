@@ -184,7 +184,6 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "logout", null);
 __decorate([
-    (0, common_1.UseGuards)(local_guard_1.LocalAuthGuard),
     (0, common_1.Post)('sign-in'),
     (0, swagger_1.ApiBody)({
         type: sign_in_dto_1.SignInDto,
@@ -216,6 +215,7 @@ __decorate([
             },
         },
     }),
+    (0, common_1.UseGuards)(local_guard_1.LocalAuthGuard),
     openapi.ApiResponse({ status: 201 }),
     __param(0, (0, common_1.Req)()),
     __metadata("design:type", Function),
@@ -241,8 +241,8 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "profile", null);
 exports.AuthController = AuthController = __decorate([
-    (0, common_1.Controller)('auth'),
     (0, swagger_1.ApiTags)('auth'),
+    (0, common_1.Controller)('auth'),
     __metadata("design:paramtypes", [auth_service_1.AuthService])
 ], AuthController);
 //# sourceMappingURL=auth.controller.js.map

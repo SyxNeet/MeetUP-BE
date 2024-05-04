@@ -17,8 +17,8 @@ import { SignInDto } from './dto/sign-in.dto';
 import { JwtAccessTokenGuard } from './guards/jwt-access-token.guard';
 import { FontEndSignUpDto } from './dto/font-end-sign-up.dto';
 
-@Controller('auth')
 @ApiTags('auth')
+@Controller('auth')
 export class AuthController {
   constructor(private readonly auth_service: AuthService) { }
 
