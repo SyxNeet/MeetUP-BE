@@ -7,6 +7,7 @@ export type SettingsValueProps = {
   themeContrast: 'default' | 'bold';
   themeLayout: 'vertical' | 'horizontal' | 'mini';
   themeColorPresets: 'default' | 'cyan' | 'purple' | 'blue' | 'orange' | 'red';
+  lang: 'en'
 };
 
 export type SettingsContextProps = SettingsValueProps & {
@@ -14,6 +15,8 @@ export type SettingsContextProps = SettingsValueProps & {
   onUpdate: (name: string, value: string | boolean) => void;
   // Direction by lang
   onChangeDirectionByLang: (lang: string) => void;
+  // Lang
+  onChangeLang: (lang: string) => void;
   // Reset
   canReset: boolean;
   onReset: VoidFunction;

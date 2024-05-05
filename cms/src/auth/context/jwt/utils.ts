@@ -47,7 +47,10 @@ export const tokenExpired = (exp: number) => {
   clearTimeout(expiredTimer);
 
   expiredTimer = setTimeout(() => {
-    alert('Token expired');
+    const accessToken = sessionStorage.getItem('accessToken');
+    if (accessToken) {
+      alert('Token expired');
+    }
 
     sessionStorage.removeItem('accessToken');
 
@@ -70,5 +73,18 @@ export const setSession = (accessToken: string | null) => {
     sessionStorage.removeItem('accessToken');
 
     delete axios.defaults.headers.common.Authorization;
+  }
+};
+
+
+export const setLang = (lang: string | null) => {
+  if (lang) {
+    sessionStorage.setItem('lang', lang);
+
+    axios.defaults.headers.common['x-lang'] = lang;
+  } else {
+    sessionStorage.setItem('lang', import.meta.env.VITE_LANG_DEFAULT);
+
+    axios.defaults.headers.common['x-lang'] = import.meta.env.VITE_LANG_DEFAULT;
   }
 };

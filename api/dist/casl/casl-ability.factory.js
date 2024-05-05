@@ -13,6 +13,7 @@ const common_type_1 = require("../modules/shared/types/common.type");
 const ability_1 = require("@casl/ability");
 const tour_type_entity_1 = require("../modules/tour-type/entities/tour.type.entity");
 const travel_type_entity_1 = require("../modules/travel-type/entities/travel.type.entity");
+const vendor_entity_1 = require("../modules/vendor/entities/vendor.entity");
 let CaslAbilityFactory = class CaslAbilityFactory {
     createForUser(user) {
         const { can, cannot, build } = new ability_1.AbilityBuilder(ability_1.Ability);
@@ -24,6 +25,7 @@ let CaslAbilityFactory = class CaslAbilityFactory {
         }
         can(common_type_1.Action.Update, tour_type_entity_1.TourType, { author: user.id });
         can(common_type_1.Action.Update, travel_type_entity_1.TravelType, { author: user.id });
+        can(common_type_1.Action.Update, vendor_entity_1.Vendor, { author: user.id });
         return build({
             detectSubjectType: (item) => item.constructor,
         });

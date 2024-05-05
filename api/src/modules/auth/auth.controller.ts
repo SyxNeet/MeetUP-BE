@@ -176,7 +176,7 @@ export class AuthController {
     },
   })
   @UseGuards(LocalAuthGuard)
-  async signIn(@Req() request: RequestWithUser) {
+  async signIn(@Body() body: SignInDto, @Req() request: RequestWithUser) {
     const { user } = request;
     return await this.auth_service.signIn(user._id.toString(), user);
   }

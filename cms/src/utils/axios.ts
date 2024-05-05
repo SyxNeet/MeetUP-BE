@@ -1,6 +1,7 @@
 import axios, { AxiosRequestConfig } from 'axios';
 
 import { HOST_API } from 'src/config-global';
+import { localStorageGetItem } from './storage-available';
 
 // ----------------------------------------------------------------------
 
@@ -16,8 +17,10 @@ export default axiosInstance;
 // ----------------------------------------------------------------------
 
 export const fetcher = async (args: string | [string, AxiosRequestConfig]) => {
-  const [url, config] = Array.isArray(args) ? args : [args];
+  const langStorage = localStorageGetItem('i18nextLng');
 
+  const [url, config] = Array.isArray(args) ? args : [args];
+  axiosInstance.defaults.headers.common['x-lang'] = langStorage;
   const res = await axiosInstance.get(url, { ...config });
 
   return res.data;
@@ -48,6 +51,11 @@ export const endpoints = {
   product: {
     list: '/api/product/list',
     details: '/api/product/details',
+    search: '/api/product/search',
+  },
+  vendor: {
+    list: '/api/v1/vendor',
+    details: '/api/v1/vendor',
     search: '/api/product/search',
   },
 };

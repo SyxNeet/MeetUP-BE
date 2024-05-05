@@ -11,7 +11,16 @@ const nestjs_i18n_1 = require("nestjs-i18n");
 const admin = require("firebase-admin");
 const configuration_config_1 = require("./configs/configuration.config");
 async function bootstrap() {
-    const app = await core_1.NestFactory.create(app_module_1.AppModule);
+    const app = await core_1.NestFactory.create(app_module_1.AppModule, {
+        cors: true
+    });
+    app.enableCors({
+        origin: [
+            'http://localhost:8081',
+        ],
+        methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+        credentials: true,
+    });
     app.useStaticAssets((0, path_1.join)(__dirname, '..', 'public'), {
         prefix: '/public/',
     });

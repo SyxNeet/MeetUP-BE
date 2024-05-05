@@ -43,7 +43,6 @@ export class TravelTypeService extends BaseServiceAbstract<TravelType> {
 
     async delete(id: IdMongodb, user) {
         try {
-
             const ability = this.caslAbilityFactory.createForUser(user);
             const tour = await this.main_repository.findOneById(id)
             const main_check = new TravelType();

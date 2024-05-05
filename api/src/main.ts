@@ -13,7 +13,16 @@ import * as admin from 'firebase-admin';
 import { firebase_config } from '@configs/configuration.config';
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    cors: true
+  });
+  app.enableCors({
+    origin: [
+      'http://localhost:8081',
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    credentials: true,
+  });
   app.useStaticAssets(join(__dirname, '..', 'public'), {
     prefix: '/public/',
   });

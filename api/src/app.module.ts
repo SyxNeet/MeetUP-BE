@@ -18,6 +18,7 @@ import { I18nMiddleware } from './middlewares/i18n.middleware';
 import { TourScheduleModule } from '@modules/tour-schedule/tour-schedule.module';
 import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
 import { TourHiglightModule } from '@modules/tour-higlights/tour-highlight.module';
+import { VendorModule } from '@modules/vendor/vendor.module';
 
 @Module({
   imports: [
@@ -87,6 +88,7 @@ import { TourHiglightModule } from '@modules/tour-higlights/tour-highlight.modul
     ToursModule,
     TourTypeModule,
     TravelTypeModule,
+    VendorModule,
     // TourScheduleModule,
     // TourPriceModule,
     // TourHiglightModule,

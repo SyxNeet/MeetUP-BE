@@ -1,6 +1,7 @@
 import { AuthService } from './auth.service';
 import { RequestWithUser } from '@modules/shared/types/requests.type';
 import { SignUpDto } from './dto/sign-up.dto';
+import { SignInDto } from './dto/sign-in.dto';
 import { FontEndSignUpDto } from './dto/font-end-sign-up.dto';
 export declare class AuthController {
     private readonly auth_service;
@@ -14,7 +15,7 @@ export declare class AuthController {
         refresh_token: string;
     }>;
     logout(request: RequestWithUser): Promise<boolean>;
-    signIn(request: RequestWithUser): Promise<{
+    signIn(body: SignInDto, request: RequestWithUser): Promise<{
         access_token: string;
         refresh_token: string;
     }>;

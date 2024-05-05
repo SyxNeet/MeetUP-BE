@@ -20,9 +20,10 @@ const travel_type_entity_1 = require("../../travel-type/entities/travel.type.ent
 const base_entity_1 = require("../../shared/base/base.entity");
 const user_entity_1 = require("../../users/entities/user.entity");
 const class_transformer_1 = require("class-transformer");
+const vendor_entity_1 = require("../../vendor/entities/vendor.entity");
 let Tour = class Tour extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { slug: { required: true, type: () => String }, location_go: { required: true, type: () => [String] }, destination: { required: true, type: () => [String] }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, sale_price: { required: true, type: () => Number }, regular_price: { required: true, type: () => Number }, lang: { required: true, type: () => [String] }, langs: { required: true, type: () => [String] }, accept_cancel: { required: true, type: () => Object }, cancel_before_day: { required: true, type: () => Object }, video: { required: true, type: () => Object }, images: { required: true, type: () => [require("../../shared/entities/images.schema").Image] }, type: { required: true, type: () => require("../../tour-type/entities/tour.type.entity").TourType }, travel_type: { required: true, type: () => require("../../travel-type/entities/travel.type.entity").TravelType }, utilitiesIncluded: { required: true, type: () => [Object] }, exclusionUtility: { required: true, type: () => [Object] }, content: { required: true, type: () => Object }, author: { required: true, type: () => Object } };
+        return { slug: { required: true, type: () => String }, location_go: { required: true, type: () => [String] }, destination: { required: true, type: () => [String] }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, sale_price: { required: true, type: () => Number }, regular_price: { required: true, type: () => Number }, lang: { required: true, type: () => [String] }, langs: { required: true, type: () => [String] }, accept_cancel: { required: true, type: () => Object }, cancel_before_day: { required: true, type: () => Object }, video: { required: true, type: () => Object }, images: { required: true, type: () => [require("../../shared/entities/images.schema").Image] }, type: { required: true, type: () => require("../../tour-type/entities/tour.type.entity").TourType }, travel_type: { required: true, type: () => require("../../travel-type/entities/travel.type.entity").TravelType }, utilitiesIncluded: { required: true, type: () => [Object] }, exclusionUtility: { required: true, type: () => [Object] }, content: { required: true, type: () => Object }, author: { required: true, type: () => Object }, vendorId: { required: true, type: () => Object } };
     }
 };
 exports.Tour = Tour;
@@ -136,6 +137,17 @@ __decorate([
     (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),
     __metadata("design:type", Object)
 ], Tour.prototype, "author", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: mongoose_2.default.Schema.Types.ObjectId,
+        ref: vendor_entity_1.Vendor.name,
+        autopopulate: true,
+    }),
+    (0, class_transformer_1.Type)(() => vendor_entity_1.Vendor),
+    (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),
+    __metadata("design:type", Object)
+], Tour.prototype, "vendorId", void 0);
 exports.Tour = Tour = __decorate([
     (0, mongoose_1.Schema)({
         timestamps: {

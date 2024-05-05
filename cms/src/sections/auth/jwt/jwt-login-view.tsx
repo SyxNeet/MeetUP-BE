@@ -31,7 +31,13 @@ import { auth, googleProvider } from 'src/firebase';
 
 // ----------------------------------------------------------------------
 
+import { useSettingsContext } from 'src/components/settings';
+
+// ----------------------------------------------------------------------
+
 export default function JwtLoginView() {
+
+  const settings = useSettingsContext();
 
   const { login } = useAuthContext();
 
@@ -68,13 +74,18 @@ export default function JwtLoginView() {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      await login?.(data.email, data.password);
+      await login?.(data.email, data.password, settings.lang);
 
       router.push(returnTo || PATH_AFTER_LOGIN);
     } catch (error) {
       console.error(error);
       reset();
-      setErrorMsg(typeof error === 'string' ? error : error.message);
+      if (error.errorMessage) {
+        setErrorMsg(typeof error === 'string' ? error : error.errorMessage);
+      } else {
+        setErrorMsg(typeof error === 'string' ? error : error.message);
+
+      }
     }
   });
 
@@ -94,7 +105,6 @@ export default function JwtLoginView() {
 
   const loginWithUsernameAndPassword = async (e: any) => {
     // e.preventDefault();
-    console.log('12124');
 
     try {
       const res = await signInWithPopup(auth, googleProvider);

@@ -1,10 +1,16 @@
 import { useMemo, useEffect, useReducer, useCallback } from 'react';
 
+import { loginApi, profileApi } from 'src/api';
+
+// ----------------------------------------------------------------------
+
 import axios, { endpoints } from 'src/utils/axios';
 
 import { AuthContext } from './auth-context';
-import { setSession, isValidToken } from './utils';
+import { setLang, setSession, isValidToken } from './utils';
 import { AuthUserType, ActionMapType, AuthStateType } from '../../types';
+
+
 
 // ----------------------------------------------------------------------
 /**
@@ -74,6 +80,7 @@ const reducer = (state: AuthStateType, action: ActionsType) => {
 // ----------------------------------------------------------------------
 
 const STORAGE_KEY = 'accessToken';
+const LANG_KEY = 'lang';
 
 type Props = {
   children: React.ReactNode;
@@ -85,13 +92,15 @@ export function AuthProvider({ children }: Props) {
   const initialize = useCallback(async () => {
     try {
       const accessToken = sessionStorage.getItem(STORAGE_KEY);
+      const langKey = sessionStorage.getItem(LANG_KEY);
 
       if (accessToken && isValidToken(accessToken)) {
         setSession(accessToken);
 
-        const res = await axios.get(endpoints.auth.me);
+        setLang(langKey);
 
-        const { user } = res.data;
+        const userInfo: any = await profileApi()
+        const user = userInfo.data
 
         dispatch({
           type: Types.INITIAL,
@@ -126,24 +135,38 @@ export function AuthProvider({ children }: Props) {
   }, [initialize]);
 
   // LOGIN
-  const login = useCallback(async (email: string, password: string) => {
+  const login = useCallback(async (email: string, password: string, lang: string) => {
     const data = {
       email,
       password,
     };
 
-    const res = await axios.post(endpoints.auth.login, data);
+    const authInfo: any = await loginApi({
+      email: data.email,
+      password: data.password,
+    } as any, {
+      headers: {
+        'x-lang': lang
+      }
+    })
 
-    const { accessToken, user } = res.data;
+    const { access_token, refresh_token } = authInfo.data
+    setSession(access_token);
 
-    setSession(accessToken);
+    const userInfo: any = await profileApi({
+      headers: {
+        'x-lang': lang
+      }
+    })
+    const user = userInfo.data
 
     dispatch({
       type: Types.LOGIN,
       payload: {
         user: {
           ...user,
-          accessToken,
+          accessToken: access_token,
+          refreshToken: refresh_token,
         },
       },
     });

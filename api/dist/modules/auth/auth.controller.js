@@ -37,7 +37,7 @@ let AuthController = class AuthController {
         const { user } = request;
         return await this.auth_service.logout(user);
     }
-    async signIn(request) {
+    async signIn(body, request) {
         const { user } = request;
         return await this.auth_service.signIn(user._id.toString(), user);
     }
@@ -217,9 +217,10 @@ __decorate([
     }),
     (0, common_1.UseGuards)(local_guard_1.LocalAuthGuard),
     openapi.ApiResponse({ status: 201 }),
-    __param(0, (0, common_1.Req)()),
+    __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [sign_in_dto_1.SignInDto, Object]),
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "signIn", null);
 __decorate([

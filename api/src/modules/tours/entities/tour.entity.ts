@@ -12,6 +12,7 @@ import { BaseEntity } from '@modules/shared/base/base.entity';
 import { User } from '@modules/users/entities/user.entity';
 import { Exclude, Expose, Transform, Type } from 'class-transformer';
 import { IdMongodb } from '@modules/shared/types/common.type';
+import { Vendor } from '@modules/vendor/entities/vendor.entity';
 
 export type TourDocument = HydratedDocument<Tour>;
 
@@ -111,7 +112,7 @@ export class Tour extends BaseEntity {
 
     @Prop()
     exclusionUtility: String[];
-    
+
 
     // @Prop({
     //     type: [
@@ -187,6 +188,19 @@ export class Tour extends BaseEntity {
         { toClassOnly: true },
     )
     author: IdMongodb;
+
+    @Prop({
+        required: true,
+        type: mongoose.Schema.Types.ObjectId,
+        ref: Vendor.name,
+        autopopulate: true,
+    })
+    @Type(() => Vendor)
+    @Transform(
+        (value) => value.obj.id,
+        { toClassOnly: true },
+    )
+    vendorId: IdMongodb;
 }
 
 export const TourSchema = SchemaFactory.createForClass(Tour);

@@ -51,6 +51,7 @@ export declare class Tour extends BaseEntity {
     exclusionUtility: String[];
     content: Record<string, any>;
     author: IdMongodb;
+    vendorId: IdMongodb;
 }
 export declare const TourSchema: mongoose.Schema<Tour, mongoose.Model<Tour, any, any, any, mongoose.Document<unknown, any, Tour> & Tour & Required<{
     _id: string | mongoose.Schema.Types.ObjectId;

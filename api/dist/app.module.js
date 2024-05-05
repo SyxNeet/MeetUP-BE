@@ -22,6 +22,7 @@ const tours_module_1 = require("./modules/tours/tours.module");
 const user_roles_module_1 = require("./modules/user-roles/user-roles.module");
 const users_module_1 = require("./modules/users/users.module");
 const i18n_middleware_1 = require("./middlewares/i18n.middleware");
+const vendor_module_1 = require("./modules/vendor/vendor.module");
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(i18n_middleware_1.I18nMiddleware).forRoutes('*');
@@ -86,6 +87,7 @@ exports.AppModule = AppModule = __decorate([
             tours_module_1.ToursModule,
             tours_type_module_1.TourTypeModule,
             travel_type_module_1.TravelTypeModule,
+            vendor_module_1.VendorModule,
         ],
         controllers: [],
         providers: [],
