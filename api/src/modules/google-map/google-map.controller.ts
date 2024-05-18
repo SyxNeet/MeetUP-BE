@@ -1,0 +1,47 @@
+import { IdMongodb } from '@modules/shared/types/common.type';
+import {
+    Controller,
+    Get,
+    Param,
+    ParseIntPipe,
+    Query,
+    Request
+} from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
+import { GoogleMapService } from './google-map.service';
+import { HttpService } from '@nestjs/axios';
+import { ConfigService } from '@nestjs/config';
+import { GetMapPlaceDto } from './dto/get-map.dto';
+import { catchError, firstValueFrom } from 'rxjs';
+import { AxiosError } from 'axios';
+
+const className = 'google-map';
+@ApiTags(className)
+@Controller(className)
+export class GoogleMapController {
+    constructor(
+        private config_service: ConfigService,
+        private readonly mainService: GoogleMapService,
+        private readonly httpService: HttpService
+    ) { }
+
+    @Get()
+    // @ApiBearerAuth()
+    // @UseGuards(JwtAuthGuard)
+    async findAll(
+        @Query() query: GetMapPlaceDto,
+        @Request() req
+    ): Promise<any> {
+        const { queryText, type = "textquery" } = query
+        const GOOGLE_MAP_API_KEY = this.config_service.get("GOOGLE_MAP_API_KEY")
+        const { data } = await firstValueFrom(
+            this.httpService.get(`https://maps.googleapis.com/maps/api/place/textsearch/json?query=${queryText}&inputtype=${type}&key=${GOOGLE_MAP_API_KEY}`).pipe(
+                catchError((error: AxiosError) => {
+                    throw 'An error happened!';
+                }),
+            ),
+        );
+        return data;
+    }
+
+}

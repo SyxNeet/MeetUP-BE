@@ -6,7 +6,7 @@ import { UpdateTourDto } from './dto/update-tour.dto';
 export declare class ToursController {
     private readonly mainService;
     constructor(mainService: ToursService);
-    findAll(offset: number, limit: number, query: any, req: any): Promise<any>;
+    findAll(query: any, req: any): Promise<any>;
     GetById(id: IdMongodb): Promise<any>;
     create(body: CreateTourDto, req: any): Promise<Tour>;
     update(id: string, body: UpdateTourDto, req: any): Promise<any>;

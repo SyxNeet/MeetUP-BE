@@ -10,6 +10,7 @@ import { TourSchedule } from "@modules/tour-schedule/entities/tour.schedule.enti
 import { TourPrice } from "@modules/tour-prices/entities/tour.price.entity";
 import { TourHighlight } from "@modules/tour-higlights/entities/tour.highlight.entity";
 import { Vendor } from "@modules/vendor/entities/vendor.entity";
+import { Lang } from "@modules/langs/entities/lang.entity";
 
 type Subjects = InferSubjects<
     typeof TourType |
@@ -19,7 +20,8 @@ type Subjects = InferSubjects<
     typeof TourSchedule |
     typeof TourPrice |
     typeof TourHighlight |
-    typeof Vendor
+    typeof Vendor |
+    typeof Lang
 > | 'all';
 
 export type AppAbility = Ability<[Action, Subjects]>;

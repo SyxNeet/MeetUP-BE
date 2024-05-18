@@ -45,11 +45,7 @@ const JobDetailsPage = lazy(() => import('src/pages/dashboard/job/details'));
 const JobListPage = lazy(() => import('src/pages/dashboard/job/list'));
 const JobCreatePage = lazy(() => import('src/pages/dashboard/job/new'));
 const JobEditPage = lazy(() => import('src/pages/dashboard/job/edit'));
-// TOUR
-const TourDetailsPage = lazy(() => import('src/pages/dashboard/tour/details'));
-const TourListPage = lazy(() => import('src/pages/dashboard/tour/list'));
-const TourCreatePage = lazy(() => import('src/pages/dashboard/tour/new'));
-const TourEditPage = lazy(() => import('src/pages/dashboard/tour/edit'));
+
 // FILE MANAGER
 const FileManagerPage = lazy(() => import('src/pages/dashboard/file-manager'));
 // APP
@@ -62,10 +58,14 @@ const PermissionDeniedPage = lazy(() => import('src/pages/dashboard/permission')
 // BLANK PAGE
 const BlankPage = lazy(() => import('src/pages/dashboard/blank'));
 // Tour
+const TourListPage = lazy(() => import('src/pages/dashboard/tour/list'));
+const TourEditPage = lazy(() => import('src/pages/dashboard/tour/edit'));
+const TourCreatePage = lazy(() => import('src/pages/dashboard/tour/new'));
 // const PageTour = lazy(() => import('src/pages/dashboard/tour'));
 // Vendor
 const VendorDetailsPage = lazy(() => import('src/pages/dashboard/vendor/details'));
 const VendorListPage = lazy(() => import('src/pages/dashboard/vendor/list'));
+const VendorTourEditPage = lazy(() => import('src/pages/dashboard/vendor/tour-edit'));
 
 // ----------------------------------------------------------------------
 
@@ -116,8 +116,24 @@ export const dashboardRoutes = [
           { element: <VendorListPage />, index: true },
           { path: 'list', element: <VendorListPage /> },
           { path: ':id', element: <VendorDetailsPage /> },
+          {
+            path: ':vendorId/tour',
+            children: [
+              { path: ':id/edit', element: <VendorTourEditPage /> },
+            ],
+          },
           // { path: 'new', element: <ProductCreatePage /> },
           // { path: ':id/edit', element: <ProductEditPage /> },
+        ],
+      },
+      {
+        path: 'tour',
+        children: [
+          { element: <TourListPage />, index: true },
+          { path: 'list', element: <TourListPage /> },
+          { path: ':id', element: <TourEditPage /> },
+          { path: 'new', element: <TourCreatePage /> },
+          { path: ':id/edit', element: <TourEditPage /> },
         ],
       },
       {
@@ -156,16 +172,6 @@ export const dashboardRoutes = [
           { path: ':id', element: <JobDetailsPage /> },
           { path: 'new', element: <JobCreatePage /> },
           { path: ':id/edit', element: <JobEditPage /> },
-        ],
-      },
-      {
-        path: 'tour',
-        children: [
-          { element: <TourListPage />, index: true },
-          { path: 'list', element: <TourListPage /> },
-          { path: ':id', element: <TourDetailsPage /> },
-          { path: 'new', element: <TourCreatePage /> },
-          { path: ':id/edit', element: <TourEditPage /> },
         ],
       },
       { path: 'file-manager', element: <FileManagerPage /> },

@@ -31,6 +31,8 @@ var EStatus;
     EStatus["approved"] = "approved";
     EStatus["disbursed"] = "disbursed";
     EStatus["finish"] = "finish";
+    EStatus["stop"] = "stop";
+    EStatus["draft"] = "draft";
 })(EStatus || (exports.EStatus = EStatus = {}));
 let User = class User extends base_entity_1.BaseEntity {
     get fullName() {

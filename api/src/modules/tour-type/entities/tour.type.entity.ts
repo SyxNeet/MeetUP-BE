@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import mongoose, { HydratedDocument, ObjectId } from 'mongoose';
 import { Image } from '../../shared/entities/images.schema';
-import { Lang } from '../../shared/entities/lang.entity';
+import { Lang } from '../../langs/entities/lang.entity';
 import { TourHighlight } from '../../tour-higlights/entities/tour.highlight.entity';
 import { NextFunction } from 'express';
 import { BaseEntity } from '@modules/shared/base/base.entity';

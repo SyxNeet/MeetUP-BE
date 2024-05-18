@@ -1,0 +1,1 @@
+export { default as TourListView } from './tour-list-view';

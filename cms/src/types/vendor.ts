@@ -79,5 +79,5 @@ export type IVendorTableFilters = {
     stock: string[];
     publish: string[];
     limit: number,
-    page: number
+    page: number,
 };

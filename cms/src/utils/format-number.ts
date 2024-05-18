@@ -43,8 +43,7 @@ export function fNumber(inputValue: InputValue) {
 
 export function fCurrency(inputValue: InputValue) {
   const { code, currency } = getLocaleCode();
-
-  if (!inputValue) return '';
+  if (inputValue !== 0 && !inputValue) return '';
 
   const number = Number(inputValue);
 

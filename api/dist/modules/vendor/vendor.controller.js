@@ -22,15 +22,24 @@ const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard"
 const create_tour_type_dto_1 = require("./dto/create-tour-type.dto");
 const vendor_entity_1 = require("./entities/vendor.entity");
 const vendor_service_1 = require("./vendor.service");
+const vendor_list_dto_1 = require("./dto/vendor-list.dto");
 const className = 'vendor';
 let VendorController = class VendorController {
     constructor(mainService) {
         this.mainService = mainService;
     }
-    async findAll(page, limit, query, req) {
-        return this.mainService.findAll({}, null, {
-            skip: page > 0 ? (page - 1) * limit : 0,
-            limit: limit
+    async findAll(query, req) {
+        const { page, limit, ...filter } = query;
+        let queryArr = {};
+        if (filter?.name) {
+            queryArr.name = {
+                '$regex': filter?.name,
+                '$options': 'i'
+            };
+        }
+        return this.mainService.findAll(queryArr, null, {
+            skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
+            limit: parseInt(limit)
         });
     }
     async GetById(id) {
@@ -59,12 +68,10 @@ exports.VendorController = VendorController;
 __decorate([
     (0, common_1.Get)(),
     openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Query)('page', common_1.ParseIntPipe)),
-    __param(1, (0, common_1.Query)('limit', common_1.ParseIntPipe)),
-    __param(2, (0, common_1.Query)()),
-    __param(3, (0, common_1.Request)()),
+    __param(0, (0, common_1.Query)()),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number, Number, Object, Object]),
+    __metadata("design:paramtypes", [vendor_list_dto_1.VendorListDto, Object]),
     __metadata("design:returntype", Promise)
 ], VendorController.prototype, "findAll", null);
 __decorate([

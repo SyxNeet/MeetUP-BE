@@ -1,18 +1,19 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import mongoose, { HydratedDocument, Model, SchemaTypes } from 'mongoose';
 import { Image } from '../../shared/entities/images.schema';
-import { Lang } from '../../shared/entities/lang.entity';
+import { Lang } from '../../langs/entities/lang.entity';
 import { TourHighlight, TourHighlightSchema } from '../../tour-higlights/entities/tour.highlight.entity';
 import { TourType } from '../../tour-type/entities/tour.type.entity';
-import { TravelType } from '../../travel-type/entities/travel.type.entity';
+import { TravelType, TravelTypeSchema } from '../../travel-type/entities/travel.type.entity';
 import { TourPrice, TourPriceSchema } from '../../tour-prices/entities/tour.price.entity';
 import { TourSchedule, TourScheduleSchema } from '../../tour-schedule/entities/tour.schedule.entity';
 import { NextFunction } from 'express';
 import { BaseEntity } from '@modules/shared/base/base.entity';
-import { User } from '@modules/users/entities/user.entity';
+import { EStatus, User } from '@modules/users/entities/user.entity';
 import { Exclude, Expose, Transform, Type } from 'class-transformer';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { Vendor } from '@modules/vendor/entities/vendor.entity';
+import { Files } from '@modules/files/entities/files.entity';
 
 export type TourDocument = HydratedDocument<Tour>;
 
@@ -86,12 +87,23 @@ export class Tour extends BaseEntity {
         type: [
             {
                 type: mongoose.Schema.Types.ObjectId,
-                ref: Image.name,
+                ref: Files.name,
                 autopopulate: true,
             }
         ]
     })
-    images: Image[];
+    shortVideo: Files[];
+
+    @Prop({
+        type: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: Files.name,
+                autopopulate: true,
+            }
+        ]
+    })
+    images: Files[];
 
     @Prop({
         type: mongoose.Schema.Types.ObjectId,
@@ -101,11 +113,16 @@ export class Tour extends BaseEntity {
     type: TourType
 
     @Prop({
-        type: mongoose.Schema.Types.ObjectId,
-        ref: TravelType.name,
-        autopopulate: true,
+        type: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: TravelType.name,
+                autopopulate: true,
+            }
+        ]
     })
-    travel_type: TravelType
+    @Type(() => TravelType)
+    travel_type: TravelType[]
 
     @Prop()
     utilitiesIncluded: String[];
@@ -113,6 +130,12 @@ export class Tour extends BaseEntity {
     @Prop()
     exclusionUtility: String[];
 
+    @Prop({
+        type: String,
+        enum: EStatus,
+        default: EStatus.approved,
+    })
+    is_active: EStatus;
 
     // @Prop({
     //     type: [
@@ -201,6 +224,21 @@ export class Tour extends BaseEntity {
         { toClassOnly: true },
     )
     vendorId: IdMongodb;
+
+    @Prop()
+    startDayRelay: string[]
+
+    @Prop()
+    video_url: string
+
+    @Prop()
+    google_map_url: string
+
+    @Prop()
+    trip_advisor_url: string
+
+    @Prop()
+    extra_service: object[]
 }
 
 export const TourSchema = SchemaFactory.createForClass(Tour);

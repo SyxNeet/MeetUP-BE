@@ -17,7 +17,7 @@ const user_entity_1 = require("../../users/entities/user.entity");
 const base_entity_1 = require("../../shared/base/base.entity");
 let TourHighlight = class TourHighlight extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, lang: { required: true, type: () => [require("../../shared/entities/lang.entity").Lang] }, tourId: { required: true, type: () => Object } };
+        return { name: { required: true, type: () => String }, lang: { required: true, type: () => [require("../../langs/entities/lang.entity").Lang] }, tourId: { required: true, type: () => Object } };
     }
 };
 exports.TourHighlight = TourHighlight;

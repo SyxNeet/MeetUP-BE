@@ -2,22 +2,22 @@ import { Helmet } from 'react-helmet-async';
 
 import { useParams } from 'src/routes/hooks';
 
-import { TourEditView } from 'src/sections/tour/view';
+import TourEditView from 'src/sections/tour/view/tour-edit-view';
 
 // ----------------------------------------------------------------------
 
 export default function TourEditPage() {
-  const params = useParams();
+    const params = useParams();
 
-  const { id } = params;
+    const { id } = params;
 
-  return (
-    <>
-      <Helmet>
-        <title> Dashboard: Tour Edit</title>
-      </Helmet>
+    return (
+        <>
+            <Helmet>
+                <title> Dashboard: Tour Edit</title>
+            </Helmet>
 
-      <TourEditView id={`${id}`} />
-    </>
-  );
+            <TourEditView id={`${id}`} />
+        </>
+    );
 }

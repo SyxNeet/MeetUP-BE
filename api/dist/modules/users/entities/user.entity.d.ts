@@ -39,7 +39,9 @@ export declare enum EStatus {
     verifying = "verifying",
     approved = "approved",
     disbursed = "disbursed",
-    finish = "finish"
+    finish = "finish",
+    stop = "stop",
+    draft = "draft"
 }
 export type UserDocument = HydratedDocument<User>;
 export declare class User extends BaseEntity {

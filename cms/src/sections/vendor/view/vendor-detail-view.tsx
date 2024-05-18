@@ -1,53 +1,36 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
 import Tabs from '@mui/material/Tabs';
-import Card from '@mui/material/Card';
 import Button from '@mui/material/Button';
-import { alpha } from '@mui/material/styles';
 import Container from '@mui/material/Container';
-import Grid from '@mui/material/Unstable_Grid2';
-import Typography from '@mui/material/Typography';
+
+// ----------------------------------------------------------------------
 
 import { paths } from 'src/routes/paths';
-import { useTranslate } from 'src/locales';
 import { RouterLink } from 'src/routes/components';
 
+// ----------------------------------------------------------------------
+
+import { useTranslate } from 'src/locales';
+
+// ----------------------------------------------------------------------
+
 import { useGetVendor } from 'src/api/vendor';
-import { PRODUCT_PUBLISH_OPTIONS } from 'src/_mock';
+
+// ----------------------------------------------------------------------
 
 import Iconify from 'src/components/iconify';
 import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
-
-import { VendorDetailsSkeleton } from '../vendor-skeleton';
-import VendorDetailsReview from '../vendor-details-review';
-import VendorDetailsSummary from '../vendor-details-summary';
-import VendorDetailsToolbar from '../vendor-details-toolbar';
-import VendorDetailsCarousel from '../vendor-details-carousel';
-import VendorDetailsDescription from '../vendor-details-description';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs/custom-breadcrumbs';
 
 // ----------------------------------------------------------------------
 
-const SUMMARY = [
-    {
-        title: '100% Original',
-        description: 'Chocolate bar candy canes ice cream toffee cookie halvah.',
-        icon: 'solar:verified-check-bold',
-    },
-    {
-        title: '10 Day Replacement',
-        description: 'Marshmallow biscuit donut dragée fruitcake wafer.',
-        icon: 'solar:clock-circle-bold',
-    },
-    {
-        title: 'Year Warranty',
-        description: 'Cotton candy gingerbread cake I love sugar sweet.',
-        icon: 'solar:shield-check-bold',
-    },
-];
+import { TourListView } from '../tour';
+import { VendorDetailsSkeleton } from '../vendor-skeleton';
+import VendorDetailsDescription from '../vendor-details-description';
 
 // ----------------------------------------------------------------------
 
@@ -64,17 +47,17 @@ export default function VendorDetailsView({ id }: Props) {
 
     const [currentTab, setCurrentTab] = useState('overview');
 
-    const [is_active, setIsActive] = useState('');
+    // const [is_active, setIsActive] = useState('');
 
-    useEffect(() => {
-        if (vendor) {
-            setIsActive(vendor?.is_active);
-        }
-    }, [vendor]);
+    // useEffect(() => {
+    //     if (vendor) {
+    //         setIsActive(vendor?.is_active);
+    //     }
+    // }, [vendor]);
 
-    const handleChangePublish = useCallback((newValue: string) => {
-        setIsActive(newValue);
-    }, []);
+    // const handleChangePublish = useCallback((newValue: string) => {
+    //     setIsActive(newValue);
+    // }, []);
 
     const handleChangeTab = useCallback((event: React.SyntheticEvent, newValue: string) => {
         setCurrentTab(newValue);
@@ -107,7 +90,7 @@ export default function VendorDetailsView({ id }: Props) {
             case 'hotel_list':
                 return <Box >review</Box>
             case 'tour_list':
-                return <Box >tour_list</Box>
+                return <TourListView vendorId={id} />
             case 'contact':
                 return <Box >contact</Box>
             default:
@@ -131,9 +114,9 @@ export default function VendorDetailsView({ id }: Props) {
                         component={RouterLink}
                         href={paths.dashboard.vendor.edit(id)}
                         variant="contained"
-                        startIcon={<Iconify icon="mingcute:add-line" />}
+                        startIcon={<Iconify icon="mingcute:edit-line" />}
                     >
-                        New vendor
+                        {t('edit')}
                     </Button>
                 }
                 sx={{

@@ -1,3 +1,4 @@
+import { ConfigService } from '@nestjs/config';
 import { Tour } from './entities/tour.entity';
 import { ToursRepositoryInterface } from './interfaces/tours.interface';
 import { CreateTourDto } from './dto/create-tour.dto';
@@ -14,11 +15,13 @@ export declare class ToursService extends BaseServiceAbstract<Tour> {
     private readonly content_service;
     private readonly schedule_service;
     private readonly price_service;
-    constructor(main_repository: ToursRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, content_service: TourContentService, schedule_service: TourScheduleService, price_service: TourPriceService);
+    private readonly configService;
+    constructor(main_repository: ToursRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, content_service: TourContentService, schedule_service: TourScheduleService, price_service: TourPriceService, configService: ConfigService);
     findOne(id: IdMongodb): Promise<any>;
-    create(create_dto: CreateTourDto): Promise<Tour>;
+    createModify(create_dto: CreateTourDto, user: any): Promise<Tour>;
     update_by(id: IdMongodb, update_dto: UpdateTourDto, user: any): Promise<any>;
     delete(id: IdMongodb, user: any): Promise<boolean>;
     permanentlyDelete(id: IdMongodb, user: any): Promise<boolean>;
     genContent(id: IdMongodb, lang: string): Promise<any>;
+    getTourByTravelType(id: IdMongodb, limit?: number): Promise<any[]>;
 }

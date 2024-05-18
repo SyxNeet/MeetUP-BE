@@ -19,6 +19,8 @@ export enum EStatus {
   approved = 'approved',
   disbursed = 'disbursed',
   finish = 'finish',
+  stop = 'stop',
+  draft = 'draft'
 }
 
 export type UserDocument = HydratedDocument<User>;
@@ -169,10 +171,10 @@ export class User extends BaseEntity {
   wechat: Record<string, any>;
 
   @Prop({ default: null })
-	last_logout: Date;
+  last_logout: Date;
 
   @Prop({ default: null })
-	last_login: Date;
+  last_login: Date;
 
   @Expose({ name: 'full_name' })
   get fullName(): string {

@@ -1,10 +1,10 @@
 import isEqual from 'lodash/isEqual';
 import { useState, useEffect, useCallback } from 'react';
 
-import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
-import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
+import Container from '@mui/material/Container';
 import {
   DataGrid,
   GridColDef,
@@ -17,34 +17,36 @@ import {
   GridToolbarColumnsButton,
   GridColumnVisibilityModel,
 } from '@mui/x-data-grid';
+// ----------------------------------------------------------------------
 
-import { RouterLink } from 'src/routes/components';
-import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/paths';
-import { useTranslate } from 'src/locales';
+import { useRouter } from 'src/routes/hooks';
+import { RouterLink } from 'src/routes/components';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { PRODUCT_STOCK_OPTIONS } from 'src/_mock';
+import { useTranslate } from 'src/locales';
 import { useGetVendors } from 'src/api/vendor';
+import { PRODUCT_STOCK_OPTIONS } from 'src/_mock';
+// ----------------------------------------------------------------------
 
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-import { ConfirmDialog } from 'src/components/custom-dialog';
-import EmptyContent from 'src/components/empty-content';
 import Iconify from 'src/components/iconify';
-import { useSettingsContext } from 'src/components/settings';
 import { useSnackbar } from 'src/components/snackbar';
+import EmptyContent from 'src/components/empty-content';
+import { useSettingsContext } from 'src/components/settings';
+import { ConfirmDialog } from 'src/components/custom-dialog';
+import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
-import { IProductItem, IProductTableFilters, IProductTableFilterValue } from 'src/types/product';
 import { IVendorTableFilters } from 'src/types/vendor';
+import { IProductItem, IProductTableFilters, IProductTableFilterValue } from 'src/types/product';
 
+import VendorTableToolbar from '../vendor-table-toolbar';
 import VendorTableFiltersResult from '../vendor-table-filters-result';
 import {
   RenderCellVendor,
   RenderCellNumber,
   RenderCellPublish,
 } from '../vendor-table-row';
-import VendorTableToolbar from '../vendor-table-toolbar';
 
 // ----------------------------------------------------------------------
 
@@ -258,7 +260,7 @@ export default function VendorListView() {
               variant="contained"
               startIcon={<Iconify icon="mingcute:add-line" />}
             >
-              {t('edit')}
+              {t('add')}
             </Button>
           }
           sx={{

@@ -1,11 +1,5 @@
-import { useState, useCallback } from 'react';
-
 import MenuItem from '@mui/material/MenuItem';
-import Checkbox from '@mui/material/Checkbox';
-import InputLabel from '@mui/material/InputLabel';
-import FormControl from '@mui/material/FormControl';
-import OutlinedInput from '@mui/material/OutlinedInput';
-import Select, { SelectChangeEvent } from '@mui/material/Select';
+// import { SelectChangeEvent } from '@mui/material/Select';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -37,31 +31,31 @@ export default function VendorTableToolbar({
 }: Props) {
   const popover = usePopover();
 
-  const [stock, setStock] = useState<string[]>(filters.stock);
+  // const [stock, setStock] = useState<string[]>(filters.stock);
 
-  const [publish, setPublish] = useState<string[]>(filters.publish);
+  // const [publish, setPublish] = useState<string[]>(filters.publish);
 
-  const handleChangeStock = useCallback((event: SelectChangeEvent<string[]>) => {
-    const {
-      target: { value },
-    } = event;
-    setStock(typeof value === 'string' ? value.split(',') : value);
-  }, []);
+  // const handleChangeStock = useCallback((event: SelectChangeEvent<string[]>) => {
+  //   const {
+  //     target: { value },
+  //   } = event;
+  //   setStock(typeof value === 'string' ? value.split(',') : value);
+  // }, []);
 
-  const handleChangePublish = useCallback((event: SelectChangeEvent<string[]>) => {
-    const {
-      target: { value },
-    } = event;
-    setPublish(typeof value === 'string' ? value.split(',') : value);
-  }, []);
+  // const handleChangePublish = useCallback((event: SelectChangeEvent<string[]>) => {
+  //   const {
+  //     target: { value },
+  //   } = event;
+  //   setPublish(typeof value === 'string' ? value.split(',') : value);
+  // }, []);
 
-  const handleCloseStock = useCallback(() => {
-    onFilters('stock', stock);
-  }, [onFilters, stock]);
+  // const handleCloseStock = useCallback(() => {
+  //   onFilters('stock', stock);
+  // }, [onFilters, stock]);
 
-  const handleClosePublish = useCallback(() => {
-    onFilters('publish', publish);
-  }, [onFilters, publish]);
+  // const handleClosePublish = useCallback(() => {
+  //   onFilters('publish', publish);
+  // }, [onFilters, publish]);
 
   return (
     <>

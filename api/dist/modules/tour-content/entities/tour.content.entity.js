@@ -13,7 +13,7 @@ exports.TourContentSchemaFactory = exports.TourContentSchema = exports.TourConte
 const openapi = require("@nestjs/swagger");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
-const lang_entity_1 = require("../../shared/entities/lang.entity");
+const lang_entity_1 = require("../../langs/entities/lang.entity");
 const tour_entity_1 = require("../../tours/entities/tour.entity");
 const base_entity_1 = require("../../shared/base/base.entity");
 let TourContent = class TourContent extends base_entity_1.BaseEntity {

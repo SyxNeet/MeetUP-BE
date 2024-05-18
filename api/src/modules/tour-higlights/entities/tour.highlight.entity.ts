@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { ApiProperty } from '@nestjs/swagger';
 import mongoose, { HydratedDocument } from 'mongoose';
-import { Lang } from '../../shared/entities/lang.entity';
+import { Lang } from '../../langs/entities/lang.entity';
 import { Image } from '../../shared/entities/images.schema';
 import { User } from '@modules/users/entities/user.entity';
 import { BaseEntity } from '@modules/shared/base/base.entity';

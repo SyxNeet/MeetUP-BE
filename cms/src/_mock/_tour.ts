@@ -146,5 +146,7 @@ export const _tours = [...Array(12)].map((_, index) => {
     priceSale: _mock.number.price(index),
     totalViews: _mock.number.nativeL(index),
     ratingNumber: _mock.number.rating(index),
+    prices: [],
+    extra_service: [],
   };
 });

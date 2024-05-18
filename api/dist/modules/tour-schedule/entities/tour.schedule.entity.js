@@ -17,7 +17,7 @@ const mongoose_2 = require("mongoose");
 const images_schema_1 = require("../../shared/entities/images.schema");
 let TourSchedule = class TourSchedule extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { content: { required: true, type: () => Object }, slug: { required: true, type: () => String }, images: { required: true, type: () => [String] }, transport: { required: true, type: () => [String] }, tourId: { required: true, type: () => Object } };
+        return { content: { required: true, type: () => Object }, slug: { required: true, type: () => String }, images: { required: true, type: () => [String] }, transport: { required: true, type: () => [String] }, hotel: { required: true, type: () => Object }, tourId: { required: true, type: () => Object } };
     }
 };
 exports.TourSchedule = TourSchedule;
@@ -48,6 +48,10 @@ __decorate([
     (0, mongoose_1.Prop)(),
     __metadata("design:type", Array)
 ], TourSchedule.prototype, "transport", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({ type: mongoose_2.default.Schema.Types.Mixed }),
+    __metadata("design:type", Object)
+], TourSchedule.prototype, "hotel", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,

@@ -1,17 +1,17 @@
 import { Helmet } from 'react-helmet-async';
 
-import { TourCreateView } from 'src/sections/tour/view';
+import TourCreateView from 'src/sections/tour/view/tour-create-view';
 
 // ----------------------------------------------------------------------
 
 export default function TourCreatePage() {
-  return (
-    <>
-      <Helmet>
-        <title> Dashboard: Create a new tour</title>
-      </Helmet>
+    return (
+        <>
+            <Helmet>
+                <title> Dashboard: Create a new tour</title>
+            </Helmet>
 
-      <TourCreateView />
-    </>
-  );
+            <TourCreateView />
+        </>
+    );
 }

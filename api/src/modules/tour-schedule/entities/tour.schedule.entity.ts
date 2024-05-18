@@ -7,7 +7,7 @@ import mongoose, { HydratedDocument, SchemaTypes } from 'mongoose';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { Image } from '../../shared/entities/images.schema';
 import { Tour } from '@modules/tours/entities/tour.entity';
-import { Lang } from '@modules/shared/entities/lang.entity';
+import { Lang } from '@modules/langs/entities/lang.entity';
 
 export type TourScheduleDocument = HydratedDocument<TourSchedule>;
 
@@ -47,6 +47,9 @@ export class TourSchedule extends BaseEntity {
 
     @Prop()
     transport: string[];
+
+    @Prop({ type: mongoose.Schema.Types.Mixed })
+    hotel: string | object;
 
     // @Prop()
     // activities: string[];

@@ -9,9 +9,17 @@ import LinearProgress from '@mui/material/LinearProgress';
 import { fCurrency } from 'src/utils/format-number';
 import { fTime, fDate } from 'src/utils/format-time';
 
-import Label from 'src/components/label';
+// -------------------------------------------------------------------
+
 import { isNumber } from 'lodash';
+
+// ----------------------------------------------------------------------
+
 import { useTranslate } from 'src/locales';
+
+// ----------------------------------------------------------------------
+
+import Label from 'src/components/label';
 
 // ----------------------------------------------------------------------
 
@@ -20,7 +28,7 @@ type ParamsProps = {
 };
 
 export function RenderCellPrice({ params }: ParamsProps) {
-  return <>{fCurrency(params.row.price)}</>;
+  return <>{isNumber(params) ? fCurrency(params) : fCurrency(0)}</>;
 }
 
 export function RenderCellPublish({ params }: ParamsProps) {

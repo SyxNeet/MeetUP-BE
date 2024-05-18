@@ -31,6 +31,7 @@ export declare class TourSchedule extends BaseEntity {
     slug: string;
     images: string[];
     transport: string[];
+    hotel: string | object;
     tourId: IdMongodb;
 }
 export declare const TourScheduleSchema: mongoose.Schema<TourSchedule, mongoose.Model<TourSchedule, any, any, any, mongoose.Document<unknown, any, TourSchedule> & TourSchedule & Required<{

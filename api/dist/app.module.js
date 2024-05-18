@@ -23,6 +23,10 @@ const user_roles_module_1 = require("./modules/user-roles/user-roles.module");
 const users_module_1 = require("./modules/users/users.module");
 const i18n_middleware_1 = require("./middlewares/i18n.middleware");
 const vendor_module_1 = require("./modules/vendor/vendor.module");
+const lang_module_1 = require("./modules/langs/lang.module");
+const google_map_module_1 = require("./modules/google-map/google-map.module");
+const files_module_1 = require("./modules/files/files.module");
+const app_module_1 = require("./modules/app/app.module");
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(i18n_middleware_1.I18nMiddleware).forRoutes('*');
@@ -88,6 +92,10 @@ exports.AppModule = AppModule = __decorate([
             tours_type_module_1.TourTypeModule,
             travel_type_module_1.TravelTypeModule,
             vendor_module_1.VendorModule,
+            lang_module_1.LangModule,
+            google_map_module_1.GoogleMapModule,
+            files_module_1.FileModule,
+            app_module_1.AppClientModule,
         ],
         controllers: [],
         providers: [],

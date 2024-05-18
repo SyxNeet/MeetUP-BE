@@ -27,17 +27,19 @@ let ToursController = class ToursController {
     constructor(mainService) {
         this.mainService = mainService;
     }
-    async findAll(offset, limit, query, req) {
-        return this.mainService.findAll({}, null, {
-            skip: offset,
-            limit: limit
+    async findAll(query, req) {
+        const { page, limit, ...filter } = query;
+        return this.mainService.findAll(filter, null, {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
         });
     }
     async GetById(id) {
         return this.mainService.findOne(id);
     }
     async create(body, req) {
-        return this.mainService.create(body);
+        const { user } = req;
+        return this.mainService.createModify(body, user);
     }
     async update(id, body, req) {
         return this.mainService.update_by(id, {
@@ -55,12 +57,10 @@ exports.ToursController = ToursController;
 __decorate([
     (0, common_1.Get)(),
     openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Query)('offset', common_1.ParseIntPipe)),
-    __param(1, (0, common_1.Query)('limit', common_1.ParseIntPipe)),
-    __param(2, (0, common_1.Query)()),
-    __param(3, (0, common_1.Request)()),
+    __param(0, (0, common_1.Query)()),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number, Number, Object, Object]),
+    __metadata("design:paramtypes", [Object, Object]),
     __metadata("design:returntype", Promise)
 ], ToursController.prototype, "findAll", null);
 __decorate([

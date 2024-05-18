@@ -4,7 +4,7 @@ import { VendorListView } from 'src/sections/vendor/view';
 
 // ----------------------------------------------------------------------
 
-export default function ProductListPage() {
+export default function VendorPage() {
   return (
     <>
       <Helmet>

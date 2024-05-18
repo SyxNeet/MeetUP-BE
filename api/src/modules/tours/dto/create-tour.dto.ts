@@ -7,11 +7,13 @@ import {
 	IsEnum,
 	IsNotEmpty,
 	IsNumber,
+	IsObject,
 	IsOptional,
 	IsPhoneNumber,
 	IsString,
 	IsStrongPassword,
 	MaxLength,
+	Min,
 	ValidateNested,
 } from 'class-validator';
 import { TourType } from '../../tour-type/entities/tour.type.entity';
@@ -21,11 +23,13 @@ import { TourHighlight } from '../../tour-higlights/entities/tour.highlight.enti
 import { User } from '@modules/users/entities/user.entity';
 import { TravelType } from '@modules/travel-type/entities/travel.type.entity';
 import { Image } from '@modules/shared/entities/images.schema';
-import { Lang } from '@modules/shared/entities/lang.entity';
+import { Lang } from '@modules/langs/entities/lang.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { CreateTourContentDto } from '../../tour-content/dto/create-content.dto';
 import { CreateTourScheduleDto } from './create-tour-schedule.dto';
 import { CreateTourPriceDto } from './create-tour-price.dto';
+import { Files } from '@modules/files/entities/files.entity';
+import { Vendor } from '@modules/vendor/entities/vendor.entity';
 
 export class CreateTourDto {
 	@IsNotEmpty()
@@ -38,10 +42,12 @@ export class CreateTourDto {
 
 	@IsNotEmpty()
 	@IsNumber()
+	@Min(0)
 	numberOfDays: number;
 
 	@IsNotEmpty()
 	@IsNumber()
+	@Min(0)
 	numberOfNights: number;
 
 	@IsNotEmpty()
@@ -54,7 +60,7 @@ export class CreateTourDto {
 
 	@IsNotEmpty()
 	@IsArray()
-	lang: Lang[];
+	langs: Lang[];
 
 	@IsNotEmpty()
 	@IsBoolean()
@@ -62,6 +68,7 @@ export class CreateTourDto {
 
 	@IsOptional()
 	@IsNumber()
+	@Min(0)
 	cancel_before_day?: Number;
 
 	@IsOptional()
@@ -70,13 +77,19 @@ export class CreateTourDto {
 
 	@IsOptional()
 	@IsArray()
-	images?: Image[];
+	images?: Files[];
 
-	@IsNotEmpty()
+	@IsOptional()
+	@IsArray()
+	shortVideo?: Files[];
+
+	@IsOptional()
 	type: TourType;
 
 	@IsNotEmpty()
-	travel_type: TravelType;
+	@IsArray()
+	@ArrayMinSize(1)
+	travel_type: TravelType[];
 
 	@IsOptional()
 	@IsArray()
@@ -91,14 +104,14 @@ export class CreateTourDto {
 	@ArrayMinSize(1)
 	@ValidateNested({ each: true })
 	@Type(() => CreateTourPriceDto)
-	price?: CreateTourPriceDto[];
+	prices?: CreateTourPriceDto[];
 
 	@IsNotEmpty()
 	@IsArray()
 	@ArrayMinSize(1)
 	@ValidateNested({ each: true })
 	@Type(() => CreateTourScheduleDto)
-	schedule?: CreateTourScheduleDto[];
+	schedules?: CreateTourScheduleDto[];
 
 	@IsOptional()
 	author?: IdMongodb;
@@ -111,7 +124,7 @@ export class CreateTourDto {
 	@IsString()
 	description: string
 
-	@IsNotEmpty()
+	@IsOptional()
 	@IsString()
 	content: string
 
@@ -119,5 +132,31 @@ export class CreateTourDto {
 	@IsArray()
 	highlight: string[]
 
+	@IsOptional()
+	@IsArray()
+	QandA: object[]
+
+	@IsOptional()
+	@IsObject()
+	infoOther: object
+
+	@IsNotEmpty()
+	@IsArray()
+	startDayRelay: string[]
+
+	@IsOptional()
+	@IsString()
+	video_url: string
+
+	@IsOptional()
+	@IsString()
+	google_map_url: string
+
+	@IsOptional()
+	@IsString()
+	trip_advisor_url: string
+
+	@IsOptional()
+	vendorId: Vendor
 
 }

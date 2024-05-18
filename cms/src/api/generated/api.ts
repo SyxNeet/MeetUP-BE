@@ -130,6 +130,25 @@ export interface CreateAddressDto {
 /**
  * 
  * @export
+ * @interface CreateLangDto
+ */
+export interface CreateLangDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof CreateLangDto
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CreateLangDto
+     */
+    'slug'?: string;
+}
+/**
+ * 
+ * @export
  * @interface CreateTourDto
  */
 export interface CreateTourDto {
@@ -195,10 +214,16 @@ export interface CreateTourDto {
     'video'?: object;
     /**
      * 
-     * @type {Array<Image>}
+     * @type {Array<Files>}
      * @memberof CreateTourDto
      */
-    'images'?: Array<Image>;
+    'images'?: Array<Files>;
+    /**
+     * 
+     * @type {Array<Files>}
+     * @memberof CreateTourDto
+     */
+    'shortVideo'?: Array<Files>;
     /**
      * 
      * @type {TourType}
@@ -207,10 +232,10 @@ export interface CreateTourDto {
     'type': TourType;
     /**
      * 
-     * @type {TravelType}
+     * @type {Array<TravelType>}
      * @memberof CreateTourDto
      */
-    'travel_type': TravelType;
+    'travel_type': Array<TravelType>;
     /**
      * 
      * @type {Array<object>}
@@ -234,7 +259,7 @@ export interface CreateTourDto {
      * @type {Array<CreateTourScheduleDto>}
      * @memberof CreateTourDto
      */
-    'schedule'?: Array<CreateTourScheduleDto>;
+    'schedules'?: Array<CreateTourScheduleDto>;
     /**
      * 
      * @type {object}
@@ -265,6 +290,42 @@ export interface CreateTourDto {
      * @memberof CreateTourDto
      */
     'highlight': Array<string>;
+    /**
+     * 
+     * @type {Array<object>}
+     * @memberof CreateTourDto
+     */
+    'QandA': Array<object>;
+    /**
+     * 
+     * @type {object}
+     * @memberof CreateTourDto
+     */
+    'infoOther': object;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof CreateTourDto
+     */
+    'startDayRelay': Array<string>;
+    /**
+     * 
+     * @type {string}
+     * @memberof CreateTourDto
+     */
+    'video_url': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CreateTourDto
+     */
+    'google_map_url': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CreateTourDto
+     */
+    'trip_advisor_url': string;
 }
 /**
  * 
@@ -496,6 +557,122 @@ export type CreateUserDtoInterestedLanguagesEnum = typeof CreateUserDtoIntereste
 /**
  * 
  * @export
+ * @interface CreateVendorDto
+ */
+export interface CreateVendorDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof CreateVendorDto
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CreateVendorDto
+     */
+    'slug'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CreateVendorDto
+     */
+    'content'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CreateVendorDto
+     */
+    'description'?: string;
+    /**
+     * 
+     * @type {object}
+     * @memberof CreateVendorDto
+     */
+    'author'?: object;
+}
+/**
+ * 
+ * @export
+ * @interface Files
+ */
+export interface Files {
+    /**
+     * 
+     * @type {object}
+     * @memberof Files
+     */
+    'storage': object;
+    /**
+     * 
+     * @type {object}
+     * @memberof Files
+     */
+    'path': object;
+    /**
+     * 
+     * @type {object}
+     * @memberof Files
+     */
+    'info': object;
+    /**
+     * 
+     * @type {string}
+     * @memberof Files
+     */
+    'type': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof Files
+     */
+    'size': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof Files
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Files
+     */
+    'alt': string;
+    /**
+     * 
+     * @type {object}
+     * @memberof Files
+     */
+    '_id'?: object;
+    /**
+     * 
+     * @type {string}
+     * @memberof Files
+     */
+    'id'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Files
+     */
+    'deleted_at'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Files
+     */
+    'created_at': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Files
+     */
+    'updated_at': string;
+}
+/**
+ * 
+ * @export
  * @interface FontEndSignUpDto
  */
 export interface FontEndSignUpDto {
@@ -521,43 +698,6 @@ export const FontEndSignUpDtoTypeEnum = {
 
 export type FontEndSignUpDtoTypeEnum = typeof FontEndSignUpDtoTypeEnum[keyof typeof FontEndSignUpDtoTypeEnum];
 
-/**
- * 
- * @export
- * @interface Image
- */
-export interface Image {
-    /**
-     * 
-     * @type {object}
-     * @memberof Image
-     */
-    '_id'?: object;
-    /**
-     * 
-     * @type {string}
-     * @memberof Image
-     */
-    'id'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Image
-     */
-    'deleted_at'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Image
-     */
-    'created_at': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Image
-     */
-    'updated_at': string;
-}
 /**
  * 
  * @export
@@ -774,10 +914,16 @@ export interface Tour {
     'video': object;
     /**
      * 
-     * @type {Array<Image>}
+     * @type {Array<Files>}
      * @memberof Tour
      */
-    'images': Array<Image>;
+    'shortVideo': Array<Files>;
+    /**
+     * 
+     * @type {Array<Files>}
+     * @memberof Tour
+     */
+    'images': Array<Files>;
     /**
      * 
      * @type {TourType}
@@ -786,10 +932,10 @@ export interface Tour {
     'type': TourType;
     /**
      * 
-     * @type {TravelType}
+     * @type {Array<TravelType>}
      * @memberof Tour
      */
-    'travel_type': TravelType;
+    'travel_type': Array<TravelType>;
     /**
      * 
      * @type {Array<object>}
@@ -804,6 +950,12 @@ export interface Tour {
     'exclusionUtility': Array<object>;
     /**
      * 
+     * @type {string}
+     * @memberof Tour
+     */
+    'is_active': TourIsActiveEnum;
+    /**
+     * 
      * @type {object}
      * @memberof Tour
      */
@@ -814,6 +966,42 @@ export interface Tour {
      * @memberof Tour
      */
     'author': object;
+    /**
+     * 
+     * @type {object}
+     * @memberof Tour
+     */
+    'vendorId': object;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof Tour
+     */
+    'startDayRelay': Array<string>;
+    /**
+     * 
+     * @type {string}
+     * @memberof Tour
+     */
+    'video_url': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Tour
+     */
+    'google_map_url': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Tour
+     */
+    'trip_advisor_url': string;
+    /**
+     * 
+     * @type {Array<object>}
+     * @memberof Tour
+     */
+    'extra_service': Array<object>;
     /**
      * 
      * @type {object}
@@ -845,6 +1033,18 @@ export interface Tour {
      */
     'updated_at': string;
 }
+
+export const TourIsActiveEnum = {
+    WaitingForApproval: 'waitingForApproval',
+    Verifying: 'verifying',
+    Approved: 'approved',
+    Disbursed: 'disbursed',
+    Finish: 'finish',
+    Stop: 'stop'
+} as const;
+
+export type TourIsActiveEnum = typeof TourIsActiveEnum[keyof typeof TourIsActiveEnum];
+
 /**
  * 
  * @export
@@ -875,6 +1075,12 @@ export interface TourSchedule {
      * @memberof TourSchedule
      */
     'transport': Array<string>;
+    /**
+     * 
+     * @type {object}
+     * @memberof TourSchedule
+     */
+    'hotel': object;
     /**
      * 
      * @type {object}
@@ -1049,6 +1255,25 @@ export interface TravelType {
 /**
  * 
  * @export
+ * @interface UpdateLangDto
+ */
+export interface UpdateLangDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateLangDto
+     */
+    'name'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateLangDto
+     */
+    'slug'?: string;
+}
+/**
+ * 
+ * @export
  * @interface UpdateTourDto
  */
 export interface UpdateTourDto {
@@ -1114,10 +1339,16 @@ export interface UpdateTourDto {
     'video'?: object;
     /**
      * 
-     * @type {Array<Image>}
+     * @type {Array<Files>}
      * @memberof UpdateTourDto
      */
-    'images'?: Array<Image>;
+    'images'?: Array<Files>;
+    /**
+     * 
+     * @type {Array<Files>}
+     * @memberof UpdateTourDto
+     */
+    'shortVideo'?: Array<Files>;
     /**
      * 
      * @type {TourType}
@@ -1126,10 +1357,10 @@ export interface UpdateTourDto {
     'type'?: TourType;
     /**
      * 
-     * @type {TravelType}
+     * @type {Array<TravelType>}
      * @memberof UpdateTourDto
      */
-    'travel_type'?: TravelType;
+    'travel_type'?: Array<TravelType>;
     /**
      * 
      * @type {Array<object>}
@@ -1153,7 +1384,7 @@ export interface UpdateTourDto {
      * @type {Array<CreateTourScheduleDto>}
      * @memberof UpdateTourDto
      */
-    'schedule'?: Array<CreateTourScheduleDto>;
+    'schedules'?: Array<CreateTourScheduleDto>;
     /**
      * 
      * @type {object}
@@ -1184,6 +1415,42 @@ export interface UpdateTourDto {
      * @memberof UpdateTourDto
      */
     'highlight'?: Array<string>;
+    /**
+     * 
+     * @type {Array<object>}
+     * @memberof UpdateTourDto
+     */
+    'QandA'?: Array<object>;
+    /**
+     * 
+     * @type {object}
+     * @memberof UpdateTourDto
+     */
+    'infoOther'?: object;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof UpdateTourDto
+     */
+    'startDayRelay'?: Array<string>;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateTourDto
+     */
+    'video_url'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateTourDto
+     */
+    'google_map_url'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateTourDto
+     */
+    'trip_advisor_url'?: string;
 }
 /**
  * 
@@ -1495,7 +1762,8 @@ export const UserIsActiveEnum = {
     Verifying: 'verifying',
     Approved: 'approved',
     Disbursed: 'disbursed',
-    Finish: 'finish'
+    Finish: 'finish',
+    Stop: 'stop'
 } as const;
 
 export type UserIsActiveEnum = typeof UserIsActiveEnum[keyof typeof UserIsActiveEnum];
@@ -1572,6 +1840,85 @@ export interface UserRole {
      */
     'updated_at': string;
 }
+/**
+ * 
+ * @export
+ * @interface Vendor
+ */
+export interface Vendor {
+    /**
+     * 
+     * @type {string}
+     * @memberof Vendor
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Vendor
+     */
+    'phone': string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof Vendor
+     */
+    'email': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Vendor
+     */
+    'is_active': VendorIsActiveEnum;
+    /**
+     * 
+     * @type {object}
+     * @memberof Vendor
+     */
+    'author': object;
+    /**
+     * 
+     * @type {object}
+     * @memberof Vendor
+     */
+    '_id'?: object;
+    /**
+     * 
+     * @type {string}
+     * @memberof Vendor
+     */
+    'id'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Vendor
+     */
+    'deleted_at'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Vendor
+     */
+    'created_at': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Vendor
+     */
+    'updated_at': string;
+}
+
+export const VendorIsActiveEnum = {
+    WaitingForApproval: 'waitingForApproval',
+    Verifying: 'verifying',
+    Approved: 'approved',
+    Disbursed: 'disbursed',
+    Finish: 'finish',
+    Stop: 'stop'
+} as const;
+
+export type VendorIsActiveEnum = typeof VendorIsActiveEnum[keyof typeof VendorIsActiveEnum];
+
 
 /**
  * AuthApi - axios parameter creator
@@ -1986,6 +2333,698 @@ export class AuthApi extends BaseAPI {
      */
     public authControllerSignUpFontend(fontEndSignUpDto: FontEndSignUpDto, options?: RawAxiosRequestConfig) {
         return AuthApiFp(this.configuration).authControllerSignUpFontend(fontEndSignUpDto, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * FileApi - axios parameter creator
+ * @export
+ */
+export const FileApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @param {File} [file] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fileControllerUploadFile: async (file?: File, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/v1/file`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+            const localVarFormParams = new ((configuration && configuration.formDataCtor) || FormData)();
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+            if (file !== undefined) { 
+                localVarFormParams.append('file', file as any);
+            }
+    
+    
+            localVarHeaderParameter['Content-Type'] = 'multipart/form-data';
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = localVarFormParams;
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * FileApi - functional programming interface
+ * @export
+ */
+export const FileApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = FileApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @param {File} [file] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async fileControllerUploadFile(file?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Files>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.fileControllerUploadFile(file, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FileApi.fileControllerUploadFile']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * FileApi - factory interface
+ * @export
+ */
+export const FileApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = FileApiFp(configuration)
+    return {
+        /**
+         * 
+         * @param {File} [file] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        fileControllerUploadFile(file?: File, options?: any): AxiosPromise<Files> {
+            return localVarFp.fileControllerUploadFile(file, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * FileApi - object-oriented interface
+ * @export
+ * @class FileApi
+ * @extends {BaseAPI}
+ */
+export class FileApi extends BaseAPI {
+    /**
+     * 
+     * @param {File} [file] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof FileApi
+     */
+    public fileControllerUploadFile(file?: File, options?: RawAxiosRequestConfig) {
+        return FileApiFp(this.configuration).fileControllerUploadFile(file, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * GoogleMapApi - axios parameter creator
+ * @export
+ */
+export const GoogleMapApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @param {string} queryText 
+         * @param {string} type 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        googleMapControllerFindAll: async (queryText: string, type: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'queryText' is not null or undefined
+            assertParamExists('googleMapControllerFindAll', 'queryText', queryText)
+            // verify required parameter 'type' is not null or undefined
+            assertParamExists('googleMapControllerFindAll', 'type', type)
+            const localVarPath = `/api/v1/google-map`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (queryText !== undefined) {
+                localVarQueryParameter['queryText'] = queryText;
+            }
+
+            if (type !== undefined) {
+                localVarQueryParameter['type'] = type;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * GoogleMapApi - functional programming interface
+ * @export
+ */
+export const GoogleMapApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = GoogleMapApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @param {string} queryText 
+         * @param {string} type 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async googleMapControllerFindAll(queryText: string, type: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.googleMapControllerFindAll(queryText, type, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GoogleMapApi.googleMapControllerFindAll']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * GoogleMapApi - factory interface
+ * @export
+ */
+export const GoogleMapApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = GoogleMapApiFp(configuration)
+    return {
+        /**
+         * 
+         * @param {string} queryText 
+         * @param {string} type 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        googleMapControllerFindAll(queryText: string, type: string, options?: any): AxiosPromise<object> {
+            return localVarFp.googleMapControllerFindAll(queryText, type, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * GoogleMapApi - object-oriented interface
+ * @export
+ * @class GoogleMapApi
+ * @extends {BaseAPI}
+ */
+export class GoogleMapApi extends BaseAPI {
+    /**
+     * 
+     * @param {string} queryText 
+     * @param {string} type 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof GoogleMapApi
+     */
+    public googleMapControllerFindAll(queryText: string, type: string, options?: RawAxiosRequestConfig) {
+        return GoogleMapApiFp(this.configuration).googleMapControllerFindAll(queryText, type, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * LangsApi - axios parameter creator
+ * @export
+ */
+export const LangsApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @param {CreateLangDto} createLangDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        langControllerCreate: async (createLangDto: CreateLangDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'createLangDto' is not null or undefined
+            assertParamExists('langControllerCreate', 'createLangDto', createLangDto)
+            const localVarPath = `/api/v1/langs`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(createLangDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        langControllerDelete: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('langControllerDelete', 'id', id)
+            const localVarPath = `/api/v1/langs/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} offset 
+         * @param {number} limit 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        langControllerFindAll: async (offset: number, limit: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'offset' is not null or undefined
+            assertParamExists('langControllerFindAll', 'offset', offset)
+            // verify required parameter 'limit' is not null or undefined
+            assertParamExists('langControllerFindAll', 'limit', limit)
+            const localVarPath = `/api/v1/langs`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        langControllerGetById: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/v1/langs/{id}`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        langControllerPermanentlyDelete: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('langControllerPermanentlyDelete', 'id', id)
+            const localVarPath = `/api/v1/langs/permanently/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {UpdateLangDto} updateLangDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        langControllerUpdate: async (id: string, updateLangDto: UpdateLangDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('langControllerUpdate', 'id', id)
+            // verify required parameter 'updateLangDto' is not null or undefined
+            assertParamExists('langControllerUpdate', 'updateLangDto', updateLangDto)
+            const localVarPath = `/api/v1/langs/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(updateLangDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * LangsApi - functional programming interface
+ * @export
+ */
+export const LangsApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = LangsApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @param {CreateLangDto} createLangDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async langControllerCreate(createLangDto: CreateLangDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Lang>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.langControllerCreate(createLangDto, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LangsApi.langControllerCreate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async langControllerDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<boolean>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.langControllerDelete(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LangsApi.langControllerDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} offset 
+         * @param {number} limit 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async langControllerFindAll(offset: number, limit: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.langControllerFindAll(offset, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LangsApi.langControllerFindAll']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async langControllerGetById(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.langControllerGetById(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LangsApi.langControllerGetById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async langControllerPermanentlyDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<boolean>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.langControllerPermanentlyDelete(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LangsApi.langControllerPermanentlyDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {UpdateLangDto} updateLangDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async langControllerUpdate(id: string, updateLangDto: UpdateLangDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Lang>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.langControllerUpdate(id, updateLangDto, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LangsApi.langControllerUpdate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * LangsApi - factory interface
+ * @export
+ */
+export const LangsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = LangsApiFp(configuration)
+    return {
+        /**
+         * 
+         * @param {CreateLangDto} createLangDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        langControllerCreate(createLangDto: CreateLangDto, options?: any): AxiosPromise<Lang> {
+            return localVarFp.langControllerCreate(createLangDto, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        langControllerDelete(id: string, options?: any): AxiosPromise<boolean> {
+            return localVarFp.langControllerDelete(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} offset 
+         * @param {number} limit 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        langControllerFindAll(offset: number, limit: number, options?: any): AxiosPromise<object> {
+            return localVarFp.langControllerFindAll(offset, limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        langControllerGetById(options?: any): AxiosPromise<object> {
+            return localVarFp.langControllerGetById(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        langControllerPermanentlyDelete(id: string, options?: any): AxiosPromise<boolean> {
+            return localVarFp.langControllerPermanentlyDelete(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {UpdateLangDto} updateLangDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        langControllerUpdate(id: string, updateLangDto: UpdateLangDto, options?: any): AxiosPromise<Lang> {
+            return localVarFp.langControllerUpdate(id, updateLangDto, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * LangsApi - object-oriented interface
+ * @export
+ * @class LangsApi
+ * @extends {BaseAPI}
+ */
+export class LangsApi extends BaseAPI {
+    /**
+     * 
+     * @param {CreateLangDto} createLangDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LangsApi
+     */
+    public langControllerCreate(createLangDto: CreateLangDto, options?: RawAxiosRequestConfig) {
+        return LangsApiFp(this.configuration).langControllerCreate(createLangDto, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LangsApi
+     */
+    public langControllerDelete(id: string, options?: RawAxiosRequestConfig) {
+        return LangsApiFp(this.configuration).langControllerDelete(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} offset 
+     * @param {number} limit 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LangsApi
+     */
+    public langControllerFindAll(offset: number, limit: number, options?: RawAxiosRequestConfig) {
+        return LangsApiFp(this.configuration).langControllerFindAll(offset, limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LangsApi
+     */
+    public langControllerGetById(options?: RawAxiosRequestConfig) {
+        return LangsApiFp(this.configuration).langControllerGetById(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LangsApi
+     */
+    public langControllerPermanentlyDelete(id: string, options?: RawAxiosRequestConfig) {
+        return LangsApiFp(this.configuration).langControllerPermanentlyDelete(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} id 
+     * @param {UpdateLangDto} updateLangDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LangsApi
+     */
+    public langControllerUpdate(id: string, updateLangDto: UpdateLangDto, options?: RawAxiosRequestConfig) {
+        return LangsApiFp(this.configuration).langControllerUpdate(id, updateLangDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -2999,16 +4038,10 @@ export const ToursApiAxiosParamCreator = function (configuration?: Configuration
         },
         /**
          * 
-         * @param {number} offset 
-         * @param {number} limit 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        toursControllerFindAll: async (offset: number, limit: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'offset' is not null or undefined
-            assertParamExists('toursControllerFindAll', 'offset', offset)
-            // verify required parameter 'limit' is not null or undefined
-            assertParamExists('toursControllerFindAll', 'limit', limit)
+        toursControllerFindAll: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/v1/tours`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -3020,14 +4053,6 @@ export const ToursApiAxiosParamCreator = function (configuration?: Configuration
             const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
-
-            if (offset !== undefined) {
-                localVarQueryParameter['offset'] = offset;
-            }
-
-            if (limit !== undefined) {
-                localVarQueryParameter['limit'] = limit;
-            }
 
 
     
@@ -3185,13 +4210,11 @@ export const ToursApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @param {number} offset 
-         * @param {number} limit 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async toursControllerFindAll(offset: number, limit: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.toursControllerFindAll(offset, limit, options);
+        async toursControllerFindAll(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.toursControllerFindAll(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ToursApi.toursControllerFindAll']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -3262,13 +4285,11 @@ export const ToursApiFactory = function (configuration?: Configuration, basePath
         },
         /**
          * 
-         * @param {number} offset 
-         * @param {number} limit 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        toursControllerFindAll(offset: number, limit: number, options?: any): AxiosPromise<object> {
-            return localVarFp.toursControllerFindAll(offset, limit, options).then((request) => request(axios, basePath));
+        toursControllerFindAll(options?: any): AxiosPromise<object> {
+            return localVarFp.toursControllerFindAll(options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -3331,14 +4352,12 @@ export class ToursApi extends BaseAPI {
 
     /**
      * 
-     * @param {number} offset 
-     * @param {number} limit 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ToursApi
      */
-    public toursControllerFindAll(offset: number, limit: number, options?: RawAxiosRequestConfig) {
-        return ToursApiFp(this.configuration).toursControllerFindAll(offset, limit, options).then((request) => request(this.axios, this.basePath));
+    public toursControllerFindAll(options?: RawAxiosRequestConfig) {
+        return ToursApiFp(this.configuration).toursControllerFindAll(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -4283,6 +5302,478 @@ export class UsersApi extends BaseAPI {
      */
     public usersControllerUpdateStudentCard(studentCardFront: File, studentCardBack: File, livePhotos: Array<File>, options?: RawAxiosRequestConfig) {
         return UsersApiFp(this.configuration).usersControllerUpdateStudentCard(studentCardFront, studentCardBack, livePhotos, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * VendorApi - axios parameter creator
+ * @export
+ */
+export const VendorApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @param {CreateVendorDto} createVendorDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vendorControllerCreate: async (createVendorDto: CreateVendorDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'createVendorDto' is not null or undefined
+            assertParamExists('vendorControllerCreate', 'createVendorDto', createVendorDto)
+            const localVarPath = `/api/v1/vendor`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(createVendorDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vendorControllerDelete: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('vendorControllerDelete', 'id', id)
+            const localVarPath = `/api/v1/vendor/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} name 
+         * @param {string} limit 
+         * @param {string} page 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vendorControllerFindAll: async (name: string, limit: string, page: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'name' is not null or undefined
+            assertParamExists('vendorControllerFindAll', 'name', name)
+            // verify required parameter 'limit' is not null or undefined
+            assertParamExists('vendorControllerFindAll', 'limit', limit)
+            // verify required parameter 'page' is not null or undefined
+            assertParamExists('vendorControllerFindAll', 'page', page)
+            const localVarPath = `/api/v1/vendor`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (name !== undefined) {
+                localVarQueryParameter['name'] = name;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vendorControllerGetById: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/v1/vendor/{id}`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vendorControllerPermanentlyDelete: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('vendorControllerPermanentlyDelete', 'id', id)
+            const localVarPath = `/api/v1/vendor/permanently/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {CreateVendorDto} createVendorDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vendorControllerUpdate: async (id: string, createVendorDto: CreateVendorDto, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('vendorControllerUpdate', 'id', id)
+            // verify required parameter 'createVendorDto' is not null or undefined
+            assertParamExists('vendorControllerUpdate', 'createVendorDto', createVendorDto)
+            const localVarPath = `/api/v1/vendor/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearer required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(createVendorDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * VendorApi - functional programming interface
+ * @export
+ */
+export const VendorApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = VendorApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @param {CreateVendorDto} createVendorDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async vendorControllerCreate(createVendorDto: CreateVendorDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Vendor>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.vendorControllerCreate(createVendorDto, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['VendorApi.vendorControllerCreate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async vendorControllerDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<boolean>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.vendorControllerDelete(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['VendorApi.vendorControllerDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {string} name 
+         * @param {string} limit 
+         * @param {string} page 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async vendorControllerFindAll(name: string, limit: string, page: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.vendorControllerFindAll(name, limit, page, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['VendorApi.vendorControllerFindAll']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async vendorControllerGetById(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.vendorControllerGetById(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['VendorApi.vendorControllerGetById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async vendorControllerPermanentlyDelete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<boolean>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.vendorControllerPermanentlyDelete(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['VendorApi.vendorControllerPermanentlyDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {CreateVendorDto} createVendorDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async vendorControllerUpdate(id: string, createVendorDto: CreateVendorDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Vendor>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.vendorControllerUpdate(id, createVendorDto, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['VendorApi.vendorControllerUpdate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * VendorApi - factory interface
+ * @export
+ */
+export const VendorApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = VendorApiFp(configuration)
+    return {
+        /**
+         * 
+         * @param {CreateVendorDto} createVendorDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vendorControllerCreate(createVendorDto: CreateVendorDto, options?: any): AxiosPromise<Vendor> {
+            return localVarFp.vendorControllerCreate(createVendorDto, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vendorControllerDelete(id: string, options?: any): AxiosPromise<boolean> {
+            return localVarFp.vendorControllerDelete(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} name 
+         * @param {string} limit 
+         * @param {string} page 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vendorControllerFindAll(name: string, limit: string, page: string, options?: any): AxiosPromise<object> {
+            return localVarFp.vendorControllerFindAll(name, limit, page, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vendorControllerGetById(options?: any): AxiosPromise<object> {
+            return localVarFp.vendorControllerGetById(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vendorControllerPermanentlyDelete(id: string, options?: any): AxiosPromise<boolean> {
+            return localVarFp.vendorControllerPermanentlyDelete(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} id 
+         * @param {CreateVendorDto} createVendorDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        vendorControllerUpdate(id: string, createVendorDto: CreateVendorDto, options?: any): AxiosPromise<Vendor> {
+            return localVarFp.vendorControllerUpdate(id, createVendorDto, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * VendorApi - object-oriented interface
+ * @export
+ * @class VendorApi
+ * @extends {BaseAPI}
+ */
+export class VendorApi extends BaseAPI {
+    /**
+     * 
+     * @param {CreateVendorDto} createVendorDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof VendorApi
+     */
+    public vendorControllerCreate(createVendorDto: CreateVendorDto, options?: RawAxiosRequestConfig) {
+        return VendorApiFp(this.configuration).vendorControllerCreate(createVendorDto, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof VendorApi
+     */
+    public vendorControllerDelete(id: string, options?: RawAxiosRequestConfig) {
+        return VendorApiFp(this.configuration).vendorControllerDelete(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} name 
+     * @param {string} limit 
+     * @param {string} page 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof VendorApi
+     */
+    public vendorControllerFindAll(name: string, limit: string, page: string, options?: RawAxiosRequestConfig) {
+        return VendorApiFp(this.configuration).vendorControllerFindAll(name, limit, page, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof VendorApi
+     */
+    public vendorControllerGetById(options?: RawAxiosRequestConfig) {
+        return VendorApiFp(this.configuration).vendorControllerGetById(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof VendorApi
+     */
+    public vendorControllerPermanentlyDelete(id: string, options?: RawAxiosRequestConfig) {
+        return VendorApiFp(this.configuration).vendorControllerPermanentlyDelete(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} id 
+     * @param {CreateVendorDto} createVendorDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof VendorApi
+     */
+    public vendorControllerUpdate(id: string, createVendorDto: CreateVendorDto, options?: RawAxiosRequestConfig) {
+        return VendorApiFp(this.configuration).vendorControllerUpdate(id, createVendorDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

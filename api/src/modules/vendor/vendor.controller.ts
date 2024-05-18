@@ -19,6 +19,7 @@ import { JwtAccessTokenGuard } from '../auth/guards/jwt-access-token.guard';
 import { CreateVendorDto } from './dto/create-tour-type.dto';
 import { Vendor } from './entities/vendor.entity';
 import { VendorService } from './vendor.service';
+import { VendorListDto } from './dto/vendor-list.dto';
 
 const className = 'vendor';
 @ApiTags(className)
@@ -31,13 +32,19 @@ export class VendorController {
     // @ApiBearerAuth()
     // @UseGuards(JwtAccessTokenGuard)
     async findAll(
-        @Query('page', ParseIntPipe) page: number,
-        @Query('limit', ParseIntPipe) limit: number,
-        @Query() query: any, @Request() req
+        @Query() query: VendorListDto, @Request() req
     ): Promise<any> {
-        return this.mainService.findAll({}, null, {
-            skip: page > 0 ? (page - 1) * limit : 0,
-            limit: limit
+        const { page, limit, ...filter } = query
+        let queryArr: any = {};
+        if (filter?.name) {
+            queryArr.name = {
+                '$regex': filter?.name,
+                '$options': 'i'
+            }
+        }
+        return this.mainService.findAll(queryArr, null, {
+            skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
+            limit: parseInt(limit)
         });
     }
 

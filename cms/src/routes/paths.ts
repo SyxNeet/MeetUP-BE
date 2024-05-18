@@ -144,6 +144,12 @@ export const paths = {
         details: `${ROOTS.DASHBOARD}/vendor/${MOCK_ID}`,
         edit: `${ROOTS.DASHBOARD}/vendor/${MOCK_ID}/edit`,
       },
+      tour: {
+        root: (vendorId: string) => `${ROOTS.DASHBOARD}/vendor/${vendorId}`,
+        new: (vendorId: string) => `${ROOTS.DASHBOARD}/vendor/${vendorId}/new`,
+        details: (vendorId: string, id: string) => `${ROOTS.DASHBOARD}/vendor/${vendorId}/tour/${id}`,
+        edit: (vendorId: string, id: string) => `${ROOTS.DASHBOARD}/vendor/${vendorId}/tour/${id}/edit`,
+      },
     },
     product: {
       root: `${ROOTS.DASHBOARD}/product`,

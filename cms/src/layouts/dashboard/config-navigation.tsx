@@ -4,8 +4,8 @@ import { paths } from 'src/routes/paths';
 
 import { useTranslate } from 'src/locales';
 
-import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
+// import Label from 'src/components/label';
+// import Iconify from 'src/components/iconify';
 import SvgColor from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
@@ -68,6 +68,11 @@ export function useNavData() {
             title: t('vendor'),
             path: paths.dashboard.vendor.root,
             icon: ICONS.image,
+          },
+          {
+            title: t('tour'),
+            path: paths.dashboard.tour.root,
+            icon: ICONS.tour,
           },
           // {
           //   title: t('ecommerce'),

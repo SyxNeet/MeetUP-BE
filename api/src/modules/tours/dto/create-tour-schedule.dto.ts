@@ -2,6 +2,7 @@ import { User } from '@modules/users/entities/user.entity';
 import {
 	IsNotEmpty,
 	IsOptional,
+	IsString,
 	MaxLength,
 	MinLength
 } from 'class-validator';
@@ -15,6 +16,11 @@ export class CreateTourScheduleDto {
 	@IsNotEmpty()
 	@MaxLength(50)
 	name: string;
+
+	@IsNotEmpty()
+	@IsString()
+	@MaxLength(50)
+	time: string;
 
 	@IsOptional()
 	@MinLength(50)
@@ -37,4 +43,7 @@ export class CreateTourScheduleDto {
 
 	@IsOptional()
 	activities: string[];
+
+	@IsOptional()
+	hotel: string[];
 }

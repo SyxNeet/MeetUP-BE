@@ -1,6 +1,9 @@
 import axios, { AxiosRequestConfig } from 'axios';
 
 import { HOST_API } from 'src/config-global';
+
+// ----------------------------------------------------------------------
+
 import { localStorageGetItem } from './storage-available';
 
 // ----------------------------------------------------------------------
@@ -53,9 +56,24 @@ export const endpoints = {
     details: '/api/product/details',
     search: '/api/product/search',
   },
+  travelStyle: {
+    list: '/api/v1/travel-type',
+    details: '/api/v1/travel-type',
+    search: '/api/product/search',
+  },
+  lang: {
+    list: '/api/v1/langs',
+    details: '/api/v1/langs',
+    search: '/api/product/search',
+  },
   vendor: {
     list: '/api/v1/vendor',
     details: '/api/v1/vendor',
+    search: '/api/product/search',
+  },
+  tour: {
+    list: '/api/v1/tours',
+    details: '/api/v1/tours',
     search: '/api/product/search',
   },
 };

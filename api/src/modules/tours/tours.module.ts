@@ -3,7 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { MongooseModule, getModelToken } from '@nestjs/mongoose';
 import { TourRepository } from '@modules/shared/repositories/tour.repository';
 import { Image, ImageSchema } from '@modules/shared/entities/images.schema';
-import { Lang, LangSchema } from '@modules/shared/entities/lang.entity';
+import { Lang, LangSchema } from '@modules/langs/entities/lang.entity';
 import { TourContent, TourContentSchema } from '../tour-content/entities/tour.content.entity';
 import { TourHighlight, TourHighlightSchema } from '../tour-higlights/entities/tour.highlight.entity';
 import { TourPrice, TourPriceSchema } from '../tour-prices/entities/tour.price.entity';
@@ -49,7 +49,6 @@ import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
     providers: [
         ToursService,
         { provide: 'ToursRepositoryInterface', useClass: TourRepository },
-
     ],
     exports: [ToursService]
 })

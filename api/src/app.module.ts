@@ -19,6 +19,11 @@ import { TourScheduleModule } from '@modules/tour-schedule/tour-schedule.module'
 import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
 import { TourHiglightModule } from '@modules/tour-higlights/tour-highlight.module';
 import { VendorModule } from '@modules/vendor/vendor.module';
+import { LangModule } from '@modules/langs/lang.module';
+import { GoogleMapModule } from '@modules/google-map/google-map.module';
+import { BullModule } from '@nestjs/bullmq';
+import { FileModule } from '@modules/files/files.module';
+import { AppClientModule } from '@modules/app/app.module';
 
 @Module({
   imports: [
@@ -27,7 +32,15 @@ import { VendorModule } from '@modules/vendor/vendor.module';
     //   limit: 1000,
     // }),
     // DatabaseModule,
-
+    // BullModule.forRootAsync({
+		// 	inject: [ConfigService],
+		// 	useFactory: async (configService: ConfigService) => ({
+		// 		connection: {
+		// 			host: configService.get('REDIS_HOST'),
+		// 			port: configService.get('REDIS_PORT'),
+		// 		},
+		// 	}),
+		// }),
     ConfigModule.forRoot({
       validationSchema: Joi.object({
         NODE_ENV: Joi.string()
@@ -89,6 +102,10 @@ import { VendorModule } from '@modules/vendor/vendor.module';
     TourTypeModule,
     TravelTypeModule,
     VendorModule,
+    LangModule,
+    GoogleMapModule,
+    FileModule,
+    AppClientModule,
     // TourScheduleModule,
     // TourPriceModule,
     // TourHiglightModule,

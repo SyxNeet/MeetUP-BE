@@ -1,10 +1,11 @@
 import { TourType } from '../../tour-type/entities/tour.type.entity';
 import { TravelType } from '@modules/travel-type/entities/travel.type.entity';
-import { Image } from '@modules/shared/entities/images.schema';
-import { Lang } from '@modules/shared/entities/lang.entity';
+import { Lang } from '@modules/langs/entities/lang.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { CreateTourScheduleDto } from './create-tour-schedule.dto';
 import { CreateTourPriceDto } from './create-tour-price.dto';
+import { Files } from '@modules/files/entities/files.entity';
+import { Vendor } from '@modules/vendor/entities/vendor.entity';
 export declare class CreateTourDto {
     location_go: string[];
     destination: string[];
@@ -12,20 +13,28 @@ export declare class CreateTourDto {
     numberOfNights: number;
     max_client: number;
     min_client: number;
-    lang: Lang[];
+    langs: Lang[];
     accept_cancel: Boolean;
     cancel_before_day?: Number;
     video?: String;
-    images?: Image[];
+    images?: Files[];
+    shortVideo?: Files[];
     type: TourType;
-    travel_type: TravelType;
+    travel_type: TravelType[];
     utilitiesIncluded?: String[];
     exclusionUtility?: String[];
-    price?: CreateTourPriceDto[];
-    schedule?: CreateTourScheduleDto[];
+    prices?: CreateTourPriceDto[];
+    schedules?: CreateTourScheduleDto[];
     author?: IdMongodb;
     name: string;
     description: string;
     content: string;
     highlight: string[];
+    QandA: object[];
+    infoOther: object;
+    startDayRelay: string[];
+    video_url: string;
+    google_map_url: string;
+    trip_advisor_url: string;
+    vendorId: Vendor;
 }

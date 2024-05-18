@@ -23,11 +23,12 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
 import mongoose, { HydratedDocument } from 'mongoose';
-import { Image } from '../../shared/entities/images.schema';
 import { TourType } from '../../tour-type/entities/tour.type.entity';
 import { TravelType } from '../../travel-type/entities/travel.type.entity';
 import { BaseEntity } from '@modules/shared/base/base.entity';
+import { EStatus } from '@modules/users/entities/user.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
+import { Files } from '@modules/files/entities/files.entity';
 export type TourDocument = HydratedDocument<Tour>;
 export declare class Tour extends BaseEntity {
     slug: string;
@@ -44,14 +45,21 @@ export declare class Tour extends BaseEntity {
     accept_cancel: Boolean;
     cancel_before_day: Number;
     video: String;
-    images: Image[];
+    shortVideo: Files[];
+    images: Files[];
     type: TourType;
-    travel_type: TravelType;
+    travel_type: TravelType[];
     utilitiesIncluded: String[];
     exclusionUtility: String[];
+    is_active: EStatus;
     content: Record<string, any>;
     author: IdMongodb;
     vendorId: IdMongodb;
+    startDayRelay: string[];
+    video_url: string;
+    google_map_url: string;
+    trip_advisor_url: string;
+    extra_service: object[];
 }
 export declare const TourSchema: mongoose.Schema<Tour, mongoose.Model<Tour, any, any, any, mongoose.Document<unknown, any, Tour> & Tour & Required<{
     _id: string | mongoose.Schema.Types.ObjectId;

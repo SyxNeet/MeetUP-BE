@@ -36,13 +36,14 @@ export class ToursController {
     // @ApiBearerAuth()
     // @UseGuards(JwtAuthGuard)
     async findAll(
-        @Query('offset', ParseIntPipe) offset: number,
-        @Query('limit', ParseIntPipe) limit: number,
+        // @Query('page', ParseIntPipe) page: number,
+        // @Query('limit', ParseIntPipe) limit: number,
         @Query() query: any, @Request() req
     ): Promise<any> {
-        return this.mainService.findAll({}, null, {
-            skip: offset,
-            limit: limit
+        const { page, limit, ...filter } = query;
+        return this.mainService.findAll(filter, null, {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
         });
     }
 
@@ -60,7 +61,8 @@ export class ToursController {
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)
     async create(@Body() body: CreateTourDto, @Request() req): Promise<Tour> {
-        return this.mainService.create(body);
+        const { user } = req
+        return this.mainService.createModify(body, user);
     }
 
     @Patch(':id')

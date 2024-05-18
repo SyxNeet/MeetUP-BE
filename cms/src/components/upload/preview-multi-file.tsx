@@ -17,15 +17,78 @@ import FileThumbnail, { fileData } from '../file-thumbnail';
 export default function MultiFilePreview({ thumbnail, files, onRemove, sx }: UploadProps) {
   return (
     <AnimatePresence initial={false}>
-      {files?.map((file) => {
-        const { key, name = '', size = 0 } = fileData(file);
+      {files?.map((file: any, index: number) => {
+        const { name = '', size = 0 } = fileData(file);
 
         const isNotFormatFile = typeof file === 'string';
+        if (file?.storage?.type === 's3') {
+          const thumbnailPreview = file.storage.domain + file.path;
+
+          const filePreview = {
+            key: file.id,
+            name: file.name,
+            size: file.size,
+            path: file.path,
+            type: file.type,
+            preview: thumbnailPreview,
+            lastModified: file.updated_at,
+            lastModifiedDate: file.updated_at,
+          }
+
+          return (
+            <Stack
+              key={index}
+              component={m.div}
+              {...varFade().inUp}
+              alignItems="center"
+              display="inline-flex"
+              justifyContent="center"
+              sx={{
+                m: 0.5,
+                width: 80,
+                height: 80,
+                borderRadius: 1.25,
+                overflow: 'hidden',
+                position: 'relative',
+                border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.16)}`,
+                ...sx,
+              }}
+            >
+              <FileThumbnail
+                tooltip
+                imageView
+                file={filePreview as any}
+                sx={{ position: 'absolute' }}
+                imgSx={{ position: 'absolute' }}
+              />
+
+              {onRemove && (
+                <IconButton
+                  size="small"
+                  onClick={() => onRemove(file)}
+                  sx={{
+                    p: 0.5,
+                    top: 4,
+                    right: 4,
+                    position: 'absolute',
+                    color: 'common.white',
+                    bgcolor: (theme) => alpha(theme.palette.grey[900], 0.48),
+                    '&:hover': {
+                      bgcolor: (theme) => alpha(theme.palette.grey[900], 0.72),
+                    },
+                  }}
+                >
+                  <Iconify icon="mingcute:close-line" width={14} />
+                </IconButton>
+              )}
+            </Stack>
+          );
+        }
 
         if (thumbnail) {
           return (
             <Stack
-              key={key}
+              key={index}
               component={m.div}
               {...varFade().inUp}
               alignItems="center"
@@ -75,7 +138,7 @@ export default function MultiFilePreview({ thumbnail, files, onRemove, sx }: Upl
 
         return (
           <Stack
-            key={key}
+            key={index}
             component={m.div}
             {...varFade().inUp}
             spacing={2}
