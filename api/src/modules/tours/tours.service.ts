@@ -29,17 +29,6 @@ export class ToursService extends BaseServiceAbstract<Tour> {
         super(main_repository);
     }
 
-    // async findAll(
-    //     filter?: object,
-    //     projection?: string
-    // ) {
-    //     return await this.tour_repository.findAllWithSubFields(
-    //         filter,
-    //         projection,
-    //         ['role'],
-    //     );
-    // }
-
     async findOne(id: IdMongodb) {
         try {
             const lang = I18nContext.current().lang;
