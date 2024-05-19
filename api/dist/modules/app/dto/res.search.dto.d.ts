@@ -17,5 +17,6 @@ export declare class ResTourByTravelType {
     shortVideo: any[];
     travel_type: any[];
     cat: any;
+    rate: number;
     constructor(tour: Tour, lang: string, default_lang: string);
 }

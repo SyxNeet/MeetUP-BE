@@ -18,6 +18,7 @@ export class ResTourByTravelType {
     shortVideo: any[];
     travel_type: any[];
     cat: any;
+    rate: number;
 
     constructor(tour: Tour, lang: string, default_lang: string) {
         
@@ -78,5 +79,6 @@ export class ResTourByTravelType {
                 id: tour?.travel_type[0]?.id
             }
         }
+        this.rate = 4;
     }
 }
