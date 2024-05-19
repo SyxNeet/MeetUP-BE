@@ -17,6 +17,7 @@ export class ResTourByTravelType {
     weather: any;
     shortVideo: any[];
     travel_type: any[];
+    cat: any;
 
     constructor(tour: Tour, lang: string, default_lang: string) {
         
@@ -71,5 +72,11 @@ export class ResTourByTravelType {
                 id: item?.id
             }
         });
+        if(tour?.travel_type.hasOwnProperty(`0`)){
+            this.cat = {
+                name: tour?.travel_type[0]?.name,
+                id: tour?.travel_type[0]?.id
+            }
+        }
     }
 }

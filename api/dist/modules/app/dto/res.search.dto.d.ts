@@ -16,5 +16,6 @@ export declare class ResTourByTravelType {
     weather: any;
     shortVideo: any[];
     travel_type: any[];
+    cat: any;
     constructor(tour: Tour, lang: string, default_lang: string);
 }
