@@ -29,7 +29,6 @@ export class AppService {
             title: "Best choice this month",
             type: 'travel-tour',
             style: "slide",
-            children: await this.tourService.getTourByTravelType("66482a46684a48719f0eec44")
         })
 
         // Lấy theo travel-type
@@ -38,7 +37,6 @@ export class AppService {
             title: "Culture",
             type: 'travel-tour',
             style: 'horizontal',
-            children: await this.tourService.getTourByTravelType("662f68a40952fc0c15589399")
         })
 
         data.push({
@@ -46,7 +44,6 @@ export class AppService {
             title: "Advantures",
             type: 'travel-tour',
             style: 'horizontal',
-            children: await this.tourService.getTourByTravelType("66482a24684a48719f0eec42")
         })
 
         data.push({
@@ -54,7 +51,6 @@ export class AppService {
             title: "Food tour",
             type: 'travel-tour',
             style: 'horizontal',
-            children: await this.tourService.getTourByTravelType("66482a42684a48719f0eec43")
         })
 
         return data;

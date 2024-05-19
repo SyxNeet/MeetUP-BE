@@ -32,28 +32,24 @@ let AppService = class AppService {
             title: "Best choice this month",
             type: 'travel-tour',
             style: "slide",
-            children: await this.tourService.getTourByTravelType("66482a46684a48719f0eec44")
         });
         data.push({
             id: "662f68a40952fc0c15589399",
             title: "Culture",
             type: 'travel-tour',
             style: 'horizontal',
-            children: await this.tourService.getTourByTravelType("662f68a40952fc0c15589399")
         });
         data.push({
             id: "66482a24684a48719f0eec42",
             title: "Advantures",
             type: 'travel-tour',
             style: 'horizontal',
-            children: await this.tourService.getTourByTravelType("66482a24684a48719f0eec42")
         });
         data.push({
             id: "66482a42684a48719f0eec43",
             title: "Food tour",
             type: 'travel-tour',
             style: 'horizontal',
-            children: await this.tourService.getTourByTravelType("66482a42684a48719f0eec43")
         });
         return data;
     }
