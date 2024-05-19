@@ -2,6 +2,7 @@ import {
     Body,
     Controller,
     Get,
+    Param,
     Post,
     Query,
     Request
@@ -9,6 +10,7 @@ import {
 import { ApiTags } from '@nestjs/swagger';
 import { AppService } from './app.service';
 import { SearchDto } from './dto/search.dto';
+import { IdMongodb } from '@modules/shared/types/common.type';
 
 const className = 'app';
 @ApiTags(className)
@@ -19,9 +21,19 @@ export class AppController {
     @Get('home-tour')
     // @ApiBearerAuth()
     // @UseGuards(JwtAuthGuard)
-    async homeTour(
-        @Query() query: SearchDto, @Request() req
+    async homeTour(): Promise<any> {
+        return this.mainService.getHomeTour();
+    }
+
+
+    @Get('tours/:id')
+    // @ApiBearerAuth()
+    // @UseGuards(JwtAuthGuard)
+    async getTourByTravelType(
+        @Param('id') id: IdMongodb,
+        @Query() query: SearchDto,
+        @Request() req
     ): Promise<any> {
-        return this.mainService.getHomeTour(query);
+        return this.mainService.getTourByTravelTour(id, query);
     }
 }

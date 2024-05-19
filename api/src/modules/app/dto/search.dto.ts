@@ -7,9 +7,18 @@ import {
 } from 'class-validator';
 
 export class SearchDto {
-	@IsOptional()
-	lat: string;
+    @IsOptional()
+    lat: string;
 
-	@IsOptional()
-	long: string;
+    @IsOptional()
+    long: string;
+
+    @IsNotEmpty()
+    limit: string;
+
+    @IsNotEmpty()
+    page: string;
+
+    @IsNotEmpty()
+    type: string;
 }

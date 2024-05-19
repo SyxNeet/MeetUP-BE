@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { FilterQuery, Model, PopulateOptions } from 'mongoose';
+import { FilterQuery, Model, PopulateOptions, QueryOptions } from 'mongoose';
 import { FindAllResponse, IdMongodb } from '@modules/shared/types/common.type';
 import { BaseRepositoryAbstract } from './base.abstract.repository';
 import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
@@ -45,5 +45,20 @@ export class TourRepository
             .updateOne({ _id: id, deleted_at: null } as any, dto)
             .exec();
         return await this.tour_model.findById(id).exec();
+    }
+
+    async findAllApp(
+        condition: FilterQuery<TourDocument>,
+        projection?: string | object,
+        options?: QueryOptions<TourDocument>,
+    ): Promise<FindAllResponse<Tour>> {
+        const [count, items] = await Promise.all([
+            this.tour_model.countDocuments({ ...condition, deleted_at: null }),
+            this.tour_model.find({ ...condition, deleted_at: null }, projection, options),
+        ]);
+        return {
+            count,
+            items,
+        };
     }
 }

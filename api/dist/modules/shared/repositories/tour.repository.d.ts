@@ -22,7 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-import { FilterQuery, Model } from 'mongoose';
+import { FilterQuery, Model, QueryOptions } from 'mongoose';
 import { FindAllResponse, IdMongodb } from '@modules/shared/types/common.type';
 import { BaseRepositoryAbstract } from './base.abstract.repository';
 import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
@@ -37,4 +37,5 @@ export declare class TourRepository extends BaseRepositoryAbstract<TourDocument>
     }>> & import("mongoose").Document<unknown, {}, Tour> & Tour & Required<{
         _id: string | import("mongoose").Schema.Types.ObjectId;
     }>>;
+    findAllApp(condition: FilterQuery<TourDocument>, projection?: string | object, options?: QueryOptions<TourDocument>): Promise<FindAllResponse<Tour>>;
 }

@@ -1,0 +1,20 @@
+import { IdMongodb } from "@modules/shared/types/common.type";
+import { Tour } from "@modules/tours/entities/tour.entity";
+export declare class ResTourByTravelType {
+    id: IdMongodb;
+    name: string;
+    created_at: Date;
+    updated_at: Date;
+    location_go: any;
+    destination: any;
+    max_client: number;
+    min_client: number;
+    numberOfDays: number;
+    numberOfNights: number;
+    lang: string[];
+    images: any[];
+    weather: any;
+    shortVideo: any[];
+    travel_type: any[];
+    constructor(tour: Tour, lang: string, default_lang: string);
+}

@@ -381,4 +381,6 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             throw error;
         }
     }
+
+    
 }

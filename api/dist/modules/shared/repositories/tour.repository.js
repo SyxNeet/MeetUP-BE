@@ -45,6 +45,16 @@ let TourRepository = class TourRepository extends base_abstract_repository_1.Bas
             .exec();
         return await this.tour_model.findById(id).exec();
     }
+    async findAllApp(condition, projection, options) {
+        const [count, items] = await Promise.all([
+            this.tour_model.countDocuments({ ...condition, deleted_at: null }),
+            this.tour_model.find({ ...condition, deleted_at: null }, projection, options),
+        ]);
+        return {
+            count,
+            items,
+        };
+    }
 };
 exports.TourRepository = TourRepository;
 exports.TourRepository = TourRepository = __decorate([

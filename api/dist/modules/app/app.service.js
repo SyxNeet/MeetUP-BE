@@ -15,49 +15,82 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppService = void 0;
 const common_1 = require("@nestjs/common");
 const tours_service_1 = require("../tours/tours.service");
+const res_search_dto_1 = require("./dto/res.search.dto");
+const nestjs_i18n_1 = require("nestjs-i18n");
+const config_1 = require("@nestjs/config");
 let AppService = class AppService {
-    constructor(main_repository, tourService) {
+    constructor(main_repository, tourService, configService) {
         this.main_repository = main_repository;
         this.tourService = tourService;
+        this.configService = configService;
     }
-    async getHomeTour(body) {
-        let data = [];
-        data.push({
-            title: "Location",
-            type: 'travel-tour-location',
-            style: 'horizontal',
-        });
-        data.push({
-            id: "66482a46684a48719f0eec44",
-            title: "Best choice this month",
-            type: 'travel-tour',
-            style: "slide",
-        });
-        data.push({
-            id: "662f68a40952fc0c15589399",
-            title: "Culture",
-            type: 'travel-tour',
-            style: 'horizontal',
-        });
-        data.push({
-            id: "66482a24684a48719f0eec42",
-            title: "Advantures",
-            type: 'travel-tour',
-            style: 'horizontal',
-        });
-        data.push({
-            id: "66482a42684a48719f0eec43",
-            title: "Food tour",
-            type: 'travel-tour',
-            style: 'horizontal',
-        });
+    async getHomeTour() {
+        let data = [
+            {
+                id: 'travel-tour-location',
+                title: "Location",
+                type: 'travel-tour-location',
+                style: 'horizontal',
+            },
+            {
+                id: "66482a46684a48719f0eec44",
+                title: "Best choice this month",
+                type: 'travel-tour',
+                style: "slide",
+            },
+            {
+                id: "662f68a40952fc0c15589399",
+                title: "Culture",
+                type: 'travel-tour',
+                style: 'horizontal',
+            },
+            {
+                id: "66482a24684a48719f0eec42",
+                title: "Advantures",
+                type: 'travel-tour',
+                style: 'horizontal',
+            },
+            {
+                id: "66482a42684a48719f0eec43",
+                title: "Food tour",
+                type: 'travel-tour',
+                style: 'horizontal',
+            }
+        ];
         return data;
+    }
+    async getTourByTravelTour(id, body) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const { page, limit, type, ...filter } = body;
+        let reSearch = {
+            is_active: "approved"
+        };
+        let options = {
+            skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
+            limit: parseInt(limit),
+        };
+        if (type === "travel-tour") {
+            reSearch.travel_type = id;
+        }
+        else {
+            options.sort = {
+                updated_at: -1
+            };
+        }
+        const data = await this.main_repository.findAll(reSearch, null, options);
+        return {
+            type: type,
+            count: data.count,
+            items: data.items.map(item => new res_search_dto_1.ResTourByTravelType(item, lang, default_lang)),
+        };
     }
 };
 exports.AppService = AppService;
 exports.AppService = AppService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('ToursRepositoryInterface')),
-    __metadata("design:paramtypes", [Object, tours_service_1.ToursService])
+    __metadata("design:paramtypes", [Object, tours_service_1.ToursService,
+        config_1.ConfigService])
 ], AppService);
 //# sourceMappingURL=app.service.js.map

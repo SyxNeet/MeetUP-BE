@@ -23,11 +23,12 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
 import { BaseRepositoryInterface } from '@modules/shared/base/base.interface.repository';
-import { FilterQuery } from 'mongoose';
+import { FilterQuery, QueryOptions } from 'mongoose';
 import { FindAllResponse, IdMongodb } from '@modules/shared/types/common.type';
 import { Tour, TourDocument } from '../entities/tour.entity';
 export interface ToursRepositoryInterface extends BaseRepositoryInterface<Tour> {
     findAllWithSubFields(condition: FilterQuery<TourDocument>, projection?: string, populate?: string[] | any): Promise<FindAllResponse<Tour>>;
     getUserWithRole(user_id: string): Promise<Tour>;
     updateMo(id: IdMongodb, dto: any): any;
+    findAllApp(condition: FilterQuery<TourDocument>, projection?: string | object, options?: QueryOptions<TourDocument>): Promise<FindAllResponse<Tour>>;
 }

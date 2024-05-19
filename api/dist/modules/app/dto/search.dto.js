@@ -14,7 +14,7 @@ const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class SearchDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { lat: { required: true, type: () => String }, long: { required: true, type: () => String } };
+        return { lat: { required: true, type: () => String }, long: { required: true, type: () => String }, limit: { required: true, type: () => String }, page: { required: true, type: () => String }, type: { required: true, type: () => String } };
     }
 }
 exports.SearchDto = SearchDto;
@@ -26,4 +26,16 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], SearchDto.prototype, "long", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    __metadata("design:type", String)
+], SearchDto.prototype, "limit", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    __metadata("design:type", String)
+], SearchDto.prototype, "page", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    __metadata("design:type", String)
+], SearchDto.prototype, "type", void 0);
 //# sourceMappingURL=search.dto.js.map

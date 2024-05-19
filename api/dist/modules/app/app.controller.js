@@ -23,20 +23,31 @@ let AppController = class AppController {
     constructor(mainService) {
         this.mainService = mainService;
     }
-    async homeTour(query, req) {
-        return this.mainService.getHomeTour(query);
+    async homeTour() {
+        return this.mainService.getHomeTour();
+    }
+    async getTourByTravelType(id, query, req) {
+        return this.mainService.getTourByTravelTour(id, query);
     }
 };
 exports.AppController = AppController;
 __decorate([
     (0, common_1.Get)('home-tour'),
     openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Query)()),
-    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [search_dto_1.SearchDto, Object]),
+    __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "homeTour", null);
+__decorate([
+    (0, common_1.Get)('tours/:id'),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Query)()),
+    __param(2, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, search_dto_1.SearchDto, Object]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "getTourByTravelType", null);
 exports.AppController = AppController = __decorate([
     (0, swagger_1.ApiTags)(className),
     (0, common_1.Controller)(className),
