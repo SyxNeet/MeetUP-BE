@@ -8,10 +8,8 @@ import {
 
 export class SearchDto {
 	@IsOptional()
-	@IsNumber()
-	lat: number;
+	lat: string;
 
 	@IsOptional()
-	@IsNumber()
-	long: number;
+	long: string;
 }

@@ -14,18 +14,16 @@ const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class SearchDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { lat: { required: true, type: () => Number }, long: { required: true, type: () => Number } };
+        return { lat: { required: true, type: () => String }, long: { required: true, type: () => String } };
     }
 }
 exports.SearchDto = SearchDto;
 __decorate([
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsNumber)(),
-    __metadata("design:type", Number)
+    __metadata("design:type", String)
 ], SearchDto.prototype, "lat", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsNumber)(),
-    __metadata("design:type", Number)
+    __metadata("design:type", String)
 ], SearchDto.prototype, "long", void 0);
 //# sourceMappingURL=search.dto.js.map

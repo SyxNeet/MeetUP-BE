@@ -16,12 +16,12 @@ const className = 'app';
 export class AppController {
     constructor(private readonly mainService: AppService) { }
 
-    @Post('home-tour')
+    @Get('home-tour')
     // @ApiBearerAuth()
     // @UseGuards(JwtAuthGuard)
     async homeTour(
-        @Body() body: SearchDto, @Request() req
+        @Query() query: SearchDto, @Request() req
     ): Promise<any> {
-        return this.mainService.getHomeTour(body);
+        return this.mainService.getHomeTour(query);
     }
 }

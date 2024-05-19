@@ -23,15 +23,15 @@ let AppController = class AppController {
     constructor(mainService) {
         this.mainService = mainService;
     }
-    async homeTour(body, req) {
-        return this.mainService.getHomeTour(body);
+    async homeTour(query, req) {
+        return this.mainService.getHomeTour(query);
     }
 };
 exports.AppController = AppController;
 __decorate([
-    (0, common_1.Post)('home-tour'),
-    openapi.ApiResponse({ status: 201, type: Object }),
-    __param(0, (0, common_1.Body)()),
+    (0, common_1.Get)('home-tour'),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Query)()),
     __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [search_dto_1.SearchDto, Object]),
