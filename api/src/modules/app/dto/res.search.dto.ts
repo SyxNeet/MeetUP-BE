@@ -19,6 +19,8 @@ export class ResTourByTravelType {
     travel_type: any[];
     cat: any;
     rate: number;
+    price: number;
+    salePrice: number;
 
     constructor(tour: Tour, lang: string, default_lang: string) {
         
@@ -80,5 +82,7 @@ export class ResTourByTravelType {
             }
         }
         this.rate = 4;
+        this.price = 500;
+        this.salePrice = 400;
     }
 }

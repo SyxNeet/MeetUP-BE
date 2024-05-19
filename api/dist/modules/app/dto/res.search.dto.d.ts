@@ -18,5 +18,7 @@ export declare class ResTourByTravelType {
     travel_type: any[];
     cat: any;
     rate: number;
+    price: number;
+    salePrice: number;
     constructor(tour: Tour, lang: string, default_lang: string);
 }
