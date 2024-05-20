@@ -25,6 +25,15 @@ export class AppController {
         return this.mainService.getHomeTour();
     }
 
+    @Get('tours/detail/:id')
+    // @ApiBearerAuth()
+    // @UseGuards(JwtAuthGuard)
+    async getTourById(
+        @Param('id') id: IdMongodb,
+        @Request() req
+    ): Promise<any> {
+        return this.mainService.getTourById(id);
+    }
 
     @Get('tours/:id')
     // @ApiBearerAuth()
@@ -36,4 +45,5 @@ export class AppController {
     ): Promise<any> {
         return this.mainService.getTourByTravelTour(id, query);
     }
+
 }

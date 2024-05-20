@@ -7,14 +7,16 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppClientModule = void 0;
+const tour_repository_1 = require("../shared/repositories/tour.repository");
+const tour_price_module_1 = require("../tour-prices/tour-price.module");
+const tour_schedule_module_1 = require("../tour-schedule/tour-schedule.module");
+const tour_entity_1 = require("../tours/entities/tour.entity");
+const tours_module_1 = require("../tours/tours.module");
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const mongoose_1 = require("@nestjs/mongoose");
-const tour_repository_1 = require("../shared/repositories/tour.repository");
-const tour_entity_1 = require("../tours/entities/tour.entity");
 const app_controller_1 = require("./app.controller");
 const app_service_1 = require("./app.service");
-const tours_module_1 = require("../tours/tours.module");
 let AppClientModule = class AppClientModule {
 };
 exports.AppClientModule = AppClientModule;
@@ -33,6 +35,8 @@ exports.AppClientModule = AppClientModule = __decorate([
                 },
             ]),
             tours_module_1.ToursModule,
+            tour_schedule_module_1.TourScheduleModule,
+            tour_price_module_1.TourPriceModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [

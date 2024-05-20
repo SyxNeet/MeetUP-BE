@@ -26,6 +26,9 @@ let AppController = class AppController {
     async homeTour() {
         return this.mainService.getHomeTour();
     }
+    async getTourById(id, req) {
+        return this.mainService.getTourById(id);
+    }
     async getTourByTravelType(id, query, req) {
         return this.mainService.getTourByTravelTour(id, query);
     }
@@ -38,6 +41,15 @@ __decorate([
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "homeTour", null);
+__decorate([
+    (0, common_1.Get)('tours/detail/:id'),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "getTourById", null);
 __decorate([
     (0, common_1.Get)('tours/:id'),
     openapi.ApiResponse({ status: 200, type: Object }),

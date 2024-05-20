@@ -18,11 +18,16 @@ const tours_service_1 = require("../tours/tours.service");
 const res_search_dto_1 = require("./dto/res.search.dto");
 const nestjs_i18n_1 = require("nestjs-i18n");
 const config_1 = require("@nestjs/config");
+const res_tour_detai_dto_1 = require("./dto/res.tour-detai.dto");
+const tour_schedule_service_1 = require("../tour-schedule/tour-schedule.service");
+const tour_price_service_1 = require("../tour-prices/tour-price.service");
 let AppService = class AppService {
-    constructor(main_repository, tourService, configService) {
+    constructor(main_repository, tourService, configService, schedule_service, price_service) {
         this.main_repository = main_repository;
         this.tourService = tourService;
         this.configService = configService;
+        this.schedule_service = schedule_service;
+        this.price_service = price_service;
     }
     async getHomeTour() {
         let data = [
@@ -85,12 +90,26 @@ let AppService = class AppService {
             items: data.items.map(item => new res_search_dto_1.ResTourByTravelType(item, lang, default_lang)),
         };
     }
+    async getTourById(id) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const data = await this.main_repository.findOneById(id);
+        const [schedule_beforce, price_before] = await Promise.all([
+            this.schedule_service.findByLangAndTourId(id),
+            this.price_service.findByLangAndTourId(id),
+        ]);
+        return new res_tour_detai_dto_1.ResTourById(data, lang, default_lang, {
+            schedule_beforce, price_before
+        });
+    }
 };
 exports.AppService = AppService;
 exports.AppService = AppService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('ToursRepositoryInterface')),
     __metadata("design:paramtypes", [Object, tours_service_1.ToursService,
-        config_1.ConfigService])
+        config_1.ConfigService,
+        tour_schedule_service_1.TourScheduleService,
+        tour_price_service_1.TourPriceService])
 ], AppService);
 //# sourceMappingURL=app.service.js.map

@@ -5,5 +5,6 @@ export declare class AppController {
     private readonly mainService;
     constructor(mainService: AppService);
     homeTour(): Promise<any>;
+    getTourById(id: IdMongodb, req: any): Promise<any>;
     getTourByTravelType(id: IdMongodb, query: SearchDto, req: any): Promise<any>;
 }
