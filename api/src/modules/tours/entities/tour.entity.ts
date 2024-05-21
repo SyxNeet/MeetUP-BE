@@ -81,7 +81,7 @@ export class Tour extends BaseEntity {
     cancel_before_day: Number;
 
     @Prop()
-    video: String;
+    video: string;
 
     @Prop({
         type: [

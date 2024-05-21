@@ -33,7 +33,7 @@ export class FilesService extends BaseServiceAbstract<Files> {
     async s3_upload(file, bucket, name, mimetype, size) {
         const params = {
             Bucket: bucket,
-            Key: String(name),
+            Key: Date.now() + String(name),
             Body: file,
             ACL: 'public-read',
             ContentType: mimetype,

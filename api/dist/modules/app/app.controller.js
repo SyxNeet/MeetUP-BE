@@ -23,6 +23,9 @@ let AppController = class AppController {
     constructor(mainService) {
         this.mainService = mainService;
     }
+    async home() {
+        return this.mainService.getHome();
+    }
     async homeTour() {
         return this.mainService.getHomeTour();
     }
@@ -34,6 +37,13 @@ let AppController = class AppController {
     }
 };
 exports.AppController = AppController;
+__decorate([
+    (0, common_1.Get)('home'),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "home", null);
 __decorate([
     (0, common_1.Get)('home-tour'),
     openapi.ApiResponse({ status: 200, type: Object }),

@@ -6,5 +6,6 @@ export declare class ResTourById extends ResTourByTravelType {
     extra_service: string;
     schedules: any;
     prices: any;
+    video: string;
     constructor(tour: Tour, lang: string, default_lang: string, other: any);
 }

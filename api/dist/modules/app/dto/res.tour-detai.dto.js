@@ -45,9 +45,10 @@ class ResTourById extends res_search_dto_1.ResTourByTravelType {
                 };
             });
         }
+        this.video = tour.video;
     }
     static _OPENAPI_METADATA_FACTORY() {
-        return { google_map_url: { required: true, type: () => String }, trip_advisor_url: { required: true, type: () => String }, extra_service: { required: true, type: () => String }, schedules: { required: true, type: () => Object }, prices: { required: true, type: () => Object } };
+        return { google_map_url: { required: true, type: () => String }, trip_advisor_url: { required: true, type: () => String }, extra_service: { required: true, type: () => String }, schedules: { required: true, type: () => Object }, prices: { required: true, type: () => Object }, video: { required: true, type: () => String } };
     }
 }
 exports.ResTourById = ResTourById;

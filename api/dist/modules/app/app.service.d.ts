@@ -14,6 +14,7 @@ export declare class AppService {
     private readonly schedule_service;
     private readonly price_service;
     constructor(main_repository: ToursRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService);
+    getHome(): Promise<any>;
     getHomeTour(): Promise<any>;
     getTourByTravelTour(id: IdMongodb, body: SearchDto): Promise<{
         type: string;

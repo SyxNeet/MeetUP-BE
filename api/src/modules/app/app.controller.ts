@@ -18,6 +18,14 @@ const className = 'app';
 export class AppController {
     constructor(private readonly mainService: AppService) { }
 
+
+    @Get('home')
+    // @ApiBearerAuth()
+    // @UseGuards(JwtAuthGuard)
+    async home(): Promise<any> {
+        return this.mainService.getHome();
+    }
+
     @Get('home-tour')
     // @ApiBearerAuth()
     // @UseGuards(JwtAuthGuard)

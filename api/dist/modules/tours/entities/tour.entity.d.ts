@@ -44,7 +44,7 @@ export declare class Tour extends BaseEntity {
     langs: string[];
     accept_cancel: Boolean;
     cancel_before_day: Number;
-    video: String;
+    video: string;
     shortVideo: Files[];
     images: Files[];
     type: TourType;

@@ -31,7 +31,7 @@ let FilesService = class FilesService extends base_abstract_service_1.BaseServic
     async s3_upload(file, bucket, name, mimetype, size) {
         const params = {
             Bucket: bucket,
-            Key: String(name),
+            Key: Date.now() + String(name),
             Body: file,
             ACL: 'public-read',
             ContentType: mimetype,
