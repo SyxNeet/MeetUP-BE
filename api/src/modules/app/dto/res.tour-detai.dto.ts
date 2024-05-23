@@ -150,16 +150,16 @@ export class ResTourById {
         this.trip_advisor_url = tour.trip_advisor_url
         this.subtitle = [{
             title: "Cancel up to 24 hours in advance for a full refund",
-            type: "highlight",
+            type: "accept_cancel",
             color: "#51C293"
         },
         {
             title: "Discount 10%",
-            type: "highlight",
+            type: "discount",
             color: "#51C293"
         }, {
             title: "Price varies by group size",
-            type: "highlight",
+            type: "price_varies",
             color: "#51C293"
         }, {
             title: "English tour guide",
