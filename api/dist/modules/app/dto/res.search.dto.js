@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ResTourByTravelType = void 0;
 const openapi = require("@nestjs/swagger");
+const image_dto_1 = require("../../shared/dto/image.dto");
 class ResTourByTravelType {
     constructor(tour, lang, default_lang) {
         this.id = tour._id;
@@ -38,12 +39,7 @@ class ResTourByTravelType {
             "description": "light rain",
             "icon": "10d"
         };
-        this.images = tour.images.map((item) => {
-            return {
-                preview: item?.storage?.domain + item?.path,
-                type: item?.type
-            };
-        });
+        this.images = tour.images.map((item) => new image_dto_1.ImageDtoType(item));
         this.shortVideo = tour.shortVideo.map((item) => {
             return {
                 preview: item?.storage?.domain + item?.path,

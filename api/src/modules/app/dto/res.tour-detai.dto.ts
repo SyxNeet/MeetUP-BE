@@ -2,6 +2,7 @@ import { IdMongodb } from "@modules/shared/types/common.type";
 import { Tour } from "@modules/tours/entities/tour.entity";
 import { ResTourByTravelType } from "./res.search.dto";
 import { Lang } from "@modules/langs/entities/lang.entity";
+import { ImageDtoType } from "@modules/shared/dto/image.dto";
 
 export class ResTourById {
     id: IdMongodb;
@@ -122,7 +123,8 @@ export class ResTourById {
                     activities: content_detail_lang?.activities,
                     time: content_detail_lang?.time,
                     transport: content_detail_schedules?.transport,
-                    images: content_detail_schedules?.images,
+                    images: content_detail_schedules?.images.map(item => new ImageDtoType(item)),
+                    accommodation: { name: content_detail_schedules?.hotel?.displayName, address: content_detail_schedules?.hotel?.formatted_address },
                 }
             })
         }

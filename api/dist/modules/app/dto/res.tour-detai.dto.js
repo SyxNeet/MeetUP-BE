@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ResTourById = void 0;
 const openapi = require("@nestjs/swagger");
+const image_dto_1 = require("../../shared/dto/image.dto");
 class ResTourById {
     constructor(tour, lang, default_lang, other) {
         this.id = tour._id;
@@ -87,7 +88,8 @@ class ResTourById {
                     activities: content_detail_lang?.activities,
                     time: content_detail_lang?.time,
                     transport: content_detail_schedules?.transport,
-                    images: content_detail_schedules?.images,
+                    images: content_detail_schedules?.images.map(item => new image_dto_1.ImageDtoType(item)),
+                    accommodation: { name: content_detail_schedules?.hotel?.displayName, address: content_detail_schedules?.hotel?.formatted_address },
                 };
             });
         }

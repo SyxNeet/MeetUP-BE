@@ -1,3 +1,4 @@
+import { ImageDtoType } from "@modules/shared/dto/image.dto";
 import { IdMongodb } from "@modules/shared/types/common.type";
 import { Tour } from "@modules/tours/entities/tour.entity";
 
@@ -57,12 +58,7 @@ export class ResTourByTravelType {
             "description": "light rain",
             "icon": "10d"
         }
-        this.images = tour.images.map((item: any) => {
-            return {
-                preview: item?.storage?.domain + item?.path,
-                type: item?.type
-            }
-        });
+        this.images = tour.images.map((item: any) => new ImageDtoType(item));
         this.shortVideo = tour.shortVideo.map((item: any) => {
             return {
                 preview: item?.storage?.domain + item?.path,
