@@ -31,11 +31,15 @@ export class Tour extends BaseEntity {
     @Prop()
     slug: string;
 
-    @Prop()
-    location_go: string[];
+    @Prop({
+        type: SchemaTypes.Mixed,
+    })
+    location_go: any[];
 
-    @Prop()
-    destination: string[];
+    @Prop({
+        type: SchemaTypes.Mixed,
+    })
+    destination: any;
 
     @Prop()
     max_client: number;

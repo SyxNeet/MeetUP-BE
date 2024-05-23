@@ -32,6 +32,14 @@ let AppController = class AppController {
     async getTourById(id, req) {
         return this.mainService.getTourById(id);
     }
+    async getTourReviewByIdOverview(id, query, req) {
+        const { limit = '5', page = '1' } = query;
+        return this.mainService.getTourReviewByIdOverview(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
+    }
+    async getTourWeatherById(id, query, req) {
+        const { limit = '5', page = '1' } = query;
+        return this.mainService.getTourReviewByIdOverview(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
+    }
     async getTourByTravelType(id, query, req) {
         return this.mainService.getTourByTravelTour(id, query);
     }
@@ -60,6 +68,26 @@ __decorate([
     __metadata("design:paramtypes", [Object, Object]),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "getTourById", null);
+__decorate([
+    (0, common_1.Get)('tours/detail/:id/reviews'),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Query)()),
+    __param(2, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, search_dto_1.ReviewOverviewDto, Object]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "getTourReviewByIdOverview", null);
+__decorate([
+    (0, common_1.Get)('tours/detail/:id/weather'),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Query)()),
+    __param(2, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, search_dto_1.ReviewOverviewDto, Object]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "getTourWeatherById", null);
 __decorate([
     (0, common_1.Get)('tours/:id'),
     openapi.ApiResponse({ status: 200, type: Object }),

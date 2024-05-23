@@ -24,6 +24,8 @@ import { GoogleMapModule } from '@modules/google-map/google-map.module';
 import { BullModule } from '@nestjs/bullmq';
 import { FileModule } from '@modules/files/files.module';
 import { AppClientModule } from '@modules/app/app.module';
+import { TourReviewModule } from '@modules/tour-reviews/tours-review.module';
+import { TourWeatherModule } from '@modules/weathers/weather.module';
 
 @Module({
   imports: [
@@ -106,6 +108,8 @@ import { AppClientModule } from '@modules/app/app.module';
     GoogleMapModule,
     FileModule,
     AppClientModule,
+    TourReviewModule,
+    TourWeatherModule,
     // TourScheduleModule,
     // TourPriceModule,
     // TourHiglightModule,

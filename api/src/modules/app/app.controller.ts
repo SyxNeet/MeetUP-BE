@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { AppService } from './app.service';
-import { SearchDto } from './dto/search.dto';
+import { ReviewOverviewDto, SearchDto } from './dto/search.dto';
 import { IdMongodb } from '@modules/shared/types/common.type';
 
 const className = 'app';
@@ -43,6 +43,30 @@ export class AppController {
         return this.mainService.getTourById(id);
     }
 
+    @Get('tours/detail/:id/reviews')
+    // @ApiBearerAuth()
+    // @UseGuards(JwtAuthGuard)
+    async getTourReviewByIdOverview(
+        @Param('id') id: IdMongodb,
+        @Query() query: ReviewOverviewDto,
+        @Request() req
+    ): Promise<any> {
+        const { limit = '5', page = '1' } = query
+        return this.mainService.getTourReviewByIdOverview(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
+    }
+
+    @Get('tours/detail/:id/weather')
+    // @ApiBearerAuth()
+    // @UseGuards(JwtAuthGuard)
+    async getTourWeatherById(
+        @Param('id') id: IdMongodb,
+        @Query() query: ReviewOverviewDto,
+        @Request() req
+    ): Promise<any> {
+        const { limit = '5', page = '1' } = query
+        return this.mainService.getTourReviewByIdOverview(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
+    }
+
     @Get('tours/:id')
     // @ApiBearerAuth()
     // @UseGuards(JwtAuthGuard)
@@ -53,5 +77,6 @@ export class AppController {
     ): Promise<any> {
         return this.mainService.getTourByTravelTour(id, query);
     }
+
 
 }

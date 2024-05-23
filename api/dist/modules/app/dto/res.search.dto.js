@@ -26,12 +26,12 @@ class ResTourByTravelType {
             lat: item?.geometry?.location?.lat,
             lng: item?.geometry?.location?.lng,
         }));
-        this.destination = tour?.destination.map((item) => ({
-            name: item.displayName,
-            formatted_address: item.formatted_address,
-            lat: item?.geometry?.location?.lat,
-            lng: item?.geometry?.location?.lng,
-        }));
+        this.destination = {
+            name: tour?.destination.displayName,
+            formatted_address: tour?.destination.formatted_address,
+            lat: tour?.destination?.geometry?.location?.lat,
+            lng: tour?.destination?.geometry?.location?.lng,
+        };
         this.weather = {
             temperature: "30",
             main: "Rain",

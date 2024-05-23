@@ -32,8 +32,8 @@ import { Files } from '@modules/files/entities/files.entity';
 export type TourDocument = HydratedDocument<Tour>;
 export declare class Tour extends BaseEntity {
     slug: string;
-    location_go: string[];
-    destination: string[];
+    location_go: any[];
+    destination: any;
     max_client: number;
     min_client: number;
     numberOfDays: number;

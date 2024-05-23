@@ -17,6 +17,8 @@ const config_1 = require("@nestjs/config");
 const mongoose_1 = require("@nestjs/mongoose");
 const app_controller_1 = require("./app.controller");
 const app_service_1 = require("./app.service");
+const tours_review_module_1 = require("../tour-reviews/tours-review.module");
+const weather_module_1 = require("../weathers/weather.module");
 let AppClientModule = class AppClientModule {
 };
 exports.AppClientModule = AppClientModule;
@@ -37,6 +39,8 @@ exports.AppClientModule = AppClientModule = __decorate([
             tours_module_1.ToursModule,
             tour_schedule_module_1.TourScheduleModule,
             tour_price_module_1.TourPriceModule,
+            tours_review_module_1.TourReviewModule,
+            weather_module_1.TourWeatherModule
         ],
         controllers: [app_controller_1.AppController],
         providers: [

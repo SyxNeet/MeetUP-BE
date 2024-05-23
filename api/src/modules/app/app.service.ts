@@ -10,6 +10,7 @@ import { ConfigService } from '@nestjs/config';
 import { ResTourById } from './dto/res.tour-detai.dto';
 import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
+import { ToursReviewService } from '@modules/tour-reviews/tours-review.service';
 
 @Injectable()
 export class AppService {
@@ -20,6 +21,7 @@ export class AppService {
         private readonly configService: ConfigService,
         private readonly schedule_service: TourScheduleService,
         private readonly price_service: TourPriceService,
+        private readonly review_service: ToursReviewService,
     ) {
     }
 
@@ -243,4 +245,25 @@ export class AppService {
             schedule_beforce, price_before
         })
     }
+
+    async getTourReviewByIdOverview(
+        id: IdMongodb, options
+    ) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
+
+        // Lấy ratetour
+        return this.review_service.findOverviewByTourId(id, options)
+    }
+
+    async getTourWeatherById(
+        id: IdMongodb, options
+    ) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
+
+        // Lấy ratetour
+        return this.review_service.findOverviewByTourId(id, options)
+    }
+
 }

@@ -5,3 +5,7 @@ export declare class SearchDto {
     page: string;
     type: string;
 }
+export declare class ReviewOverviewDto {
+    limit: string;
+    page: string;
+}

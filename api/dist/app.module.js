@@ -27,6 +27,8 @@ const lang_module_1 = require("./modules/langs/lang.module");
 const google_map_module_1 = require("./modules/google-map/google-map.module");
 const files_module_1 = require("./modules/files/files.module");
 const app_module_1 = require("./modules/app/app.module");
+const tours_review_module_1 = require("./modules/tour-reviews/tours-review.module");
+const weather_module_1 = require("./modules/weathers/weather.module");
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(i18n_middleware_1.I18nMiddleware).forRoutes('*');
@@ -96,6 +98,8 @@ exports.AppModule = AppModule = __decorate([
             google_map_module_1.GoogleMapModule,
             files_module_1.FileModule,
             app_module_1.AppClientModule,
+            tours_review_module_1.TourReviewModule,
+            weather_module_1.TourWeatherModule,
         ],
         controllers: [],
         providers: [],

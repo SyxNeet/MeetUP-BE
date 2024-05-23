@@ -22,3 +22,12 @@ export class SearchDto {
     @IsNotEmpty()
     type: string;
 }
+
+
+export class ReviewOverviewDto {
+    @IsOptional()
+    limit: string;
+
+    @IsOptional()
+    page: string;
+}

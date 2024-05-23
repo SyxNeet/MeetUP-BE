@@ -8,6 +8,8 @@ import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { TourReviewModule } from '@modules/tour-reviews/tours-review.module';
+import { TourWeatherModule } from '@modules/weathers/weather.module';
 
 @Module({
     imports: [
@@ -37,6 +39,8 @@ import { AppService } from './app.service';
         ToursModule,
         TourScheduleModule,
         TourPriceModule,
+        TourReviewModule,
+        TourWeatherModule
     ],
     controllers: [AppController],
     providers: [

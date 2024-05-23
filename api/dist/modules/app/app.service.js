@@ -21,13 +21,15 @@ const config_1 = require("@nestjs/config");
 const res_tour_detai_dto_1 = require("./dto/res.tour-detai.dto");
 const tour_schedule_service_1 = require("../tour-schedule/tour-schedule.service");
 const tour_price_service_1 = require("../tour-prices/tour-price.service");
+const tours_review_service_1 = require("../tour-reviews/tours-review.service");
 let AppService = class AppService {
-    constructor(main_repository, tourService, configService, schedule_service, price_service) {
+    constructor(main_repository, tourService, configService, schedule_service, price_service, review_service) {
         this.main_repository = main_repository;
         this.tourService = tourService;
         this.configService = configService;
         this.schedule_service = schedule_service;
         this.price_service = price_service;
+        this.review_service = review_service;
     }
     async getHome() {
         let data = [
@@ -229,6 +231,16 @@ let AppService = class AppService {
             schedule_beforce, price_before
         });
     }
+    async getTourReviewByIdOverview(id, options) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        return this.review_service.findOverviewByTourId(id, options);
+    }
+    async getTourWeatherById(id, options) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        return this.review_service.findOverviewByTourId(id, options);
+    }
 };
 exports.AppService = AppService;
 exports.AppService = AppService = __decorate([
@@ -237,6 +249,7 @@ exports.AppService = AppService = __decorate([
     __metadata("design:paramtypes", [Object, tours_service_1.ToursService,
         config_1.ConfigService,
         tour_schedule_service_1.TourScheduleService,
-        tour_price_service_1.TourPriceService])
+        tour_price_service_1.TourPriceService,
+        tours_review_service_1.ToursReviewService])
 ], AppService);
 //# sourceMappingURL=app.service.js.map
