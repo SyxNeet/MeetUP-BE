@@ -20,6 +20,7 @@ class ResTourById {
         this.min_client = tour.min_client;
         this.numberOfDays = tour.numberOfDays;
         this.numberOfNights = tour.numberOfNights;
+        this.description = content_detail_lang.description;
         this.lang = tour.lang;
         this.location_go = tour?.location_go.map((item) => ({
             name: item.displayName,
@@ -45,12 +46,48 @@ class ResTourById {
                 type: item?.type
             };
         });
-        this.shortVideo = tour.shortVideo.map((item) => {
-            return {
-                preview: item?.storage?.domain + item?.path,
-                type: item?.type
-            };
-        });
+        this.shortVideo = [
+            {
+                id: 1,
+                preview: 'http://sample.vodobox.net/skate_phantom_flex_4k/skate_phantom_flex_4k.m3u8',
+                image: 'https://vnpay.vn/s1/statics.vnpay.vn/2023/11/0chuyxig1f1698812283872.jpg',
+            },
+            {
+                id: 2,
+                preview: 'http://sample.vodobox.net/skate_phantom_flex_4k/skate_phantom_flex_4k.m3u8',
+                image: 'https://gcs.tripi.vn/public-tripi/tripi-feed/img/474068mXu/anh-dep-cau-vang-da-nang-viet-nam_055418993.jpg',
+            },
+            {
+                id: 3,
+                preview: 'http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8',
+                image: 'https://i.pinimg.com/originals/f8/91/18/f891189c726008ba110868ed1e1fabcf.jpg',
+            },
+            {
+                id: 4,
+                preview: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8',
+                image: 'https://amia.vn/wp-content/uploads/2017/09/tranh-phong-canh-vinh-ha-long-989-718x380.jpg',
+            },
+            {
+                id: 5,
+                preview: 'http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8',
+                image: 'https://bizweb.dktcdn.net/100/438/408/files/phong-canh-dep-o-viet-nam-yody-vn-13.jpg?v=1697610777516',
+            },
+            {
+                id: 6,
+                preview: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8',
+                image: 'https://cdn.pixabay.com/photo/2017/11/28/13/07/sunset-2983614_640.jpg',
+            },
+            {
+                id: 7,
+                preview: 'http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8',
+                image: 'https://cellphones.com.vn/sforum/wp-content/uploads/2023/10/canh-dep-49.jpg',
+            },
+            {
+                id: 8,
+                preview: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8',
+                image: 'https://vnpay.vn/s1/statics.vnpay.vn/2023/11/0chuyxig1f1698812283872.jpg',
+            },
+        ];
         this.travel_type = tour.travel_type.map((item) => {
             return {
                 name: item?.name,
