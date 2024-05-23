@@ -38,7 +38,7 @@ let AppController = class AppController {
     }
     async getTourWeatherById(id, query, req) {
         const { limit = '5', page = '1' } = query;
-        return this.mainService.getTourReviewByIdOverview(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
+        return this.mainService.getTourWeatherById(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
     }
     async getTourByTravelType(id, query, req) {
         return this.mainService.getTourByTravelTour(id, query);

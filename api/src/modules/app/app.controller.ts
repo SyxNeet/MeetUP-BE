@@ -64,7 +64,7 @@ export class AppController {
         @Request() req
     ): Promise<any> {
         const { limit = '5', page = '1' } = query
-        return this.mainService.getTourReviewByIdOverview(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
+        return this.mainService.getTourWeatherById(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
     }
 
     @Get('tours/:id')

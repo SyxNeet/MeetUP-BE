@@ -1,16 +1,37 @@
+import { IdMongodb } from "@modules/shared/types/common.type";
 import { Tour } from "@modules/tours/entities/tour.entity";
-import { ResTourByTravelType } from "./res.search.dto";
-export declare class ResTourById extends ResTourByTravelType {
+export declare class ResTourById {
+    id: IdMongodb;
+    name: string;
+    created_at: Date;
+    updated_at: Date;
+    location_go: any;
+    destination: any;
+    max_client: number;
+    min_client: number;
+    numberOfDays: number;
+    numberOfNights: number;
+    images: any[];
+    weather: any;
+    shortVideo: any[];
+    travel_type: any[];
+    cat: any;
+    rate: number;
+    price: number;
+    salePrice: number;
     google_map_url: string;
     trip_advisor_url: string;
     extra_service: string;
     schedules: any;
-    prices: any;
     video: string;
     highlight: string[];
     tags: string[];
     QandA: any[];
     infoOther: any[];
     description: any[];
+    subtitle: any[];
+    lang: any;
+    overview: any;
+    prices: any;
     constructor(tour: Tour, lang: string, default_lang: string, other: any);
 }
