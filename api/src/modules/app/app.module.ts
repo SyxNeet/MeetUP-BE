@@ -10,6 +10,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TourReviewModule } from '@modules/tour-reviews/tours-review.module';
 import { TourWeatherModule } from '@modules/weathers/weather.module';
+import { HttpModule } from '@nestjs/axios';
 
 @Module({
     imports: [
@@ -36,6 +37,7 @@ import { TourWeatherModule } from '@modules/weathers/weather.module';
                 ],
             },
         ]),
+        HttpModule,
         ToursModule,
         TourScheduleModule,
         TourPriceModule,

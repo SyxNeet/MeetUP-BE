@@ -1,5 +1,5 @@
 import { AppService } from './app.service';
-import { ReviewOverviewDto, SearchDto } from './dto/search.dto';
+import { RelatedDto, ReviewOverviewDto, SearchDto } from './dto/search.dto';
 import { IdMongodb } from '@modules/shared/types/common.type';
 export declare class AppController {
     private readonly mainService;
@@ -8,6 +8,7 @@ export declare class AppController {
     homeTour(): Promise<any>;
     getTourById(id: IdMongodb, req: any): Promise<any>;
     getTourReviewByIdOverview(id: IdMongodb, query: ReviewOverviewDto, req: any): Promise<any>;
-    getTourWeatherById(id: IdMongodb, query: ReviewOverviewDto, req: any): Promise<any>;
+    getTourWeatherById(id: IdMongodb, req: any): Promise<any>;
+    getTourRelatedById(id: IdMongodb, query: RelatedDto, req: any): Promise<any>;
     getTourByTravelType(id: IdMongodb, query: SearchDto, req: any): Promise<any>;
 }

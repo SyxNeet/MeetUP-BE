@@ -22,14 +22,18 @@ const res_tour_detai_dto_1 = require("./dto/res.tour-detai.dto");
 const tour_schedule_service_1 = require("../tour-schedule/tour-schedule.service");
 const tour_price_service_1 = require("../tour-prices/tour-price.service");
 const tours_review_service_1 = require("../tour-reviews/tours-review.service");
+const axios_1 = require("@nestjs/axios");
+const cache_manager_1 = require("@nestjs/cache-manager");
 let AppService = class AppService {
-    constructor(main_repository, tourService, configService, schedule_service, price_service, review_service) {
+    constructor(main_repository, tourService, configService, schedule_service, price_service, review_service, httpService, cacheService) {
         this.main_repository = main_repository;
         this.tourService = tourService;
         this.configService = configService;
         this.schedule_service = schedule_service;
         this.price_service = price_service;
         this.review_service = review_service;
+        this.httpService = httpService;
+        this.cacheService = cacheService;
     }
     async getHome() {
         let data = [
@@ -213,10 +217,43 @@ let AppService = class AppService {
             };
         }
         const data = await this.main_repository.findAll(reSearch, null, options);
+        let dataItems = [];
+        for (let index = 0; index < data.items.length; index++) {
+            const item = data.items[index];
+            const weatherData = await this.getTourWeatherById(item?._id);
+            dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, { weather: weatherData }));
+        }
         return {
             type: type,
             count: data.count,
-            items: data.items.map(item => new res_search_dto_1.ResTourByTravelType(item, lang, default_lang)),
+            items: dataItems,
+        };
+    }
+    async getTourRelatedById(id, body) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const { limit } = body;
+        const page = '1';
+        let reSearch = {
+            is_active: "approved"
+        };
+        let options = {
+            skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
+            limit: parseInt(limit),
+        };
+        options.sort = {
+            updated_at: -1
+        };
+        const data = await this.main_repository.findAll(reSearch, null, options);
+        let dataItems = [];
+        for (let index = 0; index < data.items.length; index++) {
+            const item = data.items[index];
+            const weatherData = await this.getTourWeatherById(item?._id);
+            dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, { weather: weatherData }));
+        }
+        return {
+            count: data.count,
+            items: dataItems,
         };
     }
     async getTourById(id) {
@@ -236,20 +273,60 @@ let AppService = class AppService {
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         return this.review_service.findOverviewByTourId(id, options);
     }
-    async getTourWeatherById(id, options) {
-        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-        const lang = nestjs_i18n_1.I18nContext.current().lang;
-        return this.review_service.findOverviewByTourId(id, options);
+    async getTourWeatherById(id) {
+        const tourInfo = await this.tourService.findOne(id);
+        if (tourInfo) {
+            var today = new Date();
+            var dd = String(today.getDate()).padStart(2, '0');
+            var mm = String(today.getMonth() + 1).padStart(2, '0');
+            var yyyy = today.getFullYear();
+            const lat = tourInfo?.destination?.geometry?.location?.lat;
+            const long = tourInfo?.destination?.geometry?.location?.lng;
+            const weatherCache = await this.cacheService.get(`weather-${dd}${mm}${yyyy}-lat-${lat}-long-${long}`);
+            if (weatherCache) {
+                return weatherCache;
+            }
+            else {
+                const { data } = await this.httpService.axiosRef.get(`https://api.openweathermap.org/data/3.0/onecall?lat=${lat}&lon=${long}&appid=${this.configService.get('Weather_Map_API_KEY')}&exclude=minutely,hourly&units=metric`);
+                const current = data?.current ?? null;
+                const daily = data?.daily ? data?.daily : [];
+                if (current != null) {
+                    const weatherData = {
+                        current: {
+                            temp: current?.temp,
+                            icon: `https://openweathermap.org/img/wn/${current.weather[0].icon}@2x.png`
+                        },
+                        daily: daily.map((item) => ({
+                            day: (new Date(item.dt * 1000)).getDay(),
+                            min: item.temp.min,
+                            max: item.temp.max,
+                            icon: `https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png`
+                        }))
+                    };
+                    await this.cacheService.set(`weather-${dd}${mm}${yyyy}-lat-${lat}-long-${long}`, weatherData, 24 * 60 * 60 * 1000);
+                    return weatherData;
+                }
+            }
+        }
+        return {
+            current: {
+                temp: 0,
+                icon: 'https://openweathermap.org/img/wn/10d@2x.png'
+            },
+            daily: []
+        };
     }
 };
 exports.AppService = AppService;
 exports.AppService = AppService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('ToursRepositoryInterface')),
+    __param(7, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
     __metadata("design:paramtypes", [Object, tours_service_1.ToursService,
         config_1.ConfigService,
         tour_schedule_service_1.TourScheduleService,
         tour_price_service_1.TourPriceService,
-        tours_review_service_1.ToursReviewService])
+        tours_review_service_1.ToursReviewService,
+        axios_1.HttpService, Object])
 ], AppService);
 //# sourceMappingURL=app.service.js.map

@@ -20,5 +20,5 @@ export declare class ResTourByTravelType {
     rate: number;
     price: number;
     salePrice: number;
-    constructor(tour: Tour, lang: string, default_lang: string);
+    constructor(tour: Tour, lang: string, default_lang: string, extend: any);
 }

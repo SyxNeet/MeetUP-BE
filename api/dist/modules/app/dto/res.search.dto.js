@@ -4,7 +4,7 @@ exports.ResTourByTravelType = void 0;
 const openapi = require("@nestjs/swagger");
 const image_dto_1 = require("../../shared/dto/image.dto");
 class ResTourByTravelType {
-    constructor(tour, lang, default_lang) {
+    constructor(tour, lang, default_lang, extend) {
         this.id = tour._id;
         let content_detail_lang = {};
         if (lang == default_lang) {
@@ -33,12 +33,7 @@ class ResTourByTravelType {
             lat: tour?.destination?.geometry?.location?.lat,
             lng: tour?.destination?.geometry?.location?.lng,
         };
-        this.weather = {
-            temperature: "30",
-            main: "Rain",
-            "description": "light rain",
-            "icon": "10d"
-        };
+        this.weather = extend?.weather?.current;
         this.images = tour.images.map((item) => new image_dto_1.ImageDtoType(item));
         this.shortVideo = tour.shortVideo.map((item) => {
             return {

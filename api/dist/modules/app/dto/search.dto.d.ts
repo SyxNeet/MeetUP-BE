@@ -9,3 +9,6 @@ export declare class ReviewOverviewDto {
     limit: string;
     page: string;
 }
+export declare class RelatedDto {
+    limit: string;
+}

@@ -31,3 +31,8 @@ export class ReviewOverviewDto {
     @IsOptional()
     page: string;
 }
+
+export class RelatedDto {
+    @IsNotEmpty()
+    limit: string;
+}

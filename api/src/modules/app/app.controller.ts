@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { AppService } from './app.service';
-import { ReviewOverviewDto, SearchDto } from './dto/search.dto';
+import { RelatedDto, ReviewOverviewDto, SearchDto } from './dto/search.dto';
 import { IdMongodb } from '@modules/shared/types/common.type';
 
 const className = 'app';
@@ -60,11 +60,20 @@ export class AppController {
     // @UseGuards(JwtAuthGuard)
     async getTourWeatherById(
         @Param('id') id: IdMongodb,
-        @Query() query: ReviewOverviewDto,
         @Request() req
     ): Promise<any> {
-        const { limit = '5', page = '1' } = query
-        return this.mainService.getTourWeatherById(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
+        return this.mainService.getTourWeatherById(id);
+    }
+
+    @Get('tours/detail/:id/related')
+    // @ApiBearerAuth()
+    // @UseGuards(JwtAuthGuard)
+    async getTourRelatedById(
+        @Param('id') id: IdMongodb,
+        @Query() query: RelatedDto,
+        @Request() req
+    ): Promise<any> {
+        return this.mainService.getTourRelatedById(id, query);
     }
 
     @Get('tours/:id')

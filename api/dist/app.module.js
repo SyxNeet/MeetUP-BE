@@ -29,6 +29,8 @@ const files_module_1 = require("./modules/files/files.module");
 const app_module_1 = require("./modules/app/app.module");
 const tours_review_module_1 = require("./modules/tour-reviews/tours-review.module");
 const weather_module_1 = require("./modules/weathers/weather.module");
+const cache_manager_1 = require("@nestjs/cache-manager");
+const cache_manager_redis_yet_1 = require("cache-manager-redis-yet");
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(i18n_middleware_1.I18nMiddleware).forRoutes('*');
@@ -68,6 +70,19 @@ exports.AppModule = AppModule = __decorate([
                         connection.plugin(require('mongoose-autopopulate'), require('mongoose-cast-aggregation'));
                         return connection;
                     }
+                }),
+                inject: [config_1.ConfigService],
+            }),
+            cache_manager_1.CacheModule.registerAsync({
+                isGlobal: true,
+                imports: [config_1.ConfigModule],
+                useFactory: async (configService) => ({
+                    store: await (0, cache_manager_redis_yet_1.redisStore)({
+                        socket: {
+                            host: configService.get('REDIS_HOST'),
+                            port: configService.get('REDIS_PORT'),
+                        },
+                    }),
                 }),
                 inject: [config_1.ConfigService],
             }),

@@ -23,10 +23,10 @@ export class ResTourByTravelType {
     price: number;
     salePrice: number;
 
-    constructor(tour: Tour, lang: string, default_lang: string) {
-        
+    constructor(tour: Tour, lang: string, default_lang: string, extend: any) {
+
         this.id = tour._id;
-        let content_detail_lang : any = {};
+        let content_detail_lang: any = {};
         if (lang == default_lang) {
             content_detail_lang = tour?.content.hasOwnProperty(`${lang}`) ? tour?.content[`${lang}`] : {};
         } else {
@@ -52,12 +52,7 @@ export class ResTourByTravelType {
             lat: tour?.destination?.geometry?.location?.lat,
             lng: tour?.destination?.geometry?.location?.lng,
         };
-        this.weather = {
-            temperature: "30",
-            main: "Rain",
-            "description": "light rain",
-            "icon": "10d"
-        }
+        this.weather = extend?.weather?.current
         this.images = tour.images.map((item: any) => new ImageDtoType(item));
         this.shortVideo = tour.shortVideo.map((item: any) => {
             return {
@@ -71,7 +66,7 @@ export class ResTourByTravelType {
                 id: item?.id
             }
         });
-        if(tour?.travel_type.hasOwnProperty(`0`)){
+        if (tour?.travel_type.hasOwnProperty(`0`)) {
             this.cat = {
                 name: tour?.travel_type[0]?.name,
                 id: tour?.travel_type[0]?.id

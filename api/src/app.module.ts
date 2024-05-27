@@ -26,6 +26,8 @@ import { FileModule } from '@modules/files/files.module';
 import { AppClientModule } from '@modules/app/app.module';
 import { TourReviewModule } from '@modules/tour-reviews/tours-review.module';
 import { TourWeatherModule } from '@modules/weathers/weather.module';
+import { CacheModule } from '@nestjs/cache-manager';
+import { redisStore } from 'cache-manager-redis-yet';  
 
 @Module({
   imports: [
@@ -79,6 +81,22 @@ import { TourWeatherModule } from '@modules/weathers/weather.module';
       }),
       inject: [ConfigService],
     }),
+    CacheModule.registerAsync({  
+      isGlobal: true,  
+      imports: [ConfigModule],
+      useFactory: async (configService: ConfigService) => ({  
+        store: await redisStore({  
+          socket: {  
+            host: configService.get<string>('REDIS_HOST'),  
+            port: configService.get<number>('REDIS_PORT'),  
+            // host: process.env.REDIS_HOST,  
+            // port: +(process.env.REDIS_PORT),  
+          },   
+          // password: process.env.REDIS_PASSWORD     
+        }),      
+      }),    
+      inject: [ConfigService],
+    }),  
     I18nModule.forRootAsync({
       useFactory: (configService: ConfigService) => ({
         fallbackLanguage: configService.getOrThrow('FALLBACK_LANGUAGE'),

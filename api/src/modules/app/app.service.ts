@@ -1,6 +1,6 @@
 import { TourContentService } from '@modules/tour-content/tour.content.service';
 import { Inject, Injectable } from '@nestjs/common';
-import { SearchDto } from './dto/search.dto';
+import { RelatedDto, SearchDto } from './dto/search.dto';
 import { ToursService } from '@modules/tours/tours.service';
 import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
 import { IdMongodb } from '@modules/shared/types/common.type';
@@ -11,6 +11,9 @@ import { ResTourById } from './dto/res.tour-detai.dto';
 import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { ToursReviewService } from '@modules/tour-reviews/tours-review.service';
+import { HttpService } from '@nestjs/axios';
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import { Cache } from 'cache-manager';
 
 @Injectable()
 export class AppService {
@@ -22,6 +25,10 @@ export class AppService {
         private readonly schedule_service: TourScheduleService,
         private readonly price_service: TourPriceService,
         private readonly review_service: ToursReviewService,
+        private readonly httpService: HttpService,
+        @Inject(CACHE_MANAGER)
+        private cacheService: Cache,
+
     ) {
     }
 
@@ -219,10 +226,52 @@ export class AppService {
 
 
         const data = await this.main_repository.findAll(reSearch, null, options)
+        let dataItems = [];
+        for (let index = 0; index < data.items.length; index++) {
+            const item = data.items[index];
+            const weatherData = await this.getTourWeatherById(item?._id);
+            dataItems.push(new ResTourByTravelType(item, lang, default_lang, { weather: weatherData }))
+        }
+
         return {
             type: type,
             count: data.count,
-            items: data.items.map(item => new ResTourByTravelType(item, lang, default_lang)),
+            items: dataItems,
+        }
+    }
+
+    async getTourRelatedById(
+        id: IdMongodb,
+        body: RelatedDto
+    ) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
+        const { limit } = body;
+        const page = '1';
+        let reSearch: any = {
+            is_active: "approved"
+        }
+        let options: any = {
+            skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
+            limit: parseInt(limit),
+        }
+
+        options.sort = {
+            updated_at: -1
+        }
+
+
+        const data = await this.main_repository.findAll(reSearch, null, options)
+        let dataItems = [];
+        for (let index = 0; index < data.items.length; index++) {
+            const item = data.items[index];
+            const weatherData = await this.getTourWeatherById(item?._id);
+            dataItems.push(new ResTourByTravelType(item, lang, default_lang, { weather: weatherData }))
+        }
+
+        return {
+            count: data.count,
+            items: dataItems,
         }
     }
 
@@ -257,13 +306,54 @@ export class AppService {
     }
 
     async getTourWeatherById(
-        id: IdMongodb, options
+        id: IdMongodb
     ) {
-        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-        const lang = I18nContext.current().lang;
-
-        // Lấy ratetour
-        return this.review_service.findOverviewByTourId(id, options)
+        const tourInfo = await this.tourService.findOne(id);
+        if (tourInfo) {
+            var today = new Date();
+            var dd = String(today.getDate()).padStart(2, '0');
+            var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+            var yyyy = today.getFullYear();
+            const lat = tourInfo?.destination?.geometry?.location?.lat;
+            const long = tourInfo?.destination?.geometry?.location?.lng;
+            const weatherCache = await this.cacheService.get(
+                `weather-${dd}${mm}${yyyy}-lat-${lat}-long-${long}`,
+            );
+            if (weatherCache) {
+                return weatherCache;
+            } else {
+                const { data } = await this.httpService.axiosRef.get(`https://api.openweathermap.org/data/3.0/onecall?lat=${lat}&lon=${long}&appid=${this.configService.get('Weather_Map_API_KEY')}&exclude=minutely,hourly&units=metric`);
+                const current = data?.current ?? null
+                const daily = data?.daily ? data?.daily : []
+                if (current != null) {
+                    const weatherData = {
+                        current: {
+                            temp: current?.temp,
+                            icon: `https://openweathermap.org/img/wn/${current.weather[0].icon}@2x.png`
+                        },
+                        daily: daily.map((item: any) => ({
+                            day: (new Date(item.dt * 1000)).getDay(),
+                            min: item.temp.min,
+                            max: item.temp.max,
+                            icon: `https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png`
+                        }))
+                    };
+                    await this.cacheService.set(
+                        `weather-${dd}${mm}${yyyy}-lat-${lat}-long-${long}`,
+                        weatherData,
+                        24 * 60 * 60 * 1000,
+                    );
+                    return weatherData;
+                }
+            }
+        }
+        return {
+            current: {
+                temp: 0,
+                icon: 'https://openweathermap.org/img/wn/10d@2x.png'
+            },
+            daily: []
+        }
     }
 
 }
