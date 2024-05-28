@@ -30,6 +30,9 @@ export declare class AppService {
         count: number;
         items: any[];
     }>;
+    getTourCalendarById(id: IdMongodb, body: any): Promise<{
+        data: string[];
+    }>;
     getTourById(id: IdMongodb): Promise<ResTourById>;
     getTourReviewByIdOverview(id: IdMongodb, options: any): Promise<import("@modules/shared/types/common.type").FindAllResponse<import("../tour-reviews/entities/tour.review.entity").TourReview>>;
     getTourWeatherById(id: IdMongodb): Promise<unknown>;

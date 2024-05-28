@@ -76,6 +76,16 @@ export class AppController {
         return this.mainService.getTourRelatedById(id, query);
     }
 
+    @Get('tours/detail/:id/calendar')
+    // @ApiBearerAuth()
+    // @UseGuards(JwtAuthGuard)
+    async getTourCalendarById(
+        @Param('id') id: IdMongodb,
+        @Request() req
+    ): Promise<any> {
+        return this.mainService.getTourCalendarById(id, {});
+    }
+
     @Get('tours/:id')
     // @ApiBearerAuth()
     // @UseGuards(JwtAuthGuard)

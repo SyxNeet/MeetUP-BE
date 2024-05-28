@@ -275,6 +275,22 @@ export class AppService {
         }
     }
 
+    async getTourCalendarById(
+        id: IdMongodb,
+        body
+    ) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
+        const { limit } = body;
+        const page = '1';
+
+        return {
+            data: [
+                "02-06-2024"
+            ]
+        }
+    }
+
     async getTourById(
         id: IdMongodb,
     ) {

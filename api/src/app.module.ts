@@ -28,6 +28,7 @@ import { TourReviewModule } from '@modules/tour-reviews/tours-review.module';
 import { TourWeatherModule } from '@modules/weathers/weather.module';
 import { CacheModule } from '@nestjs/cache-manager';
 import { redisStore } from 'cache-manager-redis-yet';  
+import { TourCalendarModule } from '@modules/tour-calendar/tour-calendar.module';
 
 @Module({
   imports: [
@@ -128,6 +129,7 @@ import { redisStore } from 'cache-manager-redis-yet';
     AppClientModule,
     TourReviewModule,
     TourWeatherModule,
+    TourCalendarModule,
     // TourScheduleModule,
     // TourPriceModule,
     // TourHiglightModule,

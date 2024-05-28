@@ -256,6 +256,17 @@ let AppService = class AppService {
             items: dataItems,
         };
     }
+    async getTourCalendarById(id, body) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const { limit } = body;
+        const page = '1';
+        return {
+            data: [
+                "02-06-2024"
+            ]
+        };
+    }
     async getTourById(id) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;

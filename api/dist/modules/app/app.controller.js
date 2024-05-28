@@ -42,6 +42,9 @@ let AppController = class AppController {
     async getTourRelatedById(id, query, req) {
         return this.mainService.getTourRelatedById(id, query);
     }
+    async getTourCalendarById(id, req) {
+        return this.mainService.getTourCalendarById(id, {});
+    }
     async getTourByTravelType(id, query, req) {
         return this.mainService.getTourByTravelTour(id, query);
     }
@@ -99,6 +102,15 @@ __decorate([
     __metadata("design:paramtypes", [Object, search_dto_1.RelatedDto, Object]),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "getTourRelatedById", null);
+__decorate([
+    (0, common_1.Get)('tours/detail/:id/calendar'),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "getTourCalendarById", null);
 __decorate([
     (0, common_1.Get)('tours/:id'),
     openapi.ApiResponse({ status: 200, type: Object }),
