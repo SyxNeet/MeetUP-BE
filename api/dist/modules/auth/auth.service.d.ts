@@ -6,6 +6,7 @@ import { ConfigService } from '@nestjs/config';
 import { SignUpDto } from './dto/sign-up.dto';
 import { FontEndSignUpDto } from './dto/font-end-sign-up.dto';
 import { HttpService } from '@nestjs/axios';
+import { UserInfoDto } from './dto/user-info.dto';
 export declare class AuthService {
     private config_service;
     private readonly users_service;
@@ -18,6 +19,7 @@ export declare class AuthService {
         refresh_token: string;
     }>;
     signUpFontend(sign_up_dto: FontEndSignUpDto): Promise<import("rxjs").Observable<import("axios").AxiosResponse<any, any>> | {
+        userInfo: UserInfoDto;
         access_token: string;
         refresh_token: string;
     }>;
@@ -26,20 +28,8 @@ export declare class AuthService {
         refresh_token: string;
     }>;
     logout(user: User): Promise<boolean>;
-    get_profile(user: User): Promise<{
-        first_name: string;
-        last_name: string;
-        email: string;
-        interested_languages: import("../shared/types/common.type").LANGUAGES[];
-        username: string;
-        avatar: string;
-        price: number;
-        role: import("../user-roles/entities/user-role.entity").UserRole;
-        stripe_customer_id: string;
-        address: import("../users/entities/address.entity").Address[];
-        created_at: Date;
-        updated_at: Date;
-    }>;
+    get_profile(user: User): Promise<UserInfoDto>;
+    updateProfile(body: any, user: User): Promise<UserInfoDto>;
     getAuthenticatedUser(email: string, password: string): Promise<User>;
     private verifyPlainContentWithHashedContent;
     getUserIfRefreshTokenMatched(user_id: string, refresh_token: string): Promise<User>;

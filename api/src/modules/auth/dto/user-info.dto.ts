@@ -1,0 +1,51 @@
+import { Curency } from '@modules/curency/entities/curency.entity';
+import { Lang } from '@modules/langs/entities/lang.entity';
+import { LANGUAGES } from '@modules/shared/types/common.type';
+import { UserRole } from '@modules/user-roles/entities/user-role.entity';
+import { Address } from '@modules/users/entities/address.entity';
+import { User } from '@modules/users/entities/user.entity';
+import {
+    IsEmail,
+    IsNotEmpty,
+    IsStrongPassword,
+    MaxLength,
+} from 'class-validator';
+export class UserInfoDto {
+    first_name: string
+    last_name: string
+    email: string
+    interested_languages: LANGUAGES[]
+    username: string
+    avatar: string
+    price: number
+    role: UserRole
+    stripe_customer_id: string
+    address: Address[];
+    created_at: Date
+    updated_at: Date
+    phone: string
+    first_login: boolean
+    curency: Curency
+    lang: Lang
+    provider_code: string
+
+    constructor(user: User) {
+        this.first_name = user?.first_name
+        this.last_name = user?.last_name
+        this.email = user?.email
+        this.interested_languages = user?.interested_languages
+        this.username = user?.username
+        this.avatar = user?.avatar
+        this.price = user?.price
+        this.role = user?.role
+        this.stripe_customer_id = user?.stripe_customer_id
+        this.address = user?.address
+        this.phone = user?.phone
+        this.first_login = user?.first_login
+        this.created_at = user?.created_at
+        this.updated_at = user?.updated_at;
+        this.curency = user?.curency;
+        this.lang = user?.lang;
+        this.provider_code = user?.provider_code;
+    }
+}

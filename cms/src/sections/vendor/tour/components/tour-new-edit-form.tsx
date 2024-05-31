@@ -117,7 +117,7 @@ export default function TourNewEditForm({ currentTour, vendorId }: Props) {
     images: Yup.array().min(1, 'Images is required'),
     prices: Yup.array().min(1, 'Prices is required'),
     extra_service: Yup.array(),
-    destination: Yup.array().min(1, 'Destination is required'),
+    destination: Yup.object().required('Destination is required'),
     location_go: Yup.array().min(1, 'Location Go is required'),
     min_client: Yup.number().required('Min Client is required'),
     max_client: Yup.number().required('Max Client is required'),
@@ -143,7 +143,7 @@ export default function TourNewEditForm({ currentTour, vendorId }: Props) {
       content: currentTour?.content || '',
       highlight: currentTour?.highlight || [],
       images: currentTour?.images || [],
-      destination: currentTour?.destination || [],
+      destination: currentTour?.destination || {},
       location_go: currentTour?.location_go || [],
       prices: currentTour?.prices || [defaultPrice],
       extra_service: currentTour?.extra_service || [],
@@ -387,7 +387,6 @@ export default function TourNewEditForm({ currentTour, vendorId }: Props) {
                 name="destination"
                 label={t('destination')}
                 disableCloseOnSelect
-                multiple
                 freeSolo
                 type="country"
                 options={[]}

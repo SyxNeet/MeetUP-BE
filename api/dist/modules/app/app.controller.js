@@ -48,6 +48,9 @@ let AppController = class AppController {
     async getTourByTravelType(id, query, req) {
         return this.mainService.getTourByTravelTour(id, query);
     }
+    async getAppConfig() {
+        return this.mainService.getAppConfig();
+    }
 };
 exports.AppController = AppController;
 __decorate([
@@ -121,6 +124,13 @@ __decorate([
     __metadata("design:paramtypes", [Object, search_dto_1.SearchDto, Object]),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "getTourByTravelType", null);
+__decorate([
+    (0, common_1.Get)('app-config'),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "getAppConfig", null);
 exports.AppController = AppController = __decorate([
     (0, swagger_1.ApiTags)(className),
     (0, common_1.Controller)(className),

@@ -17,7 +17,7 @@ const create_address_dto_1 = require("./create-address.dto");
 const common_type_1 = require("../../shared/types/common.type");
 class CreateUserDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { first_name: { required: true, type: () => String, maxLength: 50 }, last_name: { required: true, type: () => String, maxLength: 50 }, email: { required: true, type: () => String, maxLength: 50 }, username: { required: true, type: () => String, maxLength: 50 }, phone_number: { required: false, type: () => String }, password: { required: true, type: () => String }, address: { required: false, type: () => [require("./create-address.dto").CreateAddressDto] }, interested_languages: { required: false, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true } };
+        return { first_name: { required: true, type: () => String, maxLength: 50 }, last_name: { required: true, type: () => String, maxLength: 50 }, email: { required: true, type: () => String }, username: { required: true, type: () => String, maxLength: 50 }, phone_number: { required: false, type: () => String }, password: { required: true, type: () => String }, address: { required: false, type: () => [require("./create-address.dto").CreateAddressDto] }, interested_languages: { required: false, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true } };
     }
 }
 exports.CreateUserDto = CreateUserDto;
@@ -33,7 +33,6 @@ __decorate([
 ], CreateUserDto.prototype, "last_name", void 0);
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.MaxLength)(50),
     (0, class_validator_1.IsEmail)(),
     __metadata("design:type", String)
 ], CreateUserDto.prototype, "email", void 0);

@@ -20,6 +20,8 @@ const app_service_1 = require("./app.service");
 const tours_review_module_1 = require("../tour-reviews/tours-review.module");
 const weather_module_1 = require("../weathers/weather.module");
 const axios_1 = require("@nestjs/axios");
+const curency_module_1 = require("../curency/curency.module");
+const lang_module_1 = require("../langs/lang.module");
 let AppClientModule = class AppClientModule {
 };
 exports.AppClientModule = AppClientModule;
@@ -42,7 +44,9 @@ exports.AppClientModule = AppClientModule = __decorate([
             tour_schedule_module_1.TourScheduleModule,
             tour_price_module_1.TourPriceModule,
             tours_review_module_1.TourReviewModule,
-            weather_module_1.TourWeatherModule
+            weather_module_1.TourWeatherModule,
+            curency_module_1.CurencyModule,
+            lang_module_1.LangModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [

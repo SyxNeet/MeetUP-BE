@@ -29,6 +29,8 @@ export type LangDocument = HydratedDocument<Lang>;
 export declare class Lang extends BaseEntity {
     slug: string;
     name: string;
+    icon: string;
+    is_default: boolean;
     author: IdMongodb;
 }
 export declare const LangSchema: mongoose.Schema<Lang, mongoose.Model<Lang, any, any, any, mongoose.Document<unknown, any, Lang> & Lang & Required<{

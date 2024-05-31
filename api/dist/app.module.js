@@ -32,6 +32,7 @@ const weather_module_1 = require("./modules/weathers/weather.module");
 const cache_manager_1 = require("@nestjs/cache-manager");
 const cache_manager_redis_yet_1 = require("cache-manager-redis-yet");
 const tour_calendar_module_1 = require("./modules/tour-calendar/tour-calendar.module");
+const curency_module_1 = require("./modules/curency/curency.module");
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(i18n_middleware_1.I18nMiddleware).forRoutes('*');
@@ -117,6 +118,7 @@ exports.AppModule = AppModule = __decorate([
             tours_review_module_1.TourReviewModule,
             weather_module_1.TourWeatherModule,
             tour_calendar_module_1.TourCalendarModule,
+            curency_module_1.CurencyModule,
         ],
         controllers: [],
         providers: [],

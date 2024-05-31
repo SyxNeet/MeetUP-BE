@@ -23,6 +23,9 @@ let LangService = class LangService extends base_abstract_service_1.BaseServiceA
         this.main_repository = main_repository;
         this.caslAbilityFactory = caslAbilityFactory;
     }
+    async getAll() {
+        return await this.main_repository.findAllNoCount({});
+    }
     async createBy(idTour, create_dto, user) {
         const tour = await this.main_repository.create({
             ...create_dto,

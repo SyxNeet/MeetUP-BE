@@ -16,7 +16,9 @@ export class LangService extends BaseServiceAbstract<Lang> {
     ) {
         super(main_repository);
     }
-
+    async getAll() {
+        return await this.main_repository.findAllNoCount({});
+    }
     // async findAll(
     //     filter?: object,
     //     projection?: string

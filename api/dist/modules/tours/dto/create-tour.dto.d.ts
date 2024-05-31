@@ -8,7 +8,7 @@ import { Files } from '@modules/files/entities/files.entity';
 import { Vendor } from '@modules/vendor/entities/vendor.entity';
 export declare class CreateTourDto {
     location_go: string[];
-    destination: string[];
+    destination: object;
     numberOfDays: number;
     numberOfNights: number;
     max_client: number;

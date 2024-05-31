@@ -37,8 +37,8 @@ export class CreateTourDto {
 	location_go: string[];
 
 	@IsNotEmpty()
-	@IsArray()
-	destination: string[];
+	@IsObject()
+	destination: object;
 
 	@IsNotEmpty()
 	@IsNumber()

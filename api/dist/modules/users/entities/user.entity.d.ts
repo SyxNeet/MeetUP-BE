@@ -29,6 +29,8 @@ import { UserRole } from '@modules/user-roles/entities/user-role.entity';
 import { FlashCardDocument } from '@modules/flash-cards/entities/flash-card.entity';
 import { CollectionDocument } from '@modules/collections/entities/collection.entity';
 import { LANGUAGES } from '@modules/shared/types/common.type';
+import { Lang } from '@modules/langs/entities/lang.entity';
+import { Curency } from '@modules/curency/entities/curency.entity';
 export declare enum GENDER {
     MALE = "Male",
     FEMALE = "Female",
@@ -47,8 +49,9 @@ export type UserDocument = HydratedDocument<User>;
 export declare class User extends BaseEntity {
     first_name: string;
     last_name: string;
-    username: string | null;
-    phone: string | null;
+    name: string;
+    username: string;
+    phone: string;
     email: string;
     password: string;
     email_verified_at: string | null;
@@ -67,6 +70,10 @@ export declare class User extends BaseEntity {
     wechat: Record<string, any>;
     last_logout: Date;
     last_login: Date;
+    first_login: boolean;
+    curency: Curency;
+    lang: Lang;
+    provider_code: string;
     get fullName(): string;
 }
 export declare const UserSchema: mongoose.Schema<User, mongoose.Model<User, any, any, any, mongoose.Document<unknown, any, User> & User & Required<{

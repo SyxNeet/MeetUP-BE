@@ -6,6 +6,8 @@ import { FilterQuery, Model, PopulateOptions } from 'mongoose';
 import { FindAllResponse } from '@modules/shared/types/common.type';
 import { UserRole } from '@modules/user-roles/entities/user-role.entity';
 import { BaseRepositoryAbstract } from './base.abstract.repository';
+import { Curency } from '@modules/curency/entities/curency.entity';
+import { Lang } from '@modules/langs/entities/lang.entity';
 
 @Injectable()
 export class UsersRepository
@@ -38,10 +40,22 @@ export class UsersRepository
 	async getUserWithRole(user_id: string): Promise<User> {
 		return await this.user_model
 			.findById(user_id, '-password')
-			.populate([{
-				path: 'role', transform: (role: UserRole) => {
-					return role.name
+			.populate([
+				{
+					path: 'role', transform: (role: UserRole) => {
+						return role.name
+					}
+				},
+				{
+					path: 'lang', transform: (item: Lang) => {
+						return item
+					}
+				},
+				{
+					path: 'curency', transform: (item: Curency) => {
+						return item
+					}
 				}
-			}]);
+			]);
 	}
 }

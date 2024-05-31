@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LocalAuthGuard } from './guards/local.guard';
 import { RequestWithUser } from '@modules/shared/types/requests.type';
@@ -16,6 +16,7 @@ import {
 import { SignInDto } from './dto/sign-in.dto';
 import { JwtAccessTokenGuard } from './guards/jwt-access-token.guard';
 import { FontEndSignUpDto } from './dto/font-end-sign-up.dto';
+import { UpdateInfoDto } from './dto/update-info.dto';
 
 @ApiTags('auth')
 @Controller('auth')
@@ -198,5 +199,12 @@ export class AuthController {
   async profile(@Req() request: RequestWithUser) {
     const { user } = request;
     return await this.auth_service.get_profile(user);
+  }
+
+  @Put('profile')
+  @UseGuards(JwtAccessTokenGuard)
+  async updateProfile(@Body() body: UpdateInfoDto, @Req() request: RequestWithUser) {
+    const { user } = request;
+    return await this.auth_service.updateProfile(body, user);
   }
 }

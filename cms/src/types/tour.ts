@@ -75,6 +75,8 @@ export type ITourItem = {
   status: boolean
   shortVideo: object[]
   vendorId: string
+  trip_advisor_url: string
+  google_map_url: string
 };
 
 export type ITourTableFilters = {

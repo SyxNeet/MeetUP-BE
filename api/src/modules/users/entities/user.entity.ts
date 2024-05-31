@@ -8,6 +8,8 @@ import { UserRole } from '@modules/user-roles/entities/user-role.entity';
 import { FlashCardDocument } from '@modules/flash-cards/entities/flash-card.entity';
 import { CollectionDocument } from '@modules/collections/entities/collection.entity';
 import { LANGUAGES } from '@modules/shared/types/common.type';
+import { Lang } from '@modules/langs/entities/lang.entity';
+import { Curency } from '@modules/curency/entities/curency.entity';
 export enum GENDER {
   MALE = 'Male',
   FEMALE = 'Female',
@@ -56,11 +58,15 @@ export class User extends BaseEntity {
   })
   last_name: string;
 
+
+  @Prop({})
+  name: string;
+
   @Prop({
     required: true,
     unique: true,
   })
-  username: string | null;
+  username: string;
 
   @Prop({
     match: /^([+]\d{2})?\d{10}$/,
@@ -72,7 +78,7 @@ export class User extends BaseEntity {
       return `***-***-${last_four_digits}`;
     },
   })
-  phone: string | null;
+  phone: string;
 
   @Prop({
     required: true,
@@ -90,7 +96,6 @@ export class User extends BaseEntity {
 
   @Prop()
   email_verified_at: string | null;
-
 
   @Prop({
     type: [
@@ -176,6 +181,26 @@ export class User extends BaseEntity {
   @Prop({ default: null })
   last_login: Date;
 
+  @Prop({ default: true })
+  first_login: boolean;
+
+  @Prop({
+    // required: true,
+    type: mongoose.Schema.Types.ObjectId,
+    ref: Curency.name,
+  })
+  curency: Curency;
+
+  @Prop({
+    // required: true,
+    type: mongoose.Schema.Types.ObjectId,
+    ref: Lang.name,
+  })
+  lang: Lang;
+
+  @Prop({})
+  provider_code: string;
+
   @Expose({ name: 'full_name' })
   get fullName(): string {
     return `${this.first_name} ${this.last_name}`;
@@ -183,6 +208,7 @@ export class User extends BaseEntity {
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
+UserSchema.index({ email: -1 }, { unique: true })
 export const UserSchemaFactory = (
   flash_card_model: Model<FlashCardDocument>,
   collection_model: Model<CollectionDocument>,

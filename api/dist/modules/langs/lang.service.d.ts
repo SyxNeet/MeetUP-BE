@@ -9,6 +9,7 @@ export declare class LangService extends BaseServiceAbstract<Lang> {
     private readonly main_repository;
     private caslAbilityFactory;
     constructor(main_repository: LangRepositoryInterface, caslAbilityFactory: CaslAbilityFactory);
+    getAll(): Promise<Lang[]>;
     createBy(idTour: IdMongodb, create_dto: CreateLangDto, user: any): Promise<Lang>;
     update_by(id: IdMongodb, update_dto: UpdateLangDto, user: any): Promise<Lang>;
     delete(id: IdMongodb, user: any): Promise<boolean>;

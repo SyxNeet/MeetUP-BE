@@ -38,11 +38,23 @@ let UsersRepository = class UsersRepository extends base_abstract_repository_1.B
     async getUserWithRole(user_id) {
         return await this.user_model
             .findById(user_id, '-password')
-            .populate([{
+            .populate([
+            {
                 path: 'role', transform: (role) => {
                     return role.name;
                 }
-            }]);
+            },
+            {
+                path: 'lang', transform: (item) => {
+                    return item;
+                }
+            },
+            {
+                path: 'curency', transform: (item) => {
+                    return item;
+                }
+            }
+        ]);
     }
 };
 exports.UsersRepository = UsersRepository;

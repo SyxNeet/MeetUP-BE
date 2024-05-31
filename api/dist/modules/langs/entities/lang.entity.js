@@ -12,12 +12,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.LangSchemaFactory = exports.LangSchema = exports.Lang = void 0;
 const openapi = require("@nestjs/swagger");
 const base_entity_1 = require("../../shared/base/base.entity");
-const user_entity_1 = require("../../users/entities/user.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 let Lang = class Lang extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { slug: { required: true, type: () => String }, name: { required: true, type: () => String }, author: { required: true, type: () => Object } };
+        return { slug: { required: true, type: () => String }, name: { required: true, type: () => String }, icon: { required: true, type: () => String }, is_default: { required: true, type: () => Boolean }, author: { required: true, type: () => Object } };
     }
 };
 exports.Lang = Lang;
@@ -30,9 +29,19 @@ __decorate([
     __metadata("design:type", String)
 ], Lang.prototype, "name", void 0);
 __decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", String)
+], Lang.prototype, "icon", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        default: false
+    }),
+    __metadata("design:type", Boolean)
+], Lang.prototype, "is_default", void 0);
+__decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
-        ref: user_entity_1.User.name,
+        ref: 'User',
     }),
     __metadata("design:type", Object)
 ], Lang.prototype, "author", void 0);

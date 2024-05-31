@@ -24,16 +24,47 @@ const tour_price_service_1 = require("../tour-prices/tour-price.service");
 const tours_review_service_1 = require("../tour-reviews/tours-review.service");
 const axios_1 = require("@nestjs/axios");
 const cache_manager_1 = require("@nestjs/cache-manager");
+const curency_service_1 = require("../curency/curency.service");
+const lang_service_1 = require("../langs/lang.service");
 let AppService = class AppService {
-    constructor(main_repository, tourService, configService, schedule_service, price_service, review_service, httpService, cacheService) {
+    constructor(main_repository, tourService, configService, schedule_service, price_service, review_service, curency_service, lang_service, httpService, cacheService) {
         this.main_repository = main_repository;
         this.tourService = tourService;
         this.configService = configService;
         this.schedule_service = schedule_service;
         this.price_service = price_service;
         this.review_service = review_service;
+        this.curency_service = curency_service;
+        this.lang_service = lang_service;
         this.httpService = httpService;
         this.cacheService = cacheService;
+    }
+    async getAppConfig() {
+        const [curency, langs] = await Promise.all([
+            await this.curency_service.getAll(),
+            await this.lang_service.getAll()
+        ]);
+        return {
+            in_review: false,
+            curency: curency.map(item => ({
+                id: item?._id,
+                slug: item?.slug,
+                name: item?.name,
+                is_default: item?.is_default,
+                transfer: item?.transfer,
+                buy: item?.buy,
+                sell: item?.sell,
+                icon: item?.icon,
+                symbol: item?.symbol,
+            })),
+            langs: langs.map(item => ({
+                id: item?._id,
+                slug: item?.slug,
+                name: item?.name,
+                icon: item?.icon,
+                is_default: item?.is_default,
+            })),
+        };
     }
     async getHome() {
         let data = [
@@ -332,12 +363,14 @@ exports.AppService = AppService;
 exports.AppService = AppService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('ToursRepositoryInterface')),
-    __param(7, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __param(9, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
     __metadata("design:paramtypes", [Object, tours_service_1.ToursService,
         config_1.ConfigService,
         tour_schedule_service_1.TourScheduleService,
         tour_price_service_1.TourPriceService,
         tours_review_service_1.ToursReviewService,
+        curency_service_1.CurencyService,
+        lang_service_1.LangService,
         axios_1.HttpService, Object])
 ], AppService);
 //# sourceMappingURL=app.service.js.map

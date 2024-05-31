@@ -59,7 +59,14 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                 ...createDto,
                 images: images.map(item => item._id),
                 shortVideo: shortVideo.map(item => item._id),
-                lang: langs,
+                lang: langs.map(item => {
+                    if (typeof item == "string") {
+                        return item
+                    } else {
+                        return item?.slug
+                    }
+
+                }),
                 content: {
                     [lang]: {
                         name: name,
@@ -123,7 +130,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             const tour_check = new Tour();
             tour_check.author = tour.author;
             if (ability.can(Action.Update, tour_check)) {
-                const { name, description, content, highlight, QandA, vendorId, infoOther, images, shortVideo, schedules, prices, ...updatedto } = update_dto;
+                const { name, langs, description, content, highlight, QandA, vendorId, infoOther, images, shortVideo, schedules, prices, ...updatedto } = update_dto;
                 let dataUpdate: any = updatedto;
                 if (name) {
                     dataUpdate[`content.${lang}.name`] = name;
@@ -152,9 +159,20 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                 if (vendorId) {
                     dataUpdate[`vendorId`] = typeof vendorId == "string" ? vendorId : vendorId?._id;
                 }
+                if (langs) {
+                    dataUpdate.langs = langs.map(item => {
+                        if (typeof item == "string") {
+                            return item
+                        } else {
+                            return item?.slug
+                        }
+
+                    })
+                }
                 if (dataUpdate) {
                     await this.main_repository.updateMo(id, dataUpdate as any);
                 }
+
 
                 if (prices) {
                     const listPrice = await this.price_service.findByLangAndTourId(id);
@@ -382,5 +400,5 @@ export class ToursService extends BaseServiceAbstract<Tour> {
         }
     }
 
-    
+
 }

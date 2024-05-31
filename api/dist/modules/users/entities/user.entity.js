@@ -18,6 +18,8 @@ const address_entity_1 = require("./address.entity");
 const base_entity_1 = require("../../shared/base/base.entity");
 const user_role_entity_1 = require("../../user-roles/entities/user-role.entity");
 const common_type_1 = require("../../shared/types/common.type");
+const lang_entity_1 = require("../../langs/entities/lang.entity");
+const curency_entity_1 = require("../../curency/entities/curency.entity");
 var GENDER;
 (function (GENDER) {
     GENDER["MALE"] = "Male";
@@ -39,7 +41,7 @@ let User = class User extends base_entity_1.BaseEntity {
         return `${this.first_name} ${this.last_name}`;
     }
     static _OPENAPI_METADATA_FACTORY() {
-        return { first_name: { required: true, type: () => String }, last_name: { required: true, type: () => String }, username: { required: true, type: () => String, nullable: true }, phone: { required: true, type: () => String, nullable: true }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, email_verified_at: { required: true, type: () => String, nullable: true }, address: { required: true, type: () => [require("./address.entity").Address] }, is_active: { required: true, enum: require("./user.entity").EStatus }, price: { required: true, type: () => Number }, gender: { required: true, enum: require("./user.entity").GENDER }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, avatar: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, stripe_customer_id: { required: true, type: () => String }, current_refresh_token: { required: true, type: () => String }, google: { required: true, type: () => Object }, facebook: { required: true, type: () => Object }, whatsapp: { required: true, type: () => Object }, wechat: { required: true, type: () => Object }, last_logout: { required: true, type: () => Date }, last_login: { required: true, type: () => Date } };
+        return { first_name: { required: true, type: () => String }, last_name: { required: true, type: () => String }, name: { required: true, type: () => String }, username: { required: true, type: () => String }, phone: { required: true, type: () => String }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, email_verified_at: { required: true, type: () => String, nullable: true }, address: { required: true, type: () => [require("./address.entity").Address] }, is_active: { required: true, enum: require("./user.entity").EStatus }, price: { required: true, type: () => Number }, gender: { required: true, enum: require("./user.entity").GENDER }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, avatar: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, stripe_customer_id: { required: true, type: () => String }, current_refresh_token: { required: true, type: () => String }, google: { required: true, type: () => Object }, facebook: { required: true, type: () => Object }, whatsapp: { required: true, type: () => Object }, wechat: { required: true, type: () => Object }, last_logout: { required: true, type: () => Date }, last_login: { required: true, type: () => Date }, first_login: { required: true, type: () => Boolean }, curency: { required: true, type: () => require("../../curency/entities/curency.entity").Curency }, lang: { required: true, type: () => require("../../langs/entities/lang.entity").Lang }, provider_code: { required: true, type: () => String } };
     }
 };
 exports.User = User;
@@ -58,6 +60,10 @@ __decorate([
     (0, mongoose_1.Prop)({}),
     __metadata("design:type", String)
 ], User.prototype, "last_name", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({}),
+    __metadata("design:type", String)
+], User.prototype, "name", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         required: true,
@@ -193,6 +199,28 @@ __decorate([
     __metadata("design:type", Date)
 ], User.prototype, "last_login", void 0);
 __decorate([
+    (0, mongoose_1.Prop)({ default: true }),
+    __metadata("design:type", Boolean)
+], User.prototype, "first_login", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: mongoose_2.default.Schema.Types.ObjectId,
+        ref: curency_entity_1.Curency.name,
+    }),
+    __metadata("design:type", curency_entity_1.Curency)
+], User.prototype, "curency", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: mongoose_2.default.Schema.Types.ObjectId,
+        ref: lang_entity_1.Lang.name,
+    }),
+    __metadata("design:type", lang_entity_1.Lang)
+], User.prototype, "lang", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({}),
+    __metadata("design:type", String)
+], User.prototype, "provider_code", void 0);
+__decorate([
     (0, class_transformer_1.Expose)({ name: 'full_name' }),
     __metadata("design:type", String),
     __metadata("design:paramtypes", [])
@@ -210,6 +238,7 @@ exports.User = User = __decorate([
     })
 ], User);
 exports.UserSchema = mongoose_1.SchemaFactory.createForClass(User);
+exports.UserSchema.index({ email: -1 }, { unique: true });
 const UserSchemaFactory = (flash_card_model, collection_model) => {
     const user_schema = exports.UserSchema;
     user_schema.pre('findOneAndDelete', async function (next) {

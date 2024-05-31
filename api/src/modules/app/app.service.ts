@@ -14,6 +14,8 @@ import { ToursReviewService } from '@modules/tour-reviews/tours-review.service';
 import { HttpService } from '@nestjs/axios';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { Cache } from 'cache-manager';
+import { CurencyService } from '@modules/curency/curency.service';
+import { LangService } from '@modules/langs/lang.service';
 
 @Injectable()
 export class AppService {
@@ -25,11 +27,41 @@ export class AppService {
         private readonly schedule_service: TourScheduleService,
         private readonly price_service: TourPriceService,
         private readonly review_service: ToursReviewService,
+        private readonly curency_service: CurencyService,
+        private readonly lang_service: LangService,
         private readonly httpService: HttpService,
         @Inject(CACHE_MANAGER)
         private cacheService: Cache,
 
     ) {
+    }
+
+    async getAppConfig() {
+        const [curency, langs] = await Promise.all([
+            await this.curency_service.getAll(),
+            await this.lang_service.getAll()
+        ])
+        return {
+            in_review: false,
+            curency: curency.map(item => ({
+                id: item?._id,
+                slug: item?.slug,
+                name: item?.name,
+                is_default: item?.is_default,
+                transfer: item?.transfer,
+                buy: item?.buy,
+                sell: item?.sell,
+                icon: item?.icon,
+                symbol: item?.symbol,
+            })),
+            langs: langs.map(item => ({
+                id: item?._id,
+                slug: item?.slug,
+                name: item?.name,
+                icon: item?.icon,
+                is_default: item?.is_default,
+            })),
+        }
     }
 
     async getHome() {

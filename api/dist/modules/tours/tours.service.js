@@ -56,7 +56,14 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                 ...createDto,
                 images: images.map(item => item._id),
                 shortVideo: shortVideo.map(item => item._id),
-                lang: langs,
+                lang: langs.map(item => {
+                    if (typeof item == "string") {
+                        return item;
+                    }
+                    else {
+                        return item?.slug;
+                    }
+                }),
                 content: {
                     [lang]: {
                         name: name,
@@ -115,7 +122,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             const tour_check = new tour_entity_1.Tour();
             tour_check.author = tour.author;
             if (ability.can(common_type_1.Action.Update, tour_check)) {
-                const { name, description, content, highlight, QandA, vendorId, infoOther, images, shortVideo, schedules, prices, ...updatedto } = update_dto;
+                const { name, langs, description, content, highlight, QandA, vendorId, infoOther, images, shortVideo, schedules, prices, ...updatedto } = update_dto;
                 let dataUpdate = updatedto;
                 if (name) {
                     dataUpdate[`content.${lang}.name`] = name;
@@ -143,6 +150,16 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                 }
                 if (vendorId) {
                     dataUpdate[`vendorId`] = typeof vendorId == "string" ? vendorId : vendorId?._id;
+                }
+                if (langs) {
+                    dataUpdate.langs = langs.map(item => {
+                        if (typeof item == "string") {
+                            return item;
+                        }
+                        else {
+                            return item?.slug;
+                        }
+                    });
                 }
                 if (dataUpdate) {
                     await this.main_repository.updateMo(id, dataUpdate);

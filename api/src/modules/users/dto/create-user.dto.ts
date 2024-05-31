@@ -24,7 +24,6 @@ export class CreateUserDto {
 	last_name: string;
 
 	@IsNotEmpty()
-	@MaxLength(50)
 	@IsEmail()
 	email: string;
 

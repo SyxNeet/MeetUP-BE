@@ -97,5 +97,8 @@ export class AppController {
         return this.mainService.getTourByTravelTour(id, query);
     }
 
-
+    @Get('app-config')
+    async getAppConfig(): Promise<any> {
+        return this.mainService.getAppConfig();
+    }
 }

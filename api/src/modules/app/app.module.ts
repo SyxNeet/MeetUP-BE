@@ -11,6 +11,8 @@ import { AppService } from './app.service';
 import { TourReviewModule } from '@modules/tour-reviews/tours-review.module';
 import { TourWeatherModule } from '@modules/weathers/weather.module';
 import { HttpModule } from '@nestjs/axios';
+import { CurencyModule } from '@modules/curency/curency.module';
+import { LangModule } from '@modules/langs/lang.module';
 
 @Module({
     imports: [
@@ -42,7 +44,9 @@ import { HttpModule } from '@nestjs/axios';
         TourScheduleModule,
         TourPriceModule,
         TourReviewModule,
-        TourWeatherModule
+        TourWeatherModule,
+        CurencyModule,
+        LangModule,
     ],
     controllers: [AppController],
     providers: [

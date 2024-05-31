@@ -23,6 +23,7 @@ import { HttpService } from '@nestjs/axios';
 import * as admin from 'firebase-admin';
 import { getAppCheck } from "firebase-admin/app-check";
 import { DecodedIdToken, getAuth } from "firebase-admin/auth";
+import { UserInfoDto } from './dto/user-info.dto';
 
 @Injectable()
 export class AuthService {
@@ -138,7 +139,10 @@ export class AuthService {
           user_id: user_info._id.toString(),
         });
         await this.storeRefreshToken(user_info._id.toString(), refresh_token);
+        // Thong tin user
+        const userInfo = new UserInfoDto(user_info);
         return {
+          userInfo,
           access_token: this.generateAccessToken({
             user_id: user_info._id.toString(),
           }),
@@ -184,20 +188,21 @@ export class AuthService {
   async get_profile(user: User) {
     try {
       const usera = await this.users_service.getUserWithRole(user?._id as string);
-      return {
-        first_name: usera?.first_name,
-        last_name: usera?.last_name,
-        email: usera?.email,
-        interested_languages: usera?.interested_languages,
-        username: usera?.username,
-        avatar: usera?.avatar,
-        price: usera?.price,
-        role: usera?.role,
-        stripe_customer_id: usera?.stripe_customer_id,
-        address: usera?.address,
-        created_at: usera?.created_at,
-        updated_at: usera?.updated_at,
-      };
+      return new UserInfoDto(usera);
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  async updateProfile(body, user: User) {
+    try {
+      await this.users_service.update(user?._id, {
+        ...body, ...{
+          first_login: false,
+        }
+      });
+      const usera = await this.users_service.getUserWithRole(user?._id as string);
+      return new UserInfoDto(usera);
     } catch (error) {
       throw error;
     }
@@ -217,6 +222,8 @@ export class AuthService {
     plain_text: string,
     hashed_text: string,
   ) {
+    console.log('plain_text', plain_text);
+    console.log('hashed_text', hashed_text);
     const is_matching = await bcrypt.compare(plain_text, hashed_text);
     if (!is_matching) {
       throw new BadRequestException();

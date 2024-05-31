@@ -12,4 +12,5 @@ export declare class AppController {
     getTourRelatedById(id: IdMongodb, query: RelatedDto, req: any): Promise<any>;
     getTourCalendarById(id: IdMongodb, req: any): Promise<any>;
     getTourByTravelType(id: IdMongodb, query: SearchDto, req: any): Promise<any>;
+    getAppConfig(): Promise<any>;
 }

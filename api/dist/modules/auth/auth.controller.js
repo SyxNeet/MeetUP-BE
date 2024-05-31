@@ -23,6 +23,7 @@ const swagger_1 = require("@nestjs/swagger");
 const sign_in_dto_1 = require("./dto/sign-in.dto");
 const jwt_access_token_guard_1 = require("./guards/jwt-access-token.guard");
 const font_end_sign_up_dto_1 = require("./dto/font-end-sign-up.dto");
+const update_info_dto_1 = require("./dto/update-info.dto");
 let AuthController = class AuthController {
     constructor(auth_service) {
         this.auth_service = auth_service;
@@ -53,6 +54,10 @@ let AuthController = class AuthController {
     async profile(request) {
         const { user } = request;
         return await this.auth_service.get_profile(user);
+    }
+    async updateProfile(body, request) {
+        const { user } = request;
+        return await this.auth_service.updateProfile(body, user);
     }
 };
 exports.AuthController = AuthController;
@@ -235,12 +240,22 @@ __decorate([
 __decorate([
     (0, common_1.Get)('profile'),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
-    openapi.ApiResponse({ status: 200 }),
+    openapi.ApiResponse({ status: 200, type: require("./dto/user-info.dto").UserInfoDto }),
     __param(0, (0, common_1.Req)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "profile", null);
+__decorate([
+    (0, common_1.Put)('profile'),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: require("./dto/user-info.dto").UserInfoDto }),
+    __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Req)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [update_info_dto_1.UpdateInfoDto, Object]),
+    __metadata("design:returntype", Promise)
+], AuthController.prototype, "updateProfile", null);
 exports.AuthController = AuthController = __decorate([
     (0, swagger_1.ApiTags)('auth'),
     (0, common_1.Controller)('auth'),

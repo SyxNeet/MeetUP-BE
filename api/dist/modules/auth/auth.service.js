@@ -20,6 +20,7 @@ const rxjs_1 = require("rxjs");
 const font_end_sign_up_dto_1 = require("./dto/font-end-sign-up.dto");
 const axios_1 = require("@nestjs/axios");
 const auth_1 = require("firebase-admin/auth");
+const user_info_dto_1 = require("./dto/user-info.dto");
 let AuthService = class AuthService {
     constructor(config_service, users_service, jwt_service, httpService) {
         this.config_service = config_service;
@@ -119,7 +120,9 @@ let AuthService = class AuthService {
                     user_id: user_info._id.toString(),
                 });
                 await this.storeRefreshToken(user_info._id.toString(), refresh_token);
+                const userInfo = new user_info_dto_1.UserInfoDto(user_info);
                 return {
+                    userInfo,
                     access_token: this.generateAccessToken({
                         user_id: user_info._id.toString(),
                     }),
@@ -166,20 +169,21 @@ let AuthService = class AuthService {
     async get_profile(user) {
         try {
             const usera = await this.users_service.getUserWithRole(user?._id);
-            return {
-                first_name: usera?.first_name,
-                last_name: usera?.last_name,
-                email: usera?.email,
-                interested_languages: usera?.interested_languages,
-                username: usera?.username,
-                avatar: usera?.avatar,
-                price: usera?.price,
-                role: usera?.role,
-                stripe_customer_id: usera?.stripe_customer_id,
-                address: usera?.address,
-                created_at: usera?.created_at,
-                updated_at: usera?.updated_at,
-            };
+            return new user_info_dto_1.UserInfoDto(usera);
+        }
+        catch (error) {
+            throw error;
+        }
+    }
+    async updateProfile(body, user) {
+        try {
+            await this.users_service.update(user?._id, {
+                ...body, ...{
+                    first_login: false,
+                }
+            });
+            const usera = await this.users_service.getUserWithRole(user?._id);
+            return new user_info_dto_1.UserInfoDto(usera);
         }
         catch (error) {
             throw error;
@@ -196,6 +200,8 @@ let AuthService = class AuthService {
         }
     }
     async verifyPlainContentWithHashedContent(plain_text, hashed_text) {
+        console.log('plain_text', plain_text);
+        console.log('hashed_text', hashed_text);
         const is_matching = await bcrypt.compare(plain_text, hashed_text);
         if (!is_matching) {
             throw new common_1.BadRequestException();

@@ -15,9 +15,17 @@ export class Lang extends BaseEntity {
   @Prop()
   name: string;
 
+  @Prop()
+  icon: string;
+
+  @Prop({
+    default: false
+  })
+  is_default: boolean;
+
   @Prop({
     type: mongoose.Schema.Types.ObjectId,
-    ref: User.name,
+    ref: 'User',
   })
   author: IdMongodb;
 }

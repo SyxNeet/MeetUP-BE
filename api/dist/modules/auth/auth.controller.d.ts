@@ -3,6 +3,7 @@ import { RequestWithUser } from '@modules/shared/types/requests.type';
 import { SignUpDto } from './dto/sign-up.dto';
 import { SignInDto } from './dto/sign-in.dto';
 import { FontEndSignUpDto } from './dto/font-end-sign-up.dto';
+import { UpdateInfoDto } from './dto/update-info.dto';
 export declare class AuthController {
     private readonly auth_service;
     constructor(auth_service: AuthService);
@@ -11,6 +12,7 @@ export declare class AuthController {
         refresh_token: string;
     }>;
     signUpFontend(sign_up_dto: FontEndSignUpDto): Promise<import("rxjs").Observable<import("axios").AxiosResponse<any, any>> | {
+        userInfo: import("./dto/user-info.dto").UserInfoDto;
         access_token: string;
         refresh_token: string;
     }>;
@@ -22,18 +24,6 @@ export declare class AuthController {
     refreshAccessToken(request: RequestWithUser): Promise<{
         access_token: string;
     }>;
-    profile(request: RequestWithUser): Promise<{
-        first_name: string;
-        last_name: string;
-        email: string;
-        interested_languages: import("../shared/types/common.type").LANGUAGES[];
-        username: string;
-        avatar: string;
-        price: number;
-        role: import("../user-roles/entities/user-role.entity").UserRole;
-        stripe_customer_id: string;
-        address: import("../users/entities/address.entity").Address[];
-        created_at: Date;
-        updated_at: Date;
-    }>;
+    profile(request: RequestWithUser): Promise<import("./dto/user-info.dto").UserInfoDto>;
+    updateProfile(body: UpdateInfoDto, request: RequestWithUser): Promise<import("./dto/user-info.dto").UserInfoDto>;
 }
