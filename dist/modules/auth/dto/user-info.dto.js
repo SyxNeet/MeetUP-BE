@@ -4,8 +4,7 @@ exports.UserInfoDto = void 0;
 const openapi = require("@nestjs/swagger");
 class UserInfoDto {
     constructor(user) {
-        this.first_name = user?.first_name;
-        this.last_name = user?.last_name;
+        this.name = user?.name;
         this.email = user?.email;
         this.interested_languages = user?.interested_languages;
         this.username = user?.username;
@@ -23,7 +22,7 @@ class UserInfoDto {
         this.provider_code = user?.provider_code;
     }
     static _OPENAPI_METADATA_FACTORY() {
-        return { first_name: { required: true, type: () => String }, last_name: { required: true, type: () => String }, email: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, username: { required: true, type: () => String }, avatar: { required: true, type: () => String }, price: { required: true, type: () => Number }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, stripe_customer_id: { required: true, type: () => String }, address: { required: true, type: () => [require("../../users/entities/address.entity").Address] }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, phone: { required: true, type: () => String }, first_login: { required: true, type: () => Boolean }, curency: { required: true, type: () => require("../../curency/entities/curency.entity").Curency }, lang: { required: true, type: () => require("../../langs/entities/lang.entity").Lang }, provider_code: { required: true, type: () => String } };
+        return { name: { required: true, type: () => String }, email: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, username: { required: true, type: () => String }, avatar: { required: true, type: () => String }, price: { required: true, type: () => Number }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, stripe_customer_id: { required: true, type: () => String }, address: { required: true, type: () => [require("../../users/entities/address.entity").Address] }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, phone: { required: true, type: () => String }, first_login: { required: true, type: () => Boolean }, curency: { required: true, type: () => require("../../curency/entities/curency.entity").Curency }, lang: { required: true, type: () => require("../../langs/entities/lang.entity").Lang }, provider_code: { required: true, type: () => String } };
     }
 }
 exports.UserInfoDto = UserInfoDto;

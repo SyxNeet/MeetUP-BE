@@ -47,8 +47,6 @@ export declare enum EStatus {
 }
 export type UserDocument = HydratedDocument<User>;
 export declare class User extends BaseEntity {
-    first_name: string;
-    last_name: string;
     name: string;
     username: string;
     phone: string;
@@ -74,7 +72,6 @@ export declare class User extends BaseEntity {
     curency: Curency;
     lang: Lang;
     provider_code: string;
-    get fullName(): string;
 }
 export declare const UserSchema: mongoose.Schema<User, mongoose.Model<User, any, any, any, mongoose.Document<unknown, any, User> & User & Required<{
     _id: string | mongoose.Schema.Types.ObjectId;

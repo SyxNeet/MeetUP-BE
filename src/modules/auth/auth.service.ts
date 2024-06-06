@@ -72,6 +72,7 @@ export class AuthService {
   async signUpFontend(sign_up_dto: FontEndSignUpDto) {
     try {
       let user_info: any = {};
+      let first_login = false;
       if (sign_up_dto?.type === TYPEFONTENDLOGIN.FireBase_Google) {
         const info = await getAuth()
           .verifyIdToken(sign_up_dto.token)
@@ -97,6 +98,7 @@ export class AuthService {
                   uid: uid,
                   user_id: user_id,
                   email: email,
+                  token: sign_up_dto.token
                 }
               });
             }
@@ -106,10 +108,8 @@ export class AuthService {
               (Math.floor(Math.random() * 1000000)).toString(),
               this.SALT_ROUND,
             );
-            const namefull_info = this.parseName(name);
             const user = await this.users_service.create({
-              first_name: namefull_info.name + (namefull_info?.middleName ? namefull_info?.middleName : ""),
-              last_name: namefull_info?.lastName ? namefull_info?.lastName : "",
+              name: name,
               email: email,
               google: {
                 uid: uid,
@@ -123,6 +123,7 @@ export class AuthService {
               password: hashed_password,
             } as any);
             user_info = user;
+            first_login = true;
           }
         } else {
           throw new BadRequestException('Wrong credentials!!');

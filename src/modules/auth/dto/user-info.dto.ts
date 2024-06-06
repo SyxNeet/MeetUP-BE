@@ -11,8 +11,7 @@ import {
     MaxLength,
 } from 'class-validator';
 export class UserInfoDto {
-    first_name: string
-    last_name: string
+    name: string
     email: string
     interested_languages: LANGUAGES[]
     username: string
@@ -30,8 +29,7 @@ export class UserInfoDto {
     provider_code: string
 
     constructor(user: User) {
-        this.first_name = user?.first_name
-        this.last_name = user?.last_name
+        this.name = user?.name
         this.email = user?.email
         this.interested_languages = user?.interested_languages
         this.username = user?.username

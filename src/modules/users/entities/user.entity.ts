@@ -38,28 +38,29 @@ export type UserDocument = HydratedDocument<User>;
   },
 })
 export class User extends BaseEntity {
+  // @Prop({
+  //   required: true,
+  //   minlength: 2,
+  //   maxlength: 60,
+  //   set: (first_name: string) => {
+  //     return first_name.trim();
+  //   },
+  // })
+  // first_name: string;
+
+  // @Prop({
+  //   // required: true,
+  //   // minlength: 2,
+  //   // maxlength: 60,
+  //   // set: (last_name: string) => {
+  //   //   return last_name.trim();
+  //   // },
+  // })
+  // last_name: string;
+
   @Prop({
     required: true,
-    minlength: 2,
-    maxlength: 60,
-    set: (first_name: string) => {
-      return first_name.trim();
-    },
   })
-  first_name: string;
-
-  @Prop({
-    // required: true,
-    // minlength: 2,
-    // maxlength: 60,
-    // set: (last_name: string) => {
-    //   return last_name.trim();
-    // },
-  })
-  last_name: string;
-
-
-  @Prop({})
   name: string;
 
   @Prop({
@@ -201,10 +202,10 @@ export class User extends BaseEntity {
   @Prop({})
   provider_code: string;
 
-  @Expose({ name: 'full_name' })
-  get fullName(): string {
-    return `${this.first_name} ${this.last_name}`;
-  }
+  // @Expose({ name: 'full_name' })
+  // get fullName(): string {
+  //   return `${this.first_name} ${this.last_name}`;
+  // }
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

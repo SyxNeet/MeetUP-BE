@@ -61,6 +61,7 @@ let AuthService = class AuthService {
     async signUpFontend(sign_up_dto) {
         try {
             let user_info = {};
+            let first_login = false;
             if (sign_up_dto?.type === font_end_sign_up_dto_1.TYPEFONTENDLOGIN.FireBase_Google) {
                 const info = await (0, auth_1.getAuth)()
                     .verifyIdToken(sign_up_dto.token)
@@ -82,6 +83,7 @@ let AuthService = class AuthService {
                                     uid: uid,
                                     user_id: user_id,
                                     email: email,
+                                    token: sign_up_dto.token
                                 }
                             });
                         }
@@ -89,10 +91,8 @@ let AuthService = class AuthService {
                     }
                     else {
                         const hashed_password = await bcrypt.hash((Math.floor(Math.random() * 1000000)).toString(), this.SALT_ROUND);
-                        const namefull_info = this.parseName(name);
                         const user = await this.users_service.create({
-                            first_name: namefull_info.name + (namefull_info?.middleName ? namefull_info?.middleName : ""),
-                            last_name: namefull_info?.lastName ? namefull_info?.lastName : "",
+                            name: name,
                             email: email,
                             google: {
                                 uid: uid,
@@ -104,6 +104,7 @@ let AuthService = class AuthService {
                             password: hashed_password,
                         });
                         user_info = user;
+                        first_login = true;
                     }
                 }
                 else {

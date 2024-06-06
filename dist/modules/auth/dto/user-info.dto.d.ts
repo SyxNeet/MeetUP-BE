@@ -5,8 +5,7 @@ import { UserRole } from '@modules/user-roles/entities/user-role.entity';
 import { Address } from '@modules/users/entities/address.entity';
 import { User } from '@modules/users/entities/user.entity';
 export declare class UserInfoDto {
-    first_name: string;
-    last_name: string;
+    name: string;
     email: string;
     interested_languages: LANGUAGES[];
     username: string;
