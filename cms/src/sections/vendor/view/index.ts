@@ -1,1 +1,0 @@
-export { default as VendorListView } from './vendor-list-view';
