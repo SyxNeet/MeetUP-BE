@@ -148,6 +148,7 @@ export class AuthService {
             user_id: user_info._id.toString(),
           }),
           refresh_token,
+          first_login
         };
       } else {
         throw new BadRequestException('Wrong credentials!!');

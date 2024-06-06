@@ -202,6 +202,11 @@ export class User extends BaseEntity {
   @Prop({})
   provider_code: string;
 
+  @Prop({
+    type: String,
+  })
+  whatsapp_contact: string;
+
   // @Expose({ name: 'full_name' })
   // get fullName(): string {
   //   return `${this.first_name} ${this.last_name}`;

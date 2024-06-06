@@ -38,7 +38,7 @@ var EStatus;
 })(EStatus || (exports.EStatus = EStatus = {}));
 let User = class User extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, username: { required: true, type: () => String }, phone: { required: true, type: () => String }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, email_verified_at: { required: true, type: () => String, nullable: true }, address: { required: true, type: () => [require("./address.entity").Address] }, is_active: { required: true, enum: require("./user.entity").EStatus }, price: { required: true, type: () => Number }, gender: { required: true, enum: require("./user.entity").GENDER }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, avatar: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, stripe_customer_id: { required: true, type: () => String }, current_refresh_token: { required: true, type: () => String }, google: { required: true, type: () => Object }, facebook: { required: true, type: () => Object }, whatsapp: { required: true, type: () => Object }, wechat: { required: true, type: () => Object }, last_logout: { required: true, type: () => Date }, last_login: { required: true, type: () => Date }, first_login: { required: true, type: () => Boolean }, curency: { required: true, type: () => require("../../curency/entities/curency.entity").Curency }, lang: { required: true, type: () => require("../../langs/entities/lang.entity").Lang }, provider_code: { required: true, type: () => String } };
+        return { name: { required: true, type: () => String }, username: { required: true, type: () => String }, phone: { required: true, type: () => String }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, email_verified_at: { required: true, type: () => String, nullable: true }, address: { required: true, type: () => [require("./address.entity").Address] }, is_active: { required: true, enum: require("./user.entity").EStatus }, price: { required: true, type: () => Number }, gender: { required: true, enum: require("./user.entity").GENDER }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, avatar: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, stripe_customer_id: { required: true, type: () => String }, current_refresh_token: { required: true, type: () => String }, google: { required: true, type: () => Object }, facebook: { required: true, type: () => Object }, whatsapp: { required: true, type: () => Object }, wechat: { required: true, type: () => Object }, last_logout: { required: true, type: () => Date }, last_login: { required: true, type: () => Date }, first_login: { required: true, type: () => Boolean }, curency: { required: true, type: () => require("../../curency/entities/curency.entity").Curency }, lang: { required: true, type: () => require("../../langs/entities/lang.entity").Lang }, provider_code: { required: true, type: () => String }, whatsapp_contact: { required: true, type: () => String } };
     }
 };
 exports.User = User;
@@ -204,6 +204,12 @@ __decorate([
     (0, mongoose_1.Prop)({}),
     __metadata("design:type", String)
 ], User.prototype, "provider_code", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String,
+    }),
+    __metadata("design:type", String)
+], User.prototype, "whatsapp_contact", void 0);
 exports.User = User = __decorate([
     (0, mongoose_1.Schema)({
         timestamps: {

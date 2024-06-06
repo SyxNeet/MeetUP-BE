@@ -15,6 +15,7 @@ export declare class AuthController {
         userInfo: import("./dto/user-info.dto").UserInfoDto;
         access_token: string;
         refresh_token: string;
+        first_login: boolean;
     }>;
     logout(request: RequestWithUser): Promise<boolean>;
     signIn(body: SignInDto, request: RequestWithUser): Promise<{

@@ -128,6 +128,7 @@ let AuthService = class AuthService {
                         user_id: user_info._id.toString(),
                     }),
                     refresh_token,
+                    first_login
                 };
             }
             else {

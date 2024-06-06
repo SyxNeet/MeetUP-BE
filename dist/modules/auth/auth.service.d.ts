@@ -22,6 +22,7 @@ export declare class AuthService {
         userInfo: UserInfoDto;
         access_token: string;
         refresh_token: string;
+        first_login: boolean;
     }>;
     signIn(user_id: string, user: User): Promise<{
         access_token: string;
