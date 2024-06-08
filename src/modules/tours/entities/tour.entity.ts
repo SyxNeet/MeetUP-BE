@@ -134,6 +134,12 @@ export class Tour extends BaseEntity {
     @Prop()
     exclusionUtility: String[];
 
+    // @Prop()
+    // utilitiesIncluded_input: String[];
+
+    // @Prop()
+    // exclusionUtility_input: String[];
+
     @Prop({
         type: String,
         enum: EStatus,

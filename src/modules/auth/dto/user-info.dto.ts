@@ -27,6 +27,9 @@ export class UserInfoDto {
     curency: Curency
     lang: Lang
     provider_code: string
+    whatsapp_contact: string
+    notication: boolean
+    localtion: boolean
 
     constructor(user: User) {
         this.name = user?.name
@@ -45,5 +48,9 @@ export class UserInfoDto {
         this.curency = user?.curency;
         this.lang = user?.lang;
         this.provider_code = user?.provider_code;
+        this.whatsapp_contact = user?.whatsapp_contact;
+        this.notication = user?.notication;
+        this.localtion = user?.localtion;
+        
     }
 }

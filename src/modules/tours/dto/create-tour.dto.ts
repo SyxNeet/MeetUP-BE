@@ -97,7 +97,15 @@ export class CreateTourDto {
 
 	@IsOptional()
 	@IsArray()
-	exclusionUtility?: String[];
+	exclusionUtility: String[];
+
+	@IsOptional()
+	@IsArray()
+	utilitiesIncluded_input: String[];
+
+	@IsOptional()
+	@IsArray()
+	exclusionUtility_input: String[];
 
 	@IsOptional()
 	@IsArray()

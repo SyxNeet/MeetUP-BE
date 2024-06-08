@@ -19,7 +19,7 @@ const create_tour_price_dto_1 = require("./create-tour-price.dto");
 const vendor_entity_1 = require("../../vendor/entities/vendor.entity");
 class CreateTourDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { location_go: { required: true, type: () => [String] }, destination: { required: true, type: () => Object }, numberOfDays: { required: true, type: () => Number, minimum: 0 }, numberOfNights: { required: true, type: () => Number, minimum: 0 }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, langs: { required: true, type: () => [require("../../langs/entities/lang.entity").Lang] }, accept_cancel: { required: true, type: () => Object }, cancel_before_day: { required: false, type: () => Object, minimum: 0 }, video: { required: false, type: () => Object }, images: { required: false, type: () => [require("../../files/entities/files.entity").Files] }, shortVideo: { required: false, type: () => [require("../../files/entities/files.entity").Files] }, type: { required: true, type: () => require("../../tour-type/entities/tour.type.entity").TourType }, travel_type: { required: true, type: () => [require("../../travel-type/entities/travel.type.entity").TravelType] }, utilitiesIncluded: { required: false, type: () => [Object] }, exclusionUtility: { required: false, type: () => [Object] }, prices: { required: false, type: () => [require("./create-tour-price.dto").CreateTourPriceDto] }, schedules: { required: false, type: () => [require("./create-tour-schedule.dto").CreateTourScheduleDto] }, author: { required: false, type: () => Object }, name: { required: true, type: () => String }, description: { required: true, type: () => String }, content: { required: true, type: () => String }, highlight: { required: true, type: () => [String] }, QandA: { required: true, type: () => [Object] }, infoOther: { required: true, type: () => Object }, startDayRelay: { required: true, type: () => [String] }, video_url: { required: true, type: () => String }, google_map_url: { required: true, type: () => String }, trip_advisor_url: { required: true, type: () => String }, vendorId: { required: true, type: () => require("../../vendor/entities/vendor.entity").Vendor } };
+        return { location_go: { required: true, type: () => [String] }, destination: { required: true, type: () => Object }, numberOfDays: { required: true, type: () => Number, minimum: 0 }, numberOfNights: { required: true, type: () => Number, minimum: 0 }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, langs: { required: true, type: () => [require("../../langs/entities/lang.entity").Lang] }, accept_cancel: { required: true, type: () => Object }, cancel_before_day: { required: false, type: () => Object, minimum: 0 }, video: { required: false, type: () => Object }, images: { required: false, type: () => [require("../../files/entities/files.entity").Files] }, shortVideo: { required: false, type: () => [require("../../files/entities/files.entity").Files] }, type: { required: true, type: () => require("../../tour-type/entities/tour.type.entity").TourType }, travel_type: { required: true, type: () => [require("../../travel-type/entities/travel.type.entity").TravelType] }, utilitiesIncluded: { required: false, type: () => [Object] }, exclusionUtility: { required: true, type: () => [Object] }, utilitiesIncluded_input: { required: true, type: () => [Object] }, exclusionUtility_input: { required: true, type: () => [Object] }, prices: { required: false, type: () => [require("./create-tour-price.dto").CreateTourPriceDto] }, schedules: { required: false, type: () => [require("./create-tour-schedule.dto").CreateTourScheduleDto] }, author: { required: false, type: () => Object }, name: { required: true, type: () => String }, description: { required: true, type: () => String }, content: { required: true, type: () => String }, highlight: { required: true, type: () => [String] }, QandA: { required: true, type: () => [Object] }, infoOther: { required: true, type: () => Object }, startDayRelay: { required: true, type: () => [String] }, video_url: { required: true, type: () => String }, google_map_url: { required: true, type: () => String }, trip_advisor_url: { required: true, type: () => String }, vendorId: { required: true, type: () => require("../../vendor/entities/vendor.entity").Vendor } };
     }
 }
 exports.CreateTourDto = CreateTourDto;
@@ -106,6 +106,16 @@ __decorate([
     (0, class_validator_1.IsArray)(),
     __metadata("design:type", Array)
 ], CreateTourDto.prototype, "exclusionUtility", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    __metadata("design:type", Array)
+], CreateTourDto.prototype, "utilitiesIncluded_input", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    __metadata("design:type", Array)
+], CreateTourDto.prototype, "exclusionUtility_input", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsArray)(),

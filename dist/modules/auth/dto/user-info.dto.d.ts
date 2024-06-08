@@ -21,5 +21,8 @@ export declare class UserInfoDto {
     curency: Curency;
     lang: Lang;
     provider_code: string;
+    whatsapp_contact: string;
+    notication: boolean;
+    localtion: boolean;
     constructor(user: User);
 }

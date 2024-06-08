@@ -33,5 +33,6 @@ export declare class ResTourById {
     lang: any;
     overview: any;
     prices: any;
+    included: object[];
     constructor(tour: Tour, lang: string, default_lang: string, other: any);
 }

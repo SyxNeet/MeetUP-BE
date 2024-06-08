@@ -51,7 +51,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
     async createModify(create_dto, user) {
         try {
             const lang = nestjs_i18n_1.I18nContext.current().lang;
-            const { name, description, content, highlight, schedules, QandA, langs, infoOther, images, shortVideo, prices, ...createDto } = create_dto;
+            const { name, description, content, highlight, schedules, QandA, langs, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto;
             const tour = await this.main_repository.create({
                 ...createDto,
                 images: images.map(item => item._id),
@@ -72,6 +72,8 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                         highlight: highlight,
                         QandA: QandA,
                         infoOther: infoOther,
+                        utilitiesIncluded_input,
+                        exclusionUtility_input
                     }
                 },
                 author: user?._id
@@ -122,7 +124,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             const tour_check = new tour_entity_1.Tour();
             tour_check.author = tour.author;
             if (ability.can(common_type_1.Action.Update, tour_check)) {
-                const { name, langs, description, content, highlight, QandA, vendorId, infoOther, images, shortVideo, schedules, prices, ...updatedto } = update_dto;
+                const { name, langs, description, utilitiesIncluded_input, exclusionUtility_input, content, highlight, QandA, vendorId, infoOther, images, shortVideo, schedules, prices, ...updatedto } = update_dto;
                 let dataUpdate = updatedto;
                 if (name) {
                     dataUpdate[`content.${lang}.name`] = name;
@@ -141,6 +143,12 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                 }
                 if (infoOther) {
                     dataUpdate[`content.${lang}.infoOther`] = infoOther;
+                }
+                if (utilitiesIncluded_input) {
+                    dataUpdate[`content.${lang}.utilitiesIncluded_input`] = utilitiesIncluded_input;
+                }
+                if (exclusionUtility_input) {
+                    dataUpdate[`content.${lang}.exclusionUtility_input`] = exclusionUtility_input;
                 }
                 if (images) {
                     dataUpdate[`images`] = images.map(item => typeof item == "string" ? item : item._id);
@@ -360,6 +368,8 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             highlight: content_detail_lang?.highlight,
             QandA: content_detail_lang?.QandA,
             infoOther: content_detail_lang?.infoOther,
+            utilitiesIncluded_input: content_detail_lang?.utilitiesIncluded_input,
+            exclusionUtility_input: content_detail_lang?.exclusionUtility_input,
         };
     }
     async getTourByTravelType(id, limit = 6) {

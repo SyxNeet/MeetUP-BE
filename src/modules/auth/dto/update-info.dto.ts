@@ -1,6 +1,7 @@
 import { Curency } from '@modules/curency/entities/curency.entity';
 import { Lang } from '@modules/langs/entities/lang.entity';
 import {
+    IsBoolean,
     IsEmail,
     IsNotEmpty,
     IsOptional,
@@ -35,4 +36,43 @@ export class UpdateInfoDto {
     @IsNotEmpty()
     @IsString()
     curency: Curency;
+
+    @IsOptional()
+    @IsString()
+    @Matches(/^\+[1-9]\d{1,14}$/)
+    whatsapp_contact: string;
+}
+
+export class UpdateInfoSettingDto {
+    @IsOptional()
+    @IsString()
+    @MaxLength(50)
+    provider_code: string;
+
+    @IsOptional()
+    @IsString()
+    @Matches(/^\+[1-9]\d{1,14}$/)
+    phone: string;
+
+    @IsOptional()
+    @IsString()
+    lang: Lang;
+
+    @IsOptional()
+    @IsString()
+    curency: Curency;
+
+    @IsOptional()
+    @IsString()
+    @Matches(/^\+[1-9]\d{1,14}$/)
+    whatsapp_contact: string;
+
+    @IsOptional()
+    @IsBoolean()
+    notication: boolean
+
+    @IsOptional()
+    @IsBoolean()
+    localtion: boolean
+    
 }

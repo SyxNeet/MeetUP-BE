@@ -3,7 +3,7 @@ import { RequestWithUser } from '@modules/shared/types/requests.type';
 import { SignUpDto } from './dto/sign-up.dto';
 import { SignInDto } from './dto/sign-in.dto';
 import { FontEndSignUpDto } from './dto/font-end-sign-up.dto';
-import { UpdateInfoDto } from './dto/update-info.dto';
+import { UpdateInfoDto, UpdateInfoSettingDto } from './dto/update-info.dto';
 export declare class AuthController {
     private readonly auth_service;
     constructor(auth_service: AuthService);
@@ -27,4 +27,5 @@ export declare class AuthController {
     }>;
     profile(request: RequestWithUser): Promise<import("./dto/user-info.dto").UserInfoDto>;
     updateProfile(body: UpdateInfoDto, request: RequestWithUser): Promise<import("./dto/user-info.dto").UserInfoDto>;
+    updateProfileSetting(body: UpdateInfoSettingDto, request: RequestWithUser): Promise<import("./dto/user-info.dto").UserInfoDto>;
 }

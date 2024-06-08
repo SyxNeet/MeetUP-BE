@@ -22,7 +22,9 @@ export declare class CreateTourDto {
     type: TourType;
     travel_type: TravelType[];
     utilitiesIncluded?: String[];
-    exclusionUtility?: String[];
+    exclusionUtility: String[];
+    utilitiesIncluded_input: String[];
+    exclusionUtility_input: String[];
     prices?: CreateTourPriceDto[];
     schedules?: CreateTourScheduleDto[];
     author?: IdMongodb;

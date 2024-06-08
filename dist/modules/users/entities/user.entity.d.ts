@@ -73,6 +73,8 @@ export declare class User extends BaseEntity {
     lang: Lang;
     provider_code: string;
     whatsapp_contact: string;
+    notication: boolean;
+    localtion: boolean;
 }
 export declare const UserSchema: mongoose.Schema<User, mongoose.Model<User, any, any, any, mongoose.Document<unknown, any, User> & User & Required<{
     _id: string | mongoose.Schema.Types.ObjectId;

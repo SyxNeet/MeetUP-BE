@@ -59,6 +59,10 @@ let AuthController = class AuthController {
         const { user } = request;
         return await this.auth_service.updateProfile(body, user);
     }
+    async updateProfileSetting(body, request) {
+        const { user } = request;
+        return await this.auth_service.updateProfile(body, user);
+    }
 };
 exports.AuthController = AuthController;
 __decorate([
@@ -256,6 +260,16 @@ __decorate([
     __metadata("design:paramtypes", [update_info_dto_1.UpdateInfoDto, Object]),
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "updateProfile", null);
+__decorate([
+    (0, common_1.Put)('profile-setting'),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: require("./dto/user-info.dto").UserInfoDto }),
+    __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Req)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [update_info_dto_1.UpdateInfoSettingDto, Object]),
+    __metadata("design:returntype", Promise)
+], AuthController.prototype, "updateProfileSetting", null);
 exports.AuthController = AuthController = __decorate([
     (0, swagger_1.ApiTags)('auth'),
     (0, common_1.Controller)('auth'),

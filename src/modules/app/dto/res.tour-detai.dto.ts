@@ -37,6 +37,7 @@ export class ResTourById {
     lang: any
     overview: any
     prices: any
+    included: object[]
 
 
     constructor(tour: Tour, lang: string, default_lang: string, other: any) {
@@ -55,7 +56,6 @@ export class ResTourById {
         this.numberOfDays = tour.numberOfDays;
         this.numberOfNights = tour.numberOfNights;
         this.description = content_detail_lang.description
-        this.lang = tour.lang;
         this.location_go = tour?.location_go.map((item: any) => ({
             name: item.displayName,
             formatted_address: item.formatted_address,
@@ -219,7 +219,7 @@ export class ResTourById {
             title: "Vietnam tour guide",
             type: "extension",
         }]
-        this.lang = tour.lang.map((item: any) => ({
+        this.lang = tour.langs.map((item: any) => ({
             name: item.name,
             slug: item.slug
         }))
@@ -231,10 +231,35 @@ export class ResTourById {
                 max: tour?.max_client,
             },
             travel_type: tour.travel_type.map((item: any) => item?.name),
-            lang: tour.lang.map((item: any) => ({
+            lang: tour.langs.map((item: any) => ({
                 name: item.name,
                 slug: item.slug
             }))
         }
+        this.included = [];
+        tour.utilitiesIncluded.map(item => {
+            this.included.push({
+                type: "utilitiesIncluded",
+                item: item
+            })    
+        })
+        content_detail_lang?.utilitiesIncluded_input && content_detail_lang?.utilitiesIncluded_input.map(item => {
+            this.included.push({
+                type: "utilitiesIncluded",
+                item: item
+            }) 
+        })
+        tour.exclusionUtility.map(item => {
+            this.included.push({
+                type: "exclusionUtility",
+                item: item
+            })
+        })
+        content_detail_lang?.exclusionUtility_input && content_detail_lang?.exclusionUtility_input.map(item => {
+            this.included.push({
+                type: "exclusionUtility",
+                item: item
+            })   
+        })
     }
 }

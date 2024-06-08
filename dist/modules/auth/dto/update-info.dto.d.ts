@@ -7,4 +7,14 @@ export declare class UpdateInfoDto {
     phone: string;
     lang: Lang;
     curency: Curency;
+    whatsapp_contact: string;
+}
+export declare class UpdateInfoSettingDto {
+    provider_code: string;
+    phone: string;
+    lang: Lang;
+    curency: Curency;
+    whatsapp_contact: string;
+    notication: boolean;
+    localtion: boolean;
 }

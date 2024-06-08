@@ -207,6 +207,18 @@ export class User extends BaseEntity {
   })
   whatsapp_contact: string;
 
+  @Prop({
+    type: Boolean,
+    default: true
+  })
+  notication: boolean;
+
+  @Prop({
+    type: Boolean,
+    default: true
+  })
+  localtion: boolean;
+
   // @Expose({ name: 'full_name' })
   // get fullName(): string {
   //   return `${this.first_name} ${this.last_name}`;
