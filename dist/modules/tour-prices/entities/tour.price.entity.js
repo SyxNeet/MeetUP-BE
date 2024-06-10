@@ -28,7 +28,7 @@ __decorate([
 ], ContentEntity.prototype, "name", void 0);
 let TourPrice = class TourPrice extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { content: { required: true, type: () => Object }, price: { required: true, type: () => Number }, tourId: { required: true, type: () => Object } };
+        return { content: { required: true, type: () => Object }, price: { required: true, type: () => Number }, tourId: { required: true, type: () => Object }, children: { required: true, type: () => Object } };
     }
 };
 exports.TourPrice = TourPrice;
@@ -53,6 +53,12 @@ __decorate([
     }),
     __metadata("design:type", Object)
 ], TourPrice.prototype, "tourId", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: mongoose_2.SchemaTypes.Mixed,
+    }),
+    __metadata("design:type", Object)
+], TourPrice.prototype, "children", void 0);
 exports.TourPrice = TourPrice = __decorate([
     (0, mongoose_1.Schema)({
         timestamps: {

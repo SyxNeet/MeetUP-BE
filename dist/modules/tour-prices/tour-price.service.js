@@ -70,6 +70,9 @@ let TourPriceService = class TourPriceService extends base_abstract_service_1.Ba
             tourId: idTour,
         });
     }
+    async findOneById(id) {
+        return this.main_repository.findOneById(id);
+    }
 };
 exports.TourPriceService = TourPriceService;
 exports.TourPriceService = TourPriceService = __decorate([

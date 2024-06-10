@@ -1,0 +1,220 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.OrderSchemaFactory = exports.OrderSchema = exports.Order = void 0;
+const openapi = require("@nestjs/swagger");
+const mongoose_1 = require("@nestjs/mongoose");
+const mongoose_2 = require("mongoose");
+const user_entity_1 = require("../../users/entities/user.entity");
+const base_entity_1 = require("../../shared/base/base.entity");
+const class_transformer_1 = require("class-transformer");
+class TotalPrice {
+    static _OPENAPI_METADATA_FACTORY() {
+        return { total: { required: true, type: () => Number }, discount: { required: true, type: () => Number } };
+    }
+}
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        default: 0,
+        type: Number
+    }),
+    __metadata("design:type", Number)
+], TotalPrice.prototype, "total", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        default: 0,
+        type: Number
+    }),
+    __metadata("design:type", Number)
+], TotalPrice.prototype, "discount", void 0);
+class LineItem {
+    static _OPENAPI_METADATA_FACTORY() {
+        return { type: { required: true, type: () => String }, item_id: { required: true, type: () => String } };
+    }
+}
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: String
+    }),
+    __metadata("design:type", String)
+], LineItem.prototype, "type", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: mongoose_2.SchemaTypes.ObjectId
+    }),
+    __metadata("design:type", String)
+], LineItem.prototype, "item_id", void 0);
+class ExtensionLineItem {
+    static _OPENAPI_METADATA_FACTORY() {
+        return { type: { required: true, type: () => String }, item_id: { required: true, type: () => String } };
+    }
+}
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: String
+    }),
+    __metadata("design:type", String)
+], ExtensionLineItem.prototype, "type", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: mongoose_2.SchemaTypes.ObjectId
+    }),
+    __metadata("design:type", String)
+], ExtensionLineItem.prototype, "item_id", void 0);
+let Order = class Order extends base_entity_1.BaseEntity {
+    static _OPENAPI_METADATA_FACTORY() {
+        return { price: { required: true, type: () => TotalPrice }, pick_up: { required: true, type: () => String }, address: { required: true, type: () => String }, name: { required: true, type: () => String }, email: { required: true, type: () => String }, whatsapp: { required: true, type: () => String }, messager: { required: true, type: () => String }, type: { required: true, type: () => String }, product_id: { required: true, type: () => String }, line_item: { required: true, type: () => [LineItem] }, extension: { required: true, type: () => [ExtensionLineItem] }, type_pay: { required: true, type: () => String }, customer_id: { required: true, type: () => Object }, status: { required: true, type: () => String }, code: { required: true, type: () => String } };
+    }
+};
+exports.Order = Order;
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: TotalPrice,
+        required: true
+    }),
+    __metadata("design:type", TotalPrice)
+], Order.prototype, "price", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String,
+    }),
+    __metadata("design:type", String)
+], Order.prototype, "pick_up", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String,
+        required: true
+    }),
+    __metadata("design:type", String)
+], Order.prototype, "address", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: String,
+    }),
+    __metadata("design:type", String)
+], Order.prototype, "name", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: String,
+    }),
+    __metadata("design:type", String)
+], Order.prototype, "email", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: String,
+    }),
+    __metadata("design:type", String)
+], Order.prototype, "whatsapp", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String,
+    }),
+    __metadata("design:type", String)
+], Order.prototype, "messager", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: String
+    }),
+    __metadata("design:type", String)
+], Order.prototype, "type", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: mongoose_2.SchemaTypes.ObjectId
+    }),
+    __metadata("design:type", String)
+], Order.prototype, "product_id", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: [{
+                type: LineItem,
+                required: true
+            }],
+    }),
+    __metadata("design:type", Array)
+], Order.prototype, "line_item", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: [{
+                type: LineItem,
+                required: true
+            }],
+    }),
+    __metadata("design:type", Array)
+], Order.prototype, "extension", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String,
+        required: true
+    }),
+    __metadata("design:type", String)
+], Order.prototype, "type_pay", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: mongoose_2.default.Schema.Types.ObjectId,
+        ref: user_entity_1.User.name,
+    }),
+    (0, class_transformer_1.Type)(() => user_entity_1.User),
+    (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),
+    __metadata("design:type", Object)
+], Order.prototype, "customer_id", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String,
+        default: "pending",
+        required: true
+    }),
+    __metadata("design:type", String)
+], Order.prototype, "status", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String,
+        required: true
+    }),
+    __metadata("design:type", String)
+], Order.prototype, "code", void 0);
+exports.Order = Order = __decorate([
+    (0, mongoose_1.Schema)({
+        timestamps: {
+            createdAt: 'created_at',
+            updatedAt: 'updated_at',
+        },
+        toJSON: {
+            getters: true,
+            virtuals: true,
+        },
+    })
+], Order);
+exports.OrderSchema = mongoose_1.SchemaFactory.createForClass(Order);
+exports.OrderSchema.index({ customer_id: -1 });
+exports.OrderSchema.index({ customer_id: -1, type: -1 });
+exports.OrderSchema.index({ code: -1 }, { unique: true });
+const OrderSchemaFactory = () => {
+    const main_schema = exports.OrderSchema;
+    main_schema.pre('findOneAndDelete', async function (next) {
+        const user = await this.model.findOne(this.getFilter());
+        return next();
+    });
+    return main_schema;
+};
+exports.OrderSchemaFactory = OrderSchemaFactory;
+//# sourceMappingURL=order.entity.js.map

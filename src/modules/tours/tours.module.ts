@@ -1,20 +1,19 @@
+import { Lang, LangSchema } from '@modules/langs/entities/lang.entity';
+import { Image, ImageSchema } from '@modules/shared/entities/images.schema';
+import { TourRepository } from '@modules/shared/repositories/tour.repository';
+import { TourContentModule } from '@modules/tour-content/tour.content.module';
+import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
+import { TourScheduleModule } from '@modules/tour-schedule/tour-schedule.module';
+import { TourServiceModule } from '@modules/tour-service/tour-service.module';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule, getModelToken } from '@nestjs/mongoose';
-import { TourRepository } from '@modules/shared/repositories/tour.repository';
-import { Image, ImageSchema } from '@modules/shared/entities/images.schema';
-import { Lang, LangSchema } from '@modules/langs/entities/lang.entity';
 import { TourContent, TourContentSchema } from '../tour-content/entities/tour.content.entity';
 import { TourHighlight, TourHighlightSchema } from '../tour-higlights/entities/tour.highlight.entity';
-import { TourPrice, TourPriceSchema } from '../tour-prices/entities/tour.price.entity';
-import { TourSchedule, TourScheduleSchema } from '../tour-schedule/entities/tour.schedule.entity';
 import { TourType, TourTypeSchema } from '../tour-type/entities/tour.type.entity';
 import { Tour, TourSchemaFactory } from './entities/tour.entity';
 import { ToursController } from './tours.controller';
 import { ToursService } from './tours.service';
-import { TourContentModule } from '@modules/tour-content/tour.content.module';
-import { TourScheduleModule } from '@modules/tour-schedule/tour-schedule.module';
-import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
 
 @Module({
     imports: [
@@ -44,6 +43,7 @@ import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
         TourContentModule,
         TourScheduleModule,
         TourPriceModule,
+        TourServiceModule,
     ],
     controllers: [ToursController],
     providers: [

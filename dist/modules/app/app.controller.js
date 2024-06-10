@@ -18,6 +18,8 @@ const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
 const app_service_1 = require("./app.service");
 const search_dto_1 = require("./dto/search.dto");
+const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard");
+const app_create_order_dto_1 = require("./dto/app-create-order.dto");
 const className = 'app';
 let AppController = class AppController {
     constructor(mainService) {
@@ -50,6 +52,10 @@ let AppController = class AppController {
     }
     async getAppConfig() {
         return this.mainService.getAppConfig();
+    }
+    async createOrder(body, req) {
+        const { user } = req;
+        return this.mainService.createOrder(body, user);
     }
 };
 exports.AppController = AppController;
@@ -131,6 +137,17 @@ __decorate([
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "getAppConfig", null);
+__decorate([
+    (0, common_1.Post)('order'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 201, type: Object }),
+    __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [app_create_order_dto_1.AppCreateOrderDto, Object]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "createOrder", null);
 exports.AppController = AppController = __decorate([
     (0, swagger_1.ApiTags)(className),
     (0, common_1.Controller)(className),

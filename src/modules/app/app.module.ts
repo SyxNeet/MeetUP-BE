@@ -13,6 +13,8 @@ import { TourWeatherModule } from '@modules/weathers/weather.module';
 import { HttpModule } from '@nestjs/axios';
 import { CurencyModule } from '@modules/curency/curency.module';
 import { LangModule } from '@modules/langs/lang.module';
+import { TourServiceModule } from '@modules/tour-service/tour-service.module';
+import { OrderModule } from '@modules/orders/order.module';
 
 @Module({
     imports: [
@@ -41,12 +43,14 @@ import { LangModule } from '@modules/langs/lang.module';
         ]),
         HttpModule,
         ToursModule,
+        TourServiceModule,
         TourScheduleModule,
         TourPriceModule,
         TourReviewModule,
         TourWeatherModule,
         CurencyModule,
         LangModule,
+        OrderModule,
     ],
     controllers: [AppController],
     providers: [

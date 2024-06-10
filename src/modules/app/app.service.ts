@@ -1,21 +1,24 @@
-import { TourContentService } from '@modules/tour-content/tour.content.service';
-import { Inject, Injectable } from '@nestjs/common';
-import { RelatedDto, SearchDto } from './dto/search.dto';
-import { ToursService } from '@modules/tours/tours.service';
-import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
-import { IdMongodb } from '@modules/shared/types/common.type';
-import { ResTourByTravelType } from './dto/res.search.dto';
-import { I18nContext } from 'nestjs-i18n';
-import { ConfigService } from '@nestjs/config';
-import { ResTourById } from './dto/res.tour-detai.dto';
-import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.service';
-import { TourPriceService } from '@modules/tour-prices/tour-price.service';
-import { ToursReviewService } from '@modules/tour-reviews/tours-review.service';
-import { HttpService } from '@nestjs/axios';
-import { CACHE_MANAGER } from '@nestjs/cache-manager';
-import { Cache } from 'cache-manager';
 import { CurencyService } from '@modules/curency/curency.service';
 import { LangService } from '@modules/langs/lang.service';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { TourPriceService } from '@modules/tour-prices/tour-price.service';
+import { ToursReviewService } from '@modules/tour-reviews/tours-review.service';
+import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.service';
+import { TourServiceService } from '@modules/tour-service/tour-service.service';
+import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
+import { ToursService } from '@modules/tours/tours.service';
+import { HttpService } from '@nestjs/axios';
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { Cache } from 'cache-manager';
+import { I18nContext } from 'nestjs-i18n';
+import { AppCreateOrderDto } from './dto/app-create-order.dto';
+import { ResTourByTravelType } from './dto/res.search.dto';
+import { ResTourById } from './dto/res.tour-detai.dto';
+import { RelatedDto, SearchDto } from './dto/search.dto';
+import { OrderService } from '@modules/orders/order.service';
+import { uid } from 'uid';
 
 @Injectable()
 export class AppService {
@@ -27,7 +30,9 @@ export class AppService {
         private readonly schedule_service: TourScheduleService,
         private readonly price_service: TourPriceService,
         private readonly review_service: ToursReviewService,
+        private readonly service_service: TourServiceService,
         private readonly curency_service: CurencyService,
+        private readonly order_service: OrderService,
         private readonly lang_service: LangService,
         private readonly httpService: HttpService,
         @Inject(CACHE_MANAGER)
@@ -332,14 +337,18 @@ export class AppService {
 
         const [
             // content_before,
-            schedule_beforce, price_before] = await Promise.all([
-                // this.content_service.findByLangAndTourId(tour_before._id, lang),
-                this.schedule_service.findByLangAndTourId(id),
-                this.price_service.findByLangAndTourId(id),
-            ]);
+            schedule_beforce,
+            price_before,
+            service_before
+        ] = await Promise.all([
+            // this.content_service.findByLangAndTourId(tour_before._id, lang),
+            this.schedule_service.findByLangAndTourId(id),
+            this.price_service.findByLangAndTourId(id),
+            this.service_service.findByLangAndTourId(id),
+        ]);
 
         return new ResTourById(data, lang, default_lang, {
-            schedule_beforce, price_before
+            schedule_beforce, price_before, service_before
         })
     }
 
@@ -404,4 +413,99 @@ export class AppService {
         }
     }
 
+    async createOrder(
+        body: AppCreateOrderDto,
+        user
+    ) {
+        let orderDetail: any = {
+            name: body?.name,
+            pick_up: body?.pick_up,
+            address: body?.address,
+            email: body?.email,
+            whatsapp: body?.whatsapp,
+            messager: body?.messager,
+            type: body?.type,
+            type_pay: body?.type_pay,
+            product_id: body?.product_id,
+            status: "paying",
+            code: uid(10)
+        };
+
+        const checkProductId = await this.tourService.findOne(body?.product_id);
+        if (checkProductId) {
+            let total = 0;
+            let discount = 0;
+            let line_item = [];
+            let extension = [];
+            const line_item_getPrice = body?.line_item.map(item => this.getPrice(item?.id, item?.quality))
+            const line_item_getPriceService = body?.extension.map(item => this.getPriceService(item?.id, item?.quality))
+            for await (const item of line_item_getPrice) {
+                total += item.total
+                line_item.push(item)
+            }
+            for await (const item of line_item_getPriceService) {
+                total += item.total
+                extension.push(item)
+            }
+
+            orderDetail.line_item = line_item;
+            orderDetail.extension = extension;
+            orderDetail.price = {
+                total: total,
+                discount: discount,
+            };
+            this.order_service.serviceCreate(orderDetail, user);
+            return this.order_service.serviceGetInfo(orderDetail)
+        } else {
+            throw new NotFoundException();
+        }
+    }
+
+    async getPrice(
+        id: IdMongodb, quality: number
+    ) {
+        let total = 0;
+        let price = 0;
+        const priceInfoItem = await this.price_service.findOneById(id)
+        const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
+        price = priceProduct
+        total = priceProduct * quality
+        if (priceInfoItem?.children && priceInfoItem?.children.length > 0) {
+            for await (const item of priceInfoItem?.children) {
+                if (quality >= item?.number) {
+                    const priceProduct = item?.price ? item?.price : 0;
+                    const priceItem = quality * priceProduct;
+                    if (priceItem < total && priceProduct != 0) {
+                        total = priceItem
+                        price = priceProduct;
+                    }
+                }
+            }
+        }
+        return {
+            id: id,
+            quality: quality,
+            price: price,
+            total: total
+        }
+
+    }
+
+    async getPriceService(
+        id: IdMongodb, quality: number
+    ) {
+        let total = 0;
+        let price = 0;
+        const priceInfoItem = await this.service_service.findOneById(id)
+        const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
+        price = priceProduct
+        total = priceProduct * quality
+        return {
+            id: id,
+            quality: quality,
+            price: price,
+            total: total
+        }
+
+    }
 }

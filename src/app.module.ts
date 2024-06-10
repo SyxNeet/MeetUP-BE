@@ -31,6 +31,8 @@ import { redisStore } from 'cache-manager-redis-yet';
 import { TourCalendarModule } from '@modules/tour-calendar/tour-calendar.module';
 import { CurencyModule } from '@modules/curency/curency.module';
 import { FirebaseTokenModule } from '@modules/firebase/firebase.module';
+import { OrderModule } from '@modules/orders/order.module';
+import { TourServiceModule } from '@modules/tour-service/tour-service.module';
 
 @Module({
   imports: [
@@ -121,19 +123,23 @@ import { FirebaseTokenModule } from '@modules/firebase/firebase.module';
     AuthModule,
     UsersModule,
     UserRolesModule,
+    // Tour
     ToursModule,
     TourTypeModule,
+    TourReviewModule,
+    TourWeatherModule,
+    TourServiceModule,
+    TourCalendarModule,
     TravelTypeModule,
+    // Vendor
     VendorModule,
     LangModule,
     GoogleMapModule,
     FileModule,
     AppClientModule,
-    TourReviewModule,
-    TourWeatherModule,
-    TourCalendarModule,
     CurencyModule,
     FirebaseTokenModule,
+    OrderModule,
     // TourScheduleModule,
     // TourPriceModule,
     // TourHiglightModule,

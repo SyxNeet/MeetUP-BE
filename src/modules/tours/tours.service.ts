@@ -12,6 +12,7 @@ import { I18nContext } from 'nestjs-i18n';
 import { TourContentService } from '@modules/tour-content/tour.content.service';
 import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
+import { TourServiceService } from '@modules/tour-service/tour-service.service';
 
 @Injectable()
 export class ToursService extends BaseServiceAbstract<Tour> {
@@ -24,6 +25,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
         private readonly content_service: TourContentService,
         private readonly schedule_service: TourScheduleService,
         private readonly price_service: TourPriceService,
+        private readonly service_service: TourServiceService,
         private readonly configService: ConfigService
     ) {
         super(main_repository);
@@ -54,7 +56,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             //   });
             // }
             const lang = I18nContext.current().lang;
-            const { name, description, content, highlight, schedules, QandA, langs, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto
+            const { name, description, content, highlight, schedules, QandA, langs, extra_service, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto
             const tour = await this.main_repository.create({
                 ...createDto,
                 images: images.map(item => item._id),
@@ -83,6 +85,21 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                 //   role: user_role,
             });
 
+            if (extra_service) {
+                extra_service.map(item => {
+                    const { name, unit, ...content_before } = item;
+                    this.service_service.create({
+                        ...content_before,
+                        content: {
+                            [lang]: {
+                                name: name,
+                                unit
+                            }
+                        },
+                        tourId: tour._id,
+                    })
+                })
+            }
 
             if (schedules) {
                 schedules.map(item => {
@@ -132,7 +149,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             const tour_check = new Tour();
             tour_check.author = tour.author;
             if (ability.can(Action.Update, tour_check)) {
-                const { name, langs, description, utilitiesIncluded_input, exclusionUtility_input, content, highlight, QandA, vendorId, infoOther, images, shortVideo, schedules, prices, ...updatedto } = update_dto;
+                const { name, langs, description, utilitiesIncluded_input, extra_service, exclusionUtility_input, content, highlight, QandA, vendorId, infoOther, images, shortVideo, schedules, prices, ...updatedto } = update_dto;
                 let dataUpdate: any = updatedto;
                 if (name) {
                     dataUpdate[`content.${lang}.name`] = name;
@@ -181,6 +198,51 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                     await this.main_repository.updateMo(id, dataUpdate as any);
                 }
 
+                if (extra_service) {
+                    const listService = await this.service_service.findByLangAndTourId(id);
+                    const [listServiceDelete, listServiceNew, listServiceUpdate] = await Promise.all([
+                        listService.filter(function (v: any) {
+                            return extra_service.every((n: any) => n?.id !== v?._id.toString())
+                        }),
+                        extra_service.filter(function (v: any) {
+                            return v?.id ? false : true
+                        }),
+                        extra_service.filter(function (v: any) {
+                            return v?.id ? listService.some((n: any) => v?.id == n?._id.toString()) : false
+                        })
+                    ]);
+                    await Promise.all([
+                        listServiceUpdate.map(async (v: any) => {
+                            const { id, name, unit, ...contentServiceUpdateItem } = v
+                            let serviceUpdateItem: any = contentServiceUpdateItem;
+                            if (name) {
+                                serviceUpdateItem[`content.${lang}.name`] = name;
+                            }
+                            if (unit) {
+                                serviceUpdateItem[`content.${lang}.unit`] = unit;
+                            }
+                            if (serviceUpdateItem) {
+                                await this.service_service.update(id, serviceUpdateItem);
+                            }
+                        }),
+                        listServiceNew.map(async (v: any) => {
+                            const { id, name, unit, ...contentServiceUpdateItem } = v
+                            await this.service_service.create({
+                                ...contentServiceUpdateItem,
+                                content: {
+                                    [lang]: {
+                                        name: name,
+                                        unit
+                                    }
+                                },
+                                tourId: tour._id,
+                            });
+                        }),
+                        listServiceDelete.map(async (v: any) => {
+                            await this.service_service.delete(v._id, user);
+                        }),
+                    ]);
+                }
 
                 if (prices) {
                     const listPrice = await this.price_service.findByLangAndTourId(id);
@@ -332,11 +394,15 @@ export class ToursService extends BaseServiceAbstract<Tour> {
         const tour_before: any = await this.main_repository.findOneById(id);
         const [
             // content_before,
-            schedule_beforce, price_before] = await Promise.all([
-                // this.content_service.findByLangAndTourId(tour_before._id, lang),
-                this.schedule_service.findByLangAndTourId(tour_before._id),
-                this.price_service.findByLangAndTourId(tour_before._id),
-            ]);
+            schedule_beforce,
+            price_before,
+            service_before
+        ] = await Promise.all([
+            // this.content_service.findByLangAndTourId(tour_before._id, lang),
+            this.schedule_service.findByLangAndTourId(tour_before._id),
+            this.price_service.findByLangAndTourId(tour_before._id),
+            this.service_service.findByLangAndTourId(tour_before._id),
+        ]);
         const content_detail = tour_before.toJSON();
         let content_detail_lang: any = {};
         if (lang == default_lang) {
@@ -374,6 +440,20 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                 return {
                     ...content_detail_price,
                     name: content_detail_price_lang?.name,
+                }
+            }),
+            extra_service: service_before.map((i: any) => {
+                const content_detail_service = i.toJSON();
+                let content_detail_service_lang: any = {};
+                if (lang == default_lang) {
+                    content_detail_service_lang = content_detail_service?.content.hasOwnProperty(`${lang}`) ? content_detail_service?.content[`${lang}`] : {};
+                } else {
+                    content_detail_service_lang = content_detail_service?.content.hasOwnProperty(`${lang}`) ? content_detail_service?.content[`${lang}`] : content_detail_service?.content[`${default_lang}`];
+                }
+                return {
+                    ...content_detail_service,
+                    name: content_detail_service_lang?.name,
+                    unit: content_detail_service_lang?.unit,
                 }
             }),
             name: content_detail_lang?.name,

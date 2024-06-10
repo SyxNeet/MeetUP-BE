@@ -30,6 +30,7 @@ import { CreateTourScheduleDto } from './create-tour-schedule.dto';
 import { CreateTourPriceDto } from './create-tour-price.dto';
 import { Files } from '@modules/files/entities/files.entity';
 import { Vendor } from '@modules/vendor/entities/vendor.entity';
+import { CreateTourServiceDto } from './create-tour-service.dto';
 
 export class CreateTourDto {
 	@IsNotEmpty()
@@ -147,6 +148,12 @@ export class CreateTourDto {
 	@IsOptional()
 	@IsObject()
 	infoOther: object
+
+	@IsOptional()
+	@IsArray()
+	@ValidateNested({ each: true })
+	@Type(() => CreateTourServiceDto)
+	extra_service?: CreateTourServiceDto[];
 
 	@IsNotEmpty()
 	@IsArray()

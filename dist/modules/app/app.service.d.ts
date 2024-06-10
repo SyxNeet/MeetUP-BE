@@ -23,19 +23,22 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose" />
 /// <reference types="mongoose/types/inferschematype" />
-import { RelatedDto, SearchDto } from './dto/search.dto';
-import { ToursService } from '@modules/tours/tours.service';
-import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
-import { IdMongodb } from '@modules/shared/types/common.type';
-import { ConfigService } from '@nestjs/config';
-import { ResTourById } from './dto/res.tour-detai.dto';
-import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.service';
-import { TourPriceService } from '@modules/tour-prices/tour-price.service';
-import { ToursReviewService } from '@modules/tour-reviews/tours-review.service';
-import { HttpService } from '@nestjs/axios';
-import { Cache } from 'cache-manager';
 import { CurencyService } from '@modules/curency/curency.service';
 import { LangService } from '@modules/langs/lang.service';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { TourPriceService } from '@modules/tour-prices/tour-price.service';
+import { ToursReviewService } from '@modules/tour-reviews/tours-review.service';
+import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.service';
+import { TourServiceService } from '@modules/tour-service/tour-service.service';
+import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
+import { ToursService } from '@modules/tours/tours.service';
+import { HttpService } from '@nestjs/axios';
+import { ConfigService } from '@nestjs/config';
+import { Cache } from 'cache-manager';
+import { AppCreateOrderDto } from './dto/app-create-order.dto';
+import { ResTourById } from './dto/res.tour-detai.dto';
+import { RelatedDto, SearchDto } from './dto/search.dto';
+import { OrderService } from '@modules/orders/order.service';
 export declare class AppService {
     private readonly main_repository;
     private tourService;
@@ -43,11 +46,13 @@ export declare class AppService {
     private readonly schedule_service;
     private readonly price_service;
     private readonly review_service;
+    private readonly service_service;
     private readonly curency_service;
+    private readonly order_service;
     private readonly lang_service;
     private readonly httpService;
     private cacheService;
-    constructor(main_repository: ToursRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, curency_service: CurencyService, lang_service: LangService, httpService: HttpService, cacheService: Cache);
+    constructor(main_repository: ToursRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, order_service: OrderService, lang_service: LangService, httpService: HttpService, cacheService: Cache);
     getAppConfig(): Promise<{
         in_review: boolean;
         curency: {
@@ -86,4 +91,17 @@ export declare class AppService {
     getTourById(id: IdMongodb): Promise<ResTourById>;
     getTourReviewByIdOverview(id: IdMongodb, options: any): Promise<import("@modules/shared/types/common.type").FindAllResponse<import("../tour-reviews/entities/tour.review.entity").TourReview>>;
     getTourWeatherById(id: IdMongodb): Promise<unknown>;
+    createOrder(body: AppCreateOrderDto, user: any): Promise<import("../orders/entities/order.entity").Order>;
+    getPrice(id: IdMongodb, quality: number): Promise<{
+        id: IdMongodb;
+        quality: number;
+        price: number;
+        total: number;
+    }>;
+    getPriceService(id: IdMongodb, quality: number): Promise<{
+        id: IdMongodb;
+        quality: number;
+        price: number;
+        total: number;
+    }>;
 }

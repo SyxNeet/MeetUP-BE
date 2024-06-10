@@ -14,4 +14,5 @@ export declare class TourPriceService extends BaseServiceAbstract<TourPrice> {
     delete(id: IdMongodb, user: any): Promise<boolean>;
     permanentlyDelete(id: IdMongodb, user: any): Promise<boolean>;
     findByLangAndTourId(idTour: IdMongodb): Promise<TourPrice[]>;
+    findOneById(id: IdMongodb): Promise<TourPrice>;
 }

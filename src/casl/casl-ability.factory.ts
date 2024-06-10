@@ -13,6 +13,7 @@ import { Vendor } from "@modules/vendor/entities/vendor.entity";
 import { Lang } from "@modules/langs/entities/lang.entity";
 import { TourReview } from "@modules/tour-reviews/entities/tour.review.entity";
 import { FirebaseToken } from "@modules/firebase/entities/firebase-token.entity";
+import { Order } from "@modules/orders/entities/order.entity";
 
 type Subjects = InferSubjects<
     typeof TourType |
@@ -25,7 +26,8 @@ type Subjects = InferSubjects<
     typeof Vendor |
     typeof Lang |
     typeof TourReview |
-    typeof FirebaseToken 
+    typeof FirebaseToken |
+    typeof Order
 > | 'all';
 
 export type AppAbility = Ability<[Action, Subjects]>;

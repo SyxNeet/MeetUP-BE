@@ -9,14 +9,16 @@ import { CaslAbilityFactory } from '@Acl/casl-ability.factory';
 import { TourContentService } from '@modules/tour-content/tour.content.service';
 import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
+import { TourServiceService } from '@modules/tour-service/tour-service.service';
 export declare class ToursService extends BaseServiceAbstract<Tour> {
     private readonly main_repository;
     private caslAbilityFactory;
     private readonly content_service;
     private readonly schedule_service;
     private readonly price_service;
+    private readonly service_service;
     private readonly configService;
-    constructor(main_repository: ToursRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, content_service: TourContentService, schedule_service: TourScheduleService, price_service: TourPriceService, configService: ConfigService);
+    constructor(main_repository: ToursRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, content_service: TourContentService, schedule_service: TourScheduleService, price_service: TourPriceService, service_service: TourServiceService, configService: ConfigService);
     findOne(id: IdMongodb): Promise<any>;
     createModify(create_dto: CreateTourDto, user: any): Promise<Tour>;
     update_by(id: IdMongodb, update_dto: UpdateTourDto, user: any): Promise<any>;

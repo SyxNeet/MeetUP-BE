@@ -87,7 +87,6 @@ export class UsersController {
   })
   @UseInterceptors(AnyFilesInterceptor())
   updateStudentCard(@UploadedFiles() files: Array<Express.Multer.File>) {
-    console.log(files);
     return files.map((file) => file.originalname);
   }
 

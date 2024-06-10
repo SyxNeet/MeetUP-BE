@@ -6,6 +6,7 @@ import { CreateTourScheduleDto } from './create-tour-schedule.dto';
 import { CreateTourPriceDto } from './create-tour-price.dto';
 import { Files } from '@modules/files/entities/files.entity';
 import { Vendor } from '@modules/vendor/entities/vendor.entity';
+import { CreateTourServiceDto } from './create-tour-service.dto';
 export declare class CreateTourDto {
     location_go: string[];
     destination: object;
@@ -34,6 +35,7 @@ export declare class CreateTourDto {
     highlight: string[];
     QandA: object[];
     infoOther: object;
+    extra_service?: CreateTourServiceDto[];
     startDayRelay: string[];
     video_url: string;
     google_map_url: string;

@@ -5,12 +5,15 @@ import {
     Param,
     Post,
     Query,
-    Request
+    Request,
+    UseGuards
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AppService } from './app.service';
 import { RelatedDto, ReviewOverviewDto, SearchDto } from './dto/search.dto';
 import { IdMongodb } from '@modules/shared/types/common.type';
+import { JwtAccessTokenGuard } from '@modules/auth/guards/jwt-access-token.guard';
+import { AppCreateOrderDto } from './dto/app-create-order.dto';
 
 const className = 'app';
 @ApiTags(className)
@@ -100,5 +103,15 @@ export class AppController {
     @Get('app-config')
     async getAppConfig(): Promise<any> {
         return this.mainService.getAppConfig();
+    }
+
+    @Post('order')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async createOrder(
+        @Body() body: AppCreateOrderDto,
+        @Request() req): Promise<any> {
+        const { user } = req
+        return this.mainService.createOrder(body, user);
     }
 }

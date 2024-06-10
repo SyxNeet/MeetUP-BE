@@ -12,9 +12,26 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateTourPriceDto = void 0;
 const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
+class CreateTourPriceChildrenDto {
+    static _OPENAPI_METADATA_FACTORY() {
+        return { number: { required: true, type: () => Number, minimum: 0 }, price: { required: true, type: () => Number, minimum: 0 } };
+    }
+}
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_validator_1.Min)(0),
+    __metadata("design:type", Number)
+], CreateTourPriceChildrenDto.prototype, "number", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_validator_1.Min)(0),
+    __metadata("design:type", Number)
+], CreateTourPriceChildrenDto.prototype, "price", void 0);
 class CreateTourPriceDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { id: { required: false, type: () => Object }, name: { required: true, type: () => String, maxLength: 50 }, price: { required: true, type: () => Number } };
+        return { id: { required: false, type: () => Object }, name: { required: true, type: () => String, maxLength: 50 }, price: { required: true, type: () => Number }, children: { required: true, type: () => [CreateTourPriceChildrenDto] } };
     }
 }
 exports.CreateTourPriceDto = CreateTourPriceDto;
@@ -34,4 +51,9 @@ __decorate([
     (0, class_validator_1.IsNumber)(),
     __metadata("design:type", Number)
 ], CreateTourPriceDto.prototype, "price", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    __metadata("design:type", Array)
+], CreateTourPriceDto.prototype, "children", void 0);
 //# sourceMappingURL=create-tour-price.dto.js.map

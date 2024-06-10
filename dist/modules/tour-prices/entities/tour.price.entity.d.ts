@@ -33,6 +33,7 @@ export declare class TourPrice extends BaseEntity {
     content: Record<string, ContentEntity>;
     price: number;
     tourId: IdMongodb;
+    children: any;
 }
 export declare const TourPriceSchema: mongoose.Schema<TourPrice, mongoose.Model<TourPrice, any, any, any, mongoose.Document<unknown, any, TourPrice> & TourPrice & Required<{
     _id: string | mongoose.Schema.Types.ObjectId;

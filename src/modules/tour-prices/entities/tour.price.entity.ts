@@ -49,6 +49,11 @@ export class TourPrice extends BaseEntity {
     })
     tourId: IdMongodb;
 
+    @Prop({
+        type: SchemaTypes.Mixed,
+    })
+    children: any;
+
     // @Prop({
     //     required: true,
     //     type: mongoose.Schema.Types.ObjectId,

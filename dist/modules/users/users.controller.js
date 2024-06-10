@@ -40,7 +40,6 @@ let UsersController = class UsersController {
         return await this.users_service.findOne(id);
     }
     updateStudentCard(files) {
-        console.log(files);
         return files.map((file) => file.originalname);
     }
     update(id, update_user_dto) {

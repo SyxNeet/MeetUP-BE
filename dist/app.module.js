@@ -34,6 +34,8 @@ const cache_manager_redis_yet_1 = require("cache-manager-redis-yet");
 const tour_calendar_module_1 = require("./modules/tour-calendar/tour-calendar.module");
 const curency_module_1 = require("./modules/curency/curency.module");
 const firebase_module_1 = require("./modules/firebase/firebase.module");
+const order_module_1 = require("./modules/orders/order.module");
+const tour_service_module_1 = require("./modules/tour-service/tour-service.module");
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(i18n_middleware_1.I18nMiddleware).forRoutes('*');
@@ -110,17 +112,19 @@ exports.AppModule = AppModule = __decorate([
             user_roles_module_1.UserRolesModule,
             tours_module_1.ToursModule,
             tours_type_module_1.TourTypeModule,
+            tours_review_module_1.TourReviewModule,
+            weather_module_1.TourWeatherModule,
+            tour_service_module_1.TourServiceModule,
+            tour_calendar_module_1.TourCalendarModule,
             travel_type_module_1.TravelTypeModule,
             vendor_module_1.VendorModule,
             lang_module_1.LangModule,
             google_map_module_1.GoogleMapModule,
             files_module_1.FileModule,
             app_module_1.AppClientModule,
-            tours_review_module_1.TourReviewModule,
-            weather_module_1.TourWeatherModule,
-            tour_calendar_module_1.TourCalendarModule,
             curency_module_1.CurencyModule,
             firebase_module_1.FirebaseTokenModule,
+            order_module_1.OrderModule,
         ],
         controllers: [],
         providers: [],

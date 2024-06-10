@@ -193,6 +193,28 @@ export class ResTourById {
                     id: i?.id,
                     name: content_detail_price_lang?.name,
                     price: i?.price,
+                    children: i?.children ? i?.children.map(ik => ({
+                        number: ik.number,
+                        price: ik.price,
+                    })) : [],
+                }
+            })
+        }
+
+        if (other?.service_before) {
+            this.extra_service = other?.service_before.map((i: any) => {
+                const content_detail_service = i.toJSON();
+                let content_detail_service_lang: any = {};
+                if (lang == default_lang) {
+                    content_detail_service_lang = content_detail_service?.content.hasOwnProperty(`${lang}`) ? content_detail_service?.content[`${lang}`] : {};
+                } else {
+                    content_detail_service_lang = content_detail_service?.content.hasOwnProperty(`${lang}`) ? content_detail_service?.content[`${lang}`] : content_detail_service?.content[`${default_lang}`];
+                }
+                return {
+                    id: i?.id,
+                    name: content_detail_service_lang?.name,
+                    unit: content_detail_service_lang?.unit,
+                    price: i?.price,
                 }
             })
         }
@@ -241,13 +263,13 @@ export class ResTourById {
             this.included.push({
                 type: "utilitiesIncluded",
                 item: item
-            })    
+            })
         })
         content_detail_lang?.utilitiesIncluded_input && content_detail_lang?.utilitiesIncluded_input.map(item => {
             this.included.push({
                 type: "utilitiesIncluded",
                 item: item
-            }) 
+            })
         })
         tour.exclusionUtility.map(item => {
             this.included.push({
@@ -259,7 +281,7 @@ export class ResTourById {
             this.included.push({
                 type: "exclusionUtility",
                 item: item
-            })   
+            })
         })
     }
 }

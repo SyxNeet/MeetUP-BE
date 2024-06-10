@@ -13,28 +13,33 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppService = void 0;
-const common_1 = require("@nestjs/common");
-const tours_service_1 = require("../tours/tours.service");
-const res_search_dto_1 = require("./dto/res.search.dto");
-const nestjs_i18n_1 = require("nestjs-i18n");
-const config_1 = require("@nestjs/config");
-const res_tour_detai_dto_1 = require("./dto/res.tour-detai.dto");
-const tour_schedule_service_1 = require("../tour-schedule/tour-schedule.service");
-const tour_price_service_1 = require("../tour-prices/tour-price.service");
-const tours_review_service_1 = require("../tour-reviews/tours-review.service");
-const axios_1 = require("@nestjs/axios");
-const cache_manager_1 = require("@nestjs/cache-manager");
 const curency_service_1 = require("../curency/curency.service");
 const lang_service_1 = require("../langs/lang.service");
+const tour_price_service_1 = require("../tour-prices/tour-price.service");
+const tours_review_service_1 = require("../tour-reviews/tours-review.service");
+const tour_schedule_service_1 = require("../tour-schedule/tour-schedule.service");
+const tour_service_service_1 = require("../tour-service/tour-service.service");
+const tours_service_1 = require("../tours/tours.service");
+const axios_1 = require("@nestjs/axios");
+const cache_manager_1 = require("@nestjs/cache-manager");
+const common_1 = require("@nestjs/common");
+const config_1 = require("@nestjs/config");
+const nestjs_i18n_1 = require("nestjs-i18n");
+const res_search_dto_1 = require("./dto/res.search.dto");
+const res_tour_detai_dto_1 = require("./dto/res.tour-detai.dto");
+const order_service_1 = require("../orders/order.service");
+const uid_1 = require("uid");
 let AppService = class AppService {
-    constructor(main_repository, tourService, configService, schedule_service, price_service, review_service, curency_service, lang_service, httpService, cacheService) {
+    constructor(main_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, order_service, lang_service, httpService, cacheService) {
         this.main_repository = main_repository;
         this.tourService = tourService;
         this.configService = configService;
         this.schedule_service = schedule_service;
         this.price_service = price_service;
         this.review_service = review_service;
+        this.service_service = service_service;
         this.curency_service = curency_service;
+        this.order_service = order_service;
         this.lang_service = lang_service;
         this.httpService = httpService;
         this.cacheService = cacheService;
@@ -302,12 +307,13 @@ let AppService = class AppService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const data = await this.main_repository.findOneById(id);
-        const [schedule_beforce, price_before] = await Promise.all([
+        const [schedule_beforce, price_before, service_before] = await Promise.all([
             this.schedule_service.findByLangAndTourId(id),
             this.price_service.findByLangAndTourId(id),
+            this.service_service.findByLangAndTourId(id),
         ]);
         return new res_tour_detai_dto_1.ResTourById(data, lang, default_lang, {
-            schedule_beforce, price_before
+            schedule_beforce, price_before, service_before
         });
     }
     async getTourReviewByIdOverview(id, options) {
@@ -358,18 +364,103 @@ let AppService = class AppService {
             daily: []
         };
     }
+    async createOrder(body, user) {
+        let orderDetail = {
+            name: body?.name,
+            pick_up: body?.pick_up,
+            address: body?.address,
+            email: body?.email,
+            whatsapp: body?.whatsapp,
+            messager: body?.messager,
+            type: body?.type,
+            type_pay: body?.type_pay,
+            product_id: body?.product_id,
+            status: "paying",
+            code: (0, uid_1.uid)(10)
+        };
+        const checkProductId = await this.tourService.findOne(body?.product_id);
+        if (checkProductId) {
+            let total = 0;
+            let discount = 0;
+            let line_item = [];
+            let extension = [];
+            const line_item_getPrice = body?.line_item.map(item => this.getPrice(item?.id, item?.quality));
+            const line_item_getPriceService = body?.extension.map(item => this.getPriceService(item?.id, item?.quality));
+            for await (const item of line_item_getPrice) {
+                total += item.total;
+                line_item.push(item);
+            }
+            for await (const item of line_item_getPriceService) {
+                total += item.total;
+                extension.push(item);
+            }
+            orderDetail.line_item = line_item;
+            orderDetail.extension = extension;
+            orderDetail.price = {
+                total: total,
+                discount: discount,
+            };
+            this.order_service.serviceCreate(orderDetail, user);
+            return this.order_service.serviceGetInfo(orderDetail);
+        }
+        else {
+            throw new common_1.NotFoundException();
+        }
+    }
+    async getPrice(id, quality) {
+        let total = 0;
+        let price = 0;
+        const priceInfoItem = await this.price_service.findOneById(id);
+        const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
+        price = priceProduct;
+        total = priceProduct * quality;
+        if (priceInfoItem?.children && priceInfoItem?.children.length > 0) {
+            for await (const item of priceInfoItem?.children) {
+                if (quality >= item?.number) {
+                    const priceProduct = item?.price ? item?.price : 0;
+                    const priceItem = quality * priceProduct;
+                    if (priceItem < total && priceProduct != 0) {
+                        total = priceItem;
+                        price = priceProduct;
+                    }
+                }
+            }
+        }
+        return {
+            id: id,
+            quality: quality,
+            price: price,
+            total: total
+        };
+    }
+    async getPriceService(id, quality) {
+        let total = 0;
+        let price = 0;
+        const priceInfoItem = await this.service_service.findOneById(id);
+        const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
+        price = priceProduct;
+        total = priceProduct * quality;
+        return {
+            id: id,
+            quality: quality,
+            price: price,
+            total: total
+        };
+    }
 };
 exports.AppService = AppService;
 exports.AppService = AppService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('ToursRepositoryInterface')),
-    __param(9, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __param(11, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
     __metadata("design:paramtypes", [Object, tours_service_1.ToursService,
         config_1.ConfigService,
         tour_schedule_service_1.TourScheduleService,
         tour_price_service_1.TourPriceService,
         tours_review_service_1.ToursReviewService,
+        tour_service_service_1.TourServiceService,
         curency_service_1.CurencyService,
+        order_service_1.OrderService,
         lang_service_1.LangService,
         axios_1.HttpService, Object])
 ], AppService);

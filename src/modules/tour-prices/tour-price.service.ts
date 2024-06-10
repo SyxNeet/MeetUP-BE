@@ -102,4 +102,8 @@ export class TourPriceService extends BaseServiceAbstract<TourPrice> {
             tourId: idTour,
         });
     }
+
+    async findOneById(id: IdMongodb) {
+        return this.main_repository.findOneById(id);
+    }
 }
