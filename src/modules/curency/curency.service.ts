@@ -6,13 +6,17 @@ import { CreateCurencyDto } from './dto/create-curency.dto';
 import { UpdateCurencyDto } from './dto/update-curency.dto';
 import { Curency } from './entities/curency.entity';
 import { CurencyRepositoryInterface } from './interfaces/curency.interface';
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import { Cache } from 'cache-manager';
 
 @Injectable()
 export class CurencyService extends BaseServiceAbstract<Curency> {
     constructor(
         @Inject('CurencyRepositoryInterface')
         private readonly main_repository: CurencyRepositoryInterface,
-        private caslAbilityFactory: CaslAbilityFactory
+        private caslAbilityFactory: CaslAbilityFactory,
+        @Inject(CACHE_MANAGER)
+        private cacheService: Cache,
     ) {
         super(main_repository);
     }
@@ -105,5 +109,27 @@ export class CurencyService extends BaseServiceAbstract<Curency> {
         return await this.main_repository.findAllNoCount({
             tourId: idTour,
         });
+    }
+
+    async serviceGetOne(slug: string): Promise<Curency> {
+        const text = slug.toUpperCase();
+        const getOne: Curency = await this.cacheService.get(
+            `curency-${text}`,
+        );
+        if (getOne) {
+            return getOne;
+        } else {
+            const info = await this.main_repository.findOneByCondition({ slug: text })
+            if (info) {
+                await this.cacheService.set(
+                    `curency-${text}`,
+                    info,
+                    24 * 60 * 60 * 1000,
+                );
+                return info;
+            } else {
+                return null
+            }
+        }
     }
 }

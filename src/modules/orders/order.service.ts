@@ -6,13 +6,22 @@ import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { OrderRepositoryInterface } from './interfaces/order.interface';
 import { Order } from './entities/order.entity';
+import { CurencyService } from '@modules/curency/curency.service';
+import { TourPriceService } from '@modules/tour-prices/tour-price.service';
+import { TourServiceService } from '@modules/tour-service/tour-service.service';
+import { ToursService } from '@modules/tours/tours.service';
 
 @Injectable()
 export class OrderService extends BaseServiceAbstract<Order> {
     constructor(
         @Inject('OrderRepositoryInterface')
         private readonly main_repository: OrderRepositoryInterface,
-        private caslAbilityFactory: CaslAbilityFactory
+        private caslAbilityFactory: CaslAbilityFactory,
+        private curency_service: CurencyService,
+        private tourPrice_service: TourPriceService,
+        private tourService_service: TourServiceService,
+        private tour_service: ToursService,
+
     ) {
         super(main_repository);
     }
@@ -114,8 +123,74 @@ export class OrderService extends BaseServiceAbstract<Order> {
         return tour;
     }
 
-    async serviceGetInfo(orderContent): Promise<Order> {
-       
-        return orderContent;
+    async serviceGetOne(id: IdMongodb, user): Promise<Order> {
+        return this.main_repository.findOneById(id);
+    }
+
+    async serviceGetAll( user) {
+        return this.main_repository.findAllNoCount({
+            customer_id: user?._id
+        });
+    }
+
+    async serviceGetInfo(orderContent, other): Promise<Order> {
+        const { curency, lang, default_lang } = other
+        let orderDetail: any = {
+            ...orderContent
+        };
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        const tourInfo = await this.tour_service.findOne(orderDetail?.product_id);
+        if (tourInfo) {
+            orderDetail.info = tourInfo;
+        }
+        let line_item = []
+        if (orderDetail?.line_item && orderDetail?.line_item.length > 0) {
+            for await (const item of orderDetail?.line_item) {
+                const itemInfo = await this.tourPrice_service.findOneById(item?.id);
+                let content_detail_lang: any = {};
+                if (lang == default_lang) {
+                    content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : {};
+                } else {
+                    content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : itemInfo?.content[`${default_lang}`];
+                }
+                line_item.push({
+                    id: item?.id,
+                    price: item?.price,
+                    price_convert: item?.price * curency_setting?.transfer,
+                    quality: item?.quality,
+                    total: item?.total,
+                    total_convert: item?.total * curency_setting?.transfer,
+                    discount: 0,
+                    name: content_detail_lang?.name
+                })
+            }
+        }
+        orderDetail.line_item = line_item;
+        let extension = []
+        if (orderDetail?.extension && orderDetail?.extension.length > 0) {
+            for await (const item of orderDetail?.extension) {
+                const itemInfo = await this.tourService_service.findOneById(item?.id);
+                let content_detail_lang: any = {};
+                if (lang == default_lang) {
+                    content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : {};
+                } else {
+                    content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : itemInfo?.content[`${default_lang}`];
+                }
+                extension.push({
+                    id: item?.id,
+                    price: item?.price,
+                    quality: item?.quality,
+                    total: item?.total,
+                    discount: 0,
+                    name: content_detail_lang?.name,
+                    unit: content_detail_lang?.unit,
+                    price_convert: item?.price * curency_setting?.transfer,
+                    total_convert: item?.total * curency_setting?.transfer,
+                })
+            }
+        }
+        orderDetail.extension = extension;
+
+        return orderDetail;
     }
 }

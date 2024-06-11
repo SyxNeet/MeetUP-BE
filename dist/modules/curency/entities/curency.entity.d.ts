@@ -26,6 +26,11 @@ import { BaseEntity } from '@modules/shared/base/base.entity';
 import mongoose, { HydratedDocument } from 'mongoose';
 import { IdMongodb } from '@modules/shared/types/common.type';
 export type CurencyDocument = HydratedDocument<Curency>;
+export declare enum ECurency {
+    usd = "usd",
+    vnd = "vnd",
+    cny = "cny"
+}
 export declare class Curency extends BaseEntity {
     slug: string;
     name: string;

@@ -7,10 +7,16 @@ import { NextFunction } from 'express';
 
 export type CurencyDocument = HydratedDocument<Curency>;
 
+export enum ECurency {
+  usd = "usd",
+  vnd = "vnd",
+  cny = "cny"
+}
 @Schema({ timestamps: true })
 export class Curency extends BaseEntity {
   @Prop({
-    required: true
+    required: true,
+    enum: ECurency
   })
   slug: string;
 

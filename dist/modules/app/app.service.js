@@ -365,6 +365,8 @@ let AppService = class AppService {
         };
     }
     async createOrder(body, user) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
         let orderDetail = {
             name: body?.name,
             pick_up: body?.pick_up,
@@ -401,7 +403,10 @@ let AppService = class AppService {
                 discount: discount,
             };
             this.order_service.serviceCreate(orderDetail, user);
-            return this.order_service.serviceGetInfo(orderDetail);
+            return this.order_service.serviceGetInfo(orderDetail, {
+                lang: lang,
+                default_lang: default_lang
+            });
         }
         else {
             throw new common_1.NotFoundException();
@@ -410,6 +415,7 @@ let AppService = class AppService {
     async getPrice(id, quality) {
         let total = 0;
         let price = 0;
+        let discount = 0;
         const priceInfoItem = await this.price_service.findOneById(id);
         const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
         price = priceProduct;
@@ -430,12 +436,14 @@ let AppService = class AppService {
             id: id,
             quality: quality,
             price: price,
-            total: total
+            total: total,
+            discount: discount,
         };
     }
     async getPriceService(id, quality) {
         let total = 0;
         let price = 0;
+        let discount = 0;
         const priceInfoItem = await this.service_service.findOneById(id);
         const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
         price = priceProduct;
@@ -444,8 +452,39 @@ let AppService = class AppService {
             id: id,
             quality: quality,
             price: price,
-            total: total
+            total: total,
+            discount: discount,
         };
+    }
+    async getOrder(id, user, other) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const orderDetail = await this.order_service.serviceGetOne(id, user);
+        if (orderDetail) {
+            return this.order_service.serviceGetInfo(orderDetail.toJSON(), {
+                ...other,
+                lang: lang,
+                default_lang: default_lang
+            });
+        }
+        else {
+            throw new common_1.NotFoundException();
+        }
+    }
+    async getAllOrder(user, other) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const orderList = await this.order_service.serviceGetAll(user);
+        if (orderList) {
+            return Promise.all(orderList.map((item) => this.order_service.serviceGetInfo(item.toJSON(), {
+                ...other,
+                lang: lang,
+                default_lang: default_lang
+            })));
+        }
+        else {
+            throw new common_1.NotFoundException();
+        }
     }
 };
 exports.AppService = AppService;

@@ -17,11 +17,19 @@ const casl_ability_factory_1 = require("../../casl/casl-ability.factory");
 const common_1 = require("@nestjs/common");
 const base_abstract_service_1 = require("../shared/services/base.abstract.service");
 const order_entity_1 = require("./entities/order.entity");
+const curency_service_1 = require("../curency/curency.service");
+const tour_price_service_1 = require("../tour-prices/tour-price.service");
+const tour_service_service_1 = require("../tour-service/tour-service.service");
+const tours_service_1 = require("../tours/tours.service");
 let OrderService = class OrderService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(main_repository, caslAbilityFactory) {
+    constructor(main_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service) {
         super(main_repository);
         this.main_repository = main_repository;
         this.caslAbilityFactory = caslAbilityFactory;
+        this.curency_service = curency_service;
+        this.tourPrice_service = tourPrice_service;
+        this.tourService_service = tourService_service;
+        this.tour_service = tour_service;
     }
     async createBy(idTour, create_dto, user) {
         const tour = await this.main_repository.create({
@@ -78,14 +86,84 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         });
         return tour;
     }
-    async serviceGetInfo(orderContent) {
-        return orderContent;
+    async serviceGetOne(id, user) {
+        return this.main_repository.findOneById(id);
+    }
+    async serviceGetAll(user) {
+        return this.main_repository.findAllNoCount({
+            customer_id: user?._id
+        });
+    }
+    async serviceGetInfo(orderContent, other) {
+        const { curency, lang, default_lang } = other;
+        let orderDetail = {
+            ...orderContent
+        };
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        const tourInfo = await this.tour_service.findOne(orderDetail?.product_id);
+        if (tourInfo) {
+            orderDetail.info = tourInfo;
+        }
+        let line_item = [];
+        if (orderDetail?.line_item && orderDetail?.line_item.length > 0) {
+            for await (const item of orderDetail?.line_item) {
+                const itemInfo = await this.tourPrice_service.findOneById(item?.id);
+                let content_detail_lang = {};
+                if (lang == default_lang) {
+                    content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : {};
+                }
+                else {
+                    content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : itemInfo?.content[`${default_lang}`];
+                }
+                line_item.push({
+                    id: item?.id,
+                    price: item?.price,
+                    price_convert: item?.price * curency_setting?.transfer,
+                    quality: item?.quality,
+                    total: item?.total,
+                    total_convert: item?.total * curency_setting?.transfer,
+                    discount: 0,
+                    name: content_detail_lang?.name
+                });
+            }
+        }
+        orderDetail.line_item = line_item;
+        let extension = [];
+        if (orderDetail?.extension && orderDetail?.extension.length > 0) {
+            for await (const item of orderDetail?.extension) {
+                const itemInfo = await this.tourService_service.findOneById(item?.id);
+                let content_detail_lang = {};
+                if (lang == default_lang) {
+                    content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : {};
+                }
+                else {
+                    content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : itemInfo?.content[`${default_lang}`];
+                }
+                extension.push({
+                    id: item?.id,
+                    price: item?.price,
+                    quality: item?.quality,
+                    total: item?.total,
+                    discount: 0,
+                    name: content_detail_lang?.name,
+                    unit: content_detail_lang?.unit,
+                    price_convert: item?.price * curency_setting?.transfer,
+                    total_convert: item?.total * curency_setting?.transfer,
+                });
+            }
+        }
+        orderDetail.extension = extension;
+        return orderDetail;
     }
 };
 exports.OrderService = OrderService;
 exports.OrderService = OrderService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('OrderRepositoryInterface')),
-    __metadata("design:paramtypes", [Object, casl_ability_factory_1.CaslAbilityFactory])
+    __metadata("design:paramtypes", [Object, casl_ability_factory_1.CaslAbilityFactory,
+        curency_service_1.CurencyService,
+        tour_price_service_1.TourPriceService,
+        tour_service_service_1.TourServiceService,
+        tours_service_1.ToursService])
 ], OrderService);
 //# sourceMappingURL=order.service.js.map

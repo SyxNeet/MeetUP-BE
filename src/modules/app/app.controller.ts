@@ -2,6 +2,7 @@ import {
     Body,
     Controller,
     Get,
+    Headers,
     Param,
     Post,
     Query,
@@ -14,6 +15,9 @@ import { RelatedDto, ReviewOverviewDto, SearchDto } from './dto/search.dto';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { JwtAccessTokenGuard } from '@modules/auth/guards/jwt-access-token.guard';
 import { AppCreateOrderDto } from './dto/app-create-order.dto';
+import { CustomeHeaderDTO } from '@modules/shared/dto/header-curency.dto';
+import { RequestHeaders } from 'src/decorators/request-headers.decorator';
+import { RequestHeader } from '@modules/shared/decorators/request-header.decorator';
 
 const className = 'app';
 @ApiTags(className)
@@ -113,5 +117,35 @@ export class AppController {
         @Request() req): Promise<any> {
         const { user } = req
         return this.mainService.createOrder(body, user);
+    }
+
+    @Get('order/:id')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async getOrder(
+        @Param('id') id: IdMongodb,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
+        @Request() req,
+    ): Promise<any> {
+        const { user } = req
+        const { curency } = headers
+        return this.mainService.getOrder(id, user, {
+            curency: curency
+        });
+    }
+
+    @Get('order')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async getAllOrder(
+        @Param('id') id: IdMongodb,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
+        @Request() req,
+    ): Promise<any> {
+        const { user } = req
+        const { curency } = headers
+        return this.mainService.getAllOrder(user, {
+            curency: curency
+        });
     }
 }

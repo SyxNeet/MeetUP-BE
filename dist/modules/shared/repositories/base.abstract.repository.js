@@ -12,7 +12,7 @@ class BaseRepositoryAbstract {
     }
     async findOneById(id, projection, options) {
         const item = await this.model.findById(id, projection, options);
-        return item.deleted_at ? null : item;
+        return item;
     }
     async findOneByCondition(condition = {}) {
         return await this.model

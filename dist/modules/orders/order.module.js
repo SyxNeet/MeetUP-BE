@@ -14,6 +14,10 @@ const order_entity_1 = require("./entities/order.entity");
 const order_service_1 = require("./order.service");
 const order_repository_1 = require("./repositories/order.repository");
 const order_controller_1 = require("./order.controller");
+const curency_module_1 = require("../curency/curency.module");
+const tour_price_module_1 = require("../tour-prices/tour-price.module");
+const tour_service_module_1 = require("../tour-service/tour-service.module");
+const tours_module_1 = require("../tours/tours.module");
 let OrderModule = class OrderModule {
 };
 exports.OrderModule = OrderModule;
@@ -31,6 +35,10 @@ exports.OrderModule = OrderModule = __decorate([
                     ],
                 },
             ]),
+            curency_module_1.CurencyModule,
+            tours_module_1.ToursModule,
+            tour_price_module_1.TourPriceModule,
+            tour_service_module_1.TourServiceModule,
         ],
         controllers: [order_controller_1.OrderController],
         providers: [

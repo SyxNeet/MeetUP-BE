@@ -417,6 +417,8 @@ export class AppService {
         body: AppCreateOrderDto,
         user
     ) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
         let orderDetail: any = {
             name: body?.name,
             pick_up: body?.pick_up,
@@ -455,7 +457,10 @@ export class AppService {
                 discount: discount,
             };
             this.order_service.serviceCreate(orderDetail, user);
-            return this.order_service.serviceGetInfo(orderDetail)
+            return this.order_service.serviceGetInfo(orderDetail, {
+                lang: lang,
+                default_lang: default_lang
+            })
         } else {
             throw new NotFoundException();
         }
@@ -466,6 +471,7 @@ export class AppService {
     ) {
         let total = 0;
         let price = 0;
+        let discount = 0;
         const priceInfoItem = await this.price_service.findOneById(id)
         const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
         price = priceProduct
@@ -486,7 +492,9 @@ export class AppService {
             id: id,
             quality: quality,
             price: price,
-            total: total
+            total: total,
+            discount: discount,
+
         }
 
     }
@@ -496,6 +504,7 @@ export class AppService {
     ) {
         let total = 0;
         let price = 0;
+        let discount = 0;
         const priceInfoItem = await this.service_service.findOneById(id)
         const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
         price = priceProduct
@@ -504,8 +513,42 @@ export class AppService {
             id: id,
             quality: quality,
             price: price,
-            total: total
+            total: total,
+            discount: discount,
         }
 
     }
+
+    async getOrder(id: IdMongodb, user, other) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
+
+        const orderDetail: any = await this.order_service.serviceGetOne(id, user);
+        if (orderDetail) {
+            return this.order_service.serviceGetInfo(orderDetail.toJSON(), {
+                ...other,
+                lang: lang,
+                default_lang: default_lang
+            })
+        } else {
+            throw new NotFoundException();
+        }
+    }
+
+    async getAllOrder(user, other) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
+
+        const orderList = await this.order_service.serviceGetAll(user);
+        if (orderList) {
+            return Promise.all(orderList.map((item: any) => this.order_service.serviceGetInfo(item.toJSON(), {
+                ...other,
+                lang: lang,
+                default_lang: default_lang
+            })))
+        } else {
+            throw new NotFoundException();
+        }
+    }
+
 }

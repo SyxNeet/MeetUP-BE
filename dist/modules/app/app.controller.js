@@ -20,6 +20,8 @@ const app_service_1 = require("./app.service");
 const search_dto_1 = require("./dto/search.dto");
 const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard");
 const app_create_order_dto_1 = require("./dto/app-create-order.dto");
+const header_curency_dto_1 = require("../shared/dto/header-curency.dto");
+const request_header_decorator_1 = require("../shared/decorators/request-header.decorator");
 const className = 'app';
 let AppController = class AppController {
     constructor(mainService) {
@@ -56,6 +58,20 @@ let AppController = class AppController {
     async createOrder(body, req) {
         const { user } = req;
         return this.mainService.createOrder(body, user);
+    }
+    async getOrder(id, headers, req) {
+        const { user } = req;
+        const { curency } = headers;
+        return this.mainService.getOrder(id, user, {
+            curency: curency
+        });
+    }
+    async getAllOrder(id, headers, req) {
+        const { user } = req;
+        const { curency } = headers;
+        return this.mainService.getAllOrder(user, {
+            curency: curency
+        });
     }
 };
 exports.AppController = AppController;
@@ -148,6 +164,30 @@ __decorate([
     __metadata("design:paramtypes", [app_create_order_dto_1.AppCreateOrderDto, Object]),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "createOrder", null);
+__decorate([
+    (0, common_1.Get)('order/:id'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
+    __param(2, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, header_curency_dto_1.CustomeHeaderDTO, Object]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "getOrder", null);
+__decorate([
+    (0, common_1.Get)('order'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
+    __param(2, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, header_curency_dto_1.CustomeHeaderDTO, Object]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "getAllOrder", null);
 exports.AppController = AppController = __decorate([
     (0, swagger_1.ApiTags)(className),
     (0, common_1.Controller)(className),

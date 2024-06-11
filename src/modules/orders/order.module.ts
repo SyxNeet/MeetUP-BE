@@ -5,6 +5,10 @@ import { Order, OrderSchemaFactory } from './entities/order.entity';
 import { OrderService } from './order.service';
 import { OrderRepository } from './repositories/order.repository';
 import { OrderController } from './order.controller';
+import { CurencyModule } from '@modules/curency/curency.module';
+import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
+import { TourServiceModule } from '@modules/tour-service/tour-service.module';
+import { ToursModule } from '@modules/tours/tours.module';
 
 @Module({
     imports: [
@@ -21,6 +25,10 @@ import { OrderController } from './order.controller';
                 ],
             },
         ]),
+        CurencyModule,
+        ToursModule,
+        TourPriceModule,
+        TourServiceModule,
     ],
     controllers: [OrderController],
     providers: [

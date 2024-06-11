@@ -16,11 +16,13 @@ exports.CurencyService = void 0;
 const casl_ability_factory_1 = require("../../casl/casl-ability.factory");
 const base_abstract_service_1 = require("../shared/services/base.abstract.service");
 const common_1 = require("@nestjs/common");
+const cache_manager_1 = require("@nestjs/cache-manager");
 let CurencyService = class CurencyService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(main_repository, caslAbilityFactory) {
+    constructor(main_repository, caslAbilityFactory, cacheService) {
         super(main_repository);
         this.main_repository = main_repository;
         this.caslAbilityFactory = caslAbilityFactory;
+        this.cacheService = cacheService;
     }
     async getAll() {
         return await this.main_repository.findAllNoCount({});
@@ -69,11 +71,29 @@ let CurencyService = class CurencyService extends base_abstract_service_1.BaseSe
             tourId: idTour,
         });
     }
+    async serviceGetOne(slug) {
+        const text = slug.toUpperCase();
+        const getOne = await this.cacheService.get(`curency-${text}`);
+        if (getOne) {
+            return getOne;
+        }
+        else {
+            const info = await this.main_repository.findOneByCondition({ slug: text });
+            if (info) {
+                await this.cacheService.set(`curency-${text}`, info, 24 * 60 * 60 * 1000);
+                return info;
+            }
+            else {
+                return null;
+            }
+        }
+    }
 };
 exports.CurencyService = CurencyService;
 exports.CurencyService = CurencyService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('CurencyRepositoryInterface')),
-    __metadata("design:paramtypes", [Object, casl_ability_factory_1.CaslAbilityFactory])
+    __param(2, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __metadata("design:paramtypes", [Object, casl_ability_factory_1.CaslAbilityFactory, Object])
 ], CurencyService);
 //# sourceMappingURL=curency.service.js.map

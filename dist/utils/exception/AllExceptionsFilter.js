@@ -8,6 +8,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AllExceptionsFilter = void 0;
 const common_1 = require("@nestjs/common");
+const class_validator_1 = require("class-validator");
 let AllExceptionsFilter = class AllExceptionsFilter {
     catch(exception, host) {
         const ctx = host.switchToHttp();
@@ -16,22 +17,26 @@ let AllExceptionsFilter = class AllExceptionsFilter {
         const status = exception instanceof common_1.HttpException
             ? exception.getStatus()
             : common_1.HttpStatus.INTERNAL_SERVER_ERROR;
-        const responseMessage = (type, message) => {
+        const responseMessage = (type, message, exception = {}) => {
             response.status(status).json({
                 statusCode: status,
                 path: request.url,
                 errorType: type,
-                errorMessage: message
+                errorMessage: message,
+                exception: exception
             });
         };
-        if (exception?.response?.message) {
+        if ((0, class_validator_1.isArray)(exception)) {
+            responseMessage("ValidationError", "", exception[0]?.constraints);
+        }
+        else if (exception?.response?.message) {
             responseMessage(exception.response.error, exception.response.message);
         }
-        else if (exception.message.error) {
+        else if (exception?.message?.error) {
             responseMessage("Error", exception.message.error);
         }
         else {
-            responseMessage(exception.name, exception.message);
+            responseMessage(exception?.name, exception?.message);
         }
     }
 };

@@ -9,11 +9,17 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CurencySchemaFactory = exports.CurencySchema = exports.Curency = void 0;
+exports.CurencySchemaFactory = exports.CurencySchema = exports.Curency = exports.ECurency = void 0;
 const openapi = require("@nestjs/swagger");
 const base_entity_1 = require("../../shared/base/base.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
+var ECurency;
+(function (ECurency) {
+    ECurency["usd"] = "usd";
+    ECurency["vnd"] = "vnd";
+    ECurency["cny"] = "cny";
+})(ECurency || (exports.ECurency = ECurency = {}));
 let Curency = class Curency extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
         return { slug: { required: true, type: () => String }, name: { required: true, type: () => String }, is_default: { required: true, type: () => Boolean }, transfer: { required: true, type: () => Number }, buy: { required: true, type: () => Number }, sell: { required: true, type: () => Number }, icon: { required: true, type: () => String }, symbol: { required: true, type: () => String }, author: { required: true, type: () => Object } };
@@ -22,7 +28,8 @@ let Curency = class Curency extends base_entity_1.BaseEntity {
 exports.Curency = Curency;
 __decorate([
     (0, mongoose_1.Prop)({
-        required: true
+        required: true,
+        enum: ECurency
     }),
     __metadata("design:type", String)
 ], Curency.prototype, "slug", void 0);
