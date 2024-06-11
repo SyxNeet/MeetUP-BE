@@ -43,7 +43,7 @@ export class ResTourById {
 
 
     constructor(tour: Tour, lang: string, default_lang: string, other: any) {
-        const { curency } = other
+        const { curency, weather } = other
         const transfer = (curency?.transfer ? curency?.transfer : 1)
         this.id = tour._id;
         let content_detail_lang: any = {};
@@ -72,12 +72,7 @@ export class ResTourById {
             lat: tour?.destination?.geometry?.location?.lat,
             lng: tour?.destination?.geometry?.location?.lng,
         };
-        this.weather = {
-            temperature: "30",
-            main: "Rain",
-            "description": "light rain",
-            "icon": "10d"
-        }
+        this.weather = weather?.current
         this.images = tour.images.map((item: any) => {
             return {
                 preview: item?.storage?.domain + item?.path,

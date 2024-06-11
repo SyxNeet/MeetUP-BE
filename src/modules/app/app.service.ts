@@ -356,19 +356,22 @@ export class AppService {
             // content_before,
             schedule_beforce,
             price_before,
-            service_before
+            service_before,
+            weather
         ] = await Promise.all([
             // this.content_service.findByLangAndTourId(tour_before._id, lang),
             this.schedule_service.findByLangAndTourId(id),
             this.price_service.findByLangAndTourId(id),
             this.service_service.findByLangAndTourId(id),
+            this.getTourWeatherById(id)
         ]);
 
         return new ResTourById(data, lang, default_lang, {
             schedule_beforce, 
             price_before, 
             service_before,
-            curency
+            curency,
+            weather
         })
     }
 

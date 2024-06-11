@@ -5,7 +5,7 @@ const openapi = require("@nestjs/swagger");
 const image_dto_1 = require("../../shared/dto/image.dto");
 class ResTourById {
     constructor(tour, lang, default_lang, other) {
-        const { curency } = other;
+        const { curency, weather } = other;
         const transfer = (curency?.transfer ? curency?.transfer : 1);
         this.id = tour._id;
         let content_detail_lang = {};
@@ -35,12 +35,7 @@ class ResTourById {
             lat: tour?.destination?.geometry?.location?.lat,
             lng: tour?.destination?.geometry?.location?.lng,
         };
-        this.weather = {
-            temperature: "30",
-            main: "Rain",
-            "description": "light rain",
-            "icon": "10d"
-        };
+        this.weather = weather?.current;
         this.images = tour.images.map((item) => {
             return {
                 preview: item?.storage?.domain + item?.path,

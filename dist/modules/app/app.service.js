@@ -322,16 +322,18 @@ let AppService = class AppService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const data = await this.main_repository.findOneById(id);
-        const [schedule_beforce, price_before, service_before] = await Promise.all([
+        const [schedule_beforce, price_before, service_before, weather] = await Promise.all([
             this.schedule_service.findByLangAndTourId(id),
             this.price_service.findByLangAndTourId(id),
             this.service_service.findByLangAndTourId(id),
+            this.getTourWeatherById(id)
         ]);
         return new res_tour_detai_dto_1.ResTourById(data, lang, default_lang, {
             schedule_beforce,
             price_before,
             service_before,
-            curency
+            curency,
+            weather
         });
     }
     async getTourReviewByIdOverview(id, options) {
