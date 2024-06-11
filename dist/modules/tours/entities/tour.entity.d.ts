@@ -26,7 +26,6 @@ import mongoose, { HydratedDocument } from 'mongoose';
 import { TourType } from '../../tour-type/entities/tour.type.entity';
 import { TravelType } from '../../travel-type/entities/travel.type.entity';
 import { BaseEntity } from '@modules/shared/base/base.entity';
-import { EStatus } from '@modules/users/entities/user.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { Files } from '@modules/files/entities/files.entity';
 export type TourDocument = HydratedDocument<Tour>;
@@ -51,7 +50,7 @@ export declare class Tour extends BaseEntity {
     travel_type: TravelType[];
     utilitiesIncluded: String[];
     exclusionUtility: String[];
-    is_active: EStatus;
+    is_active: boolean;
     content: Record<string, any>;
     author: IdMongodb;
     vendorId: IdMongodb;
@@ -59,6 +58,8 @@ export declare class Tour extends BaseEntity {
     video_url: string;
     google_map_url: string;
     trip_advisor_url: string;
+    rate: number;
+    countReview: number;
     extra_service: object[];
 }
 export declare const TourSchema: mongoose.Schema<Tour, mongoose.Model<Tour, any, any, any, mongoose.Document<unknown, any, Tour> & Tour & Required<{

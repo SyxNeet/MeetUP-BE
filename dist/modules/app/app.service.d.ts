@@ -76,7 +76,7 @@ export declare class AppService {
     }>;
     getHome(): Promise<any>;
     getHomeTour(): Promise<any>;
-    getTourByTravelTour(id: IdMongodb, body: SearchDto): Promise<{
+    getTourByTravelTour(id: IdMongodb, body: SearchDto, other: any): Promise<{
         type: string;
         count: number;
         items: any[];
@@ -88,7 +88,7 @@ export declare class AppService {
     getTourCalendarById(id: IdMongodb, body: any): Promise<{
         data: string[];
     }>;
-    getTourById(id: IdMongodb): Promise<ResTourById>;
+    getTourById(id: IdMongodb, other: any): Promise<ResTourById>;
     getTourReviewByIdOverview(id: IdMongodb, options: any): Promise<import("@modules/shared/types/common.type").FindAllResponse<import("../tour-reviews/entities/tour.review.entity").TourReview>>;
     getTourWeatherById(id: IdMongodb): Promise<unknown>;
     createOrder(body: AppCreateOrderDto, user: any): Promise<import("../orders/entities/order.entity").Order>;

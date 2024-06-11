@@ -33,8 +33,11 @@ let AppController = class AppController {
     async homeTour() {
         return this.mainService.getHomeTour();
     }
-    async getTourById(id, req) {
-        return this.mainService.getTourById(id);
+    async getTourById(id, req, headers) {
+        const { curency } = headers;
+        return this.mainService.getTourById(id, {
+            curency
+        });
     }
     async getTourReviewByIdOverview(id, query, req) {
         const { limit = '5', page = '1' } = query;
@@ -49,8 +52,11 @@ let AppController = class AppController {
     async getTourCalendarById(id, req) {
         return this.mainService.getTourCalendarById(id, {});
     }
-    async getTourByTravelType(id, query, req) {
-        return this.mainService.getTourByTravelTour(id, query);
+    async getTourByTravelType(id, query, req, headers) {
+        const { curency } = headers;
+        return this.mainService.getTourByTravelTour(id, query, {
+            curency
+        });
     }
     async getAppConfig() {
         return this.mainService.getAppConfig();
@@ -94,8 +100,9 @@ __decorate([
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Request)()),
+    __param(2, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, Object, header_curency_dto_1.CustomeHeaderDTO]),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "getTourById", null);
 __decorate([
@@ -142,8 +149,9 @@ __decorate([
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Query)()),
     __param(2, (0, common_1.Request)()),
+    __param(3, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, search_dto_1.SearchDto, Object]),
+    __metadata("design:paramtypes", [Object, search_dto_1.SearchDto, Object, header_curency_dto_1.CustomeHeaderDTO]),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "getTourByTravelType", null);
 __decorate([

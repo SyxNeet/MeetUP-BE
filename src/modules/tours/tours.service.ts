@@ -473,7 +473,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             let data = [];
             const tours: any = await this.main_repository.findAllNoCount({
                 travel_type: id,
-                is_active: "approved"
+                is_active: true
             }, null, {
                 limit: limit
             });

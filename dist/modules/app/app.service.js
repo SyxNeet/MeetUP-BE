@@ -233,12 +233,13 @@ let AppService = class AppService {
         ];
         return data;
     }
-    async getTourByTravelTour(id, body) {
+    async getTourByTravelTour(id, body, other) {
+        const { curency } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const { page, limit, type, ...filter } = body;
         let reSearch = {
-            is_active: "approved"
+            is_active: true
         };
         let options = {
             skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
@@ -256,8 +257,21 @@ let AppService = class AppService {
         let dataItems = [];
         for (let index = 0; index < data.items.length; index++) {
             const item = data.items[index];
-            const weatherData = await this.getTourWeatherById(item?._id);
-            dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, { weather: weatherData }));
+            const [weatherData, listPrice] = await Promise.all([
+                await this.getTourWeatherById(item?._id),
+                await this.price_service.findByLangAndTourId(item?._id)
+            ]);
+            let minPrice = 0;
+            for await (const item of listPrice) {
+                if (item?.price < minPrice || minPrice == 0) {
+                    minPrice = item?.price;
+                }
+            }
+            dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, {
+                weather: weatherData,
+                curency,
+                price: minPrice,
+            }));
         }
         return {
             type: type,
@@ -271,7 +285,7 @@ let AppService = class AppService {
         const { limit } = body;
         const page = '1';
         let reSearch = {
-            is_active: "approved"
+            is_active: true
         };
         let options = {
             skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
@@ -303,7 +317,8 @@ let AppService = class AppService {
             ]
         };
     }
-    async getTourById(id) {
+    async getTourById(id, other) {
+        const { curency } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const data = await this.main_repository.findOneById(id);
@@ -313,7 +328,10 @@ let AppService = class AppService {
             this.service_service.findByLangAndTourId(id),
         ]);
         return new res_tour_detai_dto_1.ResTourById(data, lang, default_lang, {
-            schedule_beforce, price_before, service_before
+            schedule_beforce,
+            price_before,
+            service_before,
+            curency
         });
     }
     async getTourReviewByIdOverview(id, options) {

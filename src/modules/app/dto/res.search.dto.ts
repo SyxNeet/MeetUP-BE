@@ -20,11 +20,16 @@ export class ResTourByTravelType {
     travel_type: any[];
     cat: any;
     rate: number;
+    countReview: number;
     price: number;
     salePrice: number;
+    symbol: string;
 
     constructor(tour: Tour, lang: string, default_lang: string, extend: any) {
 
+        const { curency, price, symbol } = extend
+        const transfer = (curency?.transfer ? curency?.transfer : 1)
+        const itemPrice = price ? price : 0
         this.id = tour._id;
         let content_detail_lang: any = {};
         if (lang == default_lang) {
@@ -72,8 +77,10 @@ export class ResTourByTravelType {
                 id: tour?.travel_type[0]?.id
             }
         }
-        this.rate = 4;
-        this.price = 500;
-        this.salePrice = 400;
+        this.rate = tour?.rate ? tour?.rate : 5;
+        this.countReview = tour?.countReview ? tour?.countReview : 0;
+        this.price = itemPrice * transfer;
+        this.symbol = curency?.symbol ? curency?.symbol : "$"
+        // this.salePrice = 400;
     }
 }

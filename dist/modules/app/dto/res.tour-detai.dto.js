@@ -5,6 +5,8 @@ const openapi = require("@nestjs/swagger");
 const image_dto_1 = require("../../shared/dto/image.dto");
 class ResTourById {
     constructor(tour, lang, default_lang, other) {
+        const { curency } = other;
+        const transfer = (curency?.transfer ? curency?.transfer : 1);
         this.id = tour._id;
         let content_detail_lang = {};
         if (lang == default_lang) {
@@ -99,9 +101,6 @@ class ResTourById {
                 id: tour?.travel_type[0]?.id
             };
         }
-        this.rate = 4;
-        this.price = 500;
-        this.salePrice = 400;
         this.highlight = content_detail_lang.highlight;
         this.QandA = content_detail_lang.QandA;
         this.infoOther = content_detail_lang.infoOther;
@@ -129,6 +128,7 @@ class ResTourById {
                 };
             });
         }
+        let minPrice = 0;
         if (other?.price_before) {
             this.prices = other?.price_before.map((i) => {
                 const content_detail_price = i.toJSON();
@@ -139,13 +139,18 @@ class ResTourById {
                 else {
                     content_detail_price_lang = content_detail_price?.content.hasOwnProperty(`${lang}`) ? content_detail_price?.content[`${lang}`] : content_detail_price?.content[`${default_lang}`];
                 }
+                if (minPrice == 0 || i?.price < minPrice) {
+                    minPrice = i?.price;
+                }
                 return {
                     id: i?.id,
                     name: content_detail_price_lang?.name,
                     price: i?.price,
+                    price_convert: i?.price * transfer,
                     children: i?.children ? i?.children.map(ik => ({
                         number: ik.number,
                         price: ik.price,
+                        price_convert: ik?.price * transfer,
                     })) : [],
                 };
             });
@@ -165,6 +170,7 @@ class ResTourById {
                     name: content_detail_service_lang?.name,
                     unit: content_detail_service_lang?.unit,
                     price: i?.price,
+                    price_convert: i?.price * transfer,
                 };
             });
         }
@@ -232,9 +238,13 @@ class ResTourById {
                 item: item
             });
         });
+        this.rate = tour?.rate ? tour?.rate : 5;
+        this.countReview = tour?.countReview ? tour?.countReview : 0;
+        this.price = minPrice;
+        this.symbol = curency?.symbol ? curency?.symbol : "$";
     }
     static _OPENAPI_METADATA_FACTORY() {
-        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number }, google_map_url: { required: true, type: () => String }, trip_advisor_url: { required: true, type: () => String }, extra_service: { required: true, type: () => String }, schedules: { required: true, type: () => Object }, video: { required: true, type: () => String }, highlight: { required: true, type: () => [String] }, tags: { required: true, type: () => [String] }, QandA: { required: true, type: () => [Object] }, infoOther: { required: true, type: () => [Object] }, description: { required: true, type: () => [Object] }, subtitle: { required: true, type: () => [Object] }, lang: { required: true, type: () => Object }, overview: { required: true, type: () => Object }, prices: { required: true, type: () => Object }, included: { required: true, type: () => [Object] } };
+        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, google_map_url: { required: true, type: () => String }, trip_advisor_url: { required: true, type: () => String }, extra_service: { required: true, type: () => String }, schedules: { required: true, type: () => Object }, video: { required: true, type: () => String }, highlight: { required: true, type: () => [String] }, tags: { required: true, type: () => [String] }, QandA: { required: true, type: () => [Object] }, infoOther: { required: true, type: () => [Object] }, description: { required: true, type: () => [Object] }, subtitle: { required: true, type: () => [Object] }, lang: { required: true, type: () => Object }, overview: { required: true, type: () => Object }, prices: { required: true, type: () => Object }, included: { required: true, type: () => [Object] }, symbol: { required: true, type: () => String }, countReview: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number } };
     }
 }
 exports.ResTourById = ResTourById;

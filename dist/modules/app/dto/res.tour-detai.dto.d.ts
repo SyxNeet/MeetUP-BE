@@ -17,8 +17,6 @@ export declare class ResTourById {
     travel_type: any[];
     cat: any;
     rate: number;
-    price: number;
-    salePrice: number;
     google_map_url: string;
     trip_advisor_url: string;
     extra_service: string;
@@ -34,5 +32,9 @@ export declare class ResTourById {
     overview: any;
     prices: any;
     included: object[];
+    symbol: string;
+    countReview: number;
+    price: number;
+    salePrice: number;
     constructor(tour: Tour, lang: string, default_lang: string, other: any);
 }

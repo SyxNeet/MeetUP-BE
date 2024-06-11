@@ -8,12 +8,12 @@ export declare class AppController {
     constructor(mainService: AppService);
     home(): Promise<any>;
     homeTour(): Promise<any>;
-    getTourById(id: IdMongodb, req: any): Promise<any>;
+    getTourById(id: IdMongodb, req: any, headers: CustomeHeaderDTO): Promise<any>;
     getTourReviewByIdOverview(id: IdMongodb, query: ReviewOverviewDto, req: any): Promise<any>;
     getTourWeatherById(id: IdMongodb, req: any): Promise<any>;
     getTourRelatedById(id: IdMongodb, query: RelatedDto, req: any): Promise<any>;
     getTourCalendarById(id: IdMongodb, req: any): Promise<any>;
-    getTourByTravelType(id: IdMongodb, query: SearchDto, req: any): Promise<any>;
+    getTourByTravelType(id: IdMongodb, query: SearchDto, req: any, headers: CustomeHeaderDTO): Promise<any>;
     getAppConfig(): Promise<any>;
     createOrder(body: AppCreateOrderDto, req: any): Promise<any>;
     getOrder(id: IdMongodb, headers: CustomeHeaderDTO, req: any): Promise<any>;

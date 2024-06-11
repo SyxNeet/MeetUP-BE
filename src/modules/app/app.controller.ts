@@ -45,9 +45,13 @@ export class AppController {
     // @UseGuards(JwtAuthGuard)
     async getTourById(
         @Param('id') id: IdMongodb,
-        @Request() req
+        @Request() req,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
     ): Promise<any> {
-        return this.mainService.getTourById(id);
+        const { curency } = headers
+        return this.mainService.getTourById(id, {
+            curency
+        });
     }
 
     @Get('tours/detail/:id/reviews')
@@ -99,9 +103,13 @@ export class AppController {
     async getTourByTravelType(
         @Param('id') id: IdMongodb,
         @Query() query: SearchDto,
-        @Request() req
+        @Request() req,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
     ): Promise<any> {
-        return this.mainService.getTourByTravelTour(id, query);
+        const { curency } = headers
+        return this.mainService.getTourByTravelTour(id, query, {
+            curency
+        });
     }
 
     @Get('app-config')

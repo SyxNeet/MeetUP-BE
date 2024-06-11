@@ -241,13 +241,15 @@ export class AppService {
 
     async getTourByTravelTour(
         id: IdMongodb,
-        body: SearchDto
+        body: SearchDto,
+        other
     ) {
+        const { curency } = other
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         const { page, limit, type, ...filter } = body;
         let reSearch: any = {
-            is_active: "approved"
+            is_active: true
         }
         let options: any = {
             skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
@@ -266,8 +268,21 @@ export class AppService {
         let dataItems = [];
         for (let index = 0; index < data.items.length; index++) {
             const item = data.items[index];
-            const weatherData = await this.getTourWeatherById(item?._id);
-            dataItems.push(new ResTourByTravelType(item, lang, default_lang, { weather: weatherData }))
+            const [weatherData, listPrice] = await Promise.all([
+                await this.getTourWeatherById(item?._id),
+                await this.price_service.findByLangAndTourId(item?._id)
+            ])
+            let minPrice = 0;
+            for await (const item of listPrice) {
+                if (item?.price < minPrice || minPrice == 0) {
+                    minPrice = item?.price;
+                }
+            }
+            dataItems.push(new ResTourByTravelType(item, lang, default_lang, {
+                weather: weatherData,
+                curency,
+                price: minPrice,
+            }))
         }
 
         return {
@@ -286,7 +301,7 @@ export class AppService {
         const { limit } = body;
         const page = '1';
         let reSearch: any = {
-            is_active: "approved"
+            is_active: true
         }
         let options: any = {
             skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
@@ -330,7 +345,9 @@ export class AppService {
 
     async getTourById(
         id: IdMongodb,
+        other
     ) {
+        const { curency } = other
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         const data = await this.main_repository.findOneById(id)
@@ -348,7 +365,10 @@ export class AppService {
         ]);
 
         return new ResTourById(data, lang, default_lang, {
-            schedule_beforce, price_before, service_before
+            schedule_beforce, 
+            price_before, 
+            service_before,
+            curency
         })
     }
 

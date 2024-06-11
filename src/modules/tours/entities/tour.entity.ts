@@ -140,12 +140,19 @@ export class Tour extends BaseEntity {
     // @Prop()
     // exclusionUtility_input: String[];
 
+    // @Prop({
+    //     type: String,
+    //     enum: EStatus,
+    //     default: EStatus.approved,
+    // })
+    // is_active: EStatus;
+
     @Prop({
-        type: String,
-        enum: EStatus,
-        default: EStatus.approved,
+        type: Boolean,
+        default: true,
+        required: true
     })
-    is_active: EStatus;
+    is_active: boolean;
 
     // @Prop({
     //     type: [
@@ -246,6 +253,18 @@ export class Tour extends BaseEntity {
 
     @Prop()
     trip_advisor_url: string
+
+    @Prop({
+        default: 5,
+        type: Number
+    })
+    rate: number
+
+    @Prop({
+        default: 0,
+        type: Number
+    })
+    countReview: number
 
     @Prop()
     extra_service: object[]

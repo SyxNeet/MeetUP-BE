@@ -456,7 +456,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             let data = [];
             const tours = await this.main_repository.findAllNoCount({
                 travel_type: id,
-                is_active: "approved"
+                is_active: true
             }, null, {
                 limit: limit
             });
