@@ -235,7 +235,7 @@ class ResTourById {
         });
         this.rate = tour?.rate ? tour?.rate : 5;
         this.countReview = tour?.countReview ? tour?.countReview : 0;
-        this.price = minPrice;
+        this.price = minPrice * transfer;
         this.symbol = curency?.symbol ? curency?.symbol : "$";
     }
     static _OPENAPI_METADATA_FACTORY() {

@@ -247,6 +247,7 @@ export class AppService {
         const { curency } = other
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
         const { page, limit, type, ...filter } = body;
         let reSearch: any = {
             is_active: true
@@ -280,7 +281,7 @@ export class AppService {
             }
             dataItems.push(new ResTourByTravelType(item, lang, default_lang, {
                 weather: weatherData,
-                curency,
+                curency: curency_setting,
                 price: minPrice,
             }))
         }
@@ -300,6 +301,8 @@ export class AppService {
         const { curency } = other
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+
         const { limit } = body;
         const page = '1';
         let reSearch: any = {
@@ -330,7 +333,7 @@ export class AppService {
                 }
             }
             dataItems.push(new ResTourByTravelType(item, lang, default_lang, {
-                weather: weatherData, curency,
+                weather: weatherData, curency: curency_setting,
                 price: minPrice
             }))
         }
@@ -365,6 +368,7 @@ export class AppService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         const data = await this.main_repository.findOneById(id)
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
 
         const [
             // content_before,
@@ -379,12 +383,11 @@ export class AppService {
             this.service_service.findByLangAndTourId(id),
             this.getTourWeatherById(id)
         ]);
-
         return new ResTourById(data, lang, default_lang, {
             schedule_beforce,
             price_before,
             service_before,
-            curency,
+            curency: curency_setting,
             weather
         })
     }

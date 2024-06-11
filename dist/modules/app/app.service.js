@@ -237,6 +237,7 @@ let AppService = class AppService {
         const { curency } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
         const { page, limit, type, ...filter } = body;
         let reSearch = {
             is_active: true
@@ -269,7 +270,7 @@ let AppService = class AppService {
             }
             dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, {
                 weather: weatherData,
-                curency,
+                curency: curency_setting,
                 price: minPrice,
             }));
         }
@@ -283,6 +284,7 @@ let AppService = class AppService {
         const { curency } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
         const { limit } = body;
         const page = '1';
         let reSearch = {
@@ -310,7 +312,7 @@ let AppService = class AppService {
                 }
             }
             dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, {
-                weather: weatherData, curency,
+                weather: weatherData, curency: curency_setting,
                 price: minPrice
             }));
         }
@@ -335,6 +337,7 @@ let AppService = class AppService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const data = await this.main_repository.findOneById(id);
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
         const [schedule_beforce, price_before, service_before, weather] = await Promise.all([
             this.schedule_service.findByLangAndTourId(id),
             this.price_service.findByLangAndTourId(id),
@@ -345,7 +348,7 @@ let AppService = class AppService {
             schedule_beforce,
             price_before,
             service_before,
-            curency,
+            curency: curency_setting,
             weather
         });
     }
