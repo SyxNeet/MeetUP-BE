@@ -46,8 +46,11 @@ let AppController = class AppController {
     async getTourWeatherById(id, req) {
         return this.mainService.getTourWeatherById(id);
     }
-    async getTourRelatedById(id, query, req) {
-        return this.mainService.getTourRelatedById(id, query);
+    async getTourRelatedById(id, query, headers, req) {
+        const { curency } = headers;
+        return this.mainService.getTourRelatedById(id, query, {
+            curency
+        });
     }
     async getTourCalendarById(id, req) {
         return this.mainService.getTourCalendarById(id, {});
@@ -129,9 +132,11 @@ __decorate([
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Query)()),
-    __param(2, (0, common_1.Request)()),
+    __param(2, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
+    __param(3, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, search_dto_1.RelatedDto, Object]),
+    __metadata("design:paramtypes", [Object, search_dto_1.RelatedDto,
+        header_curency_dto_1.CustomeHeaderDTO, Object]),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "getTourRelatedById", null);
 __decorate([

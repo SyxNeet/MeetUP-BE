@@ -5,7 +5,7 @@ const openapi = require("@nestjs/swagger");
 const image_dto_1 = require("../../shared/dto/image.dto");
 class ResTourByTravelType {
     constructor(tour, lang, default_lang, extend) {
-        const { curency, price, symbol } = extend;
+        const { curency, price } = extend;
         const transfer = (curency?.transfer ? curency?.transfer : 1);
         const itemPrice = price ? price : 0;
         this.id = tour._id;

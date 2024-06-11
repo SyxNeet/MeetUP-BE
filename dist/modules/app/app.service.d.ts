@@ -81,7 +81,7 @@ export declare class AppService {
         count: number;
         items: any[];
     }>;
-    getTourRelatedById(id: IdMongodb, body: RelatedDto): Promise<{
+    getTourRelatedById(id: IdMongodb, body: RelatedDto, other: any): Promise<{
         count: number;
         items: any[];
     }>;

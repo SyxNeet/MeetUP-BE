@@ -11,7 +11,7 @@ export declare class AppController {
     getTourById(id: IdMongodb, req: any, headers: CustomeHeaderDTO): Promise<any>;
     getTourReviewByIdOverview(id: IdMongodb, query: ReviewOverviewDto, req: any): Promise<any>;
     getTourWeatherById(id: IdMongodb, req: any): Promise<any>;
-    getTourRelatedById(id: IdMongodb, query: RelatedDto, req: any): Promise<any>;
+    getTourRelatedById(id: IdMongodb, query: RelatedDto, headers: CustomeHeaderDTO, req: any): Promise<any>;
     getTourCalendarById(id: IdMongodb, req: any): Promise<any>;
     getTourByTravelType(id: IdMongodb, query: SearchDto, req: any, headers: CustomeHeaderDTO): Promise<any>;
     getAppConfig(): Promise<any>;

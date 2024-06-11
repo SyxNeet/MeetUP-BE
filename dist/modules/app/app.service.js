@@ -279,7 +279,8 @@ let AppService = class AppService {
             items: dataItems,
         };
     }
-    async getTourRelatedById(id, body) {
+    async getTourRelatedById(id, body, other) {
+        const { curency } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const { limit } = body;
@@ -298,8 +299,20 @@ let AppService = class AppService {
         let dataItems = [];
         for (let index = 0; index < data.items.length; index++) {
             const item = data.items[index];
-            const weatherData = await this.getTourWeatherById(item?._id);
-            dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, { weather: weatherData }));
+            const [weatherData, listPrice] = await Promise.all([
+                await this.getTourWeatherById(item?._id),
+                await this.price_service.findByLangAndTourId(item?._id)
+            ]);
+            let minPrice = 0;
+            for await (const item of listPrice) {
+                if (item?.price < minPrice || minPrice == 0) {
+                    minPrice = item?.price;
+                }
+            }
+            dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, {
+                weather: weatherData, curency,
+                price: minPrice
+            }));
         }
         return {
             count: data.count,

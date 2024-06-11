@@ -27,7 +27,7 @@ export class ResTourByTravelType {
 
     constructor(tour: Tour, lang: string, default_lang: string, extend: any) {
 
-        const { curency, price, symbol } = extend
+        const { curency, price } = extend
         const transfer = (curency?.transfer ? curency?.transfer : 1)
         const itemPrice = price ? price : 0
         this.id = tour._id;

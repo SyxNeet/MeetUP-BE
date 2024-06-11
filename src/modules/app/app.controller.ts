@@ -82,9 +82,13 @@ export class AppController {
     async getTourRelatedById(
         @Param('id') id: IdMongodb,
         @Query() query: RelatedDto,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
         @Request() req
     ): Promise<any> {
-        return this.mainService.getTourRelatedById(id, query);
+        const { curency } = headers
+        return this.mainService.getTourRelatedById(id, query, {
+            curency
+        });
     }
 
     @Get('tours/detail/:id/calendar')

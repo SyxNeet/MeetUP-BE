@@ -294,8 +294,10 @@ export class AppService {
 
     async getTourRelatedById(
         id: IdMongodb,
-        body: RelatedDto
+        body: RelatedDto,
+        other
     ) {
+        const { curency } = other
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         const { limit } = body;
@@ -317,8 +319,20 @@ export class AppService {
         let dataItems = [];
         for (let index = 0; index < data.items.length; index++) {
             const item = data.items[index];
-            const weatherData = await this.getTourWeatherById(item?._id);
-            dataItems.push(new ResTourByTravelType(item, lang, default_lang, { weather: weatherData }))
+            const [weatherData, listPrice] = await Promise.all([
+                await this.getTourWeatherById(item?._id),
+                await this.price_service.findByLangAndTourId(item?._id)
+            ])
+            let minPrice = 0;
+            for await (const item of listPrice) {
+                if (item?.price < minPrice || minPrice == 0) {
+                    minPrice = item?.price;
+                }
+            }
+            dataItems.push(new ResTourByTravelType(item, lang, default_lang, {
+                weather: weatherData, curency,
+                price: minPrice
+            }))
         }
 
         return {
@@ -367,8 +381,8 @@ export class AppService {
         ]);
 
         return new ResTourById(data, lang, default_lang, {
-            schedule_beforce, 
-            price_before, 
+            schedule_beforce,
+            price_before,
             service_before,
             curency,
             weather
