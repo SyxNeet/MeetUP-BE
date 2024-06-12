@@ -24,5 +24,6 @@ export declare class UserInfoDto {
     whatsapp_contact: string;
     notication: boolean;
     localtion: boolean;
+    isFirstOrder: boolean;
     constructor(user: User);
 }

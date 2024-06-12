@@ -498,6 +498,9 @@ export class AppService {
                 discount: discount,
             };
             this.order_service.serviceCreate(orderDetail, user);
+
+            // Update user neu user la firstOrder
+            // isFirstOrder
             return this.order_service.serviceGetInfo(orderDetail, {
                 lang: lang,
                 default_lang: default_lang

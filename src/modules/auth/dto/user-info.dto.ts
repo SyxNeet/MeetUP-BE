@@ -30,6 +30,7 @@ export class UserInfoDto {
     whatsapp_contact: string
     notication: boolean
     localtion: boolean
+    isFirstOrder: boolean
 
     constructor(user: User) {
         this.name = user?.name
@@ -51,6 +52,7 @@ export class UserInfoDto {
         this.whatsapp_contact = user?.whatsapp_contact;
         this.notication = user?.notication;
         this.localtion = user?.localtion;
+        this.isFirstOrder = user?.isFirstOrder ? user?.isFirstOrder : true;
         
     }
 }

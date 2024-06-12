@@ -75,6 +75,7 @@ export declare class User extends BaseEntity {
     whatsapp_contact: string;
     notication: boolean;
     localtion: boolean;
+    isFirstOrder: boolean;
 }
 export declare const UserSchema: mongoose.Schema<User, mongoose.Model<User, any, any, any, mongoose.Document<unknown, any, User> & User & Required<{
     _id: string | mongoose.Schema.Types.ObjectId;
