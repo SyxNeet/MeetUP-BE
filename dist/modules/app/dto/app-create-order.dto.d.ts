@@ -1,4 +1,5 @@
 export declare class AppCreateOrderDto {
+    date: string;
     type_pay: string;
     type: string;
     product_id: string;

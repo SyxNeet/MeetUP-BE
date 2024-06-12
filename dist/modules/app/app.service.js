@@ -404,6 +404,7 @@ let AppService = class AppService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         let orderDetail = {
+            date: body?.date,
             name: body?.name,
             pick_up: body?.pick_up,
             address: body?.address,

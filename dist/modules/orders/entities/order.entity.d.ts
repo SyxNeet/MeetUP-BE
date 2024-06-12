@@ -39,6 +39,7 @@ declare class ExtensionLineItem {
     item_id: string;
 }
 export declare class Order extends BaseEntity {
+    date: string;
     price: TotalPrice;
     pick_up: string;
     address: string;

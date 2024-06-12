@@ -1,14 +1,17 @@
 import {
     IsArray,
     IsNotEmpty,
-    IsNumber,
-    IsObject,
     IsOptional,
     IsString,
-    Min
+    Length
 } from 'class-validator';
 
 export class AppCreateOrderDto {
+    @IsNotEmpty()
+    @IsString()
+    @Length(10)
+    date: string;
+
     @IsNotEmpty()
     @IsString()
     type_pay: string;

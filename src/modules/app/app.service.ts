@@ -460,6 +460,7 @@ export class AppService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         let orderDetail: any = {
+            date: body?.date,
             name: body?.name,
             pick_up: body?.pick_up,
             address: body?.address,

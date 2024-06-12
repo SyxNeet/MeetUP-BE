@@ -67,6 +67,12 @@ class ExtensionLineItem {
 })
 export class Order extends BaseEntity {
     @Prop({
+        type: String,
+        required: true
+    })
+    date: string;
+
+    @Prop({
         type: TotalPrice,
         required: true
     })
