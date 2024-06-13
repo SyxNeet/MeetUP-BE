@@ -126,9 +126,13 @@ export class AppController {
     @UseGuards(JwtAccessTokenGuard)
     async createOrder(
         @Body() body: AppCreateOrderDto,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
         @Request() req): Promise<any> {
         const { user } = req
-        return this.mainService.createOrder(body, user);
+        const { curency } = headers
+        return this.mainService.createOrder(body, user, {
+            curency
+        });
     }
 
     @Get('order/:id')

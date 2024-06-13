@@ -64,9 +64,12 @@ let AppController = class AppController {
     async getAppConfig() {
         return this.mainService.getAppConfig();
     }
-    async createOrder(body, req) {
+    async createOrder(body, headers, req) {
         const { user } = req;
-        return this.mainService.createOrder(body, user);
+        const { curency } = headers;
+        return this.mainService.createOrder(body, user, {
+            curency
+        });
     }
     async getOrder(id, headers, req) {
         const { user } = req;
@@ -172,9 +175,11 @@ __decorate([
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 201, type: Object }),
     __param(0, (0, common_1.Body)()),
-    __param(1, (0, common_1.Request)()),
+    __param(1, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
+    __param(2, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [app_create_order_dto_1.AppCreateOrderDto, Object]),
+    __metadata("design:paramtypes", [app_create_order_dto_1.AppCreateOrderDto,
+        header_curency_dto_1.CustomeHeaderDTO, Object]),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "createOrder", null);
 __decorate([

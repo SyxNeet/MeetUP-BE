@@ -91,7 +91,7 @@ export declare class AppService {
     getTourById(id: IdMongodb, other: any): Promise<ResTourById>;
     getTourReviewByIdOverview(id: IdMongodb, options: any): Promise<import("@modules/shared/types/common.type").FindAllResponse<import("../tour-reviews/entities/tour.review.entity").TourReview>>;
     getTourWeatherById(id: IdMongodb): Promise<unknown>;
-    createOrder(body: AppCreateOrderDto, user: any): Promise<import("../orders/entities/order.entity").Order>;
+    createOrder(body: AppCreateOrderDto, user: any, other: any): Promise<import("../orders/entities/order.entity").Order>;
     getPrice(id: IdMongodb, quality: number): Promise<{
         id: IdMongodb;
         quality: number;

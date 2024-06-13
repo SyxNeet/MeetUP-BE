@@ -400,7 +400,8 @@ let AppService = class AppService {
             daily: []
         };
     }
-    async createOrder(body, user) {
+    async createOrder(body, user, other) {
+        const { curency } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         let orderDetail = {
@@ -442,7 +443,8 @@ let AppService = class AppService {
             this.order_service.serviceCreate(orderDetail, user);
             return this.order_service.serviceGetInfo(orderDetail, {
                 lang: lang,
-                default_lang: default_lang
+                default_lang: default_lang,
+                curency
             });
         }
         else {

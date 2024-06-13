@@ -455,8 +455,10 @@ export class AppService {
 
     async createOrder(
         body: AppCreateOrderDto,
-        user
+        user,
+        other
     ) {
+        const { curency } = other
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         let orderDetail: any = {
@@ -503,7 +505,8 @@ export class AppService {
             // isFirstOrder
             return this.order_service.serviceGetInfo(orderDetail, {
                 lang: lang,
-                default_lang: default_lang
+                default_lang: default_lang,
+                curency
             })
         } else {
             throw new NotFoundException();
