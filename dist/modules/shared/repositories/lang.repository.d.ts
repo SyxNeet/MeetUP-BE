@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { LangDocument } from '@modules/langs/entities/lang.entity';
 import { LangRepositoryInterface } from '@modules/langs/interfaces/lang.interface';
 import { Model } from 'mongoose';

@@ -97,7 +97,7 @@ import { TourServiceModule } from '@modules/tour-service/tour-service.module';
             // host: process.env.REDIS_HOST,  
             // port: +(process.env.REDIS_PORT),  
           },   
-          // password: process.env.REDIS_PASSWORD     
+          password: configService.get<string>('REDIS_PASSWORD')  
         }),      
       }),    
       inject: [ConfigService],
