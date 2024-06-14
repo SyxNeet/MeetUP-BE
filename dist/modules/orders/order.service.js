@@ -159,9 +159,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         orderDetail.extension = extension;
         return orderDetail;
     }
-    async serviceGetPayData(orderContent, other) {
-        const { curency, lang, default_lang } = other;
-        const curency_setting = await this.curency_service.serviceGetOne(curency);
+    async serviceGetPayData(orderContent) {
         let pay_data = {
             vpc_Merchant: this.config_service.get("PAY_MERCHANT"),
             vpc_AccessCode: this.config_service.get("PAY_ACCESSCODE"),
