@@ -434,14 +434,21 @@ let AppService = class AppService {
                 total += item.total;
                 extension.push(item);
             }
+            const curency_setting = await this.curency_service.serviceGetOne("vnd");
             orderDetail.line_item = line_item;
             orderDetail.extension = extension;
             orderDetail.price = {
                 total: total,
                 discount: discount,
+                total_convert_vn: total * curency_setting.transfer
             };
             this.order_service.serviceCreate(orderDetail, user);
-            return this.order_service.serviceGetInfo(orderDetail, {
+            const serviceInfo = await this.order_service.serviceGetInfo(orderDetail, {
+                lang: lang,
+                default_lang: default_lang,
+                curency
+            });
+            return this.order_service.serviceGetPayData(serviceInfo, {
                 lang: lang,
                 default_lang: default_lang,
                 curency

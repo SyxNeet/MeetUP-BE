@@ -22,7 +22,6 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import { TourScheduleDocument } from '@modules/tour-schedule/entities/tour.schedule.entity';
 import { TourScheduleRepositoryInterface } from '@modules/tour-schedule/interfaces/tour-schedule.interface';
 import { Model } from 'mongoose';

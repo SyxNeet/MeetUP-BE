@@ -10,6 +10,7 @@ import { CurencyService } from '@modules/curency/curency.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { ToursService } from '@modules/tours/tours.service';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class OrderService extends BaseServiceAbstract<Order> {
@@ -21,6 +22,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
         private tourPrice_service: TourPriceService,
         private tourService_service: TourServiceService,
         private tour_service: ToursService,
+        private config_service: ConfigService,
 
     ) {
         super(main_repository);
@@ -127,7 +129,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
         return this.main_repository.findOneById(id);
     }
 
-    async serviceGetAll( user) {
+    async serviceGetAll(user) {
         return this.main_repository.findAllNoCount({
             customer_id: user?._id
         });
@@ -192,5 +194,35 @@ export class OrderService extends BaseServiceAbstract<Order> {
         orderDetail.extension = extension;
 
         return orderDetail;
+    }
+
+    async serviceGetPayData(orderContent, other): Promise<Order> {
+        const { curency, lang, default_lang } = other
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        let pay_data = {
+            vpc_Merchant: this.config_service.get<string>("PAY_MERCHANT"),
+            vpc_AccessCode: this.config_service.get<string>("PAY_ACCESSCODE"),
+            vpc_MerchTxnRef: new Date().getTime(),
+            vpc_OrderInfo: orderContent?.code,
+            vpc_Amount: orderContent?.price?.total_convert_vn,
+            vpc_ReturnURL: this.config_service.get<string>("PAY_RETURN"),
+            vpc_Locale: "vn",
+            vpc_Currency: "VND",
+            vpc_Version: 2,
+            vpc_Command: "pay",
+            Title: "One PAY",
+            AgainLink: "onepay.vn",
+            vpc_SecureHash: "",
+            user_data: {
+            }
+        };
+        const vpc_SecureHash = "";
+        const responsive = {
+            ...orderContent,
+            pay_type: "webview",
+            pay_data: pay_data
+        }
+
+        return responsive;
     }
 }

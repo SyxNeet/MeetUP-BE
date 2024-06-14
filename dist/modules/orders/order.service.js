@@ -21,8 +21,9 @@ const curency_service_1 = require("../curency/curency.service");
 const tour_price_service_1 = require("../tour-prices/tour-price.service");
 const tour_service_service_1 = require("../tour-service/tour-service.service");
 const tours_service_1 = require("../tours/tours.service");
+const config_1 = require("@nestjs/config");
 let OrderService = class OrderService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(main_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service) {
+    constructor(main_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service, config_service) {
         super(main_repository);
         this.main_repository = main_repository;
         this.caslAbilityFactory = caslAbilityFactory;
@@ -30,6 +31,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         this.tourPrice_service = tourPrice_service;
         this.tourService_service = tourService_service;
         this.tour_service = tour_service;
+        this.config_service = config_service;
     }
     async createBy(idTour, create_dto, user) {
         const tour = await this.main_repository.create({
@@ -155,6 +157,33 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         orderDetail.extension = extension;
         return orderDetail;
     }
+    async serviceGetPayData(orderContent, other) {
+        const { curency, lang, default_lang } = other;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        let pay_data = {
+            vpc_Merchant: this.config_service.get("PAY_MERCHANT"),
+            vpc_AccessCode: this.config_service.get("PAY_ACCESSCODE"),
+            vpc_MerchTxnRef: new Date().getTime(),
+            vpc_OrderInfo: orderContent?.code,
+            vpc_Amount: orderContent?.price?.total_convert_vn,
+            vpc_ReturnURL: this.config_service.get("PAY_RETURN"),
+            vpc_Locale: "vn",
+            vpc_Currency: "VND",
+            vpc_Version: 2,
+            vpc_Command: "pay",
+            Title: "One PAY",
+            AgainLink: "onepay.vn",
+            vpc_SecureHash: "",
+            user_data: {}
+        };
+        const vpc_SecureHash = "";
+        const responsive = {
+            ...orderContent,
+            pay_type: "webview",
+            pay_data: pay_data
+        };
+        return responsive;
+    }
 };
 exports.OrderService = OrderService;
 exports.OrderService = OrderService = __decorate([
@@ -164,6 +193,7 @@ exports.OrderService = OrderService = __decorate([
         curency_service_1.CurencyService,
         tour_price_service_1.TourPriceService,
         tour_service_service_1.TourServiceService,
-        tours_service_1.ToursService])
+        tours_service_1.ToursService,
+        config_1.ConfigService])
 ], OrderService);
 //# sourceMappingURL=order.service.js.map
