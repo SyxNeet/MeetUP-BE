@@ -82,6 +82,7 @@ let AppController = class AppController {
     }
     async getOrderThanks(code, req, update) {
         const { user } = req;
+        console.log('update', update);
         return this.order_service.updateThankOrder(code, update, user, {});
     }
     async getAllOrder(id, headers, req) {
