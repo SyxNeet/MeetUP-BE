@@ -512,11 +512,7 @@ export class AppService {
                 curency
             })
 
-            return this.order_service.serviceGetPayData(serviceInfo, {
-                lang: lang,
-                default_lang: default_lang,
-                curency
-            });
+            return this.order_service.serviceGetPayData(serviceInfo);
         } else {
             throw new NotFoundException();
         }
@@ -582,11 +578,13 @@ export class AppService {
 
         const orderDetail: any = await this.order_service.serviceGetOne(id, user);
         if (orderDetail) {
-            return this.order_service.serviceGetInfo(orderDetail.toJSON(), {
+            const serviceInfo = await this.order_service.serviceGetInfo(orderDetail.toJSON(), {
                 ...other,
                 lang: lang,
                 default_lang: default_lang
             })
+
+            return this.order_service.serviceGetPayData(serviceInfo);
         } else {
             throw new NotFoundException();
         }

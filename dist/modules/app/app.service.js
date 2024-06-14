@@ -448,11 +448,7 @@ let AppService = class AppService {
                 default_lang: default_lang,
                 curency
             });
-            return this.order_service.serviceGetPayData(serviceInfo, {
-                lang: lang,
-                default_lang: default_lang,
-                curency
-            });
+            return this.order_service.serviceGetPayData(serviceInfo);
         }
         else {
             throw new common_1.NotFoundException();
@@ -507,11 +503,12 @@ let AppService = class AppService {
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const orderDetail = await this.order_service.serviceGetOne(id, user);
         if (orderDetail) {
-            return this.order_service.serviceGetInfo(orderDetail.toJSON(), {
+            const serviceInfo = await this.order_service.serviceGetInfo(orderDetail.toJSON(), {
                 ...other,
                 lang: lang,
                 default_lang: default_lang
             });
+            return this.order_service.serviceGetPayData(serviceInfo);
         }
         else {
             throw new common_1.NotFoundException();

@@ -198,9 +198,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
         return orderDetail;
     }
 
-    async serviceGetPayData(orderContent, other): Promise<Order> {
-        const { curency, lang, default_lang } = other
-        const curency_setting = await this.curency_service.serviceGetOne(curency);
+    async serviceGetPayData(orderContent): Promise<Order> {
         let pay_data: any = {
             vpc_Merchant: this.config_service.get<string>("PAY_MERCHANT"),
             vpc_AccessCode: this.config_service.get<string>("PAY_ACCESSCODE"),
