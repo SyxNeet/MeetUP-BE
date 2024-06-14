@@ -80,12 +80,9 @@ let AppController = class AppController {
             curency: curency
         });
     }
-    async getOrderThanks(code, headers, req, update) {
+    async getOrderThanks(code, req, update) {
         const { user } = req;
-        const { curency } = headers;
-        return this.order_service.updateThankOrder(code, update, user, {
-            curency: curency
-        });
+        return this.order_service.updateThankOrder(code, update, user, {});
     }
     async getAllOrder(id, headers, req) {
         const { user } = req;
@@ -205,15 +202,12 @@ __decorate([
 ], AppController.prototype, "getOrder", null);
 __decorate([
     (0, common_1.Get)('order/:code/thank'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('code')),
-    __param(1, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
-    __param(2, (0, common_1.Request)()),
-    __param(3, (0, common_1.Query)()),
+    __param(1, (0, common_1.Request)()),
+    __param(2, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, header_curency_dto_1.CustomeHeaderDTO, Object, Object]),
+    __metadata("design:paramtypes", [String, Object, Object]),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "getOrderThanks", null);
 __decorate([
