@@ -156,18 +156,13 @@ export class AppController {
     }
 
     @Get('order/:code/thank')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getOrderThanks(
         @Param('code') code: string,
-        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
         @Request() req,
         @Query() update: any,
     ): Promise<any> {
         const { user } = req
-        const { curency } = headers
         return this.order_service.updateThankOrder(code, update, user, {
-            curency: curency
         });
     }
 
