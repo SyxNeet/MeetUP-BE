@@ -1,5 +1,5 @@
 import { CaslAbilityFactory } from '@Acl/casl-ability.factory';
-import { BadRequestException, Inject, Injectable } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.service';
 import { Action, IdMongodb } from '@modules/shared/types/common.type';
 import { CreateOrderDto } from './dto/create-order.dto';
@@ -12,6 +12,7 @@ import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { ToursService } from '@modules/tours/tours.service';
 import { ConfigService } from '@nestjs/config';
 import { createHash, createHmac } from 'crypto';
+import { I18nContext } from 'nestjs-i18n';
 
 @Injectable()
 export class OrderService extends BaseServiceAbstract<Order> {
@@ -206,7 +207,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
             vpc_MerchTxnRef: Math.floor(Date.now() / 1000),
             vpc_OrderInfo: orderContent?.code,
             vpc_Amount: orderContent?.price?.total_convert_vn * 10,
-            vpc_ReturnURL: this.config_service.get<string>("PAY_RETURN"),
+            vpc_ReturnURL: this.config_service.get<string>("PAY_RETURN") + orderContent.code + "/thank",
             vpc_Locale: "vn",
             vpc_Currency: "VND",
             vpc_Version: 2,
@@ -214,7 +215,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
             Title: "One PAY",
             AgainLink: "onepay.vn",
         };
-        
+
         const Kiss = Object.keys(pay_data).sort();
         let pay_dataAZ: any = {};
         let stringHashData: any = "";
@@ -227,7 +228,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
             }
         }
         stringHashData = stringHashData.slice(0, -1);
-       
+
         const secureSecret = this.config_service.get("PAY_SECURE_SECRET");
         const secretBinary = Buffer.from(secureSecret, 'hex');
         const vpc_SecureHash = createHmac('sha256', secretBinary)
@@ -243,4 +244,57 @@ export class OrderService extends BaseServiceAbstract<Order> {
         }
         return responsive;
     }
+
+    async updateThankOrder(
+        code, pay_data, user, other
+    ) {
+        const orderId = await this.main_repository.findOneByCondition({
+            code
+        })
+        if (orderId && orderId?.status != "success") {
+            const default_lang = this.config_service.getOrThrow('FALLBACK_LANGUAGE');
+            const lang = I18nContext.current().lang;
+            const Kiss = Object.keys(pay_data).sort();
+
+            let stringHashData: any = "";
+            let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+            let pay_dataAZ: any = {};
+            for await (const item of Kiss) {
+                pay_dataAZ[item] = pay_data[item];
+                if (pay_data[item] != null && item != "vpc_SecureHash" && (item.substring(0, 4) == "vpc_" || item.substring(0, 5) == "user_")) {
+                    stringHashData += item + "=" + pay_data[item] + '&'
+                }
+            }
+            stringHashData = stringHashData.slice(0, -1);
+            const secureSecret = this.config_service.get("PAY_SECURE_SECRET");
+            const secretBinary = Buffer.from(secureSecret, 'hex');
+            const vpc_SecureHash = createHmac('sha256', secretBinary)
+                .update(stringHashData)
+                .digest('hex');
+            if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
+                if (pay_data?.vpc_TxnResponseCode == 0) {
+                    this.main_repository.update(orderId._id, {
+                        status: "success",
+                        data_pay: pay_data
+                    })
+                    return {
+                        message: "success"
+                    }
+                } else {
+                    this.main_repository.update(orderId._id, {
+                        status: "payfail",
+                        data_pay: pay_data
+                    })
+                    return {
+                        message: "payfail"
+                    }
+                }
+            } else {
+                throw new ForbiddenException();
+            }
+        } else {
+            throw new NotFoundException();
+        }
+    }
+
 }

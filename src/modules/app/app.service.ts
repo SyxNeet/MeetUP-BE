@@ -19,6 +19,7 @@ import { ResTourById } from './dto/res.tour-detai.dto';
 import { RelatedDto, SearchDto } from './dto/search.dto';
 import { OrderService } from '@modules/orders/order.service';
 import { uid } from 'uid';
+import { createHmac } from 'crypto';
 
 @Injectable()
 export class AppService {
@@ -510,7 +511,7 @@ export class AppService {
                 default_lang: default_lang,
                 curency
             })
-           
+
             return this.order_service.serviceGetPayData(serviceInfo, {
                 lang: lang,
                 default_lang: default_lang,
@@ -574,6 +575,7 @@ export class AppService {
 
     }
 
+   
     async getOrder(id: IdMongodb, user, other) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;

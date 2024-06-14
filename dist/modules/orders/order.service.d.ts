@@ -29,4 +29,7 @@ export declare class OrderService extends BaseServiceAbstract<Order> {
     serviceGetAll(user: any): Promise<Order[]>;
     serviceGetInfo(orderContent: any, other: any): Promise<Order>;
     serviceGetPayData(orderContent: any, other: any): Promise<Order>;
+    updateThankOrder(code: any, pay_data: any, user: any, other: any): Promise<{
+        message: string;
+    }>;
 }

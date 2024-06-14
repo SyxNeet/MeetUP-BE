@@ -170,6 +170,11 @@ export class Order extends BaseEntity {
         required: true
     })
     code: string
+
+    @Prop({
+        type: SchemaTypes.Mixed
+    })
+    data_pay: any;
 }
 
 export const OrderSchema = SchemaFactory.createForClass(Order);

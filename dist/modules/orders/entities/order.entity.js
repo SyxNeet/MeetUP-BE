@@ -77,7 +77,7 @@ __decorate([
 ], ExtensionLineItem.prototype, "item_id", void 0);
 let Order = class Order extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { date: { required: true, type: () => String }, price: { required: true, type: () => TotalPrice }, pick_up: { required: true, type: () => String }, address: { required: true, type: () => String }, name: { required: true, type: () => String }, email: { required: true, type: () => String }, whatsapp: { required: true, type: () => String }, messager: { required: true, type: () => String }, type: { required: true, type: () => String }, product_id: { required: true, type: () => String }, line_item: { required: true, type: () => [LineItem] }, extension: { required: true, type: () => [ExtensionLineItem] }, type_pay: { required: true, type: () => String }, customer_id: { required: true, type: () => Object }, status: { required: true, type: () => String }, code: { required: true, type: () => String } };
+        return { date: { required: true, type: () => String }, price: { required: true, type: () => TotalPrice }, pick_up: { required: true, type: () => String }, address: { required: true, type: () => String }, name: { required: true, type: () => String }, email: { required: true, type: () => String }, whatsapp: { required: true, type: () => String }, messager: { required: true, type: () => String }, type: { required: true, type: () => String }, product_id: { required: true, type: () => String }, line_item: { required: true, type: () => [LineItem] }, extension: { required: true, type: () => [ExtensionLineItem] }, type_pay: { required: true, type: () => String }, customer_id: { required: true, type: () => Object }, status: { required: true, type: () => String }, code: { required: true, type: () => String }, data_pay: { required: true, type: () => Object } };
     }
 };
 exports.Order = Order;
@@ -199,6 +199,12 @@ __decorate([
     }),
     __metadata("design:type", String)
 ], Order.prototype, "code", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: mongoose_2.SchemaTypes.Mixed
+    }),
+    __metadata("design:type", Object)
+], Order.prototype, "data_pay", void 0);
 exports.Order = Order = __decorate([
     (0, mongoose_1.Schema)({
         timestamps: {

@@ -55,6 +55,7 @@ export declare class Order extends BaseEntity {
     customer_id: IdMongodb;
     status: string;
     code: string;
+    data_pay: any;
 }
 export declare const OrderSchema: mongoose.Schema<Order, mongoose.Model<Order, any, any, any, mongoose.Document<unknown, any, Order> & Order & Required<{
     _id: string | mongoose.Schema.Types.ObjectId;

@@ -22,10 +22,12 @@ const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard"
 const app_create_order_dto_1 = require("./dto/app-create-order.dto");
 const header_curency_dto_1 = require("../shared/dto/header-curency.dto");
 const request_header_decorator_1 = require("../shared/decorators/request-header.decorator");
+const order_service_1 = require("../orders/order.service");
 const className = 'app';
 let AppController = class AppController {
-    constructor(mainService) {
+    constructor(mainService, order_service) {
         this.mainService = mainService;
+        this.order_service = order_service;
     }
     async home() {
         return this.mainService.getHome();
@@ -75,6 +77,13 @@ let AppController = class AppController {
         const { user } = req;
         const { curency } = headers;
         return this.mainService.getOrder(id, user, {
+            curency: curency
+        });
+    }
+    async getOrderThanks(code, headers, req, update) {
+        const { user } = req;
+        const { curency } = headers;
+        return this.order_service.updateThankOrder(code, update, user, {
             curency: curency
         });
     }
@@ -195,6 +204,19 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "getOrder", null);
 __decorate([
+    (0, common_1.Get)('order/:code/thank'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('code')),
+    __param(1, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
+    __param(2, (0, common_1.Request)()),
+    __param(3, (0, common_1.Query)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, header_curency_dto_1.CustomeHeaderDTO, Object, Object]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "getOrderThanks", null);
+__decorate([
     (0, common_1.Get)('order'),
     (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
@@ -209,6 +231,7 @@ __decorate([
 exports.AppController = AppController = __decorate([
     (0, swagger_1.ApiTags)(className),
     (0, common_1.Controller)(className),
-    __metadata("design:paramtypes", [app_service_1.AppService])
+    __metadata("design:paramtypes", [app_service_1.AppService,
+        order_service_1.OrderService])
 ], AppController);
 //# sourceMappingURL=app.controller.js.map
