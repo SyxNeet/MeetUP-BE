@@ -107,8 +107,8 @@ let AppService = class AppService {
             {
                 id: "Recently Viewed",
                 title: "Recently Viewed",
-                type: 'travel-tour',
-                style: "slide-1",
+                type: 'travel-tour-recently-viewed',
+                style: "horizontal",
                 options: {
                     limit: 6
                 }
@@ -116,17 +116,11 @@ let AppService = class AppService {
             {
                 id: "Location",
                 title: "Location",
-                type: 'travel-tour',
-                style: "slide-2",
+                "type": "travel-tour-location",
+                "style": "horizontal",
                 options: {
                     limit: 5
                 }
-            },
-            {
-                id: "Location",
-                title: "Location",
-                type: 'activities',
-                style: "slide-2",
             },
             {
                 id: "menu-travel",
@@ -171,8 +165,8 @@ let AppService = class AppService {
             {
                 id: "66482a46684a48719f0eec44",
                 title: "Best choice this month",
-                type: 'travel-tour',
-                style: "slide",
+                "type": "travel-tour",
+                "style": "slide",
                 options: {
                     limit: 4
                 }
@@ -180,8 +174,8 @@ let AppService = class AppService {
             {
                 id: "664c5bd3684a48719f0eec4c",
                 title: "Tour from Hanoi",
-                type: 'travel-tour',
-                style: 'slide-3',
+                "type": "travel-tour",
+                "style": "horizontal",
                 options: {
                     limit: 5
                 }
@@ -189,8 +183,8 @@ let AppService = class AppService {
             {
                 id: "664c5bd7684a48719f0eec4d",
                 title: "Explore Hanoi",
-                type: 'travel-tour',
-                style: 'slide-3',
+                "type": "travel-tour",
+                "style": "horizontal",
                 options: {
                     limit: 5
                 }
