@@ -18,12 +18,17 @@ import { AppCreateOrderDto } from './dto/app-create-order.dto';
 import { CustomeHeaderDTO } from '@modules/shared/dto/header-curency.dto';
 import { RequestHeaders } from 'src/decorators/request-headers.decorator';
 import { RequestHeader } from '@modules/shared/decorators/request-header.decorator';
+import { OrderService } from '@modules/orders/order.service';
 
 const className = 'app';
 @ApiTags(className)
 @Controller(className)
 export class AppController {
-    constructor(private readonly mainService: AppService) { }
+    constructor(
+        private readonly mainService: AppService,
+        private readonly order_service: OrderService,
+
+    ) { }
 
 
     @Get('home')
@@ -150,17 +155,18 @@ export class AppController {
         });
     }
 
-    @Post('order/:id')
+    @Get('order/:code/thank')
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)
     async getOrderThanks(
-        @Param('id') id: IdMongodb,
+        @Param('code') code: string,
         @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
         @Request() req,
+        @Query() update: any,
     ): Promise<any> {
         const { user } = req
         const { curency } = headers
-        return this.mainService.updateThankOrder(id, user, {
+        return this.order_service.updateThankOrder(code, update, user, {
             curency: curency
         });
     }

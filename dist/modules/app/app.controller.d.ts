@@ -3,9 +3,11 @@ import { RelatedDto, ReviewOverviewDto, SearchDto } from './dto/search.dto';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { AppCreateOrderDto } from './dto/app-create-order.dto';
 import { CustomeHeaderDTO } from '@modules/shared/dto/header-curency.dto';
+import { OrderService } from '@modules/orders/order.service';
 export declare class AppController {
     private readonly mainService;
-    constructor(mainService: AppService);
+    private readonly order_service;
+    constructor(mainService: AppService, order_service: OrderService);
     home(): Promise<any>;
     homeTour(): Promise<any>;
     getTourById(id: IdMongodb, req: any, headers: CustomeHeaderDTO): Promise<any>;
@@ -17,5 +19,6 @@ export declare class AppController {
     getAppConfig(): Promise<any>;
     createOrder(body: AppCreateOrderDto, headers: CustomeHeaderDTO, req: any): Promise<any>;
     getOrder(id: IdMongodb, headers: CustomeHeaderDTO, req: any): Promise<any>;
+    getOrderThanks(code: string, headers: CustomeHeaderDTO, req: any, update: any): Promise<any>;
     getAllOrder(id: IdMongodb, headers: CustomeHeaderDTO, req: any): Promise<any>;
 }
