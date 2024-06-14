@@ -22,6 +22,7 @@ const tour_price_service_1 = require("../tour-prices/tour-price.service");
 const tour_service_service_1 = require("../tour-service/tour-service.service");
 const tours_service_1 = require("../tours/tours.service");
 const config_1 = require("@nestjs/config");
+const crypto_1 = require("crypto");
 let OrderService = class OrderService extends base_abstract_service_1.BaseServiceAbstract {
     constructor(main_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service, config_service) {
         super(main_repository);
@@ -163,9 +164,9 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         let pay_data = {
             vpc_Merchant: this.config_service.get("PAY_MERCHANT"),
             vpc_AccessCode: this.config_service.get("PAY_ACCESSCODE"),
-            vpc_MerchTxnRef: new Date().getTime(),
+            vpc_MerchTxnRef: Math.floor(Date.now() / 1000),
             vpc_OrderInfo: orderContent?.code,
-            vpc_Amount: orderContent?.price?.total_convert_vn,
+            vpc_Amount: orderContent?.price?.total_convert_vn * 10,
             vpc_ReturnURL: this.config_service.get("PAY_RETURN"),
             vpc_Locale: "vn",
             vpc_Currency: "VND",
@@ -173,14 +174,31 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
             vpc_Command: "pay",
             Title: "One PAY",
             AgainLink: "onepay.vn",
-            vpc_SecureHash: "",
-            user_data: {}
         };
-        const vpc_SecureHash = "";
+        const Kiss = Object.keys(pay_data).sort();
+        let pay_dataAZ = {};
+        let stringHashData = "";
+        let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+        for await (const item of Kiss) {
+            pay_dataAZ[item] = pay_data[item];
+            urlRedirect += encodeURIComponent(item) + "=" + encodeURIComponent(pay_data[item]) + '&';
+            if (pay_data[item] != null && (item.substring(0, 4) == "vpc_" || item.substring(0, 5) == "user_")) {
+                stringHashData += item + "=" + pay_data[item] + '&';
+            }
+        }
+        stringHashData = stringHashData.slice(0, -1);
+        const secureSecret = this.config_service.get("PAY_SECURE_SECRET");
+        const secretBinary = Buffer.from(secureSecret, 'hex');
+        const vpc_SecureHash = (0, crypto_1.createHmac)('sha256', secretBinary)
+            .update(stringHashData)
+            .digest('hex');
+        urlRedirect += "vpc_SecureHash=" + vpc_SecureHash.toUpperCase();
         const responsive = {
             ...orderContent,
             pay_type: "webview",
-            pay_data: pay_data
+            pay_data: pay_dataAZ,
+            pay_redirect: urlRedirect,
+            pay_data_securehash: vpc_SecureHash.toUpperCase(),
         };
         return responsive;
     }

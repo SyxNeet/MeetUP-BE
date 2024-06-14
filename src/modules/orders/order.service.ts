@@ -11,6 +11,7 @@ import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { ToursService } from '@modules/tours/tours.service';
 import { ConfigService } from '@nestjs/config';
+import { createHash, createHmac } from 'crypto';
 
 @Injectable()
 export class OrderService extends BaseServiceAbstract<Order> {
@@ -199,12 +200,12 @@ export class OrderService extends BaseServiceAbstract<Order> {
     async serviceGetPayData(orderContent, other): Promise<Order> {
         const { curency, lang, default_lang } = other
         const curency_setting = await this.curency_service.serviceGetOne(curency);
-        let pay_data = {
+        let pay_data: any = {
             vpc_Merchant: this.config_service.get<string>("PAY_MERCHANT"),
             vpc_AccessCode: this.config_service.get<string>("PAY_ACCESSCODE"),
-            vpc_MerchTxnRef: new Date().getTime(),
+            vpc_MerchTxnRef: Math.floor(Date.now() / 1000),
             vpc_OrderInfo: orderContent?.code,
-            vpc_Amount: orderContent?.price?.total_convert_vn,
+            vpc_Amount: orderContent?.price?.total_convert_vn * 10,
             vpc_ReturnURL: this.config_service.get<string>("PAY_RETURN"),
             vpc_Locale: "vn",
             vpc_Currency: "VND",
@@ -212,17 +213,34 @@ export class OrderService extends BaseServiceAbstract<Order> {
             vpc_Command: "pay",
             Title: "One PAY",
             AgainLink: "onepay.vn",
-            vpc_SecureHash: "",
-            user_data: {
-            }
         };
-        const vpc_SecureHash = "";
+        
+        const Kiss = Object.keys(pay_data).sort();
+        let pay_dataAZ: any = {};
+        let stringHashData: any = "";
+        let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+        for await (const item of Kiss) {
+            pay_dataAZ[item] = pay_data[item];
+            urlRedirect += encodeURIComponent(item) + "=" + encodeURIComponent(pay_data[item]) + '&';
+            if (pay_data[item] != null && (item.substring(0, 4) == "vpc_" || item.substring(0, 5) == "user_")) {
+                stringHashData += item + "=" + pay_data[item] + '&'
+            }
+        }
+        stringHashData = stringHashData.slice(0, -1);
+       
+        const secureSecret = this.config_service.get("PAY_SECURE_SECRET");
+        const secretBinary = Buffer.from(secureSecret, 'hex');
+        const vpc_SecureHash = createHmac('sha256', secretBinary)
+            .update(stringHashData)
+            .digest('hex');
+        urlRedirect += "vpc_SecureHash=" + vpc_SecureHash.toUpperCase();
         const responsive = {
             ...orderContent,
             pay_type: "webview",
-            pay_data: pay_data
+            pay_data: pay_dataAZ,
+            pay_redirect: urlRedirect,
+            pay_data_securehash: vpc_SecureHash.toUpperCase(),
         }
-
         return responsive;
     }
 }
