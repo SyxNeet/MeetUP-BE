@@ -9,6 +9,7 @@ import { CurencyService } from '@modules/curency/curency.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { ToursService } from '@modules/tours/tours.service';
+import { ConfigService } from '@nestjs/config';
 export declare class OrderService extends BaseServiceAbstract<Order> {
     private readonly main_repository;
     private caslAbilityFactory;
@@ -16,7 +17,8 @@ export declare class OrderService extends BaseServiceAbstract<Order> {
     private tourPrice_service;
     private tourService_service;
     private tour_service;
-    constructor(main_repository: OrderRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, curency_service: CurencyService, tourPrice_service: TourPriceService, tourService_service: TourServiceService, tour_service: ToursService);
+    private config_service;
+    constructor(main_repository: OrderRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, curency_service: CurencyService, tourPrice_service: TourPriceService, tourService_service: TourServiceService, tour_service: ToursService, config_service: ConfigService);
     createBy(idTour: IdMongodb, create_dto: CreateOrderDto, user: any): Promise<Order>;
     update_by(id: IdMongodb, update_dto: UpdateOrderDto, user: any): Promise<void>;
     delete(id: IdMongodb, user: any): Promise<boolean>;
@@ -26,4 +28,5 @@ export declare class OrderService extends BaseServiceAbstract<Order> {
     serviceGetOne(id: IdMongodb, user: any): Promise<Order>;
     serviceGetAll(user: any): Promise<Order[]>;
     serviceGetInfo(orderContent: any, other: any): Promise<Order>;
+    serviceGetPayData(orderContent: any, other: any): Promise<Order>;
 }

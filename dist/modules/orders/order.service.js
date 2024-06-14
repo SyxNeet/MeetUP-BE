@@ -21,8 +21,10 @@ const curency_service_1 = require("../curency/curency.service");
 const tour_price_service_1 = require("../tour-prices/tour-price.service");
 const tour_service_service_1 = require("../tour-service/tour-service.service");
 const tours_service_1 = require("../tours/tours.service");
+const config_1 = require("@nestjs/config");
+const crypto_1 = require("crypto");
 let OrderService = class OrderService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(main_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service) {
+    constructor(main_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service, config_service) {
         super(main_repository);
         this.main_repository = main_repository;
         this.caslAbilityFactory = caslAbilityFactory;
@@ -30,6 +32,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         this.tourPrice_service = tourPrice_service;
         this.tourService_service = tourService_service;
         this.tour_service = tour_service;
+        this.config_service = config_service;
     }
     async createBy(idTour, create_dto, user) {
         const tour = await this.main_repository.create({
@@ -155,6 +158,50 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         orderDetail.extension = extension;
         return orderDetail;
     }
+    async serviceGetPayData(orderContent, other) {
+        const { curency, lang, default_lang } = other;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        let pay_data = {
+            vpc_Merchant: this.config_service.get("PAY_MERCHANT"),
+            vpc_AccessCode: this.config_service.get("PAY_ACCESSCODE"),
+            vpc_MerchTxnRef: Math.floor(Date.now() / 1000),
+            vpc_OrderInfo: orderContent?.code,
+            vpc_Amount: orderContent?.price?.total_convert_vn * 10,
+            vpc_ReturnURL: this.config_service.get("PAY_RETURN"),
+            vpc_Locale: "vn",
+            vpc_Currency: "VND",
+            vpc_Version: 2,
+            vpc_Command: "pay",
+            Title: "One PAY",
+            AgainLink: "onepay.vn",
+        };
+        const Kiss = Object.keys(pay_data).sort();
+        let pay_dataAZ = {};
+        let stringHashData = "";
+        let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+        for await (const item of Kiss) {
+            pay_dataAZ[item] = pay_data[item];
+            urlRedirect += encodeURIComponent(item) + "=" + encodeURIComponent(pay_data[item]) + '&';
+            if (pay_data[item] != null && (item.substring(0, 4) == "vpc_" || item.substring(0, 5) == "user_")) {
+                stringHashData += item + "=" + pay_data[item] + '&';
+            }
+        }
+        stringHashData = stringHashData.slice(0, -1);
+        const secureSecret = this.config_service.get("PAY_SECURE_SECRET");
+        const secretBinary = Buffer.from(secureSecret, 'hex');
+        const vpc_SecureHash = (0, crypto_1.createHmac)('sha256', secretBinary)
+            .update(stringHashData)
+            .digest('hex');
+        urlRedirect += "vpc_SecureHash=" + vpc_SecureHash.toUpperCase();
+        const responsive = {
+            ...orderContent,
+            pay_type: "webview",
+            pay_data: pay_dataAZ,
+            pay_redirect: urlRedirect,
+            pay_data_securehash: vpc_SecureHash.toUpperCase(),
+        };
+        return responsive;
+    }
 };
 exports.OrderService = OrderService;
 exports.OrderService = OrderService = __decorate([
@@ -164,6 +211,7 @@ exports.OrderService = OrderService = __decorate([
         curency_service_1.CurencyService,
         tour_price_service_1.TourPriceService,
         tour_service_service_1.TourServiceService,
-        tours_service_1.ToursService])
+        tours_service_1.ToursService,
+        config_1.ConfigService])
 ], OrderService);
 //# sourceMappingURL=order.service.js.map
