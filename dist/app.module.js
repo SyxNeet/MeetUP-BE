@@ -38,7 +38,7 @@ const order_module_1 = require("./modules/orders/order.module");
 const tour_service_module_1 = require("./modules/tour-service/tour-service.module");
 let AppModule = class AppModule {
     configure(consumer) {
-        consumer.apply(i18n_middleware_1.I18nMiddleware).forRoutes('*');
+        consumer.apply(i18n_middleware_1.I18nMiddleware).exclude('app/order/(.*)/thank').forRoutes('*');
     }
 };
 exports.AppModule = AppModule;

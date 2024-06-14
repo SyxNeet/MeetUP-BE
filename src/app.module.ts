@@ -27,7 +27,7 @@ import { AppClientModule } from '@modules/app/app.module';
 import { TourReviewModule } from '@modules/tour-reviews/tours-review.module';
 import { TourWeatherModule } from '@modules/weathers/weather.module';
 import { CacheModule } from '@nestjs/cache-manager';
-import { redisStore } from 'cache-manager-redis-yet';  
+import { redisStore } from 'cache-manager-redis-yet';
 import { TourCalendarModule } from '@modules/tour-calendar/tour-calendar.module';
 import { CurencyModule } from '@modules/curency/curency.module';
 import { FirebaseTokenModule } from '@modules/firebase/firebase.module';
@@ -42,14 +42,14 @@ import { TourServiceModule } from '@modules/tour-service/tour-service.module';
     // }),
     // DatabaseModule,
     // BullModule.forRootAsync({
-		// 	inject: [ConfigService],
-		// 	useFactory: async (configService: ConfigService) => ({
-		// 		connection: {
-		// 			host: configService.get('REDIS_HOST'),
-		// 			port: configService.get('REDIS_PORT'),
-		// 		},
-		// 	}),
-		// }),
+    // 	inject: [ConfigService],
+    // 	useFactory: async (configService: ConfigService) => ({
+    // 		connection: {
+    // 			host: configService.get('REDIS_HOST'),
+    // 			port: configService.get('REDIS_PORT'),
+    // 		},
+    // 	}),
+    // }),
     ConfigModule.forRoot({
       validationSchema: Joi.object({
         NODE_ENV: Joi.string()
@@ -86,22 +86,22 @@ import { TourServiceModule } from '@modules/tour-service/tour-service.module';
       }),
       inject: [ConfigService],
     }),
-    CacheModule.registerAsync({  
-      isGlobal: true,  
+    CacheModule.registerAsync({
+      isGlobal: true,
       imports: [ConfigModule],
-      useFactory: async (configService: ConfigService) => ({  
-        store: await redisStore({  
-          socket: {  
-            host: configService.get<string>('REDIS_HOST'),  
-            port: configService.get<number>('REDIS_PORT'),  
+      useFactory: async (configService: ConfigService) => ({
+        store: await redisStore({
+          socket: {
+            host: configService.get<string>('REDIS_HOST'),
+            port: configService.get<number>('REDIS_PORT'),
             // host: process.env.REDIS_HOST,  
             // port: +(process.env.REDIS_PORT),  
-          },   
-          password: configService.get<string>('REDIS_PASSWORD')  
-        }),      
-      }),    
+          },
+          password: configService.get<string>('REDIS_PASSWORD')
+        }),
+      }),
       inject: [ConfigService],
-    }),  
+    }),
     I18nModule.forRootAsync({
       useFactory: (configService: ConfigService) => ({
         fallbackLanguage: configService.getOrThrow('FALLBACK_LANGUAGE'),
@@ -156,6 +156,8 @@ import { TourServiceModule } from '@modules/tour-service/tour-service.module';
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(I18nMiddleware).forRoutes('*');
+    consumer.apply(I18nMiddleware).exclude(
+      'app/order/(.*)/thank',
+    ).forRoutes('*');
   }
 }
