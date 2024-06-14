@@ -150,6 +150,21 @@ export class AppController {
         });
     }
 
+    @Post('order/:id')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async getOrderThanks(
+        @Param('id') id: IdMongodb,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
+        @Request() req,
+    ): Promise<any> {
+        const { user } = req
+        const { curency } = headers
+        return this.mainService.updateThankOrder(id, user, {
+            curency: curency
+        });
+    }
+
     @Get('order')
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)

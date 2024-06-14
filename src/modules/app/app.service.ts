@@ -574,6 +574,13 @@ export class AppService {
 
     }
 
+    async updateThankOrder (
+        id: IdMongodb, user, other
+    ) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
+    }
+
     async getOrder(id: IdMongodb, user, other) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
