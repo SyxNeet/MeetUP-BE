@@ -32,4 +32,5 @@ export declare class OrderService extends BaseServiceAbstract<Order> {
     updateThankOrder(code: any, pay_data: any, user: any, other: any): Promise<{
         message: string;
     }>;
+    updateIPNOrder(pay_data: any): Promise<"responsecode=1&desc=confirm-success" | "responsecode=0&desc=confirm-fail">;
 }

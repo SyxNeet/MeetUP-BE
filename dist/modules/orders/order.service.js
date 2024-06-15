@@ -252,6 +252,54 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
             throw new common_1.NotFoundException();
         }
     }
+    async updateIPNOrder(pay_data) {
+        const code = pay_data.vpc_OrderInfo;
+        const orderId = await this.main_repository.findOneByCondition({
+            code
+        });
+        if (orderId && orderId?.status != "success") {
+            const default_lang = this.config_service.getOrThrow('FALLBACK_LANGUAGE');
+            const lang = nestjs_i18n_1.I18nContext.current().lang;
+            const Kiss = Object.keys(pay_data).sort();
+            let stringHashData = "";
+            let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+            let pay_dataAZ = {};
+            for await (const item of Kiss) {
+                pay_dataAZ[item] = pay_data[item];
+                if (pay_data[item] != null && item != "vpc_SecureHash" && (item.substring(0, 4) == "vpc_" || item.substring(0, 5) == "user_")) {
+                    stringHashData += item + "=" + pay_data[item] + '&';
+                }
+            }
+            stringHashData = stringHashData.slice(0, -1);
+            const secureSecret = this.config_service.get("PAY_SECURE_SECRET");
+            const secretBinary = Buffer.from(secureSecret, 'hex');
+            const vpc_SecureHash = (0, crypto_1.createHmac)('sha256', secretBinary)
+                .update(stringHashData)
+                .digest('hex');
+            if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
+                if (pay_data?.vpc_TxnResponseCode == 0) {
+                    this.main_repository.update(orderId._id, {
+                        status: "success",
+                        data_pay: pay_data
+                    });
+                    return "responsecode=1&desc=confirm-success";
+                }
+                else {
+                    this.main_repository.update(orderId._id, {
+                        status: "payfail",
+                        data_pay: pay_data
+                    });
+                    return "responsecode=1&desc=confirm-success";
+                }
+            }
+            else {
+                return "responsecode=0&desc=confirm-fail";
+            }
+        }
+        else {
+            return "responsecode=0&desc=confirm-fail";
+        }
+    }
 };
 exports.OrderService = OrderService;
 exports.OrderService = OrderService = __decorate([

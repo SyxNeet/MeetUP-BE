@@ -167,6 +167,15 @@ export class AppController {
         });
     }
 
+    @Get('order/ipn')
+    async getOrderIPN(
+        @Query() update: any,
+    ): Promise<any> {
+        console.log('ipn', update);
+        return this.order_service.updateIPNOrder(update);
+    }
+
+
     @Get('order')
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)

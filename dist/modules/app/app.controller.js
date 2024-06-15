@@ -85,6 +85,10 @@ let AppController = class AppController {
         console.log('update', update);
         return this.order_service.updateThankOrder(code, update, user, {});
     }
+    async getOrderIPN(update) {
+        console.log('ipn', update);
+        return this.order_service.updateIPNOrder(update);
+    }
     async getAllOrder(id, headers, req) {
         const { user } = req;
         const { curency } = headers;
@@ -211,6 +215,14 @@ __decorate([
     __metadata("design:paramtypes", [String, Object, Object]),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "getOrderThanks", null);
+__decorate([
+    (0, common_1.Get)('order/ipn'),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Query)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "getOrderIPN", null);
 __decorate([
     (0, common_1.Get)('order'),
     (0, swagger_1.ApiBearerAuth)(),
