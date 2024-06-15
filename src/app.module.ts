@@ -158,6 +158,7 @@ export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     consumer.apply(I18nMiddleware).exclude(
       'app/order/(.*)/thank',
+      'app/order/ipn',
     ).forRoutes('*');
   }
 }
