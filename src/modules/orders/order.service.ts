@@ -164,6 +164,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
                 discount_convert: orderDetail?.price?.discount * curency_setting?.transfer,
             }
         }
+        orderDetail.symbol = curency_setting.symbol;
         let line_item = []
         if (orderDetail?.line_item && orderDetail?.line_item.length > 0) {
             for await (const item of orderDetail?.line_item) {
