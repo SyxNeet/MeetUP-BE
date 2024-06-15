@@ -468,7 +468,7 @@ export class AppService {
             type_pay: body?.type_pay,
             product_id: body?.product_id,
             status: "paying",
-            code: uid(10)
+            code: uid(10),
         };
 
         const checkProductId = await this.tourService.findOne(body?.product_id);

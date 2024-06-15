@@ -410,7 +410,7 @@ let AppService = class AppService {
             type_pay: body?.type_pay,
             product_id: body?.product_id,
             status: "paying",
-            code: (0, uid_1.uid)(10)
+            code: (0, uid_1.uid)(10),
         };
         const checkProductId = await this.tourService.findOne(body?.product_id);
         if (checkProductId) {

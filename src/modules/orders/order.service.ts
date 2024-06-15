@@ -143,6 +143,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
         let orderDetail: any = {
             ...orderContent
         };
+
         const curency_setting = await this.curency_service.serviceGetOne(curency);
         const tourInfo = await this.tour_service.findOne(orderDetail?.product_id);
         if (tourInfo) {
@@ -155,6 +156,13 @@ export class OrderService extends BaseServiceAbstract<Order> {
                 },
                 vendorId: null
             };
+        }
+        if (orderDetail?.price) {
+            orderDetail.price = {
+                ...orderDetail.price,
+                total_convert: orderDetail?.price?.total * curency_setting?.transfer,
+                discount_convert: orderDetail?.price?.discount * curency_setting?.transfer,
+            }
         }
         let line_item = []
         if (orderDetail?.line_item && orderDetail?.line_item.length > 0) {

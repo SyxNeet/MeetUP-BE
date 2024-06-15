@@ -22,7 +22,6 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import { FilesDocument } from '@modules/files/entities/files.entity';
 import { FileRepositoryInterface } from '@modules/files/interfaces/file.interface';
 import { Model } from 'mongoose';

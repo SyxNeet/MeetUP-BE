@@ -117,6 +117,13 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
                 vendorId: null
             };
         }
+        if (orderDetail?.price) {
+            orderDetail.price = {
+                ...orderDetail.price,
+                total_convert: orderDetail?.price?.total * curency_setting?.transfer,
+                discount_convert: orderDetail?.price?.discount * curency_setting?.transfer,
+            };
+        }
         let line_item = [];
         if (orderDetail?.line_item && orderDetail?.line_item.length > 0) {
             for await (const item of orderDetail?.line_item) {
