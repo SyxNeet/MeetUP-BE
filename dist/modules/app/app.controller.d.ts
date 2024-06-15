@@ -18,8 +18,8 @@ export declare class AppController {
     getTourByTravelType(id: IdMongodb, query: SearchDto, req: any, headers: CustomeHeaderDTO): Promise<any>;
     getAppConfig(): Promise<any>;
     createOrder(body: AppCreateOrderDto, headers: CustomeHeaderDTO, req: any): Promise<any>;
+    getOrderIPN(update: any): Promise<any>;
     getOrder(id: IdMongodb, headers: CustomeHeaderDTO, req: any): Promise<any>;
     getOrderThanks(code: string, req: any, update: any): Promise<any>;
-    getOrderIPN(update: any): Promise<any>;
     getAllOrder(id: IdMongodb, headers: CustomeHeaderDTO, req: any): Promise<any>;
 }

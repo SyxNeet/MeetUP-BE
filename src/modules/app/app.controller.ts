@@ -140,6 +140,14 @@ export class AppController {
         });
     }
 
+    @Get('order/ipn')
+    async getOrderIPN(
+        @Query() update: any,
+    ): Promise<any> {
+        console.log('ipn', update);
+        return this.order_service.updateIPNOrder(update);
+    }
+
     @Get('order/:id')
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)
@@ -166,15 +174,6 @@ export class AppController {
         return this.order_service.updateThankOrder(code, update, user, {
         });
     }
-
-    @Get('order/ipn')
-    async getOrderIPN(
-        @Query() update: any,
-    ): Promise<any> {
-        console.log('ipn', update);
-        return this.order_service.updateIPNOrder(update);
-    }
-
 
     @Get('order')
     @ApiBearerAuth()
