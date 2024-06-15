@@ -24,6 +24,7 @@ const tours_service_1 = require("../tours/tours.service");
 const config_1 = require("@nestjs/config");
 const crypto_1 = require("crypto");
 const nestjs_i18n_1 = require("nestjs-i18n");
+const image_dto_1 = require("../shared/dto/image.dto");
 let OrderService = class OrderService extends base_abstract_service_1.BaseServiceAbstract {
     constructor(main_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service, config_service) {
         super(main_repository);
@@ -106,7 +107,15 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         const curency_setting = await this.curency_service.serviceGetOne(curency);
         const tourInfo = await this.tour_service.findOne(orderDetail?.product_id);
         if (tourInfo) {
-            orderDetail.info = tourInfo;
+            orderDetail.info = {
+                ...tourInfo,
+                images: tourInfo?.images.map((i) => new image_dto_1.ImageDtoType(i)),
+                provider: {
+                    ...tourInfo?.vendorId,
+                    website: tourInfo?.vendorId?.website ? tourInfo?.vendorId?.website : ""
+                },
+                vendorId: null
+            };
         }
         let line_item = [];
         if (orderDetail?.line_item && orderDetail?.line_item.length > 0) {

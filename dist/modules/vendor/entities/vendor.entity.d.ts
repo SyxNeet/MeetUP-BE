@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import mongoose, { HydratedDocument } from 'mongoose';
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
@@ -30,6 +31,7 @@ export type VendorDocument = HydratedDocument<Vendor>;
 export declare class Vendor extends BaseEntity {
     name: string;
     phone: string | null;
+    website: string;
     email: string;
     is_active: EStatus;
     author: IdMongodb;
