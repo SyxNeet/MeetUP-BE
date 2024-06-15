@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { TourReviewDocument } from '@modules/tour-reviews/entities/tour.review.entity';
 import { TourReviewRepositoryInterface } from '@modules/tour-reviews/interfaces/tour-review.interface';
 import { Model } from 'mongoose';

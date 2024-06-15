@@ -18,7 +18,7 @@ const base_entity_1 = require("../../shared/base/base.entity");
 const user_entity_1 = require("../../users/entities/user.entity");
 let Vendor = class Vendor extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, phone: { required: true, type: () => String, nullable: true }, email: { required: true, type: () => String }, is_active: { required: true, enum: require("../../users/entities/user.entity").EStatus }, author: { required: true, type: () => Object } };
+        return { name: { required: true, type: () => String }, phone: { required: true, type: () => String, nullable: true }, website: { required: true, type: () => String }, email: { required: true, type: () => String }, is_active: { required: true, enum: require("../../users/entities/user.entity").EStatus }, author: { required: true, type: () => Object } };
     }
 };
 exports.Vendor = Vendor;
@@ -32,16 +32,13 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         match: /^([+]\d{2})?\d{10}$/,
-        get: (phone_number) => {
-            if (!phone_number) {
-                return;
-            }
-            const last_four_digits = phone_number.slice(phone_number.length - 4);
-            return `***-***-${last_four_digits}`;
-        },
     }),
     __metadata("design:type", String)
 ], Vendor.prototype, "phone", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({}),
+    __metadata("design:type", String)
+], Vendor.prototype, "website", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         required: true,

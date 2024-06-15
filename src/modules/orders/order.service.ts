@@ -13,6 +13,7 @@ import { ToursService } from '@modules/tours/tours.service';
 import { ConfigService } from '@nestjs/config';
 import { createHash, createHmac } from 'crypto';
 import { I18nContext } from 'nestjs-i18n';
+import { ImageDtoType } from '@modules/shared/dto/image.dto';
 
 @Injectable()
 export class OrderService extends BaseServiceAbstract<Order> {
@@ -145,7 +146,15 @@ export class OrderService extends BaseServiceAbstract<Order> {
         const curency_setting = await this.curency_service.serviceGetOne(curency);
         const tourInfo = await this.tour_service.findOne(orderDetail?.product_id);
         if (tourInfo) {
-            orderDetail.info = tourInfo;
+            orderDetail.info = {
+                ...tourInfo,
+                images: tourInfo?.images.map((i: any) => new ImageDtoType(i)),
+                provider: {
+                    ...tourInfo?.vendorId,
+                    website: tourInfo?.vendorId?.website ? tourInfo?.vendorId?.website : ""
+                },
+                vendorId: null
+            };
         }
         let line_item = []
         if (orderDetail?.line_item && orderDetail?.line_item.length > 0) {
