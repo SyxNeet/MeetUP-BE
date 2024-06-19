@@ -5,9 +5,10 @@ const openapi = require("@nestjs/swagger");
 const image_dto_1 = require("../../shared/dto/image.dto");
 class ResTourByTravelType {
     constructor(tour, lang, default_lang, extend) {
-        const { curency, price } = extend;
+        const { curency, price, bookmark } = extend;
         const transfer = (curency?.transfer ? curency?.transfer : 1);
         const itemPrice = price ? price : 0;
+        this.bookmark = bookmark ? bookmark : false;
         this.id = tour._id;
         let content_detail_lang = {};
         if (lang == default_lang) {
@@ -62,7 +63,7 @@ class ResTourByTravelType {
         this.symbol = curency?.symbol ? curency?.symbol : "$";
     }
     static _OPENAPI_METADATA_FACTORY() {
-        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, lang: { required: true, type: () => [String] }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, countReview: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number }, symbol: { required: true, type: () => String } };
+        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, lang: { required: true, type: () => [String] }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, countReview: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number }, symbol: { required: true, type: () => String }, bookmark: { required: true, type: () => Boolean } };
     }
 }
 exports.ResTourByTravelType = ResTourByTravelType;

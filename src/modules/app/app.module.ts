@@ -15,6 +15,7 @@ import { CurencyModule } from '@modules/curency/curency.module';
 import { LangModule } from '@modules/langs/lang.module';
 import { TourServiceModule } from '@modules/tour-service/tour-service.module';
 import { OrderModule } from '@modules/orders/order.module';
+import { BookmarkModule } from '@modules/bookmark/bookmark.module';
 
 @Module({
     imports: [
@@ -51,6 +52,7 @@ import { OrderModule } from '@modules/orders/order.module';
         CurencyModule,
         LangModule,
         OrderModule,
+        BookmarkModule,
     ],
     controllers: [AppController],
     providers: [

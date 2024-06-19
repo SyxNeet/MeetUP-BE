@@ -22,5 +22,6 @@ export declare class ResTourByTravelType {
     price: number;
     salePrice: number;
     symbol: string;
+    bookmark: boolean;
     constructor(tour: Tour, lang: string, default_lang: string, extend: any);
 }

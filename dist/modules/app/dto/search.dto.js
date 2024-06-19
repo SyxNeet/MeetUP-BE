@@ -9,12 +9,12 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.RelatedDto = exports.ReviewOverviewDto = exports.SearchDto = void 0;
+exports.BookmarkPaginateDto = exports.RelatedDto = exports.ReviewOverviewDto = exports.SearchDto = void 0;
 const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class SearchDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { lat: { required: true, type: () => String }, long: { required: true, type: () => String }, limit: { required: true, type: () => String }, page: { required: true, type: () => String }, type: { required: true, type: () => String } };
+        return { lat: { required: true, type: () => String }, long: { required: true, type: () => String }, limit: { required: true, type: () => String }, page: { required: true, type: () => String }, type: { required: true, type: () => String }, customer_id: { required: true, type: () => String } };
     }
 }
 exports.SearchDto = SearchDto;
@@ -38,6 +38,10 @@ __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], SearchDto.prototype, "type", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], SearchDto.prototype, "customer_id", void 0);
 class ReviewOverviewDto {
     static _OPENAPI_METADATA_FACTORY() {
         return { limit: { required: true, type: () => String }, page: { required: true, type: () => String } };
@@ -62,4 +66,29 @@ __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], RelatedDto.prototype, "limit", void 0);
+class BookmarkPaginateDto {
+    static _OPENAPI_METADATA_FACTORY() {
+        return { limit: { required: true, type: () => String }, page: { required: true, type: () => String }, sort: { required: true, type: () => String }, sortBy: { required: true, type: () => String } };
+    }
+}
+exports.BookmarkPaginateDto = BookmarkPaginateDto;
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], BookmarkPaginateDto.prototype, "limit", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    __metadata("design:type", String)
+], BookmarkPaginateDto.prototype, "page", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], BookmarkPaginateDto.prototype, "sort", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], BookmarkPaginateDto.prototype, "sortBy", void 0);
 //# sourceMappingURL=search.dto.js.map

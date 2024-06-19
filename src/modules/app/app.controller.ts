@@ -1,6 +1,7 @@
 import {
     Body,
     Controller,
+    Delete,
     Get,
     Headers,
     Param,
@@ -11,7 +12,7 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AppService } from './app.service';
-import { RelatedDto, ReviewOverviewDto, SearchDto } from './dto/search.dto';
+import { BookmarkPaginateDto, RelatedDto, ReviewOverviewDto, SearchDto } from './dto/search.dto';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { JwtAccessTokenGuard } from '@modules/auth/guards/jwt-access-token.guard';
 import { AppCreateOrderDto } from './dto/app-create-order.dto';
@@ -19,6 +20,8 @@ import { CustomeHeaderDTO } from '@modules/shared/dto/header-curency.dto';
 import { RequestHeaders } from 'src/decorators/request-headers.decorator';
 import { RequestHeader } from '@modules/shared/decorators/request-header.decorator';
 import { OrderService } from '@modules/orders/order.service';
+import { BookmarkService } from '@modules/bookmark/bookmark.service';
+import { ToursWeatherService } from '@modules/weathers/weather.service';
 
 const className = 'app';
 @ApiTags(className)
@@ -27,7 +30,8 @@ export class AppController {
     constructor(
         private readonly mainService: AppService,
         private readonly order_service: OrderService,
-
+        private readonly bookmark_service: BookmarkService,
+        private readonly weather_service: ToursWeatherService,
     ) { }
 
 
@@ -46,16 +50,18 @@ export class AppController {
     }
 
     @Get('tours/detail/:id')
-    // @ApiBearerAuth()
-    // @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
     async getTourById(
         @Param('id') id: IdMongodb,
         @Request() req,
         @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
     ): Promise<any> {
+        const { user } = req
         const { curency } = headers
         return this.mainService.getTourById(id, {
-            curency
+            curency,
+            user
         });
     }
 
@@ -78,21 +84,23 @@ export class AppController {
         @Param('id') id: IdMongodb,
         @Request() req
     ): Promise<any> {
-        return this.mainService.getTourWeatherById(id);
+        return this.weather_service.getTourWeatherById(id);
     }
 
     @Get('tours/detail/:id/related')
-    // @ApiBearerAuth()
-    // @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
     async getTourRelatedById(
         @Param('id') id: IdMongodb,
         @Query() query: RelatedDto,
         @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
         @Request() req
     ): Promise<any> {
+        const { user } = req
         const { curency } = headers
         return this.mainService.getTourRelatedById(id, query, {
-            curency
+            curency,
+            user
         });
     }
 
@@ -107,17 +115,19 @@ export class AppController {
     }
 
     @Get('tours/:id')
-    // @ApiBearerAuth()
-    // @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
     async getTourByTravelType(
         @Param('id') id: IdMongodb,
         @Query() query: SearchDto,
         @Request() req,
         @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
     ): Promise<any> {
+        const { user } = req
         const { curency } = headers
         return this.mainService.getTourByTravelTour(id, query, {
-            curency
+            curency,
+            user
         });
     }
 
@@ -188,5 +198,42 @@ export class AppController {
         return this.mainService.getAllOrder(user, {
             curency: curency
         });
+    }
+
+    @Get('bookmark')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async getBookmark(
+        @Query() query: BookmarkPaginateDto,
+        @Request() req,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
+    ): Promise<any> {
+        const { user } = req
+        const { curency } = headers
+        return this.bookmark_service.serviceGetBookmark(query, user, {
+            curency
+        });
+    }
+
+    @Delete('bookmark/:id')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async deleteBookmark(
+        @Param('id') id: IdMongodb,
+        @Request() req,
+    ): Promise<any> {
+        const { user } = req
+        return this.bookmark_service.serviceDelteBookmark(id, user);
+    }
+
+    @Post('bookmark/:id')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async postBookmark(
+        @Param('id') id: IdMongodb,
+        @Request() req,
+    ): Promise<any> {
+        const { user } = req
+        return this.bookmark_service.serviceAddBookmark(id, user);
     }
 }

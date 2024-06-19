@@ -36,5 +36,6 @@ export declare class ResTourById {
     countReview: number;
     price: number;
     salePrice: number;
+    bookmark: boolean;
     constructor(tour: Tour, lang: string, default_lang: string, other: any);
 }

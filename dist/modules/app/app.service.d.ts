@@ -39,6 +39,8 @@ import { AppCreateOrderDto } from './dto/app-create-order.dto';
 import { ResTourById } from './dto/res.tour-detai.dto';
 import { RelatedDto, SearchDto } from './dto/search.dto';
 import { OrderService } from '@modules/orders/order.service';
+import { ToursWeatherService } from '@modules/weathers/weather.service';
+import { BookmarkService } from '@modules/bookmark/bookmark.service';
 export declare class AppService {
     private readonly main_repository;
     private tourService;
@@ -50,9 +52,11 @@ export declare class AppService {
     private readonly curency_service;
     private readonly order_service;
     private readonly lang_service;
+    private readonly weather_service;
+    private readonly bookmark_service;
     private readonly httpService;
     private cacheService;
-    constructor(main_repository: ToursRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, order_service: OrderService, lang_service: LangService, httpService: HttpService, cacheService: Cache);
+    constructor(main_repository: ToursRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, order_service: OrderService, lang_service: LangService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, httpService: HttpService, cacheService: Cache);
     getAppConfig(): Promise<{
         in_review: boolean;
         curency: {
@@ -90,7 +94,6 @@ export declare class AppService {
     }>;
     getTourById(id: IdMongodb, other: any): Promise<ResTourById>;
     getTourReviewByIdOverview(id: IdMongodb, options: any): Promise<import("@modules/shared/types/common.type").FindAllResponse<import("../tour-reviews/entities/tour.review.entity").TourReview>>;
-    getTourWeatherById(id: IdMongodb): Promise<unknown>;
     createOrder(body: AppCreateOrderDto, user: any, other: any): Promise<import("../orders/entities/order.entity").Order>;
     getPrice(id: IdMongodb, quality: number): Promise<{
         id: IdMongodb;

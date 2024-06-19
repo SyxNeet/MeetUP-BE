@@ -13,6 +13,8 @@ const mongoose_1 = require("@nestjs/mongoose");
 const weather_entity_1 = require("./entities/weather.entity");
 const weather_service_1 = require("./weather.service");
 const tour_weather_repository_1 = require("../shared/repositories/tour-weather.repository");
+const tours_module_1 = require("../tours/tours.module");
+const axios_1 = require("@nestjs/axios");
 let TourWeatherModule = class TourWeatherModule {
 };
 exports.TourWeatherModule = TourWeatherModule;
@@ -26,6 +28,8 @@ exports.TourWeatherModule = TourWeatherModule = __decorate([
                     useFactory: weather_entity_1.TourWeatherSchemaFactory,
                 },
             ]),
+            tours_module_1.ToursModule,
+            axios_1.HttpModule,
         ],
         controllers: [],
         providers: [

@@ -5,6 +5,8 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { TourWeather, TourWeatherSchemaFactory } from './entities/weather.entity';
 import { ToursWeatherService } from './weather.service';
 import { TourWeatherRepository } from '@modules/shared/repositories/tour-weather.repository';
+import { ToursModule } from '@modules/tours/tours.module';
+import { HttpModule } from '@nestjs/axios';
 
 @Module({
     imports: [
@@ -15,6 +17,8 @@ import { TourWeatherRepository } from '@modules/shared/repositories/tour-weather
                 useFactory: TourWeatherSchemaFactory,
             },
         ]),
+		ToursModule,
+        HttpModule,
     ],
     controllers: [],
     providers: [

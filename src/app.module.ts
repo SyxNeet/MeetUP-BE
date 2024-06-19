@@ -33,6 +33,7 @@ import { CurencyModule } from '@modules/curency/curency.module';
 import { FirebaseTokenModule } from '@modules/firebase/firebase.module';
 import { OrderModule } from '@modules/orders/order.module';
 import { TourServiceModule } from '@modules/tour-service/tour-service.module';
+import { BookmarkModule } from '@modules/bookmark/bookmark.module';
 
 @Module({
   imports: [
@@ -140,6 +141,7 @@ import { TourServiceModule } from '@modules/tour-service/tour-service.module';
     CurencyModule,
     FirebaseTokenModule,
     OrderModule,
+    BookmarkModule,
     // TourScheduleModule,
     // TourPriceModule,
     // TourHiglightModule,

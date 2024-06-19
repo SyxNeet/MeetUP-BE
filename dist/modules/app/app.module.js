@@ -24,6 +24,7 @@ const curency_module_1 = require("../curency/curency.module");
 const lang_module_1 = require("../langs/lang.module");
 const tour_service_module_1 = require("../tour-service/tour-service.module");
 const order_module_1 = require("../orders/order.module");
+const bookmark_module_1 = require("../bookmark/bookmark.module");
 let AppClientModule = class AppClientModule {
 };
 exports.AppClientModule = AppClientModule;
@@ -51,6 +52,7 @@ exports.AppClientModule = AppClientModule = __decorate([
             curency_module_1.CurencyModule,
             lang_module_1.LangModule,
             order_module_1.OrderModule,
+            bookmark_module_1.BookmarkModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [

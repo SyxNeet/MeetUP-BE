@@ -20,6 +20,8 @@ import { RelatedDto, SearchDto } from './dto/search.dto';
 import { OrderService } from '@modules/orders/order.service';
 import { uid } from 'uid';
 import { createHmac } from 'crypto';
+import { ToursWeatherService } from '@modules/weathers/weather.service';
+import { BookmarkService } from '@modules/bookmark/bookmark.service';
 
 @Injectable()
 export class AppService {
@@ -35,6 +37,8 @@ export class AppService {
         private readonly curency_service: CurencyService,
         private readonly order_service: OrderService,
         private readonly lang_service: LangService,
+        private readonly weather_service: ToursWeatherService,
+        private readonly bookmark_service: BookmarkService,
         private readonly httpService: HttpService,
         @Inject(CACHE_MANAGER)
         private cacheService: Cache,
@@ -239,7 +243,7 @@ export class AppService {
         body: SearchDto,
         other
     ) {
-        const { curency } = other
+        const { curency, user } = other
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         const curency_setting = await this.curency_service.serviceGetOne(curency);
@@ -264,9 +268,10 @@ export class AppService {
         let dataItems = [];
         for (let index = 0; index < data.items.length; index++) {
             const item = data.items[index];
-            const [weatherData, listPrice] = await Promise.all([
-                await this.getTourWeatherById(item?._id),
-                await this.price_service.findByLangAndTourId(item?._id)
+            const [weatherData, listPrice, bookmark] = await Promise.all([
+                await this.weather_service.getTourWeatherById(item?._id),
+                await this.price_service.findByLangAndTourId(item?._id),
+                await this.bookmark_service.serviceCheckBookmark(item?._id, user)
             ])
             let minPrice = 0;
             for await (const item of listPrice) {
@@ -278,6 +283,7 @@ export class AppService {
                 weather: weatherData,
                 curency: curency_setting,
                 price: minPrice,
+                bookmark
             }))
         }
 
@@ -293,7 +299,7 @@ export class AppService {
         body: RelatedDto,
         other
     ) {
-        const { curency } = other
+        const { curency, user } = other
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         const curency_setting = await this.curency_service.serviceGetOne(curency);
@@ -317,9 +323,10 @@ export class AppService {
         let dataItems = [];
         for (let index = 0; index < data.items.length; index++) {
             const item = data.items[index];
-            const [weatherData, listPrice] = await Promise.all([
-                await this.getTourWeatherById(item?._id),
-                await this.price_service.findByLangAndTourId(item?._id)
+            const [weatherData, listPrice, bookmark] = await Promise.all([
+                await this.weather_service.getTourWeatherById(item?._id),
+                await this.price_service.findByLangAndTourId(item?._id),
+                await this.bookmark_service.serviceCheckBookmark(item?._id, user)
             ])
             let minPrice = 0;
             for await (const item of listPrice) {
@@ -329,7 +336,8 @@ export class AppService {
             }
             dataItems.push(new ResTourByTravelType(item, lang, default_lang, {
                 weather: weatherData, curency: curency_setting,
-                price: minPrice
+                price: minPrice,
+                bookmark
             }))
         }
 
@@ -359,7 +367,7 @@ export class AppService {
         id: IdMongodb,
         other
     ) {
-        const { curency } = other
+        const { curency, user } = other
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         const data = await this.main_repository.findOneById(id)
@@ -370,20 +378,23 @@ export class AppService {
             schedule_beforce,
             price_before,
             service_before,
-            weather
+            weather,
+            bookmark,
         ] = await Promise.all([
             // this.content_service.findByLangAndTourId(tour_before._id, lang),
             this.schedule_service.findByLangAndTourId(id),
             this.price_service.findByLangAndTourId(id),
             this.service_service.findByLangAndTourId(id),
-            this.getTourWeatherById(id)
+            this.weather_service.getTourWeatherById(id),
+            this.bookmark_service.serviceCheckBookmark(id, user)
         ]);
         return new ResTourById(data, lang, default_lang, {
             schedule_beforce,
             price_before,
             service_before,
             curency: curency_setting,
-            weather
+            weather,
+            bookmark
         })
     }
 
@@ -395,57 +406,6 @@ export class AppService {
 
         // Lấy ratetour
         return this.review_service.findOverviewByTourId(id, options)
-    }
-
-    async getTourWeatherById(
-        id: IdMongodb
-    ) {
-        const tourInfo = await this.tourService.findOne(id);
-        if (tourInfo) {
-            var today = new Date();
-            var dd = String(today.getDate()).padStart(2, '0');
-            var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
-            var yyyy = today.getFullYear();
-            const lat = tourInfo?.destination?.geometry?.location?.lat;
-            const long = tourInfo?.destination?.geometry?.location?.lng;
-            const weatherCache = await this.cacheService.get(
-                `weather-${dd}${mm}${yyyy}-lat-${lat}-long-${long}`,
-            );
-            if (weatherCache) {
-                return weatherCache;
-            } else {
-                const { data } = await this.httpService.axiosRef.get(`https://api.openweathermap.org/data/3.0/onecall?lat=${lat}&lon=${long}&appid=${this.configService.get('Weather_Map_API_KEY')}&exclude=minutely,hourly&units=metric`);
-                const current = data?.current ?? null
-                const daily = data?.daily ? data?.daily : []
-                if (current != null) {
-                    const weatherData = {
-                        current: {
-                            temp: current?.temp,
-                            icon: `https://openweathermap.org/img/wn/${current.weather[0].icon}@2x.png`
-                        },
-                        daily: daily.map((item: any) => ({
-                            day: (new Date(item.dt * 1000)).getDay(),
-                            min: item.temp.min,
-                            max: item.temp.max,
-                            icon: `https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png`
-                        }))
-                    };
-                    await this.cacheService.set(
-                        `weather-${dd}${mm}${yyyy}-lat-${lat}-long-${long}`,
-                        weatherData,
-                        24 * 60 * 60 * 1000,
-                    );
-                    return weatherData;
-                }
-            }
-        }
-        return {
-            current: {
-                temp: 0,
-                icon: 'https://openweathermap.org/img/wn/10d@2x.png'
-            },
-            daily: []
-        }
     }
 
     async createOrder(

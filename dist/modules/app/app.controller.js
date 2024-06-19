@@ -23,11 +23,15 @@ const app_create_order_dto_1 = require("./dto/app-create-order.dto");
 const header_curency_dto_1 = require("../shared/dto/header-curency.dto");
 const request_header_decorator_1 = require("../shared/decorators/request-header.decorator");
 const order_service_1 = require("../orders/order.service");
+const bookmark_service_1 = require("../bookmark/bookmark.service");
+const weather_service_1 = require("../weathers/weather.service");
 const className = 'app';
 let AppController = class AppController {
-    constructor(mainService, order_service) {
+    constructor(mainService, order_service, bookmark_service, weather_service) {
         this.mainService = mainService;
         this.order_service = order_service;
+        this.bookmark_service = bookmark_service;
+        this.weather_service = weather_service;
     }
     async home() {
         return this.mainService.getHome();
@@ -36,9 +40,11 @@ let AppController = class AppController {
         return this.mainService.getHomeTour();
     }
     async getTourById(id, req, headers) {
+        const { user } = req;
         const { curency } = headers;
         return this.mainService.getTourById(id, {
-            curency
+            curency,
+            user
         });
     }
     async getTourReviewByIdOverview(id, query, req) {
@@ -46,21 +52,25 @@ let AppController = class AppController {
         return this.mainService.getTourReviewByIdOverview(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
     }
     async getTourWeatherById(id, req) {
-        return this.mainService.getTourWeatherById(id);
+        return this.weather_service.getTourWeatherById(id);
     }
     async getTourRelatedById(id, query, headers, req) {
+        const { user } = req;
         const { curency } = headers;
         return this.mainService.getTourRelatedById(id, query, {
-            curency
+            curency,
+            user
         });
     }
     async getTourCalendarById(id, req) {
         return this.mainService.getTourCalendarById(id, {});
     }
     async getTourByTravelType(id, query, req, headers) {
+        const { user } = req;
         const { curency } = headers;
         return this.mainService.getTourByTravelTour(id, query, {
-            curency
+            curency,
+            user
         });
     }
     async getAppConfig() {
@@ -96,6 +106,21 @@ let AppController = class AppController {
             curency: curency
         });
     }
+    async getBookmark(query, req, headers) {
+        const { user } = req;
+        const { curency } = headers;
+        return this.bookmark_service.serviceGetBookmark(query, user, {
+            curency
+        });
+    }
+    async deleteBookmark(id, req) {
+        const { user } = req;
+        return this.bookmark_service.serviceDelteBookmark(id, user);
+    }
+    async postBookmark(id, req) {
+        const { user } = req;
+        return this.bookmark_service.serviceAddBookmark(id, user);
+    }
 };
 exports.AppController = AppController;
 __decorate([
@@ -114,6 +139,8 @@ __decorate([
 ], AppController.prototype, "homeTour", null);
 __decorate([
     (0, common_1.Get)('tours/detail/:id'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Request)()),
@@ -143,6 +170,8 @@ __decorate([
 ], AppController.prototype, "getTourWeatherById", null);
 __decorate([
     (0, common_1.Get)('tours/detail/:id/related'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Query)()),
@@ -164,6 +193,8 @@ __decorate([
 ], AppController.prototype, "getTourCalendarById", null);
 __decorate([
     (0, common_1.Get)('tours/:id'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Query)()),
@@ -235,10 +266,46 @@ __decorate([
     __metadata("design:paramtypes", [Object, header_curency_dto_1.CustomeHeaderDTO, Object]),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "getAllOrder", null);
+__decorate([
+    (0, common_1.Get)('bookmark'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Query)()),
+    __param(1, (0, common_1.Request)()),
+    __param(2, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [search_dto_1.BookmarkPaginateDto, Object, header_curency_dto_1.CustomeHeaderDTO]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "getBookmark", null);
+__decorate([
+    (0, common_1.Delete)('bookmark/:id'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "deleteBookmark", null);
+__decorate([
+    (0, common_1.Post)('bookmark/:id'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 201, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "postBookmark", null);
 exports.AppController = AppController = __decorate([
     (0, swagger_1.ApiTags)(className),
     (0, common_1.Controller)(className),
     __metadata("design:paramtypes", [app_service_1.AppService,
-        order_service_1.OrderService])
+        order_service_1.OrderService,
+        bookmark_service_1.BookmarkService,
+        weather_service_1.ToursWeatherService])
 ], AppController);
 //# sourceMappingURL=app.controller.js.map

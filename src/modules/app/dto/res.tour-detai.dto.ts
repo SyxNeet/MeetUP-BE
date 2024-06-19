@@ -40,10 +40,11 @@ export class ResTourById {
     countReview: number
     price: number
     salePrice: number
-
+    bookmark: boolean
 
     constructor(tour: Tour, lang: string, default_lang: string, other: any) {
-        const { curency, weather } = other
+        const { curency, weather, bookmark } = other
+        this.bookmark = bookmark ? bookmark : false
         const transfer = (curency?.transfer ? curency?.transfer : 1)
         this.id = tour._id;
         let content_detail_lang: any = {};

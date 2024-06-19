@@ -24,12 +24,14 @@ export class ResTourByTravelType {
     price: number;
     salePrice: number;
     symbol: string;
+    bookmark: boolean;
 
     constructor(tour: Tour, lang: string, default_lang: string, extend: any) {
 
-        const { curency, price } = extend
+        const { curency, price, bookmark } = extend
         const transfer = (curency?.transfer ? curency?.transfer : 1)
         const itemPrice = price ? price : 0
+        this.bookmark = bookmark ? bookmark : false
         this.id = tour._id;
         let content_detail_lang: any = {};
         if (lang == default_lang) {

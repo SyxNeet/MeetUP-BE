@@ -29,8 +29,10 @@ const res_search_dto_1 = require("./dto/res.search.dto");
 const res_tour_detai_dto_1 = require("./dto/res.tour-detai.dto");
 const order_service_1 = require("../orders/order.service");
 const uid_1 = require("uid");
+const weather_service_1 = require("../weathers/weather.service");
+const bookmark_service_1 = require("../bookmark/bookmark.service");
 let AppService = class AppService {
-    constructor(main_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, order_service, lang_service, httpService, cacheService) {
+    constructor(main_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, order_service, lang_service, weather_service, bookmark_service, httpService, cacheService) {
         this.main_repository = main_repository;
         this.tourService = tourService;
         this.configService = configService;
@@ -41,6 +43,8 @@ let AppService = class AppService {
         this.curency_service = curency_service;
         this.order_service = order_service;
         this.lang_service = lang_service;
+        this.weather_service = weather_service;
+        this.bookmark_service = bookmark_service;
         this.httpService = httpService;
         this.cacheService = cacheService;
     }
@@ -228,7 +232,7 @@ let AppService = class AppService {
         return data;
     }
     async getTourByTravelTour(id, body, other) {
-        const { curency } = other;
+        const { curency, user } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const curency_setting = await this.curency_service.serviceGetOne(curency);
@@ -252,9 +256,10 @@ let AppService = class AppService {
         let dataItems = [];
         for (let index = 0; index < data.items.length; index++) {
             const item = data.items[index];
-            const [weatherData, listPrice] = await Promise.all([
-                await this.getTourWeatherById(item?._id),
-                await this.price_service.findByLangAndTourId(item?._id)
+            const [weatherData, listPrice, bookmark] = await Promise.all([
+                await this.weather_service.getTourWeatherById(item?._id),
+                await this.price_service.findByLangAndTourId(item?._id),
+                await this.bookmark_service.serviceCheckBookmark(item?._id, user)
             ]);
             let minPrice = 0;
             for await (const item of listPrice) {
@@ -266,6 +271,7 @@ let AppService = class AppService {
                 weather: weatherData,
                 curency: curency_setting,
                 price: minPrice,
+                bookmark
             }));
         }
         return {
@@ -275,7 +281,7 @@ let AppService = class AppService {
         };
     }
     async getTourRelatedById(id, body, other) {
-        const { curency } = other;
+        const { curency, user } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const curency_setting = await this.curency_service.serviceGetOne(curency);
@@ -295,9 +301,10 @@ let AppService = class AppService {
         let dataItems = [];
         for (let index = 0; index < data.items.length; index++) {
             const item = data.items[index];
-            const [weatherData, listPrice] = await Promise.all([
-                await this.getTourWeatherById(item?._id),
-                await this.price_service.findByLangAndTourId(item?._id)
+            const [weatherData, listPrice, bookmark] = await Promise.all([
+                await this.weather_service.getTourWeatherById(item?._id),
+                await this.price_service.findByLangAndTourId(item?._id),
+                await this.bookmark_service.serviceCheckBookmark(item?._id, user)
             ]);
             let minPrice = 0;
             for await (const item of listPrice) {
@@ -307,7 +314,8 @@ let AppService = class AppService {
             }
             dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, {
                 weather: weatherData, curency: curency_setting,
-                price: minPrice
+                price: minPrice,
+                bookmark
             }));
         }
         return {
@@ -327,72 +335,31 @@ let AppService = class AppService {
         };
     }
     async getTourById(id, other) {
-        const { curency } = other;
+        const { curency, user } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const data = await this.main_repository.findOneById(id);
         const curency_setting = await this.curency_service.serviceGetOne(curency);
-        const [schedule_beforce, price_before, service_before, weather] = await Promise.all([
+        const [schedule_beforce, price_before, service_before, weather, bookmark,] = await Promise.all([
             this.schedule_service.findByLangAndTourId(id),
             this.price_service.findByLangAndTourId(id),
             this.service_service.findByLangAndTourId(id),
-            this.getTourWeatherById(id)
+            this.weather_service.getTourWeatherById(id),
+            this.bookmark_service.serviceCheckBookmark(id, user)
         ]);
         return new res_tour_detai_dto_1.ResTourById(data, lang, default_lang, {
             schedule_beforce,
             price_before,
             service_before,
             curency: curency_setting,
-            weather
+            weather,
+            bookmark
         });
     }
     async getTourReviewByIdOverview(id, options) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         return this.review_service.findOverviewByTourId(id, options);
-    }
-    async getTourWeatherById(id) {
-        const tourInfo = await this.tourService.findOne(id);
-        if (tourInfo) {
-            var today = new Date();
-            var dd = String(today.getDate()).padStart(2, '0');
-            var mm = String(today.getMonth() + 1).padStart(2, '0');
-            var yyyy = today.getFullYear();
-            const lat = tourInfo?.destination?.geometry?.location?.lat;
-            const long = tourInfo?.destination?.geometry?.location?.lng;
-            const weatherCache = await this.cacheService.get(`weather-${dd}${mm}${yyyy}-lat-${lat}-long-${long}`);
-            if (weatherCache) {
-                return weatherCache;
-            }
-            else {
-                const { data } = await this.httpService.axiosRef.get(`https://api.openweathermap.org/data/3.0/onecall?lat=${lat}&lon=${long}&appid=${this.configService.get('Weather_Map_API_KEY')}&exclude=minutely,hourly&units=metric`);
-                const current = data?.current ?? null;
-                const daily = data?.daily ? data?.daily : [];
-                if (current != null) {
-                    const weatherData = {
-                        current: {
-                            temp: current?.temp,
-                            icon: `https://openweathermap.org/img/wn/${current.weather[0].icon}@2x.png`
-                        },
-                        daily: daily.map((item) => ({
-                            day: (new Date(item.dt * 1000)).getDay(),
-                            min: item.temp.min,
-                            max: item.temp.max,
-                            icon: `https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png`
-                        }))
-                    };
-                    await this.cacheService.set(`weather-${dd}${mm}${yyyy}-lat-${lat}-long-${long}`, weatherData, 24 * 60 * 60 * 1000);
-                    return weatherData;
-                }
-            }
-        }
-        return {
-            current: {
-                temp: 0,
-                icon: 'https://openweathermap.org/img/wn/10d@2x.png'
-            },
-            daily: []
-        };
     }
     async createOrder(body, user, other) {
         const { curency } = other;
@@ -528,7 +495,7 @@ exports.AppService = AppService;
 exports.AppService = AppService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('ToursRepositoryInterface')),
-    __param(11, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __param(13, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
     __metadata("design:paramtypes", [Object, tours_service_1.ToursService,
         config_1.ConfigService,
         tour_schedule_service_1.TourScheduleService,
@@ -538,6 +505,8 @@ exports.AppService = AppService = __decorate([
         curency_service_1.CurencyService,
         order_service_1.OrderService,
         lang_service_1.LangService,
+        weather_service_1.ToursWeatherService,
+        bookmark_service_1.BookmarkService,
         axios_1.HttpService, Object])
 ], AppService);
 //# sourceMappingURL=app.service.js.map
