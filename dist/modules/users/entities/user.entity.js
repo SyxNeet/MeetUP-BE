@@ -70,8 +70,6 @@ __decorate([
 ], User.prototype, "phone", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
-        required: true,
-        unique: true,
         match: /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
     }),
     __metadata("design:type", String)
@@ -102,7 +100,7 @@ __decorate([
     (0, mongoose_1.Prop)({
         type: String,
         enum: EStatus,
-        default: EStatus.waitingForApproval,
+        default: EStatus.approved,
     }),
     __metadata("design:type", String)
 ], User.prototype, "is_active", void 0);
@@ -244,7 +242,8 @@ exports.User = User = __decorate([
     })
 ], User);
 exports.UserSchema = mongoose_1.SchemaFactory.createForClass(User);
-exports.UserSchema.index({ email: -1 }, { unique: true });
+exports.UserSchema.index({ email: -1 });
+exports.UserSchema.index({ whatsapp_contact: -1 });
 const UserSchemaFactory = (flash_card_model, collection_model) => {
     const user_schema = exports.UserSchema;
     user_schema.pre('findOneAndDelete', async function (next) {

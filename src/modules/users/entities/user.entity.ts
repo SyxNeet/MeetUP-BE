@@ -82,8 +82,6 @@ export class User extends BaseEntity {
   phone: string;
 
   @Prop({
-    required: true,
-    unique: true,
     match: /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
   })
   // @Expose({ name: 'mail', toPlainOnly: true })
@@ -111,7 +109,7 @@ export class User extends BaseEntity {
   @Prop({
     type: String,
     enum: EStatus,
-    default: EStatus.waitingForApproval,
+    default: EStatus.approved,
   })
   is_active: EStatus;
 
@@ -232,7 +230,8 @@ export class User extends BaseEntity {
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
-UserSchema.index({ email: -1 }, { unique: true })
+UserSchema.index({ email: -1 })
+UserSchema.index({ whatsapp_contact: -1 })
 export const UserSchemaFactory = (
   flash_card_model: Model<FlashCardDocument>,
   collection_model: Model<CollectionDocument>,

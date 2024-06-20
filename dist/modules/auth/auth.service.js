@@ -8,25 +8,32 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
+var __param = (this && this.__param) || function (paramIndex, decorator) {
+    return function (target, key) { decorator(target, key, paramIndex); }
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthService = void 0;
+const user_entity_1 = require("../users/entities/user.entity");
 const users_service_1 = require("../users/users.service");
-const common_1 = require("@nestjs/common");
-const jwt_1 = require("@nestjs/jwt");
-const config_1 = require("@nestjs/config");
-const bcrypt = require("bcryptjs");
-const jwt_constraint_1 = require("../../constraints/jwt.constraint");
-const rxjs_1 = require("rxjs");
-const font_end_sign_up_dto_1 = require("./dto/font-end-sign-up.dto");
 const axios_1 = require("@nestjs/axios");
+const common_1 = require("@nestjs/common");
+const config_1 = require("@nestjs/config");
+const jwt_1 = require("@nestjs/jwt");
+const bcrypt = require("bcryptjs");
+const rxjs_1 = require("rxjs");
+const jwt_constraint_1 = require("../../constraints/jwt.constraint");
+const font_end_sign_up_dto_1 = require("./dto/font-end-sign-up.dto");
+const dayjs = require("dayjs");
 const auth_1 = require("firebase-admin/auth");
 const user_info_dto_1 = require("./dto/user-info.dto");
+const uid_1 = require("uid");
 let AuthService = class AuthService {
-    constructor(config_service, users_service, jwt_service, httpService) {
+    constructor(config_service, users_service, jwt_service, httpService, otp_repository) {
         this.config_service = config_service;
         this.users_service = users_service;
         this.jwt_service = jwt_service;
         this.httpService = httpService;
+        this.otp_repository = otp_repository;
         this.SALT_ROUND = 11;
     }
     async signUp(sign_up_dto) {
@@ -116,6 +123,48 @@ let AuthService = class AuthService {
                     throw 'An error happened!';
                 }));
             }
+            else if (sign_up_dto?.type === font_end_sign_up_dto_1.TYPEFONTENDLOGIN.FireBase_Whatapp) {
+                if (sign_up_dto?.phone) {
+                    const checkOtp = await this.otp_repository.findOneByCondition({
+                        phone: sign_up_dto?.phone,
+                        day: dayjs().format("DD/MM/YYYY"),
+                        status: true
+                    });
+                    if (checkOtp) {
+                        const existed_user = await this.users_service.findOneByCondition({
+                            whatsapp_contact: sign_up_dto?.phone,
+                            is_active: user_entity_1.EStatus.approved
+                        });
+                        if (existed_user) {
+                            user_info = existed_user;
+                        }
+                        else {
+                            const hashed_password = await bcrypt.hash((Math.floor(Math.random() * 1000000)).toString(), this.SALT_ROUND);
+                            const user = await this.users_service.create({
+                                name: sign_up_dto?.phone,
+                                username: sign_up_dto?.phone,
+                                password: hashed_password,
+                                whatsapp_contact: sign_up_dto?.phone
+                            });
+                            user_info = user;
+                            first_login = true;
+                        }
+                        this.otp_repository.update(checkOtp._id, {
+                            status: false
+                        });
+                    }
+                    else {
+                        throw new common_1.BadRequestException({
+                            message: 'Otp is not valid!'
+                        });
+                    }
+                }
+                else {
+                    throw new common_1.BadRequestException({
+                        message: 'Phone is require!'
+                    });
+                }
+            }
             if (user_info) {
                 const refresh_token = this.generateRefreshToken({
                     user_id: user_info._id.toString(),
@@ -133,6 +182,61 @@ let AuthService = class AuthService {
             }
             else {
                 throw new common_1.BadRequestException('Wrong credentials!!');
+            }
+        }
+        catch (error) {
+            throw error;
+        }
+    }
+    async signUpFontendSendOtp(sign_up_dto) {
+        try {
+            if (sign_up_dto?.type === font_end_sign_up_dto_1.TYPEFONTENDLOGIN.FireBase_Whatapp) {
+                const checkCountOtp = await this.otp_repository.findAll({
+                    phone: sign_up_dto.phone,
+                    day: dayjs().format("DD/MM/YYYY")
+                });
+                if (checkCountOtp && checkCountOtp.count >= 5) {
+                    throw new common_1.BadRequestException('Limit request one day!');
+                }
+                else {
+                    const code = (0, uid_1.uid)(6);
+                    const { data } = await (0, rxjs_1.firstValueFrom)(this.httpService.post(`https://graph.facebook.com/v20.0/${this.config_service.get("WHATSAPP_PHONE_ID")}/messages`, {
+                        "messaging_product": "whatsapp",
+                        "recipient_type": "individual",
+                        "to": sign_up_dto.phone,
+                        "type": "text",
+                        "text": {
+                            "preview_url": false,
+                            "body": "Your OTP is " + code
+                        }
+                    }, {
+                        headers: {
+                            Authorization: "Bearer " + this.config_service.get("WHATSAPP_TOKEN")
+                        }
+                    }).pipe((0, rxjs_1.catchError)((error) => {
+                        const data = error?.response?.data;
+                        if (data?.error) {
+                            throw new common_1.BadRequestException(data?.error, "OAuthException");
+                        }
+                        throw new common_1.BadRequestException({
+                            message: 'An error happened!'
+                        });
+                    })));
+                    this.otp_repository.create({
+                        phone: sign_up_dto.phone,
+                        otp: code,
+                        day: dayjs().format("DD/MM/YYYY"),
+                        status: true
+                    });
+                    return {
+                        message: 'Send Otp success!'
+                    };
+                }
+            }
+            else {
+                throw new common_1.BadRequestException({
+                    message: 'Not support!'
+                });
             }
         }
         catch (error) {
@@ -179,6 +283,16 @@ let AuthService = class AuthService {
     }
     async updateProfile(body, user) {
         try {
+            if (body?.whatsapp_contact) {
+                const checkUser = await this.users_service.findOneByCondition({
+                    whatsapp_contact: body?.whatsapp_contact
+                });
+                if (checkUser && checkUser?._id != user?._id) {
+                    throw new common_1.BadRequestException({
+                        message: 'Whatsapp is exist!'
+                    });
+                }
+            }
             await this.users_service.update(user?._id, {
                 ...body, ...{
                     first_login: false,
@@ -272,9 +386,10 @@ let AuthService = class AuthService {
 exports.AuthService = AuthService;
 exports.AuthService = AuthService = __decorate([
     (0, common_1.Injectable)(),
+    __param(4, (0, common_1.Inject)('OtpRepositoryInterface')),
     __metadata("design:paramtypes", [config_1.ConfigService,
         users_service_1.UsersService,
         jwt_1.JwtService,
-        axios_1.HttpService])
+        axios_1.HttpService, Object])
 ], AuthService);
 //# sourceMappingURL=auth.service.js.map

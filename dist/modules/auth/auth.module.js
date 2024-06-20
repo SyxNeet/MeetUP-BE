@@ -17,6 +17,9 @@ const local_strategy_1 = require("./strategies/local.strategy");
 const auth_controller_1 = require("./auth.controller");
 const passport_1 = require("@nestjs/passport");
 const axios_1 = require("@nestjs/axios");
+const otp_repository_1 = require("./repositories/otp.repository");
+const mongoose_1 = require("@nestjs/mongoose");
+const otp_entity_1 = require("./entities/otp.entity");
 let AuthModule = class AuthModule {
 };
 exports.AuthModule = AuthModule;
@@ -27,6 +30,9 @@ exports.AuthModule = AuthModule = __decorate([
             passport_1.PassportModule,
             axios_1.HttpModule,
             jwt_1.JwtModule.register({}),
+            mongoose_1.MongooseModule.forFeature([
+                { name: otp_entity_1.Otp.name, schema: otp_entity_1.OtpSchema },
+            ]),
         ],
         controllers: [auth_controller_1.AuthController],
         providers: [
@@ -35,6 +41,7 @@ exports.AuthModule = AuthModule = __decorate([
             local_strategy_1.LocalStrategy,
             jwt_access_token_strategy_1.JwtAccessTokenStrategy,
             jwt_refresh_token_strategy_1.JwtRefreshTokenStrategy,
+            { provide: 'OtpRepositoryInterface', useClass: otp_repository_1.OtpRepository },
         ],
     })
 ], AuthModule);

@@ -1,19 +1,21 @@
 import { User } from '@modules/users/entities/user.entity';
 import { UsersService } from '@modules/users/users.service';
-import { JwtService } from '@nestjs/jwt';
-import { TokenPayload } from './interfaces/token.interface';
-import { ConfigService } from '@nestjs/config';
-import { SignUpDto } from './dto/sign-up.dto';
-import { FontEndSignUpDto } from './dto/font-end-sign-up.dto';
 import { HttpService } from '@nestjs/axios';
+import { ConfigService } from '@nestjs/config';
+import { JwtService } from '@nestjs/jwt';
+import { FontEndSendOtpDto, FontEndSignUpDto } from './dto/font-end-sign-up.dto';
+import { SignUpDto } from './dto/sign-up.dto';
+import { TokenPayload } from './interfaces/token.interface';
 import { UserInfoDto } from './dto/user-info.dto';
+import { OtpRepositoryInterface } from './interfaces/otp.interface';
 export declare class AuthService {
     private config_service;
     private readonly users_service;
     private readonly jwt_service;
     private readonly httpService;
+    private readonly otp_repository;
     private SALT_ROUND;
-    constructor(config_service: ConfigService, users_service: UsersService, jwt_service: JwtService, httpService: HttpService);
+    constructor(config_service: ConfigService, users_service: UsersService, jwt_service: JwtService, httpService: HttpService, otp_repository: OtpRepositoryInterface);
     signUp(sign_up_dto: SignUpDto): Promise<{
         access_token: string;
         refresh_token: string;
@@ -23,6 +25,9 @@ export declare class AuthService {
         access_token: string;
         refresh_token: string;
         first_login: boolean;
+    }>;
+    signUpFontendSendOtp(sign_up_dto: FontEndSendOtpDto): Promise<{
+        message: string;
     }>;
     signIn(user_id: string, user: User): Promise<{
         access_token: string;

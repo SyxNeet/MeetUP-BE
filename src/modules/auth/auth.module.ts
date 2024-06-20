@@ -8,6 +8,9 @@ import { LocalStrategy } from './strategies/local.strategy';
 import { AuthController } from './auth.controller';
 import { PassportModule } from '@nestjs/passport';
 import { HttpModule } from '@nestjs/axios';
+import { OtpRepository } from './repositories/otp.repository';
+import { MongooseModule } from '@nestjs/mongoose';
+import { Otp, OtpSchema } from './entities/otp.entity';
 
 
 @Module({
@@ -16,6 +19,9 @@ import { HttpModule } from '@nestjs/axios';
     PassportModule,
     HttpModule,
     JwtModule.register({}),
+    MongooseModule.forFeature([
+			{ name: Otp.name, schema: OtpSchema },
+		]),
   ],
   controllers: [AuthController],
   providers: [
@@ -24,6 +30,7 @@ import { HttpModule } from '@nestjs/axios';
     LocalStrategy,
     JwtAccessTokenStrategy,
     JwtRefreshTokenStrategy,
+    { provide: 'OtpRepositoryInterface', useClass: OtpRepository },
   ],
 })
 export class AuthModule { }

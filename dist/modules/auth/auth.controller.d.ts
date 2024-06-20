@@ -2,7 +2,7 @@ import { AuthService } from './auth.service';
 import { RequestWithUser } from '@modules/shared/types/requests.type';
 import { SignUpDto } from './dto/sign-up.dto';
 import { SignInDto } from './dto/sign-in.dto';
-import { FontEndSignUpDto } from './dto/font-end-sign-up.dto';
+import { FontEndSendOtpDto, FontEndSignUpDto } from './dto/font-end-sign-up.dto';
 import { UpdateInfoDto, UpdateInfoSettingDto } from './dto/update-info.dto';
 export declare class AuthController {
     private readonly auth_service;
@@ -16,6 +16,9 @@ export declare class AuthController {
         access_token: string;
         refresh_token: string;
         first_login: boolean;
+    }>;
+    signUpFontendSendOtp(sign_up_dto: FontEndSendOtpDto): Promise<{
+        message: string;
     }>;
     logout(request: RequestWithUser): Promise<boolean>;
     signIn(body: SignInDto, request: RequestWithUser): Promise<{

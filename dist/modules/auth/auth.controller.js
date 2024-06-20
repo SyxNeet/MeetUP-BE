@@ -34,6 +34,9 @@ let AuthController = class AuthController {
     async signUpFontend(sign_up_dto) {
         return await this.auth_service.signUpFontend(sign_up_dto);
     }
+    async signUpFontendSendOtp(sign_up_dto) {
+        return await this.auth_service.signUpFontendSendOtp(sign_up_dto);
+    }
     async logout(request) {
         const { user } = request;
         return await this.auth_service.logout(user);
@@ -183,6 +186,14 @@ __decorate([
     __metadata("design:paramtypes", [font_end_sign_up_dto_1.FontEndSignUpDto]),
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "signUpFontend", null);
+__decorate([
+    (0, common_1.Post)('font-end-sendOtp'),
+    openapi.ApiResponse({ status: 201 }),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [font_end_sign_up_dto_1.FontEndSendOtpDto]),
+    __metadata("design:returntype", Promise)
+], AuthController.prototype, "signUpFontendSendOtp", null);
 __decorate([
     (0, common_1.Post)('logout'),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),

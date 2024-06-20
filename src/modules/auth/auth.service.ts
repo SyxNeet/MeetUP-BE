@@ -1,29 +1,31 @@
-import { User } from '@modules/users/entities/user.entity';
+import { EStatus, User } from '@modules/users/entities/user.entity';
 import { UsersService } from '@modules/users/users.service';
+import { HttpService } from '@nestjs/axios';
 import {
   BadRequestException,
   ConflictException,
+  Inject,
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { TokenPayload } from './interfaces/token.interface';
 import { ConfigService } from '@nestjs/config';
+import { JwtService } from '@nestjs/jwt';
+import { AxiosError } from 'axios';
 import * as bcrypt from 'bcryptjs';
+import { catchError, firstValueFrom } from 'rxjs';
 import {
   access_token_private_key,
   refresh_token_private_key,
 } from 'src/constraints/jwt.constraint';
+import { FontEndSendOtpDto, FontEndSignUpDto, TYPEFONTENDLOGIN } from './dto/font-end-sign-up.dto';
 import { SignUpDto } from './dto/sign-up.dto';
-import { catchError, first } from 'rxjs';
-import { FontEndSignUpDto, TYPEFONTENDLOGIN } from './dto/font-end-sign-up.dto';
-import axios, { AxiosError } from 'axios';
-import { HttpService } from '@nestjs/axios';
+import { TokenPayload } from './interfaces/token.interface';
 
-import * as admin from 'firebase-admin';
-import { getAppCheck } from "firebase-admin/app-check";
-import { DecodedIdToken, getAuth } from "firebase-admin/auth";
+import * as dayjs from 'dayjs'
+import { getAuth } from "firebase-admin/auth";
 import { UserInfoDto } from './dto/user-info.dto';
+import { OtpRepositoryInterface } from './interfaces/otp.interface';
+import { uid } from 'uid';
 
 @Injectable()
 export class AuthService {
@@ -32,7 +34,9 @@ export class AuthService {
     private config_service: ConfigService,
     private readonly users_service: UsersService,
     private readonly jwt_service: JwtService,
-    private readonly httpService: HttpService
+    private readonly httpService: HttpService,
+    @Inject('OtpRepositoryInterface')
+    private readonly otp_repository: OtpRepositoryInterface,
   ) { }
 
   async signUp(sign_up_dto: SignUpDto) {
@@ -134,6 +138,48 @@ export class AuthService {
             throw 'An error happened!';
           }));
         // console.log('req_google_verify_token', req_google_verify_token);
+      } else if (sign_up_dto?.type === TYPEFONTENDLOGIN.FireBase_Whatapp) {
+        if (sign_up_dto?.phone) {
+          const checkOtp = await this.otp_repository.findOneByCondition({
+            phone: sign_up_dto?.phone,
+            day: dayjs().format("DD/MM/YYYY"),
+            status: true
+          });
+          if (checkOtp) {
+            // cho phep login
+            const existed_user = await this.users_service.findOneByCondition({
+              whatsapp_contact: sign_up_dto?.phone,
+              is_active: EStatus.approved
+            });
+            if (existed_user) {
+              user_info = existed_user;
+            } else {
+              const hashed_password = await bcrypt.hash(
+                (Math.floor(Math.random() * 1000000)).toString(),
+                this.SALT_ROUND,
+              );
+              const user = await this.users_service.create({
+                name: sign_up_dto?.phone,
+                username: sign_up_dto?.phone, // Random username
+                password: hashed_password,
+                whatsapp_contact: sign_up_dto?.phone
+              } as any);
+              user_info = user;
+              first_login = true;
+            }
+            this.otp_repository.update(checkOtp._id, {
+              status: false
+            })
+          } else {
+            throw new BadRequestException({
+              message: 'Otp is not valid!'
+            });
+          }
+        } else {
+          throw new BadRequestException({
+            message: 'Phone is require!'
+          });
+        }
       }
       if (user_info) {
         const refresh_token = this.generateRefreshToken({
@@ -152,6 +198,62 @@ export class AuthService {
         };
       } else {
         throw new BadRequestException('Wrong credentials!!');
+      }
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  async signUpFontendSendOtp(sign_up_dto: FontEndSendOtpDto) {
+    try {
+      if (sign_up_dto?.type === TYPEFONTENDLOGIN.FireBase_Whatapp) {
+        // Check xem hôm nnay đã gửi bao nhiêu code
+        const checkCountOtp = await this.otp_repository.findAll({
+          phone: sign_up_dto.phone,
+          day: dayjs().format("DD/MM/YYYY")
+        })
+        if (checkCountOtp && checkCountOtp.count >= 5) {
+          throw new BadRequestException('Limit request one day!');
+        } else {
+          const code = uid(6);
+          const { data } = await firstValueFrom(this.httpService.post(`https://graph.facebook.com/v20.0/${this.config_service.get("WHATSAPP_PHONE_ID")}/messages`, {
+            "messaging_product": "whatsapp",
+            "recipient_type": "individual",
+            "to": sign_up_dto.phone,
+            "type": "text",
+            "text": { // the text object
+              "preview_url": false,
+              "body": "Your OTP is " + code
+            }
+          }, {
+            headers: {
+              Authorization: "Bearer " + this.config_service.get("WHATSAPP_TOKEN")
+            }
+          }).pipe(
+            catchError((error: AxiosError) => {
+              const data: any = error?.response?.data;
+              if (data?.error) {
+                throw new BadRequestException(data?.error, "OAuthException");
+              }
+              throw new BadRequestException({
+                message: 'An error happened!'
+              });
+            }),
+          ));
+          this.otp_repository.create({
+            phone: sign_up_dto.phone,
+            otp: code,
+            day: dayjs().format("DD/MM/YYYY"),
+            status: true
+          })
+          return {
+            message: 'Send Otp success!'
+          }
+        }
+      } else {
+        throw new BadRequestException({
+          message: 'Not support!'
+        });
       }
     } catch (error) {
       throw error;
@@ -198,6 +300,16 @@ export class AuthService {
 
   async updateProfile(body, user: User) {
     try {
+      if (body?.whatsapp_contact) {
+        const checkUser = await this.users_service.findOneByCondition({
+          whatsapp_contact: body?.whatsapp_contact
+        });
+        if (checkUser && checkUser?._id != user?._id) {
+          throw new BadRequestException({
+            message: 'Whatsapp is exist!'
+          });
+        }
+      }
       await this.users_service.update(user?._id, {
         ...body, ...{
           first_login: false,
