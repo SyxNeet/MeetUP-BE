@@ -11,8 +11,6 @@ import { ResTourByTravelType } from '@modules/app/dto/res.search.dto';
 import { CurencyService } from '@modules/curency/curency.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { ToursWeatherService } from '@modules/weathers/weather.service';
-import { Tour } from '@modules/tours/entities/tour.entity';
-
 @Injectable()
 export class BookmarkService extends BaseServiceAbstract<Bookmark> {
 	constructor(
@@ -24,6 +22,7 @@ export class BookmarkService extends BaseServiceAbstract<Bookmark> {
 		private readonly curency_service: CurencyService,
 		private readonly price_service: TourPriceService,
 		private readonly weather_service: ToursWeatherService,
+		private readonly bookmark_service: BookmarkService,
 		@Inject(CACHE_MANAGER)
 		private cacheService: Cache,
 	) {
@@ -79,9 +78,10 @@ export class BookmarkService extends BaseServiceAbstract<Bookmark> {
 		let dataItems = [];
 		for (let index = 0; index < data.items.length; index++) {
 			const item: any = data.items[index];
-			const [weatherData, listPrice] = await Promise.all([
-				await this.weather_service.getTourWeatherById(item?.product_id?._id),
-				await this.price_service.findByLangAndTourId(item?.product_id?._id)
+			const [weatherData, listPrice, bookmark] = await Promise.all([
+				this.weather_service.getTourWeatherById(item?.product_id?._id),
+				this.price_service.findByLangAndTourId(item?.product_id?._id),
+				this.bookmark_service.serviceCheckBookmark(item?.product_id?._id, user)
 			])
 			let minPrice = 0;
 			for await (const item of listPrice) {
@@ -93,7 +93,8 @@ export class BookmarkService extends BaseServiceAbstract<Bookmark> {
 			dataItems.push(new ResTourByTravelType(item?.product_id as any, lang, default_lang, {
 				weather: weatherData,
 				curency: curency_setting,
-				price: minPrice
+				price: minPrice,
+				bookmark
 			}))
 		}
 
@@ -109,7 +110,7 @@ export class BookmarkService extends BaseServiceAbstract<Bookmark> {
 			customer_id: user?.id
 		});
 		if (checkBookmark) {
-			this.main_repository.softDelete(checkBookmark._id);
+			this.main_repository.permanentlyDelete(checkBookmark._id);
 			return {
 				status: true,
 				messager: "Delete bookmark success"
@@ -120,7 +121,7 @@ export class BookmarkService extends BaseServiceAbstract<Bookmark> {
 	}
 
 	async serviceCheckBookmark(id: IdMongodb, user) {
-		if(user == undefined){
+		if (user == undefined) {
 			return false
 		}
 		const checkBookmark = await this.main_repository.findOneByCondition({

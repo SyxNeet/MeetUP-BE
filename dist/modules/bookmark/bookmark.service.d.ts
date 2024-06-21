@@ -15,8 +15,9 @@ export declare class BookmarkService extends BaseServiceAbstract<Bookmark> {
     private readonly curency_service;
     private readonly price_service;
     private readonly weather_service;
+    private readonly bookmark_service;
     private cacheService;
-    constructor(main_repository: BookmarkRepositoryInterface, tour_repository: ToursRepositoryInterface, configService: ConfigService, curency_service: CurencyService, price_service: TourPriceService, weather_service: ToursWeatherService, cacheService: Cache);
+    constructor(main_repository: BookmarkRepositoryInterface, tour_repository: ToursRepositoryInterface, configService: ConfigService, curency_service: CurencyService, price_service: TourPriceService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, cacheService: Cache);
     serviceAddBookmark(id: IdMongodb, user: any): Promise<{
         status: boolean;
         messager: string;

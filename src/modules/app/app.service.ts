@@ -48,8 +48,8 @@ export class AppService {
 
     async getAppConfig() {
         const [curency, langs] = await Promise.all([
-            await this.curency_service.getAll(),
-            await this.lang_service.getAll()
+            this.curency_service.getAll(),
+            this.lang_service.getAll()
         ])
         return {
             in_review: false,
@@ -269,9 +269,9 @@ export class AppService {
         for (let index = 0; index < data.items.length; index++) {
             const item = data.items[index];
             const [weatherData, listPrice, bookmark] = await Promise.all([
-                await this.weather_service.getTourWeatherById(item?._id),
-                await this.price_service.findByLangAndTourId(item?._id),
-                await this.bookmark_service.serviceCheckBookmark(item?._id, user)
+                this.weather_service.getTourWeatherById(item?._id),
+                this.price_service.findByLangAndTourId(item?._id),
+                this.bookmark_service.serviceCheckBookmark(item?._id, user)
             ])
             let minPrice = 0;
             for await (const item of listPrice) {
@@ -324,9 +324,9 @@ export class AppService {
         for (let index = 0; index < data.items.length; index++) {
             const item = data.items[index];
             const [weatherData, listPrice, bookmark] = await Promise.all([
-                await this.weather_service.getTourWeatherById(item?._id),
-                await this.price_service.findByLangAndTourId(item?._id),
-                await this.bookmark_service.serviceCheckBookmark(item?._id, user)
+                this.weather_service.getTourWeatherById(item?._id),
+                this.price_service.findByLangAndTourId(item?._id),
+                this.bookmark_service.serviceCheckBookmark(item?._id, user)
             ])
             let minPrice = 0;
             for await (const item of listPrice) {
