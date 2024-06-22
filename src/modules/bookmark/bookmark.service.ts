@@ -22,7 +22,6 @@ export class BookmarkService extends BaseServiceAbstract<Bookmark> {
 		private readonly curency_service: CurencyService,
 		private readonly price_service: TourPriceService,
 		private readonly weather_service: ToursWeatherService,
-		private readonly bookmark_service: BookmarkService,
 		@Inject(CACHE_MANAGER)
 		private cacheService: Cache,
 	) {
@@ -81,7 +80,7 @@ export class BookmarkService extends BaseServiceAbstract<Bookmark> {
 			const [weatherData, listPrice, bookmark] = await Promise.all([
 				this.weather_service.getTourWeatherById(item?.product_id?._id),
 				this.price_service.findByLangAndTourId(item?.product_id?._id),
-				this.bookmark_service.serviceCheckBookmark(item?.product_id?._id, user)
+				this.serviceCheckBookmark(item?.product_id?._id, user)
 			])
 			let minPrice = 0;
 			for await (const item of listPrice) {

@@ -4,14 +4,19 @@ import {
     IsNumber,
     IsOptional,
     IsString,
-    Min
+    Min,
+    ValidateIf
 } from 'class-validator';
 
 export class SearchDto {
-    @IsOptional()
+    @ValidateIf(o => o.type === 'travel-tour-location')
+    @IsNotEmpty()
+    @IsString()
     lat: string;
 
-    @IsOptional()
+    @ValidateIf(o => o.type === 'travel-tour-location')
+    @IsNotEmpty()
+    @IsString()
     long: string;
 
     @IsNotEmpty()

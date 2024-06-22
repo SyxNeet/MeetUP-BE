@@ -23,7 +23,7 @@ const curency_service_1 = require("../curency/curency.service");
 const tour_price_service_1 = require("../tour-prices/tour-price.service");
 const weather_service_1 = require("../weathers/weather.service");
 let BookmarkService = class BookmarkService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(main_repository, tour_repository, configService, curency_service, price_service, weather_service, bookmark_service, cacheService) {
+    constructor(main_repository, tour_repository, configService, curency_service, price_service, weather_service, cacheService) {
         super(main_repository);
         this.main_repository = main_repository;
         this.tour_repository = tour_repository;
@@ -31,7 +31,6 @@ let BookmarkService = class BookmarkService extends base_abstract_service_1.Base
         this.curency_service = curency_service;
         this.price_service = price_service;
         this.weather_service = weather_service;
-        this.bookmark_service = bookmark_service;
         this.cacheService = cacheService;
     }
     async serviceAddBookmark(id, user) {
@@ -85,7 +84,7 @@ let BookmarkService = class BookmarkService extends base_abstract_service_1.Base
             const [weatherData, listPrice, bookmark] = await Promise.all([
                 this.weather_service.getTourWeatherById(item?.product_id?._id),
                 this.price_service.findByLangAndTourId(item?.product_id?._id),
-                this.bookmark_service.serviceCheckBookmark(item?.product_id?._id, user)
+                this.serviceCheckBookmark(item?.product_id?._id, user)
             ]);
             let minPrice = 0;
             for await (const item of listPrice) {
@@ -142,12 +141,11 @@ exports.BookmarkService = BookmarkService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('BookmarkRepositoryInterface')),
     __param(1, (0, common_1.Inject)('ToursRepositoryInterface')),
-    __param(7, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __param(6, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
     __metadata("design:paramtypes", [Object, Object, config_1.ConfigService,
         curency_service_1.CurencyService,
         tour_price_service_1.TourPriceService,
         weather_service_1.ToursWeatherService,
-        BookmarkService,
         cache_manager_1.Cache])
 ], BookmarkService);
 //# sourceMappingURL=bookmark.service.js.map
