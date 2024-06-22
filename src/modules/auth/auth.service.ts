@@ -143,6 +143,7 @@ export class AuthService {
           const checkOtp = await this.otp_repository.findOneByCondition({
             phone: sign_up_dto?.phone,
             day: dayjs().format("DD/MM/YYYY"),
+            otp: sign_up_dto?.token,
             status: true
           });
           if (checkOtp) {
