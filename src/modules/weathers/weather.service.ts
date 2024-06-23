@@ -60,8 +60,8 @@ export class ToursWeatherService extends BaseServiceAbstract<TourWeather> {
                             day: (new Date(item.dt * 1000)).getDay(),
                             min: item.temp.min,
                             max: item.temp.max,
-                            icon: `https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png`,
-                            type: item.weather[0].icon,
+                            icon: `https://openweathermap.org/img/wn/${item.temp?.icon}@2x.png`,
+                            type: item.temp?.icon,
                         }))
                     };
                     await this.cacheService.set(

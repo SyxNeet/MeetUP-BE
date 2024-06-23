@@ -61,8 +61,8 @@ let ToursWeatherService = class ToursWeatherService extends base_abstract_servic
                             day: (new Date(item.dt * 1000)).getDay(),
                             min: item.temp.min,
                             max: item.temp.max,
-                            icon: `https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png`,
-                            type: item.weather[0].icon,
+                            icon: `https://openweathermap.org/img/wn/${item.temp?.icon}@2x.png`,
+                            type: item.temp?.icon,
                         }))
                     };
                     await this.cacheService.set(`weather-${dd}${mm}${yyyy}-lat-${lat}-long-${long}`, weatherData, 24 * 60 * 60 * 1000);
