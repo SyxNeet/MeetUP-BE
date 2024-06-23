@@ -196,6 +196,7 @@ let AuthService = class AuthService {
                     phone: sign_up_dto.phone,
                     day: dayjs().format("DD/MM/YYYY")
                 });
+                console.log("phone", sign_up_dto.phone.slice(1));
                 if (checkCountOtp && checkCountOtp.count >= 5) {
                     throw new common_1.BadRequestException('Limit request one day!');
                 }
@@ -204,7 +205,7 @@ let AuthService = class AuthService {
                     const { data } = await (0, rxjs_1.firstValueFrom)(this.httpService.post(`https://graph.facebook.com/v20.0/${this.config_service.get("WHATSAPP_PHONE_ID")}/messages`, {
                         "messaging_product": "whatsapp",
                         "recipient_type": "individual",
-                        "to": sign_up_dto.phone,
+                        "to": sign_up_dto.phone.slice(1),
                         "type": "text",
                         "text": {
                             "preview_url": false,

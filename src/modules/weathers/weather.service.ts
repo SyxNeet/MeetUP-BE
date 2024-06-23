@@ -53,13 +53,15 @@ export class ToursWeatherService extends BaseServiceAbstract<TourWeather> {
                     const weatherData = {
                         current: {
                             temp: current?.temp,
-                            icon: `https://openweathermap.org/img/wn/${current.weather[0].icon}@2x.png`
+                            icon: `https://openweathermap.org/img/wn/${current.weather[0].icon}@2x.png`,
+                            type: current.weather[0].icon
                         },
                         daily: daily.map((item: any) => ({
                             day: (new Date(item.dt * 1000)).getDay(),
                             min: item.temp.min,
                             max: item.temp.max,
-                            icon: `https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png`
+                            icon: `https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png`,
+                            type: item.weather[0].icon,
                         }))
                     };
                     await this.cacheService.set(
