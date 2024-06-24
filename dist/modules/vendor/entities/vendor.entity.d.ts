@@ -22,10 +22,10 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-import mongoose, { HydratedDocument } from 'mongoose';
 import { BaseEntity } from '@modules/shared/base/base.entity';
+import { EStatus } from '@modules/shared/enums/status.enum';
 import { IdMongodb } from '@modules/shared/types/common.type';
-import { EStatus } from '@modules/users/entities/user.entity';
+import mongoose, { HydratedDocument } from 'mongoose';
 export type VendorDocument = HydratedDocument<Vendor>;
 export declare class Vendor extends BaseEntity {
     name: string;

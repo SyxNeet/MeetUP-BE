@@ -1,4 +1,4 @@
-import { EStatus, User } from '@modules/users/entities/user.entity';
+import { User } from '@modules/users/entities/user.entity';
 import { UsersService } from '@modules/users/users.service';
 import { HttpService } from '@nestjs/axios';
 import {
@@ -26,6 +26,7 @@ import { getAuth } from "firebase-admin/auth";
 import { UserInfoDto } from './dto/user-info.dto';
 import { OtpRepositoryInterface } from './interfaces/otp.interface';
 import { uid } from 'uid';
+import { EStatus } from '@modules/shared/enums/status.enum';
 
 @Injectable()
 export class AuthService {

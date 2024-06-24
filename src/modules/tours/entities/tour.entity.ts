@@ -1,19 +1,15 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import mongoose, { HydratedDocument, Model, SchemaTypes } from 'mongoose';
-import { Image } from '../../shared/entities/images.schema';
-import { Lang } from '../../langs/entities/lang.entity';
-import { TourHighlight, TourHighlightSchema } from '../../tour-higlights/entities/tour.highlight.entity';
-import { TourType } from '../../tour-type/entities/tour.type.entity';
-import { TravelType, TravelTypeSchema } from '../../travel-type/entities/travel.type.entity';
-import { TourPrice, TourPriceSchema } from '../../tour-prices/entities/tour.price.entity';
-import { TourSchedule, TourScheduleSchema } from '../../tour-schedule/entities/tour.schedule.entity';
-import { NextFunction } from 'express';
-import { BaseEntity } from '@modules/shared/base/base.entity';
-import { EStatus, User } from '@modules/users/entities/user.entity';
-import { Exclude, Expose, Transform, Type } from 'class-transformer';
-import { IdMongodb } from '@modules/shared/types/common.type';
-import { Vendor } from '@modules/vendor/entities/vendor.entity';
 import { Files } from '@modules/files/entities/files.entity';
+import { BaseEntity } from '@modules/shared/base/base.entity';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { User } from '@modules/users/entities/user.entity';
+import { Vendor } from '@modules/vendor/entities/vendor.entity';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Exclude, Transform, Type } from 'class-transformer';
+import { NextFunction } from 'express';
+import mongoose, { HydratedDocument, SchemaTypes } from 'mongoose';
+import { Lang } from '../../langs/entities/lang.entity';
+import { TourType } from '../../tour-type/entities/tour.type.entity';
+import { TravelType } from '../../travel-type/entities/travel.type.entity';
 
 export type TourDocument = HydratedDocument<Tour>;
 

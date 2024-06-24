@@ -11,16 +11,16 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TourSchemaFactory = exports.TourSchema = exports.Tour = void 0;
 const openapi = require("@nestjs/swagger");
+const files_entity_1 = require("../../files/entities/files.entity");
+const base_entity_1 = require("../../shared/base/base.entity");
+const user_entity_1 = require("../../users/entities/user.entity");
+const vendor_entity_1 = require("../../vendor/entities/vendor.entity");
 const mongoose_1 = require("@nestjs/mongoose");
+const class_transformer_1 = require("class-transformer");
 const mongoose_2 = require("mongoose");
 const lang_entity_1 = require("../../langs/entities/lang.entity");
 const tour_type_entity_1 = require("../../tour-type/entities/tour.type.entity");
 const travel_type_entity_1 = require("../../travel-type/entities/travel.type.entity");
-const base_entity_1 = require("../../shared/base/base.entity");
-const user_entity_1 = require("../../users/entities/user.entity");
-const class_transformer_1 = require("class-transformer");
-const vendor_entity_1 = require("../../vendor/entities/vendor.entity");
-const files_entity_1 = require("../../files/entities/files.entity");
 let Tour = class Tour extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
         return { slug: { required: true, type: () => String }, location_go: { required: true, type: () => [Object] }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, sale_price: { required: true, type: () => Number }, regular_price: { required: true, type: () => Number }, lang: { required: true, type: () => [String] }, langs: { required: true, type: () => [String] }, accept_cancel: { required: true, type: () => Object }, cancel_before_day: { required: true, type: () => Object }, video: { required: true, type: () => String }, shortVideo: { required: true, type: () => [require("../../files/entities/files.entity").Files] }, images: { required: true, type: () => [require("../../files/entities/files.entity").Files] }, type: { required: true, type: () => require("../../tour-type/entities/tour.type.entity").TourType }, travel_type: { required: true, type: () => [require("../../travel-type/entities/travel.type.entity").TravelType] }, utilitiesIncluded: { required: true, type: () => [Object] }, exclusionUtility: { required: true, type: () => [Object] }, is_active: { required: true, type: () => Boolean }, content: { required: true, type: () => Object }, author: { required: true, type: () => Object }, vendorId: { required: true, type: () => Object }, startDayRelay: { required: true, type: () => [String] }, video_url: { required: true, type: () => String }, google_map_url: { required: true, type: () => String }, trip_advisor_url: { required: true, type: () => String }, rate: { required: true, type: () => Number }, countReview: { required: true, type: () => Number }, extra_service: { required: true, type: () => [Object] } };

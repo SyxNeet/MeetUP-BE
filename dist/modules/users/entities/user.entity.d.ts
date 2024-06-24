@@ -31,19 +31,11 @@ import { CollectionDocument } from '@modules/collections/entities/collection.ent
 import { LANGUAGES } from '@modules/shared/types/common.type';
 import { Lang } from '@modules/langs/entities/lang.entity';
 import { Curency } from '@modules/curency/entities/curency.entity';
+import { EStatus } from '@modules/shared/enums/status.enum';
 export declare enum GENDER {
     MALE = "Male",
     FEMALE = "Female",
     OTHER = "Other"
-}
-export declare enum EStatus {
-    waitingForApproval = "waitingForApproval",
-    verifying = "verifying",
-    approved = "approved",
-    disbursed = "disbursed",
-    finish = "finish",
-    stop = "stop",
-    draft = "draft"
 }
 export type UserDocument = HydratedDocument<User>;
 export declare class User extends BaseEntity {

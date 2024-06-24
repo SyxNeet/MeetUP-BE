@@ -34,6 +34,9 @@ import { FirebaseTokenModule } from '@modules/firebase/firebase.module';
 import { OrderModule } from '@modules/orders/order.module';
 import { TourServiceModule } from '@modules/tour-service/tour-service.module';
 import { BookmarkModule } from '@modules/bookmark/bookmark.module';
+import { LocationModule } from '@modules/locations/location.module';
+import { SpecialModule } from '@modules/specials/special.module';
+import { AppLocationModule } from '@modules/app/modules/locations/location.module';
 
 @Module({
   imports: [
@@ -142,6 +145,8 @@ import { BookmarkModule } from '@modules/bookmark/bookmark.module';
     FirebaseTokenModule,
     OrderModule,
     BookmarkModule,
+    LocationModule,
+    SpecialModule,
     // TourScheduleModule,
     // TourPriceModule,
     // TourHiglightModule,

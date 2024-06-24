@@ -11,14 +11,15 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VendorSchemaFactory = exports.VendorSchema = exports.Vendor = void 0;
 const openapi = require("@nestjs/swagger");
+const base_entity_1 = require("../../shared/base/base.entity");
+const status_enum_1 = require("../../shared/enums/status.enum");
+const user_entity_1 = require("../../users/entities/user.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const class_transformer_1 = require("class-transformer");
 const mongoose_2 = require("mongoose");
-const base_entity_1 = require("../../shared/base/base.entity");
-const user_entity_1 = require("../../users/entities/user.entity");
 let Vendor = class Vendor extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, phone: { required: true, type: () => String, nullable: true }, website: { required: true, type: () => String }, email: { required: true, type: () => String }, is_active: { required: true, enum: require("../../users/entities/user.entity").EStatus }, author: { required: true, type: () => Object } };
+        return { name: { required: true, type: () => String }, phone: { required: true, type: () => String, nullable: true }, website: { required: true, type: () => String }, email: { required: true, type: () => String }, is_active: { required: true, enum: require("../../shared/enums/status.enum").EStatus }, author: { required: true, type: () => Object } };
     }
 };
 exports.Vendor = Vendor;
@@ -50,8 +51,8 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         type: String,
-        enum: user_entity_1.EStatus,
-        default: user_entity_1.EStatus.waitingForApproval,
+        enum: status_enum_1.EStatus,
+        default: status_enum_1.EStatus.waitingForApproval,
     }),
     __metadata("design:type", String)
 ], Vendor.prototype, "is_active", void 0);

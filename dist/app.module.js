@@ -37,6 +37,8 @@ const firebase_module_1 = require("./modules/firebase/firebase.module");
 const order_module_1 = require("./modules/orders/order.module");
 const tour_service_module_1 = require("./modules/tour-service/tour-service.module");
 const bookmark_module_1 = require("./modules/bookmark/bookmark.module");
+const location_module_1 = require("./modules/locations/location.module");
+const special_module_1 = require("./modules/specials/special.module");
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(i18n_middleware_1.I18nMiddleware).exclude('app/order/(.*)/thank', 'app/order/ipn').forRoutes('*');
@@ -128,6 +130,8 @@ exports.AppModule = AppModule = __decorate([
             firebase_module_1.FirebaseTokenModule,
             order_module_1.OrderModule,
             bookmark_module_1.BookmarkModule,
+            location_module_1.LocationModule,
+            special_module_1.SpecialModule,
         ],
         controllers: [],
         providers: [],

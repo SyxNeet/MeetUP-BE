@@ -1,13 +1,11 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Exclude, Expose, Transform, Type } from 'class-transformer';
-import mongoose, { Document, HydratedDocument, Model, SchemaTypes } from 'mongoose';
-import { NextFunction } from 'express';
 import { BaseEntity } from '@modules/shared/base/base.entity';
-import { UserRole } from '@modules/user-roles/entities/user-role.entity';
-import { FlashCardDocument } from '@modules/flash-cards/entities/flash-card.entity';
-import { CollectionDocument } from '@modules/collections/entities/collection.entity';
-import { IdMongodb, LANGUAGES } from '@modules/shared/types/common.type';
-import { EStatus, User } from '@modules/users/entities/user.entity';
+import { EStatus } from '@modules/shared/enums/status.enum';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { User } from '@modules/users/entities/user.entity';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Transform, Type } from 'class-transformer';
+import { NextFunction } from 'express';
+import mongoose, { HydratedDocument } from 'mongoose';
 
 export type VendorDocument = HydratedDocument<Vendor>;
 

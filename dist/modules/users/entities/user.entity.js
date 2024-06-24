@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UserSchemaFactory = exports.UserSchema = exports.User = exports.EStatus = exports.GENDER = void 0;
+exports.UserSchemaFactory = exports.UserSchema = exports.User = exports.GENDER = void 0;
 const openapi = require("@nestjs/swagger");
 const mongoose_1 = require("@nestjs/mongoose");
 const class_transformer_1 = require("class-transformer");
@@ -20,25 +20,16 @@ const user_role_entity_1 = require("../../user-roles/entities/user-role.entity")
 const common_type_1 = require("../../shared/types/common.type");
 const lang_entity_1 = require("../../langs/entities/lang.entity");
 const curency_entity_1 = require("../../curency/entities/curency.entity");
+const status_enum_1 = require("../../shared/enums/status.enum");
 var GENDER;
 (function (GENDER) {
     GENDER["MALE"] = "Male";
     GENDER["FEMALE"] = "Female";
     GENDER["OTHER"] = "Other";
 })(GENDER || (exports.GENDER = GENDER = {}));
-var EStatus;
-(function (EStatus) {
-    EStatus["waitingForApproval"] = "waitingForApproval";
-    EStatus["verifying"] = "verifying";
-    EStatus["approved"] = "approved";
-    EStatus["disbursed"] = "disbursed";
-    EStatus["finish"] = "finish";
-    EStatus["stop"] = "stop";
-    EStatus["draft"] = "draft";
-})(EStatus || (exports.EStatus = EStatus = {}));
 let User = class User extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, username: { required: true, type: () => String }, phone: { required: true, type: () => String }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, email_verified_at: { required: true, type: () => String, nullable: true }, address: { required: true, type: () => [require("./address.entity").Address] }, is_active: { required: true, enum: require("./user.entity").EStatus }, price: { required: true, type: () => Number }, gender: { required: true, enum: require("./user.entity").GENDER }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, avatar: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, stripe_customer_id: { required: true, type: () => String }, current_refresh_token: { required: true, type: () => String }, google: { required: true, type: () => Object }, facebook: { required: true, type: () => Object }, whatsapp: { required: true, type: () => Object }, wechat: { required: true, type: () => Object }, last_logout: { required: true, type: () => Date }, last_login: { required: true, type: () => Date }, first_login: { required: true, type: () => Boolean }, curency: { required: true, type: () => require("../../curency/entities/curency.entity").Curency }, lang: { required: true, type: () => require("../../langs/entities/lang.entity").Lang }, provider_code: { required: true, type: () => String }, whatsapp_contact: { required: true, type: () => String }, notication: { required: true, type: () => Boolean }, localtion: { required: true, type: () => Boolean }, isFirstOrder: { required: true, type: () => Boolean } };
+        return { name: { required: true, type: () => String }, username: { required: true, type: () => String }, phone: { required: true, type: () => String }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, email_verified_at: { required: true, type: () => String, nullable: true }, address: { required: true, type: () => [require("./address.entity").Address] }, is_active: { required: true, enum: require("../../shared/enums/status.enum").EStatus }, price: { required: true, type: () => Number }, gender: { required: true, enum: require("./user.entity").GENDER }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, avatar: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, stripe_customer_id: { required: true, type: () => String }, current_refresh_token: { required: true, type: () => String }, google: { required: true, type: () => Object }, facebook: { required: true, type: () => Object }, whatsapp: { required: true, type: () => Object }, wechat: { required: true, type: () => Object }, last_logout: { required: true, type: () => Date }, last_login: { required: true, type: () => Date }, first_login: { required: true, type: () => Boolean }, curency: { required: true, type: () => require("../../curency/entities/curency.entity").Curency }, lang: { required: true, type: () => require("../../langs/entities/lang.entity").Lang }, provider_code: { required: true, type: () => String }, whatsapp_contact: { required: true, type: () => String }, notication: { required: true, type: () => Boolean }, localtion: { required: true, type: () => Boolean }, isFirstOrder: { required: true, type: () => Boolean } };
     }
 };
 exports.User = User;
@@ -99,8 +90,8 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         type: String,
-        enum: EStatus,
-        default: EStatus.approved,
+        enum: status_enum_1.EStatus,
+        default: status_enum_1.EStatus.approved,
     }),
     __metadata("design:type", String)
 ], User.prototype, "is_active", void 0);

@@ -25,6 +25,10 @@ const lang_module_1 = require("../langs/lang.module");
 const tour_service_module_1 = require("../tour-service/tour-service.module");
 const order_module_1 = require("../orders/order.module");
 const bookmark_module_1 = require("../bookmark/bookmark.module");
+const location_module_1 = require("../locations/location.module");
+const special_module_1 = require("../specials/special.module");
+const location_module_2 = require("./modules/locations/location.module");
+const special_module_2 = require("./modules/specials/special.module");
 let AppClientModule = class AppClientModule {
 };
 exports.AppClientModule = AppClientModule;
@@ -36,14 +40,11 @@ exports.AppClientModule = AppClientModule = __decorate([
                 {
                     name: tour_entity_1.Tour.name,
                     useFactory: tour_entity_1.TourSchemaFactory,
-                    inject: [],
-                    imports: [
-                        mongoose_1.MongooseModule.forFeature([]),
-                    ],
                 },
             ]),
             axios_1.HttpModule,
             tours_module_1.ToursModule,
+            location_module_1.LocationModule,
             tour_service_module_1.TourServiceModule,
             tour_schedule_module_1.TourScheduleModule,
             tour_price_module_1.TourPriceModule,
@@ -53,6 +54,9 @@ exports.AppClientModule = AppClientModule = __decorate([
             lang_module_1.LangModule,
             order_module_1.OrderModule,
             bookmark_module_1.BookmarkModule,
+            special_module_1.SpecialModule,
+            location_module_2.AppLocationModule,
+            special_module_2.AppSpecialModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [

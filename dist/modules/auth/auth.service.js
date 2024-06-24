@@ -13,7 +13,6 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthService = void 0;
-const user_entity_1 = require("../users/entities/user.entity");
 const users_service_1 = require("../users/users.service");
 const axios_1 = require("@nestjs/axios");
 const common_1 = require("@nestjs/common");
@@ -27,6 +26,7 @@ const dayjs = require("dayjs");
 const auth_1 = require("firebase-admin/auth");
 const user_info_dto_1 = require("./dto/user-info.dto");
 const uid_1 = require("uid");
+const status_enum_1 = require("../shared/enums/status.enum");
 let AuthService = class AuthService {
     constructor(config_service, users_service, jwt_service, httpService, otp_repository) {
         this.config_service = config_service;
@@ -134,7 +134,7 @@ let AuthService = class AuthService {
                     if (checkOtp) {
                         const existed_user = await this.users_service.findOneByCondition({
                             whatsapp_contact: sign_up_dto?.phone,
-                            is_active: user_entity_1.EStatus.approved
+                            is_active: status_enum_1.EStatus.approved
                         });
                         if (existed_user) {
                             user_info = existed_user;

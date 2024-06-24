@@ -22,12 +22,12 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+import { Files } from '@modules/files/entities/files.entity';
+import { BaseEntity } from '@modules/shared/base/base.entity';
+import { IdMongodb } from '@modules/shared/types/common.type';
 import mongoose, { HydratedDocument } from 'mongoose';
 import { TourType } from '../../tour-type/entities/tour.type.entity';
 import { TravelType } from '../../travel-type/entities/travel.type.entity';
-import { BaseEntity } from '@modules/shared/base/base.entity';
-import { IdMongodb } from '@modules/shared/types/common.type';
-import { Files } from '@modules/files/entities/files.entity';
 export type TourDocument = HydratedDocument<Tour>;
 export declare class Tour extends BaseEntity {
     slug: string;
