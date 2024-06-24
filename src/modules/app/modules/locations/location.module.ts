@@ -6,6 +6,7 @@ import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AppLocationService } from './location.service';
 import { AppLocationController } from './location.controller';
+import { HttpModule } from '@nestjs/axios';
 
 @Module({
     imports: [
@@ -16,6 +17,7 @@ import { AppLocationController } from './location.controller';
                 useFactory: LocationSchemaFactory,
             },
         ]),
+        HttpModule,
     ],
     controllers: [AppLocationController],
     providers: [

@@ -14,6 +14,7 @@ const config_1 = require("@nestjs/config");
 const mongoose_1 = require("@nestjs/mongoose");
 const location_service_1 = require("./location.service");
 const location_controller_1 = require("./location.controller");
+const axios_1 = require("@nestjs/axios");
 let AppLocationModule = class AppLocationModule {
 };
 exports.AppLocationModule = AppLocationModule;
@@ -27,6 +28,7 @@ exports.AppLocationModule = AppLocationModule = __decorate([
                     useFactory: location_entity_1.LocationSchemaFactory,
                 },
             ]),
+            axios_1.HttpModule,
         ],
         controllers: [location_controller_1.AppLocationController],
         providers: [

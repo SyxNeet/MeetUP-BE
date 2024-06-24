@@ -2,13 +2,17 @@ import { LocationRepositoryInterface } from '@modules/locations/interfaces/locat
 import { Cache } from 'cache-manager';
 import { ResAppLocation } from './dto/res.location.dto';
 import { ConfigService } from '@nestjs/config';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { HttpService } from '@nestjs/axios';
 export declare class AppLocationService {
     private readonly main_repository;
     private readonly configService;
+    private readonly httpService;
     private cacheService;
-    constructor(main_repository: LocationRepositoryInterface, configService: ConfigService, cacheService: Cache);
+    constructor(main_repository: LocationRepositoryInterface, configService: ConfigService, httpService: HttpService, cacheService: Cache);
     serviceGetLocation(query: any, user: any): Promise<{
         count: number;
         items: ResAppLocation[];
     }>;
+    getLocationWeatherById(id: IdMongodb): Promise<unknown>;
 }

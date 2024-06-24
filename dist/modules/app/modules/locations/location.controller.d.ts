@@ -1,7 +1,10 @@
 import { AppLocationService } from './location.service';
 import { RelatedDto } from '@modules/app/dto/search.dto';
+import { IdMongodb } from '@modules/shared/types/common.type';
 export declare class AppLocationController {
     private readonly mainService;
     constructor(mainService: AppLocationService);
     getLocation(req: any, query: RelatedDto): Promise<any>;
+    getLocationWeather(id: IdMongodb, req: any): Promise<any>;
+    getLocationEelated(id: IdMongodb, req: any, query: RelatedDto): Promise<any>;
 }

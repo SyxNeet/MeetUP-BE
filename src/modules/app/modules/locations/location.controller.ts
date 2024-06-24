@@ -5,6 +5,7 @@ import { ToursWeatherService } from '@modules/weathers/weather.service';
 import {
     Controller,
     Get,
+    Param,
     Post,
     Query,
     Request,
@@ -13,6 +14,7 @@ import {
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AppLocationService } from './location.service';
 import { RelatedDto } from '@modules/app/dto/search.dto';
+import { IdMongodb } from '@modules/shared/types/common.type';
 
 const className = 'app';
 @ApiTags(className)
@@ -26,6 +28,30 @@ export class AppLocationController {
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)
     async getLocation(
+        @Request() req,
+        @Query() query: RelatedDto,
+    ): Promise<any> {
+        const { user } = req
+        return this.mainService.serviceGetLocation(query, user);
+    }
+
+    @Get('location/:id/weather')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async getLocationWeather(
+        @Param('id') id: IdMongodb,
+        @Request() req,
+    ): Promise<any> {
+        const { user } = req
+        return this.mainService.getLocationWeatherById(id);
+    }
+
+
+    @Get('location/:id/another')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async getLocationEelated(
+        @Param('id') id: IdMongodb,
         @Request() req,
         @Query() query: RelatedDto,
     ): Promise<any> {

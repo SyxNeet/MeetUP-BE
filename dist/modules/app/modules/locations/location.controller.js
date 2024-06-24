@@ -28,6 +28,14 @@ let AppLocationController = class AppLocationController {
         const { user } = req;
         return this.mainService.serviceGetLocation(query, user);
     }
+    async getLocationWeather(id, req) {
+        const { user } = req;
+        return this.mainService.getLocationWeatherById(id);
+    }
+    async getLocationEelated(id, req, query) {
+        const { user } = req;
+        return this.mainService.serviceGetLocation(query, user);
+    }
 };
 exports.AppLocationController = AppLocationController;
 __decorate([
@@ -41,6 +49,29 @@ __decorate([
     __metadata("design:paramtypes", [Object, search_dto_1.RelatedDto]),
     __metadata("design:returntype", Promise)
 ], AppLocationController.prototype, "getLocation", null);
+__decorate([
+    (0, common_1.Get)('location/:id/weather'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:returntype", Promise)
+], AppLocationController.prototype, "getLocationWeather", null);
+__decorate([
+    (0, common_1.Get)('location/:id/another'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Request)()),
+    __param(2, (0, common_1.Query)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Object, search_dto_1.RelatedDto]),
+    __metadata("design:returntype", Promise)
+], AppLocationController.prototype, "getLocationEelated", null);
 exports.AppLocationController = AppLocationController = __decorate([
     (0, swagger_1.ApiTags)(className),
     (0, common_1.Controller)(className),

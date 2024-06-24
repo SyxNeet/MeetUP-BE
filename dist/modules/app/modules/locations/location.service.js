@@ -18,10 +18,12 @@ const common_1 = require("@nestjs/common");
 const res_location_dto_1 = require("./dto/res.location.dto");
 const config_1 = require("@nestjs/config");
 const nestjs_i18n_1 = require("nestjs-i18n");
+const axios_1 = require("@nestjs/axios");
 let AppLocationService = class AppLocationService {
-    constructor(main_repository, configService, cacheService) {
+    constructor(main_repository, configService, httpService, cacheService) {
         this.main_repository = main_repository;
         this.configService = configService;
+        this.httpService = httpService;
         this.cacheService = cacheService;
     }
     async serviceGetLocation(query, user) {
@@ -41,12 +43,58 @@ let AppLocationService = class AppLocationService {
             items: data.items.map(item => new res_location_dto_1.ResAppLocation(item, lang, default_lang)),
         };
     }
+    async getLocationWeatherById(id) {
+        const locationInfo = await this.main_repository.findOneById(id);
+        if (locationInfo) {
+            var today = new Date();
+            var dd = String(today.getDate()).padStart(2, '0');
+            var mm = String(today.getMonth() + 1).padStart(2, '0');
+            var yyyy = today.getFullYear();
+            const lat = locationInfo?.location?.coordinates[0];
+            const long = locationInfo?.location?.coordinates[1];
+            const weatherCache = await this.cacheService.get(`weather-${dd}${mm}${yyyy}-lat-${lat}-long-${long}`);
+            if (weatherCache) {
+                return weatherCache;
+            }
+            else {
+                const { data } = await this.httpService.axiosRef.get(`https://api.openweathermap.org/data/3.0/onecall?lat=${lat}&lon=${long}&appid=${this.configService.get('Weather_Map_API_KEY')}&exclude=minutely,hourly&units=metric`);
+                const current = data?.current ?? null;
+                const daily = data?.daily ? data?.daily : [];
+                if (current != null) {
+                    const weatherData = {
+                        current: {
+                            temp: current?.temp,
+                            icon: `https://openweathermap.org/img/wn/${current.weather[0].icon}@2x.png`,
+                            type: current.weather[0].icon
+                        },
+                        daily: daily.map((item) => ({
+                            day: (new Date(item.dt * 1000)).getDay(),
+                            min: item.temp.min,
+                            max: item.temp.max,
+                            icon: `https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png`,
+                            type: item.weather[0].icon,
+                        }))
+                    };
+                    await this.cacheService.set(`weather-${dd}${mm}${yyyy}-lat-${lat}-long-${long}`, weatherData, 24 * 60 * 60 * 1000);
+                    return weatherData;
+                }
+            }
+        }
+        return {
+            current: {
+                temp: 0,
+                icon: 'https://openweathermap.org/img/wn/10d@2x.png'
+            },
+            daily: []
+        };
+    }
 };
 exports.AppLocationService = AppLocationService;
 exports.AppLocationService = AppLocationService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('LocationRepositoryInterface')),
-    __param(2, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
-    __metadata("design:paramtypes", [Object, config_1.ConfigService, Object])
+    __param(3, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __metadata("design:paramtypes", [Object, config_1.ConfigService,
+        axios_1.HttpService, Object])
 ], AppLocationService);
 //# sourceMappingURL=location.service.js.map
