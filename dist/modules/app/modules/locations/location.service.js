@@ -47,7 +47,43 @@ let AppLocationService = class AppLocationService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const data = await this.main_repository.findOneById(id);
-        return new res_location_dto_1.ResAppLocation(data, lang, default_lang);
+        const info = new res_location_dto_1.ResAppLocation(data, lang, default_lang);
+        return [
+            {
+                id: id,
+                title: "Special things in " + info.name,
+                "type": "location-special",
+                "style": "grid",
+                options: {
+                    limit: 4
+                }
+            },
+            {
+                id: id,
+                title: "Weather",
+                "type": "location-special",
+                "style": "grid",
+                options: {
+                    limit: 4
+                }
+            },
+        ].concat(info?.travelTypeList.map(item => ({
+            id: item._id,
+            title: item?.name,
+            "type": "travel-tour",
+            "style": "slide",
+            options: {
+                limit: 6
+            }
+        })), [{
+                id: 'another-location',
+                title: "Another location",
+                "type": "location-another",
+                "style": "slide",
+                options: {
+                    limit: 6
+                }
+            }]);
     }
     async getLocationWeatherById(id) {
         const locationInfo = await this.main_repository.findOneById(id);

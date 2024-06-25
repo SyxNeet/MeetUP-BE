@@ -23,3 +23,4 @@ export class ResAppLocation {
         this.travelTypeList = item?.travelTypeList;
     }
 }
+

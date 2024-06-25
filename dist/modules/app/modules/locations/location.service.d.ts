@@ -14,6 +14,14 @@ export declare class AppLocationService {
         count: number;
         items: ResAppLocation[];
     }>;
-    getLocationById(id: any, user: any): Promise<ResAppLocation>;
+    getLocationById(id: any, user: any): Promise<{
+        id: any;
+        title: string;
+        type: string;
+        style: string;
+        options: {
+            limit: number;
+        };
+    }[]>;
     getLocationWeatherById(id: IdMongodb): Promise<unknown>;
 }
