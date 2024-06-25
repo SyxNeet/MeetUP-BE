@@ -29,8 +29,6 @@ const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const nestjs_i18n_1 = require("nestjs-i18n");
 const uid_1 = require("uid");
-const res_search_dto_1 = require("./dto/res.search.dto");
-const res_tour_detai_dto_1 = require("./dto/res.tour-detai.dto");
 let AppService = class AppService {
     constructor(main_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, order_service, lang_service, weather_service, bookmark_service, httpService, cacheService) {
         this.main_repository = main_repository;
@@ -231,136 +229,6 @@ let AppService = class AppService {
         ];
         return data;
     }
-    async getTourByTravelTour(id, body, other) {
-        const { curency, user } = other;
-        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-        const lang = nestjs_i18n_1.I18nContext.current().lang;
-        const curency_setting = await this.curency_service.serviceGetOne(curency);
-        const { page, limit, type, ...filter } = body;
-        let reSearch = {
-            is_active: true
-        };
-        let options = {
-            skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
-            limit: parseInt(limit),
-        };
-        if (type === "travel-tour") {
-            reSearch.travel_type = id;
-        }
-        else {
-            options.sort = {
-                updated_at: -1
-            };
-        }
-        const data = await this.main_repository.findAll(reSearch, null, options);
-        let dataItems = [];
-        for (let index = 0; index < data.items.length; index++) {
-            const item = data.items[index];
-            const [weatherData, listPrice, bookmark] = await Promise.all([
-                this.weather_service.getTourWeatherById(item?._id),
-                this.price_service.findByLangAndTourId(item?._id),
-                this.bookmark_service.serviceCheckBookmark(item?._id, user)
-            ]);
-            let minPrice = 0;
-            for await (const item of listPrice) {
-                if (item?.price < minPrice || minPrice == 0) {
-                    minPrice = item?.price;
-                }
-            }
-            dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, {
-                weather: weatherData,
-                curency: curency_setting,
-                price: minPrice,
-                bookmark
-            }));
-        }
-        return {
-            type: type,
-            count: data.count,
-            items: dataItems,
-        };
-    }
-    async getTourRelatedById(id, body, other) {
-        const { curency, user } = other;
-        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-        const lang = nestjs_i18n_1.I18nContext.current().lang;
-        const curency_setting = await this.curency_service.serviceGetOne(curency);
-        const { limit } = body;
-        const page = '1';
-        let reSearch = {
-            is_active: true
-        };
-        let options = {
-            skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
-            limit: parseInt(limit),
-        };
-        options.sort = {
-            updated_at: -1
-        };
-        const data = await this.main_repository.findAll(reSearch, null, options);
-        let dataItems = [];
-        for (let index = 0; index < data.items.length; index++) {
-            const item = data.items[index];
-            const [weatherData, listPrice, bookmark] = await Promise.all([
-                this.weather_service.getTourWeatherById(item?._id),
-                this.price_service.findByLangAndTourId(item?._id),
-                this.bookmark_service.serviceCheckBookmark(item?._id, user)
-            ]);
-            let minPrice = 0;
-            for await (const item of listPrice) {
-                if (item?.price < minPrice || minPrice == 0) {
-                    minPrice = item?.price;
-                }
-            }
-            dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, {
-                weather: weatherData, curency: curency_setting,
-                price: minPrice,
-                bookmark
-            }));
-        }
-        return {
-            count: data.count,
-            items: dataItems,
-        };
-    }
-    async getTourCalendarById(id, body) {
-        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-        const lang = nestjs_i18n_1.I18nContext.current().lang;
-        const { limit } = body;
-        const page = '1';
-        return {
-            data: [
-                "02-06-2024"
-            ]
-        };
-    }
-    async getTourById(id, other) {
-        const { curency, user } = other;
-        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-        const lang = nestjs_i18n_1.I18nContext.current().lang;
-        const data = await this.main_repository.findOneById(id);
-        const curency_setting = await this.curency_service.serviceGetOne(curency);
-        const [schedule_beforce, price_before, service_before, weather, bookmark,] = await Promise.all([
-            this.schedule_service.findByLangAndTourId(id),
-            this.price_service.findByLangAndTourId(id),
-            this.service_service.findByLangAndTourId(id),
-            this.weather_service.getTourWeatherById(id),
-            this.bookmark_service.serviceCheckBookmark(id, user)
-        ]);
-        return new res_tour_detai_dto_1.ResTourById(data, lang, default_lang, {
-            schedule_beforce,
-            price_before,
-            service_before,
-            curency: curency_setting,
-            weather,
-            bookmark
-        });
-    }
-    async getTourReviewByIdOverview(id, options) {
-        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-        const lang = nestjs_i18n_1.I18nContext.current().lang;
-        return this.review_service.findOverviewByTourId(id, options);
-    }
     async createOrder(body, user, other) {
         const { curency } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
@@ -489,8 +357,6 @@ let AppService = class AppService {
         else {
             throw new common_1.NotFoundException();
         }
-    }
-    async serviceGetLocation(query, user) {
     }
 };
 exports.AppService = AppService;

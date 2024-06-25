@@ -23,6 +23,7 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BookmarkService } from '@modules/bookmark/bookmark.service';
 import { CurencyService } from '@modules/curency/curency.service';
 import { LangService } from '@modules/langs/lang.service';
@@ -39,8 +40,6 @@ import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
 import { Cache } from 'cache-manager';
 import { AppCreateOrderDto } from './dto/app-create-order.dto';
-import { ResTourById } from './dto/res.tour-detai.dto';
-import { RelatedDto, SearchDto } from './dto/search.dto';
 export declare class AppService {
     private readonly main_repository;
     private readonly tourService;
@@ -80,20 +79,6 @@ export declare class AppService {
     }>;
     getHome(): Promise<any>;
     getHomeTour(): Promise<any>;
-    getTourByTravelTour(id: IdMongodb, body: SearchDto, other: any): Promise<{
-        type: string;
-        count: number;
-        items: any[];
-    }>;
-    getTourRelatedById(id: IdMongodb, body: RelatedDto, other: any): Promise<{
-        count: number;
-        items: any[];
-    }>;
-    getTourCalendarById(id: IdMongodb, body: any): Promise<{
-        data: string[];
-    }>;
-    getTourById(id: IdMongodb, other: any): Promise<ResTourById>;
-    getTourReviewByIdOverview(id: IdMongodb, options: any): Promise<import("@modules/shared/types/common.type").FindAllResponse<import("../tour-reviews/entities/tour.review.entity").TourReview>>;
     createOrder(body: AppCreateOrderDto, user: any, other: any): Promise<import("../orders/entities/order.entity").Order>;
     getPrice(id: IdMongodb, quality: number): Promise<{
         id: IdMongodb;
@@ -111,5 +96,4 @@ export declare class AppService {
     }>;
     getOrder(id: IdMongodb, user: any, other: any): Promise<import("../orders/entities/order.entity").Order>;
     getAllOrder(user: any, other: any): Promise<import("../orders/entities/order.entity").Order[]>;
-    serviceGetLocation(query: any, user: any): Promise<void>;
 }

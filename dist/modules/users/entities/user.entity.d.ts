@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import mongoose, { HydratedDocument, Model } from 'mongoose';
 import { Address } from './address.entity';
 import { BaseEntity } from '@modules/shared/base/base.entity';

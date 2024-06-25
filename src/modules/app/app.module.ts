@@ -22,6 +22,7 @@ import { Location, LocationSchema, LocationSchemaFactory } from '@modules/shared
 import { SpecialModule } from '@modules/specials/special.module';
 import { AppLocationModule } from './modules/locations/location.module';
 import { AppSpecialModule } from './modules/specials/special.module';
+import { AppTourModule } from './modules/tours/tour.module';
 
 @Module({
     imports: [
@@ -47,6 +48,7 @@ import { AppSpecialModule } from './modules/specials/special.module';
         SpecialModule,
         AppLocationModule,
         AppSpecialModule,
+        AppTourModule,
     ],
     controllers: [AppController],
     providers: [

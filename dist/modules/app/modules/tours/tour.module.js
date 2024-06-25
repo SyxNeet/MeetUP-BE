@@ -1,0 +1,59 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.AppTourModule = void 0;
+const tour_repository_1 = require("../../../shared/repositories/tour.repository");
+const tour_price_module_1 = require("../../../tour-prices/tour-price.module");
+const tour_schedule_module_1 = require("../../../tour-schedule/tour-schedule.module");
+const tour_entity_1 = require("../../../tours/entities/tour.entity");
+const tours_module_1 = require("../../../tours/tours.module");
+const common_1 = require("@nestjs/common");
+const config_1 = require("@nestjs/config");
+const mongoose_1 = require("@nestjs/mongoose");
+const tours_review_module_1 = require("../../../tour-reviews/tours-review.module");
+const weather_module_1 = require("../../../weathers/weather.module");
+const axios_1 = require("@nestjs/axios");
+const curency_module_1 = require("../../../curency/curency.module");
+const lang_module_1 = require("../../../langs/lang.module");
+const tour_service_module_1 = require("../../../tour-service/tour-service.module");
+const bookmark_module_1 = require("../../../bookmark/bookmark.module");
+const tour_service_1 = require("./tour.service");
+const tour_controller_1 = require("./tour.controller");
+let AppTourModule = class AppTourModule {
+};
+exports.AppTourModule = AppTourModule;
+exports.AppTourModule = AppTourModule = __decorate([
+    (0, common_1.Module)({
+        imports: [
+            config_1.ConfigModule,
+            mongoose_1.MongooseModule.forFeatureAsync([
+                {
+                    name: tour_entity_1.Tour.name,
+                    useFactory: tour_entity_1.TourSchemaFactory,
+                },
+            ]),
+            axios_1.HttpModule,
+            tours_module_1.ToursModule,
+            tour_service_module_1.TourServiceModule,
+            tour_schedule_module_1.TourScheduleModule,
+            tour_price_module_1.TourPriceModule,
+            tours_review_module_1.TourReviewModule,
+            weather_module_1.TourWeatherModule,
+            curency_module_1.CurencyModule,
+            lang_module_1.LangModule,
+            bookmark_module_1.BookmarkModule,
+        ],
+        controllers: [tour_controller_1.AppTourController],
+        providers: [
+            tour_service_1.AppTourService,
+            { provide: 'ToursRepositoryInterface', useClass: tour_repository_1.TourRepository },
+        ],
+        exports: [tour_service_1.AppTourService]
+    })
+], AppTourModule);
+//# sourceMappingURL=tour.module.js.map

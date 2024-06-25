@@ -39,40 +39,6 @@ let AppController = class AppController {
     async homeTour() {
         return this.mainService.getHomeTour();
     }
-    async getTourById(id, req, headers) {
-        const { user } = req;
-        const { curency } = headers;
-        return this.mainService.getTourById(id, {
-            curency,
-            user
-        });
-    }
-    async getTourReviewByIdOverview(id, query, req) {
-        const { limit = '5', page = '1' } = query;
-        return this.mainService.getTourReviewByIdOverview(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
-    }
-    async getTourWeatherById(id, req) {
-        return this.weather_service.getTourWeatherById(id);
-    }
-    async getTourRelatedById(id, query, headers, req) {
-        const { user } = req;
-        const { curency } = headers;
-        return this.mainService.getTourRelatedById(id, query, {
-            curency,
-            user
-        });
-    }
-    async getTourCalendarById(id, req) {
-        return this.mainService.getTourCalendarById(id, {});
-    }
-    async getTourByTravelType(id, query, req, headers) {
-        const { user } = req;
-        const { curency } = headers;
-        return this.mainService.getTourByTravelTour(id, query, {
-            curency,
-            user
-        });
-    }
     async getAppConfig() {
         return this.mainService.getAppConfig();
     }
@@ -137,73 +103,6 @@ __decorate([
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "homeTour", null);
-__decorate([
-    (0, common_1.Get)('tours/detail/:id'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
-    openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Param)('id')),
-    __param(1, (0, common_1.Request)()),
-    __param(2, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object, header_curency_dto_1.CustomeHeaderDTO]),
-    __metadata("design:returntype", Promise)
-], AppController.prototype, "getTourById", null);
-__decorate([
-    (0, common_1.Get)('tours/detail/:id/reviews'),
-    openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Param)('id')),
-    __param(1, (0, common_1.Query)()),
-    __param(2, (0, common_1.Request)()),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, search_dto_1.ReviewOverviewDto, Object]),
-    __metadata("design:returntype", Promise)
-], AppController.prototype, "getTourReviewByIdOverview", null);
-__decorate([
-    (0, common_1.Get)('tours/detail/:id/weather'),
-    openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Param)('id')),
-    __param(1, (0, common_1.Request)()),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
-    __metadata("design:returntype", Promise)
-], AppController.prototype, "getTourWeatherById", null);
-__decorate([
-    (0, common_1.Get)('tours/detail/:id/related'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
-    openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Param)('id')),
-    __param(1, (0, common_1.Query)()),
-    __param(2, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
-    __param(3, (0, common_1.Request)()),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, search_dto_1.RelatedDto,
-        header_curency_dto_1.CustomeHeaderDTO, Object]),
-    __metadata("design:returntype", Promise)
-], AppController.prototype, "getTourRelatedById", null);
-__decorate([
-    (0, common_1.Get)('tours/detail/:id/calendar'),
-    openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Param)('id')),
-    __param(1, (0, common_1.Request)()),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
-    __metadata("design:returntype", Promise)
-], AppController.prototype, "getTourCalendarById", null);
-__decorate([
-    (0, common_1.Get)('tours/:id'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
-    openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Param)('id')),
-    __param(1, (0, common_1.Query)()),
-    __param(2, (0, common_1.Request)()),
-    __param(3, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, search_dto_1.SearchDto, Object, header_curency_dto_1.CustomeHeaderDTO]),
-    __metadata("design:returntype", Promise)
-], AppController.prototype, "getTourByTravelType", null);
 __decorate([
     (0, common_1.Get)('app-config'),
     openapi.ApiResponse({ status: 200, type: Object }),
