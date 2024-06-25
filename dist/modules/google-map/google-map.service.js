@@ -10,16 +10,43 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.GoogleMapService = void 0;
+const axios_1 = require("@nestjs/axios");
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
+const rxjs_1 = require("rxjs");
 let GoogleMapService = class GoogleMapService {
-    constructor(config_service) {
+    constructor(httpService, config_service) {
+        this.httpService = httpService;
         this.config_service = config_service;
+    }
+    async placesSearchText(textQuery) {
+        if (textQuery) {
+            const GOOGLE_MAP_API_KEY = this.config_service.get("GOOGLE_MAP_API_KEY");
+            const { data } = await (0, rxjs_1.firstValueFrom)(this.httpService.post(`https://places.googleapis.com/v1/places:searchText`, {
+                "textQuery": textQuery,
+                "pageSize": 5
+            }, {
+                headers: {
+                    "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.types,places.websiteUri,places.location",
+                    "X-Goog-Api-Key": GOOGLE_MAP_API_KEY,
+                }
+            }));
+            if (data?.places) {
+                return data?.places;
+            }
+            else {
+                return [];
+            }
+        }
+        else {
+            return [];
+        }
     }
 };
 exports.GoogleMapService = GoogleMapService;
 exports.GoogleMapService = GoogleMapService = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [config_1.ConfigService])
+    __metadata("design:paramtypes", [axios_1.HttpService,
+        config_1.ConfigService])
 ], GoogleMapService);
 //# sourceMappingURL=google-map.service.js.map

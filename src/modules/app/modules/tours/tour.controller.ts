@@ -22,6 +22,7 @@ import { ToursWeatherService } from '@modules/weathers/weather.service';
 import { AppTourService } from './tour.service';
 import { AppCreateOrderDto } from '@modules/app/dto/app-create-order.dto';
 import { BookmarkPaginateDto, RelatedDto, ReviewOverviewDto, SearchDto } from '@modules/app/dto/search.dto';
+import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 
 const className = 'app';
 @ApiTags(className)
@@ -32,11 +33,21 @@ export class AppTourController {
         private readonly weather_service: ToursWeatherService,
     ) { }
 
+
+    @Get('tours/tour-setting-filter')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async getTourSettingsFillter(
+        @Request() req,
+    ): Promise<any> {
+        return this.mainService.getTourSettingsFillter()
+    }
+
     @Get('tours/autocomplate')
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)
     async getTourByAutocomplate(
-        @Query() query: SearchDto,
+        @Query() query: SearchAutoCompalteDto,
         @Request() req,
         @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
     ): Promise<any> {

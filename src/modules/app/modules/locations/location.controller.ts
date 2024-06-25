@@ -35,6 +35,8 @@ export class AppLocationController {
         return this.mainService.serviceGetLocation(query, user);
     }
 
+
+
     @Get('location/:id/weather')
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)
@@ -46,7 +48,6 @@ export class AppLocationController {
         return this.mainService.getLocationWeatherById(id);
     }
 
-
     @Get('location/:id/another')
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)
@@ -57,5 +58,16 @@ export class AppLocationController {
     ): Promise<any> {
         const { user } = req
         return this.mainService.serviceGetLocation(query, user);
+    }
+
+    @Get('location/:id')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async getLocationById(
+        @Param('id') id: IdMongodb,
+        @Request() req,
+    ): Promise<any> {
+        const { user } = req
+        return this.mainService.getLocationById(id, user);
     }
 }

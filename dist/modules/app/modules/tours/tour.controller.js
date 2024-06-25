@@ -22,11 +22,15 @@ const request_header_decorator_1 = require("../../../shared/decorators/request-h
 const weather_service_1 = require("../../../weathers/weather.service");
 const tour_service_1 = require("./tour.service");
 const search_dto_1 = require("../../dto/search.dto");
+const req_autocomplate_dto_1 = require("./dto/req.autocomplate.dto");
 const className = 'app';
 let AppTourController = class AppTourController {
     constructor(mainService, weather_service) {
         this.mainService = mainService;
         this.weather_service = weather_service;
+    }
+    async getTourSettingsFillter(req) {
+        return this.mainService.getTourSettingsFillter();
     }
     async getTourByAutocomplate(query, req, headers) {
         const { user } = req;
@@ -73,6 +77,16 @@ let AppTourController = class AppTourController {
 };
 exports.AppTourController = AppTourController;
 __decorate([
+    (0, common_1.Get)('tours/tour-setting-filter'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], AppTourController.prototype, "getTourSettingsFillter", null);
+__decorate([
     (0, common_1.Get)('tours/autocomplate'),
     (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
@@ -81,7 +95,7 @@ __decorate([
     __param(1, (0, common_1.Request)()),
     __param(2, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [search_dto_1.SearchDto, Object, header_curency_dto_1.CustomeHeaderDTO]),
+    __metadata("design:paramtypes", [req_autocomplate_dto_1.SearchAutoCompalteDto, Object, header_curency_dto_1.CustomeHeaderDTO]),
     __metadata("design:returntype", Promise)
 ], AppTourController.prototype, "getTourByAutocomplate", null);
 __decorate([

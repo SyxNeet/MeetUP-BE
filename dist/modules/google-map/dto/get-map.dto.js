@@ -14,13 +14,14 @@ const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class GetMapPlaceDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { queryText: { required: true, type: () => String }, type: { required: true, type: () => String } };
+        return { queryText: { required: true, type: () => String, minLength: 1 }, type: { required: true, type: () => String } };
     }
 }
 exports.GetMapPlaceDto = GetMapPlaceDto;
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MinLength)(1),
     __metadata("design:type", String)
 ], GetMapPlaceDto.prototype, "queryText", void 0);
 __decorate([

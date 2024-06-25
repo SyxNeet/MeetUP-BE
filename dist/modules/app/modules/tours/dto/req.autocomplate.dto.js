@@ -9,41 +9,44 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.SearchAutoCompalteDto = void 0;
+exports.SearchAutoCompalteDto = exports.APP_TOUR_FILTER_SETTING = void 0;
 const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
+var APP_TOUR_FILTER_SETTING;
+(function (APP_TOUR_FILTER_SETTING) {
+    APP_TOUR_FILTER_SETTING["MAINTENANCE_MODE"] = "default";
+    APP_TOUR_FILTER_SETTING["AUTOCOMPLATE_MODE"] = "search";
+})(APP_TOUR_FILTER_SETTING || (exports.APP_TOUR_FILTER_SETTING = APP_TOUR_FILTER_SETTING = {}));
 class SearchAutoCompalteDto {
+    constructor() {
+        this.generateGroups = () => {
+            const groups = [];
+            if (Object.values(APP_TOUR_FILTER_SETTING).includes(this.type)) {
+                groups.push(this.type);
+            }
+            return groups;
+        };
+    }
     static _OPENAPI_METADATA_FACTORY() {
-        return { lat: { required: true, type: () => String }, long: { required: true, type: () => String }, limit: { required: true, type: () => String }, page: { required: true, type: () => String }, type: { required: true, type: () => String }, customer_id: { required: true, type: () => String } };
+        return { generateGroups: { required: false, type: () => Object, default: () => {
+                    const groups = [];
+                    if (Object.values(APP_TOUR_FILTER_SETTING).includes(this.type)) {
+                        groups.push(this.type);
+                    }
+                    return groups;
+                } }, type: { required: true, enum: require("./req.autocomplate.dto").APP_TOUR_FILTER_SETTING }, keyword: { required: true, type: () => String } };
     }
 }
 exports.SearchAutoCompalteDto = SearchAutoCompalteDto;
 __decorate([
-    (0, class_validator_1.ValidateIf)(o => o.type === 'travel-tour-location'),
     (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], SearchAutoCompalteDto.prototype, "lat", void 0);
-__decorate([
-    (0, class_validator_1.ValidateIf)(o => o.type === 'travel-tour-location'),
-    (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], SearchAutoCompalteDto.prototype, "long", void 0);
-__decorate([
-    (0, class_validator_1.IsNotEmpty)(),
-    __metadata("design:type", String)
-], SearchAutoCompalteDto.prototype, "limit", void 0);
-__decorate([
-    (0, class_validator_1.IsNotEmpty)(),
-    __metadata("design:type", String)
-], SearchAutoCompalteDto.prototype, "page", void 0);
-__decorate([
-    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsEnum)(APP_TOUR_FILTER_SETTING, { always: true }),
     __metadata("design:type", String)
 ], SearchAutoCompalteDto.prototype, "type", void 0);
 __decorate([
-    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.ValidateIf)(o => o.type === APP_TOUR_FILTER_SETTING.AUTOCOMPLATE_MODE),
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
-], SearchAutoCompalteDto.prototype, "customer_id", void 0);
+], SearchAutoCompalteDto.prototype, "keyword", void 0);
 //# sourceMappingURL=req.autocomplate.dto.js.map

@@ -1,5 +1,6 @@
 import {
     IsArray,
+    IsEnum,
     IsNotEmpty,
     IsNumber,
     IsOptional,
@@ -8,26 +9,38 @@ import {
     ValidateIf
 } from 'class-validator';
 
+export enum APP_TOUR_FILTER_SETTING {
+    MAINTENANCE_MODE = "default",
+    AUTOCOMPLATE_MODE = "search"
+}
+
 export class SearchAutoCompalteDto {
-    @ValidateIf(o => o.type === 'travel-tour-location')
+    protected readonly generateGroups? = () => {
+        const groups = [];
+        if (Object.values(APP_TOUR_FILTER_SETTING).includes(this.type)) {
+            groups.push(this.type);
+        }
+        return groups;
+    };
+
+    @IsNotEmpty()
+    @IsEnum(APP_TOUR_FILTER_SETTING, { always: true })
+    type: APP_TOUR_FILTER_SETTING;
+
+    @ValidateIf(o => o.type === APP_TOUR_FILTER_SETTING.AUTOCOMPLATE_MODE)
+    // @IsBoolean({ groups: [APP_SETTING.MAINTENANCE_MODE] })
     @IsNotEmpty()
     @IsString()
-    lat: string;
+    keyword: string;
 
-    @ValidateIf(o => o.type === 'travel-tour-location')
-    @IsNotEmpty()
-    @IsString()
-    long: string;
+    // @ValidateIf(o => o.type === APP_TOUR_FILTER_SETTING.AUTOCOMPLATE_MODE)
+    // // @IsBoolean({ groups: [APP_SETTING.MAINTENANCE_MODE] })
+    // @IsNotEmpty()
+    // @IsString()
+    // lat: string;
 
-    @IsNotEmpty()
-    limit: string;
-
-    @IsNotEmpty()
-    page: string;
-
-    @IsNotEmpty()
-    type: string;
-
-    @IsOptional()
-    customer_id: string;
+    // @ValidateIf(o => o.type === APP_TOUR_FILTER_SETTING.AUTOCOMPLATE_MODE)
+    // @IsNotEmpty()
+    // @IsString()
+    // long: string;
 }

@@ -36,6 +36,10 @@ let AppLocationController = class AppLocationController {
         const { user } = req;
         return this.mainService.serviceGetLocation(query, user);
     }
+    async getLocationById(id, req) {
+        const { user } = req;
+        return this.mainService.getLocationById(id, user);
+    }
 };
 exports.AppLocationController = AppLocationController;
 __decorate([
@@ -72,6 +76,17 @@ __decorate([
     __metadata("design:paramtypes", [Object, Object, search_dto_1.RelatedDto]),
     __metadata("design:returntype", Promise)
 ], AppLocationController.prototype, "getLocationEelated", null);
+__decorate([
+    (0, common_1.Get)('location/:id'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:returntype", Promise)
+], AppLocationController.prototype, "getLocationById", null);
 exports.AppLocationController = AppLocationController = __decorate([
     (0, swagger_1.ApiTags)(className),
     (0, common_1.Controller)(className),

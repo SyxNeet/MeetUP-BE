@@ -7,4 +7,5 @@ export declare class AppLocationController {
     getLocation(req: any, query: RelatedDto): Promise<any>;
     getLocationWeather(id: IdMongodb, req: any): Promise<any>;
     getLocationEelated(id: IdMongodb, req: any, query: RelatedDto): Promise<any>;
+    getLocationById(id: IdMongodb, req: any): Promise<any>;
 }

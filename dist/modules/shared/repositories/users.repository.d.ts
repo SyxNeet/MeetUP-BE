@@ -22,7 +22,6 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import { User, UserDocument } from '@modules/users/entities/user.entity';
 import { UsersRepositoryInterface } from '@modules/users/interfaces/users.interface';
 import { FilterQuery, Model } from 'mongoose';

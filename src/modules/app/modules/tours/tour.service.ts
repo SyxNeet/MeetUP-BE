@@ -12,6 +12,7 @@ import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.servic
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
 import { ToursService } from '@modules/tours/tours.service';
+import { TravelTypeRepositoryInterface } from '@modules/travel-type/interfaces/travel-type.interface';
 import { ToursWeatherService } from '@modules/weathers/weather.service';
 import { HttpService } from '@nestjs/axios';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
@@ -20,12 +21,16 @@ import { ConfigService } from '@nestjs/config';
 import { Cache } from 'cache-manager';
 import { I18nContext } from 'nestjs-i18n';
 import { uid } from 'uid';
+import { APP_TOUR_FILTER_SETTING, SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
+import { GoogleMapService } from '@modules/google-map/google-map.service';
 
 @Injectable()
 export class AppTourService {
     constructor(
         @Inject('ToursRepositoryInterface')
         private readonly main_repository: ToursRepositoryInterface,
+        @Inject('TravelTypeRepositoryInterface')
+        private readonly travel_tour_repository: TravelTypeRepositoryInterface,
         private readonly tourService: ToursService,
         private readonly configService: ConfigService,
         private readonly schedule_service: TourScheduleService,
@@ -35,10 +40,85 @@ export class AppTourService {
         private readonly curency_service: CurencyService,
         private readonly weather_service: ToursWeatherService,
         private readonly bookmark_service: BookmarkService,
+        private readonly google_map_service: GoogleMapService,
         @Inject(CACHE_MANAGER)
         private cacheService: Cache,
 
     ) {
+    }
+
+    async getTourSettingsFillter(
+    ) {
+        var today = new Date();
+        var dd = String(today.getDate()).padStart(2, '0');
+        var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+        var yyyy = today.getFullYear();
+        const dataCache = await this.cacheService.get(
+            `TourSettingsFillter-${dd}${mm}${yyyy}`,
+        );
+        if (dataCache) {
+            return dataCache;
+        } else {
+            const travelTour = await this.travel_tour_repository.findAll({})
+            const data = {
+                travelType: travelTour.items.map(item => ({
+                    id: item._id,
+                    name: item.name
+                })),
+                duration: [
+                    {
+                        name: "1 day",
+                        key: "1",
+                        "symbol": "="
+                    },
+                    {
+                        name: "2 day",
+                        key: "2",
+                        "symbol": "="
+                    },
+                    {
+                        name: "3 day",
+                        key: "3",
+                        "symbol": "="
+                    },
+                    {
+                        name: "5 day",
+                        key: "5",
+                        "symbol": "="
+                    },
+                    {
+                        name: ">5 day",
+                        key: "5",
+                        "symbol": ">"
+                    },
+                ],
+                sort: [
+                    {
+                        name: "Low - High Price",
+                        key: "price_asc",
+                    },
+                    {
+                        name: "High - Low Price",
+                        key: "price_asc",
+                    },
+                    {
+                        name: "Low - High Rate",
+                        key: "rate_asc",
+                    },
+                    {
+                        name: "High - Low Rate",
+                        key: "rate_asc",
+                    },
+                ]
+            }
+            await this.cacheService.set(
+                `TourSettingsFillter-${dd}${mm}${yyyy}`,
+                data,
+                24 * 60 * 60 * 1000,
+            );
+            return data
+        }
+
     }
 
     async getTourByTravelTour(
@@ -265,9 +345,107 @@ export class AppTourService {
     }
 
     async getTourAutoComplate(
-        body: SearchDto,
+        body: SearchAutoCompalteDto,
         other
     ) {
-        
+        const { user, curency } = other
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        if (body.type == APP_TOUR_FILTER_SETTING.AUTOCOMPLATE_MODE) {
+            // Trar ve 5 tour trong best tour
+            const page = '1'
+            const limit = '5'
+            let reSearch: any = {
+                is_active: true,
+            }
+            reSearch[`content.${lang}.name`] = {
+                $regex: body.keyword, $options: 'i'
+            }
+            let options: any = {
+                skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
+                limit: parseInt(limit),
+            }
+
+            options.sort = {
+                updated_at: -1
+            }
+            const [google_data, data] = await Promise.all([
+                this.google_map_service.placesSearchText(body.keyword),
+                this.main_repository.findAll(reSearch, null, options)
+            ])
+            let dataItems = [];
+            for (let index = 0; index < data.items.length; index++) {
+                const item = data.items[index];
+                const [weatherData, listPrice, bookmark] = await Promise.all([
+                    this.weather_service.getTourWeatherById(item?._id),
+                    this.price_service.findByLangAndTourId(item?._id),
+                    this.bookmark_service.serviceCheckBookmark(item?._id, user)
+                ])
+                let minPrice = 0;
+                for await (const item of listPrice) {
+                    if (item?.price < minPrice || minPrice == 0) {
+                        minPrice = item?.price;
+                    }
+                }
+                dataItems.push(new ResTourByTravelType(item, lang, default_lang, {
+                    weather: weatherData, curency: curency_setting,
+                    price: minPrice,
+                    bookmark
+                }))
+            }
+            return {
+                location: google_data,
+                data_tour: dataItems
+            }
+        } else {
+            // Trar ve 5 tour trong best tour
+
+            const page = '1'
+            const limit = '5'
+            let reSearch: any = {
+                is_active: true,
+                travel_type: '66482a46684a48719f0eec44'
+
+            }
+            let options: any = {
+                skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
+                limit: parseInt(limit),
+            }
+
+            options.sort = {
+                updated_at: -1
+            }
+
+            const data = await this.main_repository.findAll(reSearch, null, options)
+            let dataItems = [];
+            for (let index = 0; index < data.items.length; index++) {
+                const item = data.items[index];
+                const [weatherData, listPrice, bookmark] = await Promise.all([
+                    this.weather_service.getTourWeatherById(item?._id),
+                    this.price_service.findByLangAndTourId(item?._id),
+                    this.bookmark_service.serviceCheckBookmark(item?._id, user)
+                ])
+                let minPrice = 0;
+                for await (const item of listPrice) {
+                    if (item?.price < minPrice || minPrice == 0) {
+                        minPrice = item?.price;
+                    }
+                }
+                dataItems.push(new ResTourByTravelType(item, lang, default_lang, {
+                    weather: weatherData, curency: curency_setting,
+                    price: minPrice,
+                    bookmark
+                }))
+            }
+            return {
+                history: [
+                    "Relax",
+                    "Adventurous",
+                    "Spiritual culture",
+                ],
+                data_tour: dataItems
+            }
+        }
     }
 }

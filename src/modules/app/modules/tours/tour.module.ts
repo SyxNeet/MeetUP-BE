@@ -20,6 +20,10 @@ import { Location, LocationSchema, LocationSchemaFactory } from '@modules/shared
 import { SpecialModule } from '@modules/specials/special.module';
 import { AppTourService } from './tour.service';
 import { AppTourController } from './tour.controller';
+import { TravelTypeModule } from '@modules/travel-type/travel-type.module';
+import { TravelType, TravelTypeSchemaFactory } from '@modules/travel-type/entities/travel.type.entity';
+import { TravelTypeRepository } from '@modules/shared/repositories/travel-type.repository';
+import { GoogleMapModule } from '@modules/google-map/google-map.module';
 
 @Module({
     imports: [
@@ -28,6 +32,10 @@ import { AppTourController } from './tour.controller';
             {
                 name: Tour.name,
                 useFactory: TourSchemaFactory,
+            },
+            {
+                name: TravelType.name,
+                useFactory: TravelTypeSchemaFactory,
             },
         ]),
         HttpModule,
@@ -40,11 +48,14 @@ import { AppTourController } from './tour.controller';
         CurencyModule,
         LangModule,
         BookmarkModule,
+        GoogleMapModule,
     ],
     controllers: [AppTourController],
     providers: [
         AppTourService,
         { provide: 'ToursRepositoryInterface', useClass: TourRepository },
+        { provide: 'TravelTypeRepositoryInterface', useClass: TravelTypeRepository },
+
     ],
     exports: [AppTourService]
 })

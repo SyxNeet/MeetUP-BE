@@ -14,5 +14,6 @@ export declare class AppLocationService {
         count: number;
         items: ResAppLocation[];
     }>;
+    getLocationById(id: any, user: any): Promise<ResAppLocation>;
     getLocationWeatherById(id: IdMongodb): Promise<unknown>;
 }

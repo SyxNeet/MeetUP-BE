@@ -1,5 +1,8 @@
+import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
 export declare class GoogleMapService {
-    private config_service;
-    constructor(config_service: ConfigService);
+    private readonly httpService;
+    private readonly config_service;
+    constructor(httpService: HttpService, config_service: ConfigService);
+    placesSearchText(textQuery: string): Promise<any>;
 }

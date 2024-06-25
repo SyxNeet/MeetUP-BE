@@ -27,9 +27,12 @@ const cache_manager_1 = require("@nestjs/cache-manager");
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const nestjs_i18n_1 = require("nestjs-i18n");
+const req_autocomplate_dto_1 = require("./dto/req.autocomplate.dto");
+const google_map_service_1 = require("../../../google-map/google-map.service");
 let AppTourService = class AppTourService {
-    constructor(main_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, cacheService) {
+    constructor(main_repository, travel_tour_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, cacheService) {
         this.main_repository = main_repository;
+        this.travel_tour_repository = travel_tour_repository;
         this.tourService = tourService;
         this.configService = configService;
         this.schedule_service = schedule_service;
@@ -39,7 +42,74 @@ let AppTourService = class AppTourService {
         this.curency_service = curency_service;
         this.weather_service = weather_service;
         this.bookmark_service = bookmark_service;
+        this.google_map_service = google_map_service;
         this.cacheService = cacheService;
+    }
+    async getTourSettingsFillter() {
+        var today = new Date();
+        var dd = String(today.getDate()).padStart(2, '0');
+        var mm = String(today.getMonth() + 1).padStart(2, '0');
+        var yyyy = today.getFullYear();
+        const dataCache = await this.cacheService.get(`TourSettingsFillter-${dd}${mm}${yyyy}`);
+        if (dataCache) {
+            return dataCache;
+        }
+        else {
+            const travelTour = await this.travel_tour_repository.findAll({});
+            const data = {
+                travelType: travelTour.items.map(item => ({
+                    id: item._id,
+                    name: item.name
+                })),
+                duration: [
+                    {
+                        name: "1 day",
+                        key: "1",
+                        "symbol": "="
+                    },
+                    {
+                        name: "2 day",
+                        key: "2",
+                        "symbol": "="
+                    },
+                    {
+                        name: "3 day",
+                        key: "3",
+                        "symbol": "="
+                    },
+                    {
+                        name: "5 day",
+                        key: "5",
+                        "symbol": "="
+                    },
+                    {
+                        name: ">5 day",
+                        key: "5",
+                        "symbol": ">"
+                    },
+                ],
+                sort: [
+                    {
+                        name: "Low - High Price",
+                        key: "price_asc",
+                    },
+                    {
+                        name: "High - Low Price",
+                        key: "price_asc",
+                    },
+                    {
+                        name: "Low - High Rate",
+                        key: "rate_asc",
+                    },
+                    {
+                        name: "High - Low Rate",
+                        key: "rate_asc",
+                    },
+                ]
+            };
+            await this.cacheService.set(`TourSettingsFillter-${dd}${mm}${yyyy}`, data, 24 * 60 * 60 * 1000);
+            return data;
+        }
     }
     async getTourByTravelTour(id, body, other) {
         const { curency, user } = other;
@@ -216,14 +286,108 @@ let AppTourService = class AppTourService {
         };
     }
     async getTourAutoComplate(body, other) {
+        const { user, curency } = other;
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        if (body.type == req_autocomplate_dto_1.APP_TOUR_FILTER_SETTING.AUTOCOMPLATE_MODE) {
+            const page = '1';
+            const limit = '5';
+            let reSearch = {
+                is_active: true,
+            };
+            reSearch[`content.${lang}.name`] = {
+                $regex: body.keyword, $options: 'i'
+            };
+            let options = {
+                skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
+                limit: parseInt(limit),
+            };
+            options.sort = {
+                updated_at: -1
+            };
+            const [google_data, data] = await Promise.all([
+                this.google_map_service.placesSearchText(body.keyword),
+                this.main_repository.findAll(reSearch, null, options)
+            ]);
+            let dataItems = [];
+            for (let index = 0; index < data.items.length; index++) {
+                const item = data.items[index];
+                const [weatherData, listPrice, bookmark] = await Promise.all([
+                    this.weather_service.getTourWeatherById(item?._id),
+                    this.price_service.findByLangAndTourId(item?._id),
+                    this.bookmark_service.serviceCheckBookmark(item?._id, user)
+                ]);
+                let minPrice = 0;
+                for await (const item of listPrice) {
+                    if (item?.price < minPrice || minPrice == 0) {
+                        minPrice = item?.price;
+                    }
+                }
+                dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, {
+                    weather: weatherData, curency: curency_setting,
+                    price: minPrice,
+                    bookmark
+                }));
+            }
+            return {
+                location: google_data,
+                data_tour: dataItems
+            };
+        }
+        else {
+            const page = '1';
+            const limit = '5';
+            let reSearch = {
+                is_active: true,
+                travel_type: '66482a46684a48719f0eec44'
+            };
+            let options = {
+                skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
+                limit: parseInt(limit),
+            };
+            options.sort = {
+                updated_at: -1
+            };
+            const data = await this.main_repository.findAll(reSearch, null, options);
+            let dataItems = [];
+            for (let index = 0; index < data.items.length; index++) {
+                const item = data.items[index];
+                const [weatherData, listPrice, bookmark] = await Promise.all([
+                    this.weather_service.getTourWeatherById(item?._id),
+                    this.price_service.findByLangAndTourId(item?._id),
+                    this.bookmark_service.serviceCheckBookmark(item?._id, user)
+                ]);
+                let minPrice = 0;
+                for await (const item of listPrice) {
+                    if (item?.price < minPrice || minPrice == 0) {
+                        minPrice = item?.price;
+                    }
+                }
+                dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, {
+                    weather: weatherData, curency: curency_setting,
+                    price: minPrice,
+                    bookmark
+                }));
+            }
+            return {
+                history: [
+                    "Relax",
+                    "Adventurous",
+                    "Spiritual culture",
+                ],
+                data_tour: dataItems
+            };
+        }
     }
 };
 exports.AppTourService = AppTourService;
 exports.AppTourService = AppTourService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('ToursRepositoryInterface')),
-    __param(10, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
-    __metadata("design:paramtypes", [Object, tours_service_1.ToursService,
+    __param(1, (0, common_1.Inject)('TravelTypeRepositoryInterface')),
+    __param(12, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __metadata("design:paramtypes", [Object, Object, tours_service_1.ToursService,
         config_1.ConfigService,
         tour_schedule_service_1.TourScheduleService,
         tour_price_service_1.TourPriceService,
@@ -231,6 +395,7 @@ exports.AppTourService = AppTourService = __decorate([
         tour_service_service_1.TourServiceService,
         curency_service_1.CurencyService,
         weather_service_1.ToursWeatherService,
-        bookmark_service_1.BookmarkService, Object])
+        bookmark_service_1.BookmarkService,
+        google_map_service_1.GoogleMapService, Object])
 ], AppTourService);
 //# sourceMappingURL=tour.service.js.map

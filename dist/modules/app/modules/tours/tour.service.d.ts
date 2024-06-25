@@ -9,11 +9,15 @@ import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.servic
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
 import { ToursService } from '@modules/tours/tours.service';
+import { TravelTypeRepositoryInterface } from '@modules/travel-type/interfaces/travel-type.interface';
 import { ToursWeatherService } from '@modules/weathers/weather.service';
 import { ConfigService } from '@nestjs/config';
 import { Cache } from 'cache-manager';
+import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
+import { GoogleMapService } from '@modules/google-map/google-map.service';
 export declare class AppTourService {
     private readonly main_repository;
+    private readonly travel_tour_repository;
     private readonly tourService;
     private readonly configService;
     private readonly schedule_service;
@@ -23,8 +27,10 @@ export declare class AppTourService {
     private readonly curency_service;
     private readonly weather_service;
     private readonly bookmark_service;
+    private readonly google_map_service;
     private cacheService;
-    constructor(main_repository: ToursRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, cacheService: Cache);
+    constructor(main_repository: ToursRepositoryInterface, travel_tour_repository: TravelTypeRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, google_map_service: GoogleMapService, cacheService: Cache);
+    getTourSettingsFillter(): Promise<unknown>;
     getTourByTravelTour(id: IdMongodb, body: SearchDto, other: any): Promise<{
         type: string;
         count: number;
@@ -53,5 +59,13 @@ export declare class AppTourService {
         total: number;
         discount: number;
     }>;
-    getTourAutoComplate(body: SearchDto, other: any): Promise<void>;
+    getTourAutoComplate(body: SearchAutoCompalteDto, other: any): Promise<{
+        location: any;
+        data_tour: any[];
+        history?: undefined;
+    } | {
+        history: string[];
+        data_tour: any[];
+        location?: undefined;
+    }>;
 }

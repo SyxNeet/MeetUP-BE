@@ -40,6 +40,14 @@ export class AppLocationService {
         }
     }
 
+    async getLocationById(id, user) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
+        const data = await this.main_repository.findOneById(id)
+
+        return new ResAppLocation(data, lang, default_lang)
+    }
+
     async getLocationWeatherById(
         id: IdMongodb
     ) {

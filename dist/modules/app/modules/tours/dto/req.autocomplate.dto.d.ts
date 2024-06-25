@@ -1,8 +1,9 @@
+export declare enum APP_TOUR_FILTER_SETTING {
+    MAINTENANCE_MODE = "default",
+    AUTOCOMPLATE_MODE = "search"
+}
 export declare class SearchAutoCompalteDto {
-    lat: string;
-    long: string;
-    limit: string;
-    page: string;
-    type: string;
-    customer_id: string;
+    protected readonly generateGroups?: () => any[];
+    type: APP_TOUR_FILTER_SETTING;
+    keyword: string;
 }
