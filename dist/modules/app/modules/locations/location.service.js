@@ -61,7 +61,7 @@ let AppLocationService = class AppLocationService {
             {
                 id: id,
                 title: "Weather",
-                "type": "location-special",
+                "type": "location-weather",
                 "style": "grid",
                 options: {
                     limit: 4
