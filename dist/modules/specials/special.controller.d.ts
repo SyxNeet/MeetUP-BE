@@ -1,3 +1,4 @@
+/// <reference types="multer" />
 import { SpecialService } from './special.service';
 import { CreateSpecialDto } from './dto/create-special.dto';
 import { UpdateSpecialDto } from './dto/update-special.dto';

@@ -15,6 +15,7 @@ import { ConfigService } from '@nestjs/config';
 import { Cache } from 'cache-manager';
 import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { GoogleMapService } from '@modules/google-map/google-map.service';
+import { SearchFilterDto } from './dto/req.filter.dto';
 export declare class AppTourService {
     private readonly main_repository;
     private readonly travel_tour_repository;
@@ -31,6 +32,10 @@ export declare class AppTourService {
     private cacheService;
     constructor(main_repository: ToursRepositoryInterface, travel_tour_repository: TravelTypeRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, google_map_service: GoogleMapService, cacheService: Cache);
     getTourSettingsFillter(): Promise<unknown>;
+    getTourFilter(query: SearchFilterDto, other: any): Promise<{
+        count: number;
+        items: any[];
+    }>;
     getTourByTravelTour(id: IdMongodb, body: SearchDto, other: any): Promise<{
         type: string;
         count: number;

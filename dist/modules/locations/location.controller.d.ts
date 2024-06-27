@@ -1,3 +1,4 @@
+/// <reference types="multer" />
 import { LocationService } from './location.service';
 import { CreateLocationDto } from './dto/create-location.dto';
 import { UpdateLocationDto } from './dto/update-location.dto';

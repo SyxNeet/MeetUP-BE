@@ -23,6 +23,7 @@ import { AppTourService } from './tour.service';
 import { AppCreateOrderDto } from '@modules/app/dto/app-create-order.dto';
 import { BookmarkPaginateDto, RelatedDto, ReviewOverviewDto, SearchDto } from '@modules/app/dto/search.dto';
 import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
+import { SearchFilterDto } from './dto/req.filter.dto';
 
 const className = 'app';
 @ApiTags(className)
@@ -54,6 +55,22 @@ export class AppTourController {
         const { user } = req
         const { curency } = headers
         return this.mainService.getTourAutoComplate(query, {
+            curency,
+            user
+        });
+    }
+
+    @Get('tours/filter')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async getTourFilter(
+        @Query() query: SearchFilterDto,
+        @Request() req,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
+    ): Promise<any> {
+        const { user } = req
+        const { curency } = headers
+        return this.mainService.getTourFilter(query, {
             curency,
             user
         });

@@ -29,6 +29,7 @@ const config_1 = require("@nestjs/config");
 const nestjs_i18n_1 = require("nestjs-i18n");
 const req_autocomplate_dto_1 = require("./dto/req.autocomplate.dto");
 const google_map_service_1 = require("../../../google-map/google-map.service");
+const req_filter_dto_1 = require("./dto/req.filter.dto");
 let AppTourService = class AppTourService {
     constructor(main_repository, travel_tour_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, cacheService) {
         this.main_repository = main_repository;
@@ -95,7 +96,7 @@ let AppTourService = class AppTourService {
                     },
                     {
                         name: "High - Low Price",
-                        key: "price_asc",
+                        key: "price_desc",
                     },
                     {
                         name: "Low - High Rate",
@@ -103,13 +104,81 @@ let AppTourService = class AppTourService {
                     },
                     {
                         name: "High - Low Rate",
-                        key: "rate_asc",
+                        key: "rate_desc",
                     },
                 ]
             };
             await this.cacheService.set(`TourSettingsFillter-${dd}${mm}${yyyy}`, data, 24 * 60 * 60 * 1000);
             return data;
         }
+    }
+    async getTourFilter(query, other) {
+        const { curency, user } = other;
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        const { page, limit, keyword, sort, ...filter } = query;
+        let reSearch = {
+            is_active: true
+        };
+        let sortBy = {};
+        switch (sort) {
+            case req_filter_dto_1.ESort.Price_ASC: {
+                sortBy.price = 1;
+                break;
+            }
+            case req_filter_dto_1.ESort.Price_DESC: {
+                sortBy.price = -1;
+                break;
+            }
+            case req_filter_dto_1.ESort.Rate_ASC: {
+                sortBy.rate = 1;
+                break;
+            }
+            case req_filter_dto_1.ESort.Rate_DESC: {
+                sortBy.rate = -1;
+                break;
+            }
+        }
+        let options = {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
+            sort: sortBy
+        };
+        if (filter?.travel_type) {
+            reSearch.travel_type = filter?.travel_type;
+        }
+        else {
+            reSearch[`content.${lang}.name`] = {
+                $regex: keyword, $options: 'i'
+            };
+        }
+        const data = await this.main_repository.findAll(reSearch, null, options);
+        let dataItems = [];
+        for (let index = 0; index < data.items.length; index++) {
+            const item = data.items[index];
+            const [weatherData, listPrice, bookmark] = await Promise.all([
+                this.weather_service.getTourWeatherById(item?._id),
+                this.price_service.findByLangAndTourId(item?._id),
+                this.bookmark_service.serviceCheckBookmark(item?._id, user)
+            ]);
+            let minPrice = 0;
+            for await (const item of listPrice) {
+                if (item?.price < minPrice || minPrice == 0) {
+                    minPrice = item?.price;
+                }
+            }
+            dataItems.push(new res_search_dto_1.ResTourByTravelType(item, lang, default_lang, {
+                weather: weatherData,
+                curency: curency_setting,
+                price: minPrice,
+                bookmark
+            }));
+        }
+        return {
+            count: data.count,
+            items: dataItems,
+        };
     }
     async getTourByTravelTour(id, body, other) {
         const { curency, user } = other;

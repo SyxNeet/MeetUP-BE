@@ -53,7 +53,10 @@ export class Tour extends BaseEntity {
     sale_price: number;
 
     @Prop()
-    regular_price: number;
+    price: number;
+
+    @Prop()
+    regular_price: string;
 
     // @Prop({
     //     type: [

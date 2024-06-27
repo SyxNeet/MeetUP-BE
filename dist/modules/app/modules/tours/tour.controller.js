@@ -23,6 +23,7 @@ const weather_service_1 = require("../../../weathers/weather.service");
 const tour_service_1 = require("./tour.service");
 const search_dto_1 = require("../../dto/search.dto");
 const req_autocomplate_dto_1 = require("./dto/req.autocomplate.dto");
+const req_filter_dto_1 = require("./dto/req.filter.dto");
 const className = 'app';
 let AppTourController = class AppTourController {
     constructor(mainService, weather_service) {
@@ -36,6 +37,14 @@ let AppTourController = class AppTourController {
         const { user } = req;
         const { curency } = headers;
         return this.mainService.getTourAutoComplate(query, {
+            curency,
+            user
+        });
+    }
+    async getTourFilter(query, req, headers) {
+        const { user } = req;
+        const { curency } = headers;
+        return this.mainService.getTourFilter(query, {
             curency,
             user
         });
@@ -98,6 +107,18 @@ __decorate([
     __metadata("design:paramtypes", [req_autocomplate_dto_1.SearchAutoCompalteDto, Object, header_curency_dto_1.CustomeHeaderDTO]),
     __metadata("design:returntype", Promise)
 ], AppTourController.prototype, "getTourByAutocomplate", null);
+__decorate([
+    (0, common_1.Get)('tours/filter'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Query)()),
+    __param(1, (0, common_1.Request)()),
+    __param(2, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [req_filter_dto_1.SearchFilterDto, Object, header_curency_dto_1.CustomeHeaderDTO]),
+    __metadata("design:returntype", Promise)
+], AppTourController.prototype, "getTourFilter", null);
 __decorate([
     (0, common_1.Get)('tours/detail/:id'),
     (0, swagger_1.ApiBearerAuth)(),
