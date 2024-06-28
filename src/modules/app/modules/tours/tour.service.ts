@@ -29,6 +29,7 @@ import { Tour } from '@modules/tours/entities/tour.entity';
 import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { ResGiftByTourId } from './dto/res.gift.dto';
+import { ImageDtoType } from '@modules/shared/dto/image.dto';
 
 @Injectable()
 export class AppTourService {
@@ -71,7 +72,8 @@ export class AppTourService {
             const data = {
                 travelType: travelTour.items.map(item => ({
                     id: item._id,
-                    name: item.name
+                    name: item.name,
+                    images: item?.images ? new ImageDtoType(item?.images) : null
                 })),
                 duration: [
                     {

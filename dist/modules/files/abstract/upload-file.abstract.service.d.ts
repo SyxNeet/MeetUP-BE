@@ -1,4 +1,3 @@
-/// <reference types="multer" />
 export declare abstract class UploadFileServiceAbstract {
     abstract uploadFileToPublicBucket(path: string, { file, file_name }: {
         file: Express.Multer.File;

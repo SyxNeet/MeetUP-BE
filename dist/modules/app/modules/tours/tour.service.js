@@ -31,6 +31,7 @@ const req_autocomplate_dto_1 = require("./dto/req.autocomplate.dto");
 const google_map_service_1 = require("../../../google-map/google-map.service");
 const req_filter_dto_1 = require("./dto/req.filter.dto");
 const res_gift_dto_1 = require("./dto/res.gift.dto");
+const image_dto_1 = require("../../../shared/dto/image.dto");
 let AppTourService = class AppTourService {
     constructor(main_repository, travel_tour_repository, gift_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, cacheService) {
         this.main_repository = main_repository;
@@ -62,7 +63,8 @@ let AppTourService = class AppTourService {
             const data = {
                 travelType: travelTour.items.map(item => ({
                     id: item._id,
-                    name: item.name
+                    name: item.name,
+                    images: item?.images ? new image_dto_1.ImageDtoType(item?.images) : null
                 })),
                 duration: [
                     {
