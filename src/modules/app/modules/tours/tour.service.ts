@@ -444,16 +444,17 @@ export class AppTourService {
         const curency_setting = await this.curency_service.serviceGetOne(curency);
         const { page, limit, ...filter } = body;
         let reSearch: any = {
-            updated_at: -1,
             tourId: id
         }
         let options: any = {
             skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
             limit: parseInt(limit),
+            sort: {
+                updated_at: -1,
+            }
         }
 
         const data = await this.gift_repository.findAll(reSearch, null, options)
-        console.log('data', data);
         return {
             count: data.count,
             items: data.items.map(i => new ResGiftByTourId(i, lang, default_lang, {

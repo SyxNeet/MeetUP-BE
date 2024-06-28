@@ -8,6 +8,7 @@ import { BaseEntity } from '@modules/shared/base/base.entity';
 import { Transform, Type } from 'class-transformer';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { NextFunction } from 'express';
+import { Files } from '@modules/files/entities/files.entity';
 
 export type TravelTypeDocument = HydratedDocument<TravelType>;
 
@@ -35,6 +36,13 @@ export class TravelType extends BaseEntity {
     description: string;
 
     @Prop({
+        type: mongoose.Schema.Types.ObjectId,
+        ref: Files.name,
+        autopopulate: true,
+    })
+    images: Files;
+
+    @Prop({
         required: true,
         type: mongoose.Schema.Types.ObjectId,
         ref: User.name,
@@ -50,29 +58,29 @@ export class TravelType extends BaseEntity {
 export const TravelTypeSchema = SchemaFactory.createForClass(TravelType);
 export const TravelTypeSchemaFactory = (
 ) => {
-  const main_schema = TravelTypeSchema;
-  main_schema.pre('findOneAndDelete', async function (next: NextFunction) {
-    // OTHER USEFUL METHOD: getOptions, getPopulatedPaths, getQuery = getFilter, getUpdate
-    const user = await this.model.findOne(this.getFilter());
-    // await Promise.all([
-    //   flash_card_model
-    //     .deleteMany({
-    //       user: user._id,
-    //     })
-    //     .exec(),
-    //   collection_model
-    //     .deleteMany({
-    //       user: user._id,
-    //     })
-    //     .exec(),
-    // ]);
-    return next();
-  });
-  // tour_schema.virtual('default_address').get(function (this: TourDocument) {
-  //     if (this.address.length) {
-  //         return `${(this.address[0].street && ' ') || ''}${this.address[0].city} ${this.address[0].state
-  //             } ${this.address[0].country}`;
-  //     }
-  // });
-  return main_schema;
+    const main_schema = TravelTypeSchema;
+    main_schema.pre('findOneAndDelete', async function (next: NextFunction) {
+        // OTHER USEFUL METHOD: getOptions, getPopulatedPaths, getQuery = getFilter, getUpdate
+        const user = await this.model.findOne(this.getFilter());
+        // await Promise.all([
+        //   flash_card_model
+        //     .deleteMany({
+        //       user: user._id,
+        //     })
+        //     .exec(),
+        //   collection_model
+        //     .deleteMany({
+        //       user: user._id,
+        //     })
+        //     .exec(),
+        // ]);
+        return next();
+    });
+    // tour_schema.virtual('default_address').get(function (this: TourDocument) {
+    //     if (this.address.length) {
+    //         return `${(this.address[0].street && ' ') || ''}${this.address[0].city} ${this.address[0].state
+    //             } ${this.address[0].country}`;
+    //     }
+    // });
+    return main_schema;
 }
