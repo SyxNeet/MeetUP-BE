@@ -27,6 +27,8 @@ const tour_controller_1 = require("./tour.controller");
 const travel_type_entity_1 = require("../../../travel-type/entities/travel.type.entity");
 const travel_type_repository_1 = require("../../../shared/repositories/travel-type.repository");
 const google_map_module_1 = require("../../../google-map/google-map.module");
+const gift_entity_1 = require("../../../shared/entities/gift.entity");
+const gift_repository_1 = require("../../../shared/repositories/gift.repository");
 let AppTourModule = class AppTourModule {
 };
 exports.AppTourModule = AppTourModule;
@@ -42,6 +44,10 @@ exports.AppTourModule = AppTourModule = __decorate([
                 {
                     name: travel_type_entity_1.TravelType.name,
                     useFactory: travel_type_entity_1.TravelTypeSchemaFactory,
+                },
+                {
+                    name: gift_entity_1.Gift.name,
+                    useFactory: gift_entity_1.GiftSchemaFactory,
                 },
             ]),
             axios_1.HttpModule,
@@ -61,6 +67,7 @@ exports.AppTourModule = AppTourModule = __decorate([
             tour_service_1.AppTourService,
             { provide: 'ToursRepositoryInterface', useClass: tour_repository_1.TourRepository },
             { provide: 'TravelTypeRepositoryInterface', useClass: travel_type_repository_1.TravelTypeRepository },
+            { provide: 'GiftRepositoryInterface', useClass: gift_repository_1.GiftRepository },
         ],
         exports: [tour_service_1.AppTourService]
     })

@@ -26,6 +26,9 @@ import { GoogleMapService } from '@modules/google-map/google-map.service';
 import { ESort, ESumbol, SearchFilterDto } from './dto/req.filter.dto';
 import { QueryOptions } from 'mongoose';
 import { Tour } from '@modules/tours/entities/tour.entity';
+import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
+import { GetTourGiftDto } from './dto/req.tourgift.dto';
+import { ResGiftByTourId } from './dto/res.gift.dto';
 
 @Injectable()
 export class AppTourService {
@@ -34,6 +37,8 @@ export class AppTourService {
         private readonly main_repository: ToursRepositoryInterface,
         @Inject('TravelTypeRepositoryInterface')
         private readonly travel_tour_repository: TravelTypeRepositoryInterface,
+        @Inject('GiftRepositoryInterface')
+        private readonly gift_repository: GiftRepositoryInterface,
         private readonly tourService: ToursService,
         private readonly configService: ConfigService,
         private readonly schedule_service: TourScheduleService,
@@ -187,6 +192,7 @@ export class AppTourService {
                 break;
             }
         }
+
         if (filter?.travel_type) {
             reSearch.travel_type = filter?.travel_type;
         } else {
@@ -425,6 +431,35 @@ export class AppTourService {
 
         }
 
+    }
+
+    async getTourGiftById(
+        id: IdMongodb,
+        body: GetTourGiftDto,
+        other
+    ) {
+        const { curency, user } = other
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        const { page, limit, ...filter } = body;
+        let reSearch: any = {
+            updated_at: -1,
+            tourId: id
+        }
+        let options: any = {
+            skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
+            limit: parseInt(limit),
+        }
+
+        const data = await this.gift_repository.findAll(reSearch, null, options)
+        console.log('data', data);
+        return {
+            count: data.count,
+            items: data.items.map(i => new ResGiftByTourId(i, lang, default_lang, {
+                curency: curency_setting,
+            })),
+        }
     }
 
     async getPriceService(

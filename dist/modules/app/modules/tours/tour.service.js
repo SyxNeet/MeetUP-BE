@@ -30,10 +30,12 @@ const nestjs_i18n_1 = require("nestjs-i18n");
 const req_autocomplate_dto_1 = require("./dto/req.autocomplate.dto");
 const google_map_service_1 = require("../../../google-map/google-map.service");
 const req_filter_dto_1 = require("./dto/req.filter.dto");
+const res_gift_dto_1 = require("./dto/res.gift.dto");
 let AppTourService = class AppTourService {
-    constructor(main_repository, travel_tour_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, cacheService) {
+    constructor(main_repository, travel_tour_repository, gift_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, cacheService) {
         this.main_repository = main_repository;
         this.travel_tour_repository = travel_tour_repository;
+        this.gift_repository = gift_repository;
         this.tourService = tourService;
         this.configService = configService;
         this.schedule_service = schedule_service;
@@ -365,6 +367,29 @@ let AppTourService = class AppTourService {
             discount: discount,
         };
     }
+    async getTourGiftById(id, body, other) {
+        const { curency, user } = other;
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        const { page, limit, ...filter } = body;
+        let reSearch = {
+            updated_at: -1,
+            tourId: id
+        };
+        let options = {
+            skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
+            limit: parseInt(limit),
+        };
+        const data = await this.gift_repository.findAll(reSearch, null, options);
+        console.log('data', data);
+        return {
+            count: data.count,
+            items: data.items.map(i => new res_gift_dto_1.ResGiftByTourId(i, lang, default_lang, {
+                curency: curency_setting,
+            })),
+        };
+    }
     async getPriceService(id, quality) {
         let total = 0;
         let price = 0;
@@ -482,8 +507,9 @@ exports.AppTourService = AppTourService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('ToursRepositoryInterface')),
     __param(1, (0, common_1.Inject)('TravelTypeRepositoryInterface')),
-    __param(12, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
-    __metadata("design:paramtypes", [Object, Object, tours_service_1.ToursService,
+    __param(2, (0, common_1.Inject)('GiftRepositoryInterface')),
+    __param(13, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __metadata("design:paramtypes", [Object, Object, Object, tours_service_1.ToursService,
         config_1.ConfigService,
         tour_schedule_service_1.TourScheduleService,
         tour_price_service_1.TourPriceService,

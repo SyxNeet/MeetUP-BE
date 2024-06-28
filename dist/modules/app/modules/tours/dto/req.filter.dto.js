@@ -52,6 +52,7 @@ __decorate([
     __metadata("design:type", String)
 ], SearchFilterDto.prototype, "travel_type", void 0);
 __decorate([
+    (0, class_validator_1.ValidateIf)(o => o?.duration_symbol != ESumbol.All),
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsNumber)(),
     (0, class_transformer_1.Transform)(({ value }) => {

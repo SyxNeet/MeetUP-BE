@@ -42,6 +42,7 @@ export class SearchFilterDto {
     @IsString()
     travel_type: string;
 
+    @ValidateIf(o => o?.duration_symbol != ESumbol.All)
     @IsNotEmpty()
     @IsNumber()
     @Transform(({ value }) => {

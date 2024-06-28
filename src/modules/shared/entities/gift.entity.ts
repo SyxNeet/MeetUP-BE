@@ -38,7 +38,6 @@ export class Gift extends BaseEntity {
     })
     tourId: IdMongodb;
 
-
     @Prop({
         type: [
             {
@@ -52,7 +51,7 @@ export class Gift extends BaseEntity {
 }
 
 export const GiftSchema = SchemaFactory.createForClass(Gift);
-GiftSchema.index({ locationId: -1 })
+GiftSchema.index({ tourId: -1 })
 export const GiftSchemaFactory = (
 ) => {
     const main_schema = GiftSchema;

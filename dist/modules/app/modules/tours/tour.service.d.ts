@@ -16,9 +16,13 @@ import { Cache } from 'cache-manager';
 import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { GoogleMapService } from '@modules/google-map/google-map.service';
 import { SearchFilterDto } from './dto/req.filter.dto';
+import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
+import { GetTourGiftDto } from './dto/req.tourgift.dto';
+import { ResGiftByTourId } from './dto/res.gift.dto';
 export declare class AppTourService {
     private readonly main_repository;
     private readonly travel_tour_repository;
+    private readonly gift_repository;
     private readonly tourService;
     private readonly configService;
     private readonly schedule_service;
@@ -30,7 +34,7 @@ export declare class AppTourService {
     private readonly bookmark_service;
     private readonly google_map_service;
     private cacheService;
-    constructor(main_repository: ToursRepositoryInterface, travel_tour_repository: TravelTypeRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, google_map_service: GoogleMapService, cacheService: Cache);
+    constructor(main_repository: ToursRepositoryInterface, travel_tour_repository: TravelTypeRepositoryInterface, gift_repository: GiftRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, google_map_service: GoogleMapService, cacheService: Cache);
     getTourSettingsFillter(): Promise<unknown>;
     getTourFilter(query: SearchFilterDto, other: any): Promise<{
         count: number;
@@ -56,6 +60,10 @@ export declare class AppTourService {
         price: number;
         total: number;
         discount: number;
+    }>;
+    getTourGiftById(id: IdMongodb, body: GetTourGiftDto, other: any): Promise<{
+        count: number;
+        items: ResGiftByTourId[];
     }>;
     getPriceService(id: IdMongodb, quality: number): Promise<{
         id: IdMongodb;

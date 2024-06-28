@@ -68,7 +68,7 @@ exports.Gift = Gift = __decorate([
     })
 ], Gift);
 exports.GiftSchema = mongoose_1.SchemaFactory.createForClass(Gift);
-exports.GiftSchema.index({ locationId: -1 });
+exports.GiftSchema.index({ tourId: -1 });
 const GiftSchemaFactory = () => {
     const main_schema = exports.GiftSchema;
     main_schema.pre('findOneAndDelete', async function (next) {

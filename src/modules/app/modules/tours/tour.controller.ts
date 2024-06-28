@@ -24,6 +24,7 @@ import { AppCreateOrderDto } from '@modules/app/dto/app-create-order.dto';
 import { BookmarkPaginateDto, RelatedDto, ReviewOverviewDto, SearchDto } from '@modules/app/dto/search.dto';
 import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { SearchFilterDto } from './dto/req.filter.dto';
+import { GetTourGiftDto } from './dto/req.tourgift.dto';
 
 const className = 'app';
 @ApiTags(className)
@@ -141,6 +142,23 @@ export class AppTourController {
         return this.mainService.getTourCalendarById(id, {});
     }
 
+    @Get('tours/detail/:id/gift')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async getTourGiftById(
+        @Param('id') id: IdMongodb,
+        @Query() query: GetTourGiftDto,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
+        @Request() req
+    ): Promise<any> {
+        const { user } = req
+        const { curency } = headers
+        return this.mainService.getTourGiftById(id, query, {
+            curency,
+            user
+        });
+    }
+
     @Get('tours/:id')
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)
@@ -158,20 +176,5 @@ export class AppTourController {
         });
     }
 
-    @Get('tours/detail/:id/gift')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
-    async getTourGiftById(
-        @Param('id') id: IdMongodb,
-        @Query() query: RelatedDto,
-        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
-        @Request() req
-    ): Promise<any> {
-        const { user } = req
-        const { curency } = headers
-        return this.mainService.getTourRelatedById(id, query, {
-            curency,
-            user
-        });
-    }
+
 }
