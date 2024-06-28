@@ -20,12 +20,14 @@ var APP_TOUR_FILTER_SETTING;
 })(APP_TOUR_FILTER_SETTING || (exports.APP_TOUR_FILTER_SETTING = APP_TOUR_FILTER_SETTING = {}));
 var ESumbol;
 (function (ESumbol) {
+    ESumbol["All"] = "all";
     ESumbol["Equal"] = "=";
     ESumbol["Low"] = "<";
     ESumbol["High"] = ">";
 })(ESumbol || (exports.ESumbol = ESumbol = {}));
 var ESort;
 (function (ESort) {
+    ESort["All"] = "all";
     ESort["Price_ASC"] = "price_asc";
     ESort["Price_DESC"] = "price_desc";
     ESort["Rate_ASC"] = "rate_asc";

@@ -64,6 +64,11 @@ let AppTourService = class AppTourService {
                 })),
                 duration: [
                     {
+                        name: "All",
+                        key: "all",
+                        "symbol": "all"
+                    },
+                    {
                         name: "1 day",
                         key: "1",
                         "symbol": "="
@@ -90,6 +95,10 @@ let AppTourService = class AppTourService {
                     },
                 ],
                 sort: [
+                    {
+                        name: "All",
+                        key: "all",
+                    },
                     {
                         name: "Low - High Price",
                         key: "price_asc",
@@ -123,6 +132,10 @@ let AppTourService = class AppTourService {
         };
         let sortBy = {};
         switch (sort) {
+            case req_filter_dto_1.ESort.All: {
+                sortBy.updated_at = -1;
+                break;
+            }
             case req_filter_dto_1.ESort.Price_ASC: {
                 sortBy.price = 1;
                 break;
@@ -145,6 +158,20 @@ let AppTourService = class AppTourService {
             limit: limit,
             sort: sortBy
         };
+        switch (filter?.duration_symbol) {
+            case req_filter_dto_1.ESumbol.Equal: {
+                reSearch.numberOfDays = filter?.duration;
+                break;
+            }
+            case req_filter_dto_1.ESumbol.High: {
+                reSearch.numberOfDays = { $gt: filter?.duration };
+                break;
+            }
+            case req_filter_dto_1.ESumbol.Low: {
+                reSearch.numberOfDays = { $lt: filter?.duration };
+                break;
+            }
+        }
         if (filter?.travel_type) {
             reSearch.travel_type = filter?.travel_type;
         }

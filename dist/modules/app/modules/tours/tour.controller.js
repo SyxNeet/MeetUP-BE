@@ -83,6 +83,14 @@ let AppTourController = class AppTourController {
             user
         });
     }
+    async getTourGiftById(id, query, headers, req) {
+        const { user } = req;
+        const { curency } = headers;
+        return this.mainService.getTourRelatedById(id, query, {
+            curency,
+            user
+        });
+    }
 };
 exports.AppTourController = AppTourController;
 __decorate([
@@ -186,6 +194,20 @@ __decorate([
     __metadata("design:paramtypes", [Object, search_dto_1.SearchDto, Object, header_curency_dto_1.CustomeHeaderDTO]),
     __metadata("design:returntype", Promise)
 ], AppTourController.prototype, "getTourByTravelType", null);
+__decorate([
+    (0, common_1.Get)('tours/detail/:id/gift'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Query)()),
+    __param(2, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
+    __param(3, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, search_dto_1.RelatedDto,
+        header_curency_dto_1.CustomeHeaderDTO, Object]),
+    __metadata("design:returntype", Promise)
+], AppTourController.prototype, "getTourGiftById", null);
 exports.AppTourController = AppTourController = __decorate([
     (0, swagger_1.ApiTags)(className),
     (0, common_1.Controller)(className),

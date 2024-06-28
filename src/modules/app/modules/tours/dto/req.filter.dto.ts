@@ -16,12 +16,14 @@ export enum APP_TOUR_FILTER_SETTING {
 }
 
 export enum ESumbol {
+    "All" = "all",
     Equal = "=",
     Low = "<",
     High = ">",
 }
 
 export enum ESort {
+    "All" = "all",
     "Price_ASC" = "price_asc",
     "Price_DESC" = "price_desc",
     "Rate_ASC" = "rate_asc",

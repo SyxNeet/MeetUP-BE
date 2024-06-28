@@ -37,6 +37,7 @@ import { BookmarkModule } from '@modules/bookmark/bookmark.module';
 import { LocationModule } from '@modules/locations/location.module';
 import { SpecialModule } from '@modules/specials/special.module';
 import { AppLocationModule } from '@modules/app/modules/locations/location.module';
+import { CMSModule } from '@modules/cms/cms.module';
 
 @Module({
   imports: [
@@ -147,6 +148,7 @@ import { AppLocationModule } from '@modules/app/modules/locations/location.modul
     BookmarkModule,
     LocationModule,
     SpecialModule,
+    CMSModule,
     // TourScheduleModule,
     // TourPriceModule,
     // TourHiglightModule,

@@ -23,7 +23,7 @@ import { I18nContext } from 'nestjs-i18n';
 import { uid } from 'uid';
 import { APP_TOUR_FILTER_SETTING, SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { GoogleMapService } from '@modules/google-map/google-map.service';
-import { ESort, SearchFilterDto } from './dto/req.filter.dto';
+import { ESort, ESumbol, SearchFilterDto } from './dto/req.filter.dto';
 import { QueryOptions } from 'mongoose';
 import { Tour } from '@modules/tours/entities/tour.entity';
 
@@ -70,6 +70,11 @@ export class AppTourService {
                 })),
                 duration: [
                     {
+                        name: "All",
+                        key: "all",
+                        "symbol": "all"
+                    },
+                    {
                         name: "1 day",
                         key: "1",
                         "symbol": "="
@@ -96,6 +101,10 @@ export class AppTourService {
                     },
                 ],
                 sort: [
+                    {
+                        name: "All",
+                        key: "all",
+                    },
                     {
                         name: "Low - High Price",
                         key: "price_asc",
@@ -138,6 +147,10 @@ export class AppTourService {
 
         }
         switch (sort) {
+            case ESort.All: {
+                sortBy.updated_at = -1
+                break;
+            }
             case ESort.Price_ASC: {
                 sortBy.price = 1
                 break;
@@ -159,6 +172,20 @@ export class AppTourService {
             skip: page > 0 ? (page - 1) * limit : 0,
             limit: limit,
             sort: sortBy
+        }
+        switch (filter?.duration_symbol) {
+            case ESumbol.Equal: {
+                reSearch.numberOfDays = filter?.duration;
+                break;
+            }
+            case ESumbol.High: {
+                reSearch.numberOfDays = { $gt: filter?.duration };
+                break;
+            }
+            case ESumbol.Low: {
+                reSearch.numberOfDays = { $lt: filter?.duration };
+                break;
+            }
         }
         if (filter?.travel_type) {
             reSearch.travel_type = filter?.travel_type;

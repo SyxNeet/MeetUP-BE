@@ -157,4 +157,21 @@ export class AppTourController {
             user
         });
     }
+
+    @Get('tours/detail/:id/gift')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async getTourGiftById(
+        @Param('id') id: IdMongodb,
+        @Query() query: RelatedDto,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
+        @Request() req
+    ): Promise<any> {
+        const { user } = req
+        const { curency } = headers
+        return this.mainService.getTourRelatedById(id, query, {
+            curency,
+            user
+        });
+    }
 }
