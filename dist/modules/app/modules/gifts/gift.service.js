@@ -12,22 +12,52 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AppSpecialService = void 0;
+exports.AppGiftService = void 0;
 const cache_manager_1 = require("@nestjs/cache-manager");
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
-let AppSpecialService = class AppSpecialService {
-    constructor(main_repository, configService, cacheService) {
+const nestjs_i18n_1 = require("nestjs-i18n");
+const curency_service_1 = require("../../../curency/curency.service");
+const res_gift_1 = require("./dto/res.gift");
+let AppGiftService = class AppGiftService {
+    constructor(main_repository, configService, curency_service, cacheService) {
         this.main_repository = main_repository;
         this.configService = configService;
+        this.curency_service = curency_service;
         this.cacheService = cacheService;
     }
+    async getGiftFilter(query, other) {
+        const { curency, user } = other;
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        const { page, limit, ...filter } = query;
+        let reSearch = {};
+        if (query?.locationId) {
+            reSearch.tourId = query?.locationId;
+        }
+        let options = {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
+            sort: {
+                updated_at: -1,
+            }
+        };
+        const data = await this.main_repository.findAll(reSearch, null, options);
+        return {
+            count: data.count,
+            items: data.items.map(i => new res_gift_1.ResGiftByTourId(i, lang, default_lang, {
+                curency: curency_setting,
+            })),
+        };
+    }
 };
-exports.AppSpecialService = AppSpecialService;
-exports.AppSpecialService = AppSpecialService = __decorate([
+exports.AppGiftService = AppGiftService;
+exports.AppGiftService = AppGiftService = __decorate([
     (0, common_1.Injectable)(),
-    __param(0, (0, common_1.Inject)('SpecialRepositoryInterface')),
-    __param(2, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
-    __metadata("design:paramtypes", [Object, config_1.ConfigService, Object])
-], AppSpecialService);
+    __param(0, (0, common_1.Inject)('GiftRepositoryInterface')),
+    __param(3, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __metadata("design:paramtypes", [Object, config_1.ConfigService,
+        curency_service_1.CurencyService, Object])
+], AppGiftService);
 //# sourceMappingURL=gift.service.js.map

@@ -32,8 +32,7 @@ export enum ESort {
 
 export class SearchFilterDto {
 
-    @ValidateIf(o => !o?.travel_type)
-    @IsNotEmpty()
+    @IsOptional()
     @IsString()
     keyword: string;
 

@@ -4,26 +4,31 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { Special, SpecialSchemaFactory } from '@modules/shared/entities/special.entity';
 import { SpecialRepository } from '@modules/specials/repositories/special.repository';
 import { CurencyModule } from '@modules/curency/curency.module';
+import { AppGiftService } from './gift.service';
+import { Gift, GiftSchemaFactory } from '@modules/shared/entities/gift.entity';
+import { GiftRepository } from '@modules/shared/repositories/gift.repository';
+import { AppGiftController } from './gift.controller';
 
 @Module({
     imports: [
         ConfigModule,
         MongooseModule.forFeatureAsync([
             {
-                name: Special.name,
-                useFactory: SpecialSchemaFactory,
+                name: Gift.name,
+                useFactory: GiftSchemaFactory,
             },
         ]),
+        CurencyModule
     ],
     controllers: [
-        // AppSpecialController
+        AppGiftController
     ],
     providers: [
-        // AppSpecialService,
-        // { provide: 'SpecialRepositoryInterface', useClass: SpecialRepository },
+        AppGiftService,
+        { provide: 'GiftRepositoryInterface', useClass: GiftRepository },
     ],
     exports: [
-        // AppSpecialService
+        AppGiftService
     ]
 })
 export class AppGiftModule { }

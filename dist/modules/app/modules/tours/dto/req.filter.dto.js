@@ -40,8 +40,7 @@ class SearchFilterDto {
 }
 exports.SearchFilterDto = SearchFilterDto;
 __decorate([
-    (0, class_validator_1.ValidateIf)(o => !o?.travel_type),
-    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], SearchFilterDto.prototype, "keyword", void 0);

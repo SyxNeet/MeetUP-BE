@@ -197,7 +197,7 @@ export class AppTourService {
 
         if (filter?.travel_type) {
             reSearch.travel_type = filter?.travel_type;
-        } else {
+        } else if (query?.keyword) {
             reSearch[`content.${lang}.name`] = {
                 $regex: keyword, $options: 'i'
             }

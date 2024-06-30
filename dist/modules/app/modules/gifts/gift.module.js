@@ -10,7 +10,11 @@ exports.AppGiftModule = void 0;
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const mongoose_1 = require("@nestjs/mongoose");
-const special_entity_1 = require("../../../shared/entities/special.entity");
+const curency_module_1 = require("../../../curency/curency.module");
+const gift_service_1 = require("./gift.service");
+const gift_entity_1 = require("../../../shared/entities/gift.entity");
+const gift_repository_1 = require("../../../shared/repositories/gift.repository");
+const gift_controller_1 = require("./gift.controller");
 let AppGiftModule = class AppGiftModule {
 };
 exports.AppGiftModule = AppGiftModule;
@@ -20,14 +24,22 @@ exports.AppGiftModule = AppGiftModule = __decorate([
             config_1.ConfigModule,
             mongoose_1.MongooseModule.forFeatureAsync([
                 {
-                    name: special_entity_1.Special.name,
-                    useFactory: special_entity_1.SpecialSchemaFactory,
+                    name: gift_entity_1.Gift.name,
+                    useFactory: gift_entity_1.GiftSchemaFactory,
                 },
             ]),
+            curency_module_1.CurencyModule
         ],
-        controllers: [],
-        providers: [],
-        exports: []
+        controllers: [
+            gift_controller_1.AppGiftController
+        ],
+        providers: [
+            gift_service_1.AppGiftService,
+            { provide: 'GiftRepositoryInterface', useClass: gift_repository_1.GiftRepository },
+        ],
+        exports: [
+            gift_service_1.AppGiftService
+        ]
     })
 ], AppGiftModule);
 //# sourceMappingURL=gift.module.js.map
