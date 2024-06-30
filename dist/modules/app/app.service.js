@@ -30,8 +30,9 @@ const config_1 = require("@nestjs/config");
 const nestjs_i18n_1 = require("nestjs-i18n");
 const uid_1 = require("uid");
 let AppService = class AppService {
-    constructor(main_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, order_service, lang_service, weather_service, bookmark_service, httpService, cacheService) {
+    constructor(main_repository, gift_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, order_service, lang_service, weather_service, bookmark_service, httpService, cacheService) {
         this.main_repository = main_repository;
+        this.gift_repository = gift_repository;
         this.tourService = tourService;
         this.configService = configService;
         this.schedule_service = schedule_service;
@@ -254,7 +255,7 @@ let AppService = class AppService {
             let line_item = [];
             let extension = [];
             const line_item_getPrice = body?.line_item.map(item => this.getPrice(item?.id, item?.quality));
-            const line_item_getPriceService = body?.extension.map(item => this.getPriceService(item?.id, item?.quality));
+            const line_item_getPriceService = body?.extension.map(item => this.getPriceService(item?.id, item?.quality, item?.type));
             for await (const item of line_item_getPrice) {
                 total += item.total;
                 line_item.push(item);
@@ -311,21 +312,48 @@ let AppService = class AppService {
             discount: discount,
         };
     }
-    async getPriceService(id, quality) {
-        let total = 0;
-        let price = 0;
-        let discount = 0;
-        const priceInfoItem = await this.service_service.findOneById(id);
-        const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
-        price = priceProduct;
-        total = priceProduct * quality;
-        return {
-            id: id,
-            quality: quality,
-            price: price,
-            total: total,
-            discount: discount,
-        };
+    async getPriceService(id, quality, type) {
+        if (type == "service") {
+            let total = 0;
+            let price = 0;
+            let discount = 0;
+            const priceInfoItem = await this.service_service.findOneById(id);
+            const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
+            price = priceProduct;
+            total = priceProduct * quality;
+            return {
+                id: id,
+                quality: quality,
+                price: price,
+                total: total,
+                discount: discount,
+            };
+        }
+        else if (type == "gift") {
+            let total = 0;
+            let price = 0;
+            let discount = 0;
+            const priceInfoItem = await this.gift_repository.findOneById(id);
+            const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
+            price = priceProduct;
+            discount = priceProduct * quality;
+            return {
+                id: id,
+                quality: quality,
+                price: price,
+                total: total,
+                discount: discount,
+            };
+        }
+        else {
+            return {
+                id: id,
+                quality: quality,
+                price: 0,
+                total: 0,
+                discount: 0,
+            };
+        }
     }
     async getOrder(id, user, other) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
@@ -363,8 +391,9 @@ exports.AppService = AppService;
 exports.AppService = AppService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('ToursRepositoryInterface')),
-    __param(13, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
-    __metadata("design:paramtypes", [Object, tours_service_1.ToursService,
+    __param(1, (0, common_1.Inject)('GiftRepositoryInterface')),
+    __param(14, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __metadata("design:paramtypes", [Object, Object, tours_service_1.ToursService,
         config_1.ConfigService,
         tour_schedule_service_1.TourScheduleService,
         tour_price_service_1.TourPriceService,

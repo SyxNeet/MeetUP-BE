@@ -31,6 +31,8 @@ const location_module_2 = require("./modules/locations/location.module");
 const special_module_2 = require("./modules/specials/special.module");
 const tour_module_1 = require("./modules/tours/tour.module");
 const gift_module_1 = require("./modules/gifts/gift.module");
+const gift_entity_1 = require("../shared/entities/gift.entity");
+const gift_repository_1 = require("../shared/repositories/gift.repository");
 let AppClientModule = class AppClientModule {
 };
 exports.AppClientModule = AppClientModule;
@@ -42,6 +44,10 @@ exports.AppClientModule = AppClientModule = __decorate([
                 {
                     name: tour_entity_1.Tour.name,
                     useFactory: tour_entity_1.TourSchemaFactory,
+                },
+                {
+                    name: gift_entity_1.Gift.name,
+                    useFactory: gift_entity_1.GiftSchemaFactory,
                 },
             ]),
             axios_1.HttpModule,
@@ -66,6 +72,7 @@ exports.AppClientModule = AppClientModule = __decorate([
         providers: [
             app_service_1.AppService,
             { provide: 'ToursRepositoryInterface', useClass: tour_repository_1.TourRepository },
+            { provide: 'GiftRepositoryInterface', useClass: gift_repository_1.GiftRepository },
         ],
         exports: [app_service_1.AppService]
     })

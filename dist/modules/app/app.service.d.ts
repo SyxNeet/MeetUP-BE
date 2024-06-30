@@ -14,8 +14,10 @@ import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
 import { Cache } from 'cache-manager';
 import { AppCreateOrderDto } from './dto/app-create-order.dto';
+import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 export declare class AppService {
     private readonly main_repository;
+    private readonly gift_repository;
     private readonly tourService;
     private readonly configService;
     private readonly schedule_service;
@@ -29,7 +31,7 @@ export declare class AppService {
     private readonly bookmark_service;
     private readonly httpService;
     private cacheService;
-    constructor(main_repository: ToursRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, order_service: OrderService, lang_service: LangService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, httpService: HttpService, cacheService: Cache);
+    constructor(main_repository: ToursRepositoryInterface, gift_repository: GiftRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, order_service: OrderService, lang_service: LangService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, httpService: HttpService, cacheService: Cache);
     getAppConfig(): Promise<{
         in_review: boolean;
         curency: {
@@ -61,7 +63,7 @@ export declare class AppService {
         total: number;
         discount: number;
     }>;
-    getPriceService(id: IdMongodb, quality: number): Promise<{
+    getPriceService(id: IdMongodb, quality: number, type: string): Promise<{
         id: IdMongodb;
         quality: number;
         price: number;

@@ -21,12 +21,15 @@ import { AppCreateOrderDto } from './dto/app-create-order.dto';
 import { ResTourByTravelType } from './dto/res.search.dto';
 import { ResTourById } from './dto/res.tour-detai.dto';
 import { RelatedDto, SearchDto } from './dto/search.dto';
+import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 
 @Injectable()
 export class AppService {
     constructor(
         @Inject('ToursRepositoryInterface')
         private readonly main_repository: ToursRepositoryInterface,
+        @Inject('GiftRepositoryInterface')
+        private readonly gift_repository: GiftRepositoryInterface,
         private readonly tourService: ToursService,
         private readonly configService: ConfigService,
         private readonly schedule_service: TourScheduleService,
@@ -267,7 +270,7 @@ export class AppService {
             let line_item = [];
             let extension = [];
             const line_item_getPrice = body?.line_item.map(item => this.getPrice(item?.id, item?.quality))
-            const line_item_getPriceService = body?.extension.map(item => this.getPriceService(item?.id, item?.quality))
+            const line_item_getPriceService = body?.extension.map(item => this.getPriceService(item?.id, item?.quality, item?.type))
             for await (const item of line_item_getPrice) {
                 total += item.total
                 line_item.push(item)
@@ -335,21 +338,48 @@ export class AppService {
     }
 
     async getPriceService(
-        id: IdMongodb, quality: number
+        id: IdMongodb, quality: number,
+        type: string
     ) {
-        let total = 0;
-        let price = 0;
-        let discount = 0;
-        const priceInfoItem = await this.service_service.findOneById(id)
-        const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
-        price = priceProduct
-        total = priceProduct * quality
-        return {
-            id: id,
-            quality: quality,
-            price: price,
-            total: total,
-            discount: discount,
+        if (type == "service") {
+            let total = 0;
+            let price = 0;
+            let discount = 0;
+            const priceInfoItem = await this.service_service.findOneById(id)
+            const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
+            price = priceProduct
+            total = priceProduct * quality
+            return {
+                id: id,
+                quality: quality,
+                price: price,
+                total: total,
+                discount: discount,
+            }
+        } else if (type == "gift") {
+            let total = 0;
+            let price = 0;
+            let discount = 0;
+            const priceInfoItem = await this.gift_repository.findOneById(id)
+            const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
+            price = priceProduct
+            discount = priceProduct * quality
+            return {
+                id: id,
+                quality: quality,
+                price: price,
+                total: total,
+                discount: discount,
+            }
+        } else {
+
+            return {
+                id: id,
+                quality: quality,
+                price: 0,
+                total: 0,
+                discount: 0,
+            }
         }
 
     }
