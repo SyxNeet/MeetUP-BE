@@ -31,7 +31,7 @@ export class AppGiftService {
         let reSearch: any = {
         }
         if(query?.locationId){
-            reSearch.tourId = query?.locationId
+            reSearch.locationId = query?.locationId
         }
         let options: any = {
             skip:  page > 0 ? (page - 1) * limit : 0,

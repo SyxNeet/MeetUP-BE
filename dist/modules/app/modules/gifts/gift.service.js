@@ -34,7 +34,7 @@ let AppGiftService = class AppGiftService {
         const { page, limit, ...filter } = query;
         let reSearch = {};
         if (query?.locationId) {
-            reSearch.tourId = query?.locationId;
+            reSearch.locationId = query?.locationId;
         }
         let options = {
             skip: page > 0 ? (page - 1) * limit : 0,
