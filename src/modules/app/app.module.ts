@@ -23,6 +23,7 @@ import { SpecialModule } from '@modules/specials/special.module';
 import { AppLocationModule } from './modules/locations/location.module';
 import { AppSpecialModule } from './modules/specials/special.module';
 import { AppTourModule } from './modules/tours/tour.module';
+import { AppGiftModule } from './modules/gifts/gift.module';
 
 @Module({
     imports: [
@@ -49,6 +50,7 @@ import { AppTourModule } from './modules/tours/tour.module';
         AppLocationModule,
         AppSpecialModule,
         AppTourModule,
+        AppGiftModule,
     ],
     controllers: [AppController],
     providers: [

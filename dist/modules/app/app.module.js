@@ -30,6 +30,7 @@ const special_module_1 = require("../specials/special.module");
 const location_module_2 = require("./modules/locations/location.module");
 const special_module_2 = require("./modules/specials/special.module");
 const tour_module_1 = require("./modules/tours/tour.module");
+const gift_module_1 = require("./modules/gifts/gift.module");
 let AppClientModule = class AppClientModule {
 };
 exports.AppClientModule = AppClientModule;
@@ -59,6 +60,7 @@ exports.AppClientModule = AppClientModule = __decorate([
             location_module_2.AppLocationModule,
             special_module_2.AppSpecialModule,
             tour_module_1.AppTourModule,
+            gift_module_1.AppGiftModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [
