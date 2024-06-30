@@ -66,6 +66,15 @@ let AppLocationService = class AppLocationService {
         return [
             {
                 id: id,
+                title: "Special gift",
+                "type": "location-gift",
+                "style": "slide",
+                options: {
+                    limit: 4
+                }
+            },
+            {
+                id: id,
                 title: "Special things in " + info.name,
                 "type": "location-special",
                 "style": "grid",
