@@ -39,10 +39,12 @@ __decorate([
 ], Gift.prototype, "price", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
-        type: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: tour_entity_1.Tour.name,
-        }
+        type: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: tour_entity_1.Tour.name,
+            }
+        ]
     }),
     __metadata("design:type", Array)
 ], Gift.prototype, "tourId", void 0);
