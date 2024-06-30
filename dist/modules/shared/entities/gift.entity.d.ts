@@ -6,7 +6,8 @@ export type GiftDocument = mongoose.HydratedDocument<Gift>;
 export declare class Gift extends BaseEntity {
     content: Record<string, any>;
     price: number;
-    tourId: IdMongodb;
+    tourId: IdMongodb[];
+    locationId: IdMongodb[];
     images: Files[];
 }
 export declare const GiftSchema: mongoose.Schema<Gift, mongoose.Model<Gift, any, any, any, mongoose.Document<unknown, any, Gift> & Gift & Required<{

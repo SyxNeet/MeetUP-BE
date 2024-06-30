@@ -30,8 +30,8 @@ const nestjs_i18n_1 = require("nestjs-i18n");
 const req_autocomplate_dto_1 = require("./dto/req.autocomplate.dto");
 const google_map_service_1 = require("../../../google-map/google-map.service");
 const req_filter_dto_1 = require("./dto/req.filter.dto");
-const res_gift_dto_1 = require("./dto/res.gift.dto");
 const image_dto_1 = require("../../../shared/dto/image.dto");
+const res_gift_1 = require("../gifts/dto/res.gift");
 let AppTourService = class AppTourService {
     constructor(main_repository, travel_tour_repository, gift_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, cacheService) {
         this.main_repository = main_repository;
@@ -388,7 +388,7 @@ let AppTourService = class AppTourService {
         const data = await this.gift_repository.findAll(reSearch, null, options);
         return {
             count: data.count,
-            items: data.items.map(i => new res_gift_dto_1.ResGiftByTourId(i, lang, default_lang, {
+            items: data.items.map(i => new res_gift_1.ResGiftByTourId(i, lang, default_lang, {
                 curency: curency_setting,
             })),
         };

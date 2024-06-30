@@ -5,5 +5,6 @@ export declare class ResAppLocation {
     name: string;
     images: undefined | object;
     travelTypeList: any;
-    constructor(item: Location, lang: string, default_lang: string);
+    gift: number;
+    constructor(item: Location, lang: string, default_lang: string, other?: any);
 }

@@ -15,10 +15,11 @@ const files_entity_1 = require("../../files/entities/files.entity");
 const base_entity_1 = require("../base/base.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose = require("mongoose");
+const location_entity_1 = require("./location.entity");
 const tour_entity_1 = require("../../tours/entities/tour.entity");
 let Gift = class Gift extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { content: { required: true, type: () => Object }, price: { required: true, type: () => Number }, tourId: { required: true, type: () => Object }, images: { required: true, type: () => [require("../../files/entities/files.entity").Files] } };
+        return { content: { required: true, type: () => Object }, price: { required: true, type: () => Number }, tourId: { required: true, type: () => [Object] }, locationId: { required: true, type: () => [Object] }, images: { required: true, type: () => [require("../../files/entities/files.entity").Files] } };
     }
 };
 exports.Gift = Gift;
@@ -38,11 +39,25 @@ __decorate([
 ], Gift.prototype, "price", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
-        type: mongoose.Schema.Types.ObjectId,
-        ref: tour_entity_1.Tour.name,
+        type: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: tour_entity_1.Tour.name,
+        }
     }),
-    __metadata("design:type", Object)
+    __metadata("design:type", Array)
 ], Gift.prototype, "tourId", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: location_entity_1.Location.name,
+                autopopulate: true,
+            }
+        ]
+    }),
+    __metadata("design:type", Array)
+], Gift.prototype, "locationId", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         type: [

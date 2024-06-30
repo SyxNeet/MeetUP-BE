@@ -14,6 +14,12 @@ export interface BaseRepositoryInterface<T> {
 		options?: QueryOptions<T>,
 	): Promise<FindAllResponse<T>>;
 
+	findCount(
+		condition: FilterQuery<T>,
+		projection?: string | object,
+		options?: QueryOptions<T>,
+	): Promise<number>;
+
 	findAllNoCount(
 		condition: FilterQuery<T>,
 		projection?: string | object,

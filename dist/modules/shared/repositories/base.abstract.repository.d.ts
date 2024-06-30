@@ -9,6 +9,7 @@ export declare abstract class BaseRepositoryAbstract<T extends BaseEntity> imple
     findOneById(id: string, projection?: string, options?: QueryOptions<T>): Promise<T>;
     findOneByCondition(condition?: {}): Promise<T>;
     findAll(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<FindAllResponse<T>>;
+    findCount(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<number>;
     findAllNoCount(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<T[]>;
     update(id: string, dto: Partial<T>): Promise<T>;
     softDelete(id: string): Promise<boolean>;

@@ -7,6 +7,9 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AppLocationService } from './location.service';
 import { AppLocationController } from './location.controller';
 import { HttpModule } from '@nestjs/axios';
+import { Gift, GiftSchemaFactory } from '@modules/shared/entities/gift.entity';
+import { GiftRepository } from '@modules/shared/repositories/gift.repository';
+import { CurencyModule } from '@modules/curency/curency.module';
 
 @Module({
     imports: [
@@ -16,13 +19,19 @@ import { HttpModule } from '@nestjs/axios';
                 name: Location.name,
                 useFactory: LocationSchemaFactory,
             },
+            {
+                name: Gift.name,
+                useFactory: GiftSchemaFactory,
+            },
         ]),
         HttpModule,
+        CurencyModule,
     ],
     controllers: [AppLocationController],
     providers: [
         AppLocationService,
         { provide: 'LocationRepositoryInterface', useClass: LocationRepository },
+        { provide: 'GiftRepositoryInterface', useClass: GiftRepository },
     ],
     exports: [AppLocationService]
 })

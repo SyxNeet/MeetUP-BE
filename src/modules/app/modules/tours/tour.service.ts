@@ -28,8 +28,8 @@ import { QueryOptions } from 'mongoose';
 import { Tour } from '@modules/tours/entities/tour.entity';
 import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
-import { ResGiftByTourId } from './dto/res.gift.dto';
 import { ImageDtoType } from '@modules/shared/dto/image.dto';
+import { ResGiftByTourId } from '../gifts/dto/res.gift';
 
 @Injectable()
 export class AppTourService {

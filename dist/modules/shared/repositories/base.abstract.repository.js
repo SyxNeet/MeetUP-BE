@@ -32,6 +32,9 @@ class BaseRepositoryAbstract {
             items,
         };
     }
+    async findCount(condition, projection, options) {
+        return this.model.countDocuments({ ...condition, deleted_at: null });
+    }
     async findAllNoCount(condition, projection, options) {
         return await this.model.find({ ...condition, deleted_at: null }, projection, options);
     }

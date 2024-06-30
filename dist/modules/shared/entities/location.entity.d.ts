@@ -3,6 +3,7 @@ import { BaseEntity } from '@modules/shared/base/base.entity';
 import { EStatus } from '@modules/shared/enums/status.enum';
 import { TravelType } from '@modules/travel-type/entities/travel.type.entity';
 import * as mongoose from 'mongoose';
+import { IdMongodb } from '../types/common.type';
 export type LocationDocument = mongoose.HydratedDocument<Location>;
 export declare class Location extends BaseEntity {
     content: Record<string, any>;
@@ -10,6 +11,7 @@ export declare class Location extends BaseEntity {
     travelTypeList: TravelType[];
     location: any;
     special: any;
+    gift: IdMongodb;
     is_active: EStatus;
 }
 export declare const LocationSchema: mongoose.Schema<Location, mongoose.Model<Location, any, any, any, mongoose.Document<unknown, any, Location> & Location & Required<{

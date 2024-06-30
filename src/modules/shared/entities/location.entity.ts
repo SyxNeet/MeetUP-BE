@@ -5,6 +5,8 @@ import { TravelType } from '@modules/travel-type/entities/travel.type.entity';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { NextFunction } from 'express';
 import * as mongoose from 'mongoose';
+import { IdMongodb } from '../types/common.type';
+import { Gift } from './gift.entity';
 
 export type LocationDocument = mongoose.HydratedDocument<Location>;
 
@@ -54,16 +56,22 @@ export class Location extends BaseEntity {
     special: any;
 
     @Prop({
+        type: mongoose.SchemaTypes.ObjectId,
+        ref: "Gift",
+    })
+    gift: IdMongodb;
+
+    @Prop({
         type: String,
         enum: EStatus,
         default: EStatus.approved,
     })
     is_active: EStatus;
-    
+
 }
 
 export const LocationSchema = SchemaFactory.createForClass(Location);
-LocationSchema.index( { location: "2dsphere" } )
+LocationSchema.index({ location: "2dsphere" })
 export const LocationSchemaFactory = (
 ) => {
     const main_schema = LocationSchema;

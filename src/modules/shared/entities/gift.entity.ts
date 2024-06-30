@@ -33,10 +33,23 @@ export class Gift extends BaseEntity {
     price: number;
 
     @Prop({
-        type: mongoose.Schema.Types.ObjectId,
-        ref: Tour.name,
+        type: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: Tour.name,
+        }
     })
-    tourId: IdMongodb;
+    tourId: IdMongodb[];
+
+    @Prop({
+        type: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: Location.name,
+                autopopulate: true,
+            }
+        ]
+    })
+    locationId: IdMongodb[];
 
     @Prop({
         type: [

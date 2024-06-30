@@ -7,14 +7,21 @@ import { ConfigService } from '@nestjs/config';
 import { I18nContext } from 'nestjs-i18n';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { HttpService } from '@nestjs/axios';
+import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
+import { ResGiftByTourId } from '../gifts/dto/res.gift';
+import { GetTourGiftDto } from '../tours/dto/req.tourgift.dto';
+import { CurencyService } from '@modules/curency/curency.service';
 
 @Injectable()
 export class AppLocationService {
     constructor(
         @Inject('LocationRepositoryInterface')
         private readonly main_repository: LocationRepositoryInterface,
+        @Inject('GiftRepositoryInterface')
+        private readonly gift_repository: GiftRepositoryInterface,
         private readonly configService: ConfigService,
         private readonly httpService: HttpService,
+        private readonly curency_service: CurencyService,
         @Inject(CACHE_MANAGER)
         private cacheService: Cache,
 
@@ -33,10 +40,20 @@ export class AppLocationService {
             limit: parseInt(limit),
         }
         const data = await this.main_repository.findAll(reSearch, null, options)
-
+        const list = [];
+        for await (const item of data.items) {
+            const [giftData] = await Promise.all([
+                this.gift_repository.findCount({
+                    locationId: item?._id
+                }),
+            ])
+            list.push(new ResAppLocation(item, lang, default_lang, {
+                gift: giftData
+            }))
+        }
         return {
             count: data.count,
-            items: data.items.map(item => new ResAppLocation(item, lang, default_lang)),
+            items: list,
         }
     }
 
@@ -72,7 +89,7 @@ export class AppLocationService {
             options: {
                 limit: 6
             }
-        })),[{
+        })), [{
             id: 'another-location',
             title: "Another location",
             "type": "location-another",
@@ -81,6 +98,35 @@ export class AppLocationService {
                 limit: 6
             }
         }])
+    }
+
+    async getLocationGiftById(id: IdMongodb,
+        body: GetTourGiftDto,
+        other
+    ) {
+        const { curency, user } = other
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        const { page, limit, ...filter } = body;
+        let reSearch: any = {
+            locationId: id
+        }
+        let options: any = {
+            skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
+            limit: parseInt(limit),
+            sort: {
+                updated_at: -1,
+            }
+        }
+
+        const data = await this.gift_repository.findAll(reSearch, null, options)
+        return {
+            count: data.count,
+            items: data.items.map(i => new ResGiftByTourId(i, lang, default_lang, {
+                curency: curency_setting,
+            })),
+        }
     }
 
     async getLocationWeatherById(

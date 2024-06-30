@@ -48,6 +48,14 @@ export abstract class BaseRepositoryAbstract<T extends BaseEntity>
     };
   }
 
+  async findCount(
+    condition: FilterQuery<T>,
+    projection?: string | object,
+    options?: QueryOptions<T>,
+  ): Promise<number> {
+    return this.model.countDocuments({ ...condition, deleted_at: null })
+  }
+
   async findAllNoCount(
     condition: FilterQuery<T>,
     projection?: string | object,

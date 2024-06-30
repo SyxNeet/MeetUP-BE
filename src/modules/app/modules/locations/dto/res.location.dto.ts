@@ -8,9 +8,10 @@ export class ResAppLocation {
     name: string;
     images: undefined | object;
     travelTypeList: any;
+    gift: number;
 
 
-    constructor(item: Location, lang: string, default_lang: string) {
+    constructor(item: Location, lang: string, default_lang: string, other?: any) {
         this.id = item._id;
         let content_detail_lang: any = {};
         if (lang == default_lang) {
@@ -21,6 +22,7 @@ export class ResAppLocation {
         this.name = content_detail_lang.name
         this.images = item?.images ? new ImageDtoType(item?.images) : null;
         this.travelTypeList = item?.travelTypeList;
+        this.gift = other?.gift || 0
     }
 }
 

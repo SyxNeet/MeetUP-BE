@@ -18,7 +18,7 @@ import { GoogleMapService } from '@modules/google-map/google-map.service';
 import { SearchFilterDto } from './dto/req.filter.dto';
 import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
-import { ResGiftByTourId } from './dto/res.gift.dto';
+import { ResGiftByTourId } from '../gifts/dto/res.gift';
 export declare class AppTourService {
     private readonly main_repository;
     private readonly travel_tour_repository;

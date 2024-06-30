@@ -5,6 +5,7 @@ export interface BaseRepositoryInterface<T> {
     findOneById(id: IdMongodb, projection?: string, option?: object): Promise<T>;
     findOneByCondition(condition?: object, projection?: string): Promise<T>;
     findAll(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<FindAllResponse<T>>;
+    findCount(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<number>;
     findAllNoCount(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<T[]>;
     update(id: IdMongodb, dto: Partial<T>): Promise<T>;
     softDelete(id: IdMongodb): Promise<boolean>;
