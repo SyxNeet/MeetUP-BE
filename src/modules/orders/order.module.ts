@@ -9,6 +9,9 @@ import { CurencyModule } from '@modules/curency/curency.module';
 import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
 import { TourServiceModule } from '@modules/tour-service/tour-service.module';
 import { ToursModule } from '@modules/tours/tours.module';
+import { Gift, GiftSchemaFactory } from '@modules/shared/entities/gift.entity';
+import { GiftModule } from '@modules/cms/modules/gift/gift.module';
+import { GiftRepository } from '@modules/shared/repositories/gift.repository';
 
 @Module({
     imports: [
@@ -17,24 +20,29 @@ import { ToursModule } from '@modules/tours/tours.module';
             {
                 name: Order.name,
                 useFactory: OrderSchemaFactory,
-                inject: [
-                ],
-                imports: [
-                    MongooseModule.forFeature([
-                    ]),
-                ],
+                // inject: [
+                // ],
+                // imports: [
+                //     MongooseModule.forFeature([
+                //     ]),
+                // ],
+            },
+            {
+                name: Gift.name,
+                useFactory: GiftSchemaFactory,
             },
         ]),
         CurencyModule,
         ToursModule,
         TourPriceModule,
         TourServiceModule,
+        GiftModule,
     ],
     controllers: [OrderController],
     providers: [
         OrderService,
         { provide: 'OrderRepositoryInterface', useClass: OrderRepository },
-
+        { provide: 'GiftRepositoryInterface', useClass: GiftRepository },
     ],
     exports: [OrderService]
 })

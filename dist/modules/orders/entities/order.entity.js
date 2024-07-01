@@ -161,7 +161,7 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         type: [{
-                type: LineItem,
+                type: ExtensionLineItem,
                 required: true
             }],
     }),

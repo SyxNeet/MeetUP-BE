@@ -134,7 +134,7 @@ export class Order extends BaseEntity {
 
     @Prop({
         type: [{
-            type: LineItem,
+            type: ExtensionLineItem,
             required: true
         }],
     })

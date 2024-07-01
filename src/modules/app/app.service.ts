@@ -279,8 +279,8 @@ export class AppService {
                 total += item.total
                 extension.push(item)
             }
-            const curency_setting = await this.curency_service.serviceGetOne("vnd");
 
+            const curency_setting = await this.curency_service.serviceGetOne("vnd");
             orderDetail.line_item = line_item;
             orderDetail.extension = extension;
             orderDetail.price = {
@@ -288,11 +288,11 @@ export class AppService {
                 discount: discount,
                 total_convert_vn: total * curency_setting.transfer
             };
-            this.order_service.serviceCreate(orderDetail, user);
+           const infoCreate = await this.order_service.serviceCreate(orderDetail, user);
 
             // Update user neu user la firstOrder
-            // isFirstOrder
-            const serviceInfo = await this.order_service.serviceGetInfo(orderDetail, {
+            // isFirstOrder 
+            const serviceInfo = await this.order_service.serviceGetInfo({...orderDetail,_id: infoCreate?._id}, {
                 lang: lang,
                 default_lang: default_lang,
                 curency
@@ -351,6 +351,7 @@ export class AppService {
             total = priceProduct * quality
             return {
                 id: id,
+                type: type,
                 quality: quality,
                 price: price,
                 total: total,
@@ -361,20 +362,23 @@ export class AppService {
             let price = 0;
             let discount = 0;
             const priceInfoItem = await this.gift_repository.findOneById(id)
-            const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
-            price = priceProduct
-            discount = priceProduct * quality
-            return {
-                id: id,
-                quality: quality,
-                price: price,
-                total: total,
-                discount: discount,
+            if(priceInfoItem){
+                const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
+                price = priceProduct
+                discount = priceProduct * quality
+                return {
+                    id: id,
+                    type: type,
+                    quality: quality,
+                    price: price,
+                    total: total,
+                    discount: discount,
+                }
             }
         } else {
-
             return {
                 id: id,
+                type: "unknown",
                 quality: quality,
                 price: 0,
                 total: 0,

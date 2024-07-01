@@ -65,6 +65,7 @@ export declare class AppService {
     }>;
     getPriceService(id: IdMongodb, quality: number, type: string): Promise<{
         id: IdMongodb;
+        type: string;
         quality: number;
         price: number;
         total: number;

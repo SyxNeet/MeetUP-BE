@@ -10,15 +10,17 @@ import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { ToursService } from '@modules/tours/tours.service';
 import { ConfigService } from '@nestjs/config';
+import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 export declare class OrderService extends BaseServiceAbstract<Order> {
     private readonly main_repository;
+    private readonly gift_repository;
     private caslAbilityFactory;
     private curency_service;
     private tourPrice_service;
     private tourService_service;
     private tour_service;
     private config_service;
-    constructor(main_repository: OrderRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, curency_service: CurencyService, tourPrice_service: TourPriceService, tourService_service: TourServiceService, tour_service: ToursService, config_service: ConfigService);
+    constructor(main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, curency_service: CurencyService, tourPrice_service: TourPriceService, tourService_service: TourServiceService, tour_service: ToursService, config_service: ConfigService);
     createBy(idTour: IdMongodb, create_dto: CreateOrderDto, user: any): Promise<Order>;
     update_by(id: IdMongodb, update_dto: UpdateOrderDto, user: any): Promise<void>;
     delete(id: IdMongodb, user: any): Promise<boolean>;

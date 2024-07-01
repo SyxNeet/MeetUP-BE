@@ -18,6 +18,9 @@ const curency_module_1 = require("../curency/curency.module");
 const tour_price_module_1 = require("../tour-prices/tour-price.module");
 const tour_service_module_1 = require("../tour-service/tour-service.module");
 const tours_module_1 = require("../tours/tours.module");
+const gift_entity_1 = require("../shared/entities/gift.entity");
+const gift_module_1 = require("../cms/modules/gift/gift.module");
+const gift_repository_1 = require("../shared/repositories/gift.repository");
 let OrderModule = class OrderModule {
 };
 exports.OrderModule = OrderModule;
@@ -29,21 +32,23 @@ exports.OrderModule = OrderModule = __decorate([
                 {
                     name: order_entity_1.Order.name,
                     useFactory: order_entity_1.OrderSchemaFactory,
-                    inject: [],
-                    imports: [
-                        mongoose_1.MongooseModule.forFeature([]),
-                    ],
+                },
+                {
+                    name: gift_entity_1.Gift.name,
+                    useFactory: gift_entity_1.GiftSchemaFactory,
                 },
             ]),
             curency_module_1.CurencyModule,
             tours_module_1.ToursModule,
             tour_price_module_1.TourPriceModule,
             tour_service_module_1.TourServiceModule,
+            gift_module_1.GiftModule,
         ],
         controllers: [order_controller_1.OrderController],
         providers: [
             order_service_1.OrderService,
             { provide: 'OrderRepositoryInterface', useClass: order_repository_1.OrderRepository },
+            { provide: 'GiftRepositoryInterface', useClass: gift_repository_1.GiftRepository },
         ],
         exports: [order_service_1.OrderService]
     })

@@ -14,12 +14,15 @@ import { ConfigService } from '@nestjs/config';
 import { createHash, createHmac } from 'crypto';
 import { I18nContext } from 'nestjs-i18n';
 import { ImageDtoType } from '@modules/shared/dto/image.dto';
+import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 
 @Injectable()
 export class OrderService extends BaseServiceAbstract<Order> {
     constructor(
         @Inject('OrderRepositoryInterface')
         private readonly main_repository: OrderRepositoryInterface,
+        @Inject('GiftRepositoryInterface')
+        private readonly gift_repository: GiftRepositoryInterface,
         private caslAbilityFactory: CaslAbilityFactory,
         private curency_service: CurencyService,
         private tourPrice_service: TourPriceService,
@@ -191,29 +194,52 @@ export class OrderService extends BaseServiceAbstract<Order> {
         let extension = []
         if (orderDetail?.extension && orderDetail?.extension.length > 0) {
             for await (const item of orderDetail?.extension) {
-                const itemInfo = await this.tourService_service.findOneById(item?.id);
-                let content_detail_lang: any = {};
-                if (lang == default_lang) {
-                    content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : {};
+                if (item?.style == "gift") {
+                    const itemInfo = await this.tourService_service.findOneById(item?.id);
+                    let content_detail_lang: any = {};
+                    if (lang == default_lang) {
+                        content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : {};
+                    } else {
+                        content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : itemInfo?.content[`${default_lang}`];
+                    }
+                    extension.push({
+                        id: item?.id,
+                        price: item?.price,
+                        style: item?.type,
+                        quality: item?.quality,
+                        total: item?.total,
+                        discount: 0,
+                        name: content_detail_lang?.name,
+                        unit: content_detail_lang?.unit,
+                        price_convert: item?.price * curency_setting?.transfer,
+                        total_convert: item?.total * curency_setting?.transfer,
+                    })
                 } else {
-                    content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : itemInfo?.content[`${default_lang}`];
+                    const itemInfo = await this.gift_repository.findOneById(item?.id);
+                    let content_detail_lang: any = {};
+                    if (lang == default_lang) {
+                        content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : {};
+                    } else {
+                        content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`) ? itemInfo?.content[`${lang}`] : itemInfo?.content[`${default_lang}`];
+                    }
+                    extension.push({
+                        id: item?.id,
+                        style: item?.type,
+                        price: item?.price,
+                        quality: item?.quality, 
+                        total: item?.total,
+                        discount: 0,
+                        name: content_detail_lang?.name,
+                        unit: content_detail_lang?.unit,
+                        price_convert: item?.price * curency_setting?.transfer,
+                        total_convert: item?.total * curency_setting?.transfer,
+                    })
                 }
-                extension.push({
-                    id: item?.id,
-                    price: item?.price,
-                    quality: item?.quality,
-                    total: item?.total,
-                    discount: 0,
-                    name: content_detail_lang?.name,
-                    unit: content_detail_lang?.unit,
-                    price_convert: item?.price * curency_setting?.transfer,
-                    total_convert: item?.total * curency_setting?.transfer,
-                })
             }
         }
         orderDetail.extension = extension;
 
-        return orderDetail;
+        return orderDetail; 
     }
 
     async serviceGetPayData(orderContent): Promise<Order> {
