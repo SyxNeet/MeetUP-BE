@@ -52,7 +52,7 @@ export class VendorController {
     // @ApiBearerAuth()
     // @UseGuards(JwtAccessTokenGuard)
     async GetById(
-        @Param('id') id: IdMongodb
+        @Param('id') id: string
     ): Promise<any> {
         return this.mainService.findOne(id);
     }

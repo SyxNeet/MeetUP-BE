@@ -35,6 +35,8 @@ export declare class Tour extends BaseEntity {
     video_url: string;
     google_map_url: string;
     trip_advisor_url: string;
+    commission_firstdeal: number;
+    commission: number;
     rate: number;
     countReview: number;
     extra_service: object[];

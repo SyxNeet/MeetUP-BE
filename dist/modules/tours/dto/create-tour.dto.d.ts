@@ -41,4 +41,6 @@ export declare class CreateTourDto {
     google_map_url: string;
     trip_advisor_url: string;
     vendorId: Vendor;
+    commission_firstdeal: number;
+    commission: number;
 }

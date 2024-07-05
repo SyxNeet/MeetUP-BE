@@ -8,6 +8,7 @@ import { Cache } from '@nestjs/cache-manager';
 import { CurencyService } from '@modules/curency/curency.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { ToursWeatherService } from '@modules/weathers/weather.service';
+import { CreateLocationDto } from './dto/create-location.dto';
 export declare class LocationService extends BaseServiceAbstract<Location> {
     private readonly main_repository;
     private readonly tour_repository;
@@ -17,6 +18,8 @@ export declare class LocationService extends BaseServiceAbstract<Location> {
     private readonly weather_service;
     private cacheService;
     constructor(main_repository: LocationRepositoryInterface, tour_repository: ToursRepositoryInterface, configService: ConfigService, curency_service: CurencyService, price_service: TourPriceService, weather_service: ToursWeatherService, cacheService: Cache);
+    createModify(create_dto: CreateLocationDto, user: any): Promise<Location>;
+    findOne(id: IdMongodb): Promise<any>;
     serviceAddLocation(id: IdMongodb, user: any): Promise<{
         status: boolean;
         messager: string;
@@ -30,4 +33,5 @@ export declare class LocationService extends BaseServiceAbstract<Location> {
         messager: string;
     }>;
     serviceCheckLocation(id: IdMongodb, user: any): Promise<boolean>;
+    genContent(id: IdMongodb, lang: string): Promise<any>;
 }

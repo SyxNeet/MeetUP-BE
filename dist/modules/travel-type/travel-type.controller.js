@@ -22,16 +22,19 @@ const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard"
 const create_travel_type_dto_1 = require("./dto/create-travel-type.dto");
 const travel_type_service_1 = require("./travel-type.service");
 const travel_type_entity_1 = require("./entities/travel.type.entity");
+const req_fillter_dto_1 = require("./dto/req.fillter.dto");
 const className = 'travel-type';
 let TravelTypeController = class TravelTypeController {
     constructor(mainService) {
         this.mainService = mainService;
     }
-    async findAll(offset, limit, query, req) {
-        return this.mainService.findAll({}, null, {
-            skip: offset,
-            limit: limit
-        });
+    async findAll(query, req) {
+        const { page, limit, ...filter } = query;
+        let options = {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
+        };
+        return this.mainService.findAll(filter, null, options);
     }
     async GetById(id) {
         return this.mainService.findOne(id);
@@ -59,12 +62,10 @@ exports.TravelTypeController = TravelTypeController;
 __decorate([
     (0, common_1.Get)(),
     openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Query)('offset', common_1.ParseIntPipe)),
-    __param(1, (0, common_1.Query)('limit', common_1.ParseIntPipe)),
-    __param(2, (0, common_1.Query)()),
-    __param(3, (0, common_1.Request)()),
+    __param(0, (0, common_1.Query)()),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number, Number, Object, Object]),
+    __metadata("design:paramtypes", [req_fillter_dto_1.TravelStyleFilterDto, Object]),
     __metadata("design:returntype", Promise)
 ], TravelTypeController.prototype, "findAll", null);
 __decorate([
@@ -72,7 +73,7 @@ __decorate([
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", Promise)
 ], TravelTypeController.prototype, "GetById", null);
 __decorate([
@@ -99,7 +100,7 @@ __decorate([
     __param(1, (0, common_1.Body)()),
     __param(2, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, create_travel_type_dto_1.CreateTravelTypeDto, Object]),
+    __metadata("design:paramtypes", [String, create_travel_type_dto_1.CreateTravelTypeDto, Object]),
     __metadata("design:returntype", Promise)
 ], TravelTypeController.prototype, "update", null);
 __decorate([
@@ -112,7 +113,7 @@ __decorate([
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", Promise)
 ], TravelTypeController.prototype, "delete", null);
 __decorate([
@@ -125,7 +126,7 @@ __decorate([
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", Promise)
 ], TravelTypeController.prototype, "permanentlyDelete", null);
 exports.TravelTypeController = TravelTypeController = __decorate([

@@ -26,6 +26,7 @@ import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/Policies.guar
 import { AppAbility } from '@Acl/casl-ability.factory';
 import { Action, IdMongodb } from '@modules/shared/types/common.type';
 import { skip } from 'node:test';
+import { TourStyleFilterDto } from './dto/req.fillter.dto';
 
 const className = 'tour-type';
 @ApiTags(className)
@@ -38,14 +39,14 @@ export class ToursTypeController {
     // @ApiBearerAuth()
     // @UseGuards(JwtAccessTokenGuard)
     async findAll(
-        @Query('offset', ParseIntPipe) offset: number,
-        @Query('limit', ParseIntPipe) limit: number,
-        @Query() query: any, @Request() req
+        @Query() query: TourStyleFilterDto, @Request() req
     ): Promise<any> {
-        return this.mainService.findAll({}, null, {
-            skip: offset,
-            limit: limit
-        });
+        const { page, limit,...filter } = query;
+        let options: any = {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
+        }
+        return this.mainService.findAll(filter, null, options);
     }
 
     @Get(':id')

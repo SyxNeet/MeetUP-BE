@@ -254,6 +254,18 @@ export class Tour extends BaseEntity {
     trip_advisor_url: string
 
     @Prop({
+        type: Number,
+        default: 0
+    })
+    commission_firstdeal: number
+
+    @Prop({
+        type: Number,
+        default: 0
+    })
+    commission: number
+
+    @Prop({
         default: 5,
         type: Number
     })

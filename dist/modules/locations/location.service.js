@@ -33,6 +33,35 @@ let LocationService = class LocationService extends base_abstract_service_1.Base
         this.weather_service = weather_service;
         this.cacheService = cacheService;
     }
+    async createModify(create_dto, user) {
+        try {
+            const lang = nestjs_i18n_1.I18nContext.current().lang;
+            const { name, location, images, ...createDto } = create_dto;
+            const tour = await this.main_repository.create({
+                ...createDto,
+                images: images.map(item => item._id),
+                content: {
+                    [lang]: {
+                        name: name,
+                    }
+                },
+                author: user?._id
+            });
+            return await this.genContent(tour._id, lang);
+        }
+        catch (error) {
+            throw error;
+        }
+    }
+    async findOne(id) {
+        try {
+            const lang = nestjs_i18n_1.I18nContext.current().lang;
+            return await this.genContent(id, lang);
+        }
+        catch (error) {
+            throw error;
+        }
+    }
     async serviceAddLocation(id, user) {
         const checkProduct = await this.tour_repository.findOneById(id);
         if (checkProduct) {
@@ -134,6 +163,22 @@ let LocationService = class LocationService extends base_abstract_service_1.Base
         else {
             return false;
         }
+    }
+    async genContent(id, lang) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const tour_before = await this.main_repository.findOneById(id);
+        const content_detail = tour_before.toJSON();
+        let content_detail_lang = {};
+        if (lang == default_lang) {
+            content_detail_lang = content_detail?.content.hasOwnProperty(`${lang}`) ? content_detail?.content[`${lang}`] : {};
+        }
+        else {
+            content_detail_lang = content_detail?.content.hasOwnProperty(`${lang}`) ? content_detail?.content[`${lang}`] : content_detail?.content[`${default_lang}`];
+        }
+        return {
+            ...content_detail,
+            name: content_detail_lang?.name,
+        };
     }
 };
 exports.LocationService = LocationService;

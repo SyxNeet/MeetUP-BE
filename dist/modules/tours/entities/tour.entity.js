@@ -23,7 +23,7 @@ const tour_type_entity_1 = require("../../tour-type/entities/tour.type.entity");
 const travel_type_entity_1 = require("../../travel-type/entities/travel.type.entity");
 let Tour = class Tour extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { slug: { required: true, type: () => String }, location_go: { required: true, type: () => [Object] }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, sale_price: { required: true, type: () => Number }, price: { required: true, type: () => Number }, regular_price: { required: true, type: () => String }, lang: { required: true, type: () => [String] }, langs: { required: true, type: () => [String] }, accept_cancel: { required: true, type: () => Object }, cancel_before_day: { required: true, type: () => Object }, video: { required: true, type: () => String }, shortVideo: { required: true, type: () => [require("../../files/entities/files.entity").Files] }, images: { required: true, type: () => [require("../../files/entities/files.entity").Files] }, type: { required: true, type: () => require("../../tour-type/entities/tour.type.entity").TourType }, travel_type: { required: true, type: () => [require("../../travel-type/entities/travel.type.entity").TravelType] }, utilitiesIncluded: { required: true, type: () => [Object] }, exclusionUtility: { required: true, type: () => [Object] }, is_active: { required: true, type: () => Boolean }, content: { required: true, type: () => Object }, author: { required: true, type: () => Object }, vendorId: { required: true, type: () => Object }, startDayRelay: { required: true, type: () => [String] }, video_url: { required: true, type: () => String }, google_map_url: { required: true, type: () => String }, trip_advisor_url: { required: true, type: () => String }, rate: { required: true, type: () => Number }, countReview: { required: true, type: () => Number }, extra_service: { required: true, type: () => [Object] } };
+        return { slug: { required: true, type: () => String }, location_go: { required: true, type: () => [Object] }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, sale_price: { required: true, type: () => Number }, price: { required: true, type: () => Number }, regular_price: { required: true, type: () => String }, lang: { required: true, type: () => [String] }, langs: { required: true, type: () => [String] }, accept_cancel: { required: true, type: () => Object }, cancel_before_day: { required: true, type: () => Object }, video: { required: true, type: () => String }, shortVideo: { required: true, type: () => [require("../../files/entities/files.entity").Files] }, images: { required: true, type: () => [require("../../files/entities/files.entity").Files] }, type: { required: true, type: () => require("../../tour-type/entities/tour.type.entity").TourType }, travel_type: { required: true, type: () => [require("../../travel-type/entities/travel.type.entity").TravelType] }, utilitiesIncluded: { required: true, type: () => [Object] }, exclusionUtility: { required: true, type: () => [Object] }, is_active: { required: true, type: () => Boolean }, content: { required: true, type: () => Object }, author: { required: true, type: () => Object }, vendorId: { required: true, type: () => Object }, startDayRelay: { required: true, type: () => [String] }, video_url: { required: true, type: () => String }, google_map_url: { required: true, type: () => String }, trip_advisor_url: { required: true, type: () => String }, commission_firstdeal: { required: true, type: () => Number }, commission: { required: true, type: () => Number }, rate: { required: true, type: () => Number }, countReview: { required: true, type: () => Number }, extra_service: { required: true, type: () => [Object] } };
     }
 };
 exports.Tour = Tour;
@@ -197,6 +197,20 @@ __decorate([
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], Tour.prototype, "trip_advisor_url", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: Number,
+        default: 0
+    }),
+    __metadata("design:type", Number)
+], Tour.prototype, "commission_firstdeal", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: Number,
+        default: 0
+    }),
+    __metadata("design:type", Number)
+], Tour.prototype, "commission", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         default: 5,

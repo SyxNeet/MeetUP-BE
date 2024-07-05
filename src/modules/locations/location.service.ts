@@ -11,6 +11,7 @@ import { ResTourByTravelType } from '@modules/app/dto/res.search.dto';
 import { CurencyService } from '@modules/curency/curency.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { ToursWeatherService } from '@modules/weathers/weather.service';
+import { CreateLocationDto } from './dto/create-location.dto';
 @Injectable()
 export class LocationService extends BaseServiceAbstract<Location> {
 	constructor(
@@ -28,6 +29,45 @@ export class LocationService extends BaseServiceAbstract<Location> {
 		super(main_repository);
 	}
 
+	async createModify(create_dto: CreateLocationDto, user): Promise<Location> {
+        try {
+            // let user_role = await this.user_roles_service.findOneByCondition({
+            //   name: USER_ROLE.USER,
+            // });
+            // if (!user_role) {
+            //   user_role = await this.user_roles_service.create({
+            //     name: USER_ROLE.USER,
+            //   });
+            // }
+            const lang = I18nContext.current().lang;
+            const { name,  location, images, ...createDto } = create_dto
+            const tour = await this.main_repository.create({
+                ...createDto,
+                images: images.map(item => item._id),
+                content: {
+                    [lang]: {
+                        name: name,
+                    }
+                },
+                author: user?._id
+                //   role: user_role,
+            });
+
+            return await this.genContent(tour._id, lang);
+        } catch (error) {
+            throw error;
+        }
+    }
+
+	async findOne(id: IdMongodb) {
+		try {
+			const lang = I18nContext.current().lang;
+			return await this.genContent(id, lang);
+
+		} catch (error) {
+			throw error;
+		}
+	}
 
 	async serviceAddLocation(id: IdMongodb, user) {
 		const checkProduct = await this.tour_repository.findOneById(id);
@@ -133,4 +173,22 @@ export class LocationService extends BaseServiceAbstract<Location> {
 			return false
 		}
 	}
+
+
+	async genContent(id: IdMongodb, lang: string) {
+		const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+		const tour_before: any = await this.main_repository.findOneById(id);
+		const content_detail = tour_before.toJSON();
+		let content_detail_lang: any = {};
+		if (lang == default_lang) {
+			content_detail_lang = content_detail?.content.hasOwnProperty(`${lang}`) ? content_detail?.content[`${lang}`] : {};
+		} else {
+			content_detail_lang = content_detail?.content.hasOwnProperty(`${lang}`) ? content_detail?.content[`${lang}`] : content_detail?.content[`${default_lang}`];
+		}
+		return {
+			...content_detail,
+			name: content_detail_lang?.name,
+		};
+	}
+
 }

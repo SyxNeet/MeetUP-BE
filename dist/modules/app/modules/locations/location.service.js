@@ -140,8 +140,8 @@ let AppLocationService = class AppLocationService {
             var dd = String(today.getDate()).padStart(2, '0');
             var mm = String(today.getMonth() + 1).padStart(2, '0');
             var yyyy = today.getFullYear();
-            const lat = locationInfo?.location?.coordinates[0];
-            const long = locationInfo?.location?.coordinates[1];
+            const lat = locationInfo?.location?.coordinates[1];
+            const long = locationInfo?.location?.coordinates[0];
             const weatherCache = await this.cacheService.get(`weather-${dd}${mm}${yyyy}-lat-${lat}-long-${long}`);
             if (weatherCache) {
                 return weatherCache;

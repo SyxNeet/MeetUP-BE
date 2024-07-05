@@ -15,7 +15,6 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.LocationController = void 0;
 const openapi = require("@nestjs/swagger");
 const common_1 = require("@nestjs/common");
-const platform_express_1 = require("@nestjs/platform-express");
 const swagger_1 = require("@nestjs/swagger");
 const auth_decorator_1 = require("../../decorators/auth.decorator");
 const mongoose_class_serializer_interceptor_1 = require("../../interceptors/mongoose-class-serializer.interceptor");
@@ -23,14 +22,15 @@ const location_service_1 = require("./location.service");
 const create_location_dto_1 = require("./dto/create-location.dto");
 const update_location_dto_1 = require("./dto/update-location.dto");
 const location_entity_1 = require("../shared/entities/location.entity");
+const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard");
 const className = 'location';
 let LocationController = class LocationController {
     constructor(mainService) {
         this.mainService = mainService;
     }
-    create(images, createTopicDto) {
-        console.log(images);
-        return this.mainService.create(createTopicDto);
+    async create(body, req) {
+        const { user } = req;
+        return this.mainService.createModify(body, user);
     }
     findAll() {
         return this.mainService.findAll();
@@ -48,37 +48,14 @@ let LocationController = class LocationController {
 exports.LocationController = LocationController;
 __decorate([
     (0, common_1.Post)(),
-    (0, swagger_1.ApiOperation)({
-        summary: 'Admin create topic',
-    }),
-    (0, swagger_1.ApiConsumes)('multipart/form-data'),
-    (0, swagger_1.ApiBody)({
-        schema: {
-            type: 'object',
-            properties: {
-                name: {
-                    type: 'string',
-                    default: 'Learn Kitchen Vocabulary',
-                },
-                description: { type: 'string', default: 'Some description' },
-                images: {
-                    type: 'array',
-                    items: {
-                        type: 'string',
-                        format: 'binary',
-                    },
-                },
-            },
-            required: ['name', 'images'],
-        },
-    }),
-    (0, common_1.UseInterceptors)((0, platform_express_1.FilesInterceptor)('images')),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 201, type: require("../shared/entities/location.entity").Location }),
-    __param(0, (0, common_1.UploadedFiles)()),
-    __param(1, (0, common_1.Body)()),
+    __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, create_location_dto_1.CreateLocationDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:paramtypes", [create_location_dto_1.CreateLocationDto, Object]),
+    __metadata("design:returntype", Promise)
 ], LocationController.prototype, "create", null);
 __decorate([
     (0, common_1.Get)(),
@@ -90,7 +67,7 @@ __decorate([
 ], LocationController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)(':id'),
-    openapi.ApiResponse({ status: 200, type: require("../shared/entities/location.entity").Location }),
+    openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),

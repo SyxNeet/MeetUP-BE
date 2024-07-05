@@ -174,4 +174,11 @@ export class CreateTourDto {
 	@IsOptional()
 	vendorId: Vendor
 
+	@IsOptional()
+	@IsNumber()
+	commission_firstdeal: number
+
+	@IsOptional()
+	@IsNumber()
+	commission: number
 }

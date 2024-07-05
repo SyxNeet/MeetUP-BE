@@ -22,16 +22,19 @@ const tour_type_entity_1 = require("./entities/tour.type.entity");
 const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard");
 const Policies_guard_1 = require("../auth/guards/Policies.guard");
 const common_type_1 = require("../shared/types/common.type");
+const req_fillter_dto_1 = require("./dto/req.fillter.dto");
 const className = 'tour-type';
 let ToursTypeController = class ToursTypeController {
     constructor(mainService) {
         this.mainService = mainService;
     }
-    async findAll(offset, limit, query, req) {
-        return this.mainService.findAll({}, null, {
-            skip: offset,
-            limit: limit
-        });
+    async findAll(query, req) {
+        const { page, limit, ...filter } = query;
+        let options = {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
+        };
+        return this.mainService.findAll(filter, null, options);
     }
     async GetById(id) {
         return this.mainService.findOne(id);
@@ -59,12 +62,10 @@ exports.ToursTypeController = ToursTypeController;
 __decorate([
     (0, common_1.Get)(),
     openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Query)('offset', common_1.ParseIntPipe)),
-    __param(1, (0, common_1.Query)('limit', common_1.ParseIntPipe)),
-    __param(2, (0, common_1.Query)()),
-    __param(3, (0, common_1.Request)()),
+    __param(0, (0, common_1.Query)()),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Number, Number, Object, Object]),
+    __metadata("design:paramtypes", [req_fillter_dto_1.TourStyleFilterDto, Object]),
     __metadata("design:returntype", Promise)
 ], ToursTypeController.prototype, "findAll", null);
 __decorate([

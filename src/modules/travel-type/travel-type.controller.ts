@@ -19,6 +19,7 @@ import { JwtAccessTokenGuard } from '../auth/guards/jwt-access-token.guard';
 import { CreateTravelTypeDto } from './dto/create-travel-type.dto';
 import { TravelTypeService } from './travel-type.service';
 import { TravelType } from './entities/travel.type.entity';
+import { TravelStyleFilterDto } from './dto/req.fillter.dto';
 
 const className = 'travel-type';
 @ApiTags(className)
@@ -31,21 +32,21 @@ export class TravelTypeController {
     // @ApiBearerAuth()
     // @UseGuards(JwtAccessTokenGuard)
     async findAll(
-        @Query('offset', ParseIntPipe) offset: number,
-        @Query('limit', ParseIntPipe) limit: number,
-        @Query() query: any, @Request() req
+        @Query() query: TravelStyleFilterDto, @Request() req
     ): Promise<any> {
-        return this.mainService.findAll({}, null, {
-            skip: offset,
-            limit: limit
-        });
+        const { page, limit,...filter } = query;
+        let options: any = {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
+        }
+        return this.mainService.findAll(filter, null, options);
     }
 
     @Get(':id')
     // @ApiBearerAuth()
     // @UseGuards(JwtAccessTokenGuard)
     async GetById(
-        @Param('id') id: IdMongodb
+        @Param('id') id: string
     ): Promise<any> {
         return this.mainService.findOne(id);
     }
@@ -72,7 +73,7 @@ export class TravelTypeController {
     @UseGuards(PoliciesGuard)
     @CheckPolicies((ability: AppAbility) => ability.can(Action.Update, TravelType))
     @UseGuards(JwtAccessTokenGuard)
-    async update(@Param('id') id: IdMongodb, @Body() body: CreateTravelTypeDto, @Request() req) {
+    async update(@Param('id') id: string, @Body() body: CreateTravelTypeDto, @Request() req) {
         return this.mainService.update_by(id, {
             ...body
         }, req.user);
@@ -83,7 +84,7 @@ export class TravelTypeController {
     @UseGuards(PoliciesGuard)
     @CheckPolicies((ability: AppAbility) => ability.can(Action.Delete, TravelType))
     @UseGuards(JwtAccessTokenGuard)
-    async delete(@Param('id') id: IdMongodb, @Request() req) {
+    async delete(@Param('id') id: string, @Request() req) {
         return this.mainService.delete(id, req.user);
     }
 
@@ -92,7 +93,7 @@ export class TravelTypeController {
     @UseGuards(PoliciesGuard)
     @CheckPolicies((ability: AppAbility) => ability.can(Action.Delete, TravelType))
     @UseGuards(JwtAccessTokenGuard)
-    async permanentlyDelete(@Param('id') id: IdMongodb, @Request() req) {
+    async permanentlyDelete(@Param('id') id: string, @Request() req) {
         return this.mainService.permanentlyDelete(id, req.user);
     }
 }
