@@ -12,16 +12,17 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateLocationDto = void 0;
 const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
+const files_entity_1 = require("../../files/entities/files.entity");
 class CreateLocationDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { images: { required: false, type: () => [require("../../files/entities/files.entity").Files] }, name: { required: true, type: () => String }, location: { required: true, type: () => String } };
+        return { images: { required: false, type: () => require("../../files/entities/files.entity").Files }, name: { required: true, type: () => String }, map: { required: true, type: () => [String] }, lat: { required: true, type: () => Number }, long: { required: true, type: () => Number } };
     }
 }
 exports.CreateLocationDto = CreateLocationDto;
 __decorate([
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsArray)(),
-    __metadata("design:type", Array)
+    (0, class_validator_1.IsObject)(),
+    __metadata("design:type", files_entity_1.Files)
 ], CreateLocationDto.prototype, "images", void 0);
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
@@ -30,7 +31,17 @@ __decorate([
 ], CreateLocationDto.prototype, "name", void 0);
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], CreateLocationDto.prototype, "location", void 0);
+    (0, class_validator_1.IsObject)(),
+    __metadata("design:type", Array)
+], CreateLocationDto.prototype, "map", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsNumber)(),
+    __metadata("design:type", Number)
+], CreateLocationDto.prototype, "lat", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsNumber)(),
+    __metadata("design:type", Number)
+], CreateLocationDto.prototype, "long", void 0);
 //# sourceMappingURL=create-location.dto.js.map

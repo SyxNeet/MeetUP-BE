@@ -4,6 +4,7 @@ import * as AWS from 'aws-sdk';
 import { Files } from './entities/files.entity';
 import { FileRepositoryInterface } from './interfaces/file.interface';
 import { ConfigService } from '@nestjs/config';
+import { ImageDtoType } from '@modules/shared/dto/image.dto';
 
 @Injectable()
 export class FilesService extends BaseServiceAbstract<Files> {
@@ -58,7 +59,7 @@ export class FilesService extends BaseServiceAbstract<Files> {
                 name: name
 
             })
-            return fileUpload;
+            return new ImageDtoType(fileUpload);
         } catch (error) {
             throw error;
         }

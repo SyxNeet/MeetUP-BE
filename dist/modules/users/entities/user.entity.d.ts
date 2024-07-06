@@ -33,6 +33,7 @@ export declare class User extends BaseEntity {
     google: Record<string, any>;
     facebook: Record<string, any>;
     whatsapp: Record<string, any>;
+    apple: Record<string, any>;
     wechat: Record<string, any>;
     last_logout: Date;
     last_login: Date;

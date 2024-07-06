@@ -18,11 +18,9 @@ const common_1 = require("@nestjs/common");
 const platform_express_1 = require("@nestjs/platform-express");
 const swagger_1 = require("@nestjs/swagger");
 const auth_decorator_1 = require("../../decorators/auth.decorator");
-const mongoose_class_serializer_interceptor_1 = require("../../interceptors/mongoose-class-serializer.interceptor");
 const special_service_1 = require("./special.service");
 const create_special_dto_1 = require("./dto/create-special.dto");
 const update_special_dto_1 = require("./dto/update-special.dto");
-const special_entity_1 = require("../shared/entities/special.entity");
 const className = 'special';
 let SpecialController = class SpecialController {
     constructor(mainService) {
@@ -116,7 +114,6 @@ __decorate([
 exports.SpecialController = SpecialController = __decorate([
     (0, common_1.Controller)(className),
     (0, swagger_1.ApiTags)(className),
-    (0, common_1.UseInterceptors)((0, mongoose_class_serializer_interceptor_1.default)(special_entity_1.Special)),
     __metadata("design:paramtypes", [special_service_1.SpecialService])
 ], SpecialController);
 //# sourceMappingURL=special.controller.js.map

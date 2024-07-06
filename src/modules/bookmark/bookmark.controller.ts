@@ -22,7 +22,7 @@ const className = 'bookmark';
 @Controller(className)
 @ApiTags(className)
 // @UseGuards(JwtAccessTokenGuard)
-@UseInterceptors(MongooseClassSerializerInterceptor(Bookmark))
+// @UseInterceptors(MongooseClassSerializerInterceptor(Bookmark))
 export class BookmarkController {
 	constructor(private readonly mainService: BookmarkService) { }
 

@@ -8,6 +8,6 @@ export declare class LocationController {
     create(body: CreateLocationDto, req: any): Promise<Location>;
     findAll(): Promise<import("../shared/types/common.type").FindAllResponse<Location>>;
     findOne(id: string): Promise<any>;
-    update(id: string, updateTopicDto: UpdateLocationDto): Promise<Location>;
+    update(id: string, updateTopicDto: UpdateLocationDto): Promise<any>;
     remove(id: string): Promise<boolean>;
 }

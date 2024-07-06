@@ -10,6 +10,7 @@ export declare class Location extends BaseEntity {
     images: Files;
     travelTypeList: TravelType[];
     location: any;
+    map: any;
     special: any;
     gift: IdMongodb;
     is_active: EStatus;

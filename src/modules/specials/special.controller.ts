@@ -22,7 +22,7 @@ const className = 'special';
 @Controller(className)
 @ApiTags(className)
 // @UseGuards(JwtAccessTokenGuard)
-@UseInterceptors(MongooseClassSerializerInterceptor(Special))
+// @UseInterceptors(MongooseClassSerializerInterceptor(Special))
 export class SpecialController {
 	constructor(private readonly mainService: SpecialService) { }
 

@@ -18,11 +18,9 @@ const common_1 = require("@nestjs/common");
 const platform_express_1 = require("@nestjs/platform-express");
 const swagger_1 = require("@nestjs/swagger");
 const auth_decorator_1 = require("../../decorators/auth.decorator");
-const mongoose_class_serializer_interceptor_1 = require("../../interceptors/mongoose-class-serializer.interceptor");
 const bookmark_service_1 = require("./bookmark.service");
 const create_bookmark_dto_1 = require("./dto/create-bookmark.dto");
 const update_bookmark_dto_1 = require("./dto/update-bookmark.dto");
-const bookmark_entity_1 = require("./entities/bookmark.entity");
 const className = 'bookmark';
 let BookmarkController = class BookmarkController {
     constructor(mainService) {
@@ -116,7 +114,6 @@ __decorate([
 exports.BookmarkController = BookmarkController = __decorate([
     (0, common_1.Controller)(className),
     (0, swagger_1.ApiTags)(className),
-    (0, common_1.UseInterceptors)((0, mongoose_class_serializer_interceptor_1.default)(bookmark_entity_1.Bookmark)),
     __metadata("design:paramtypes", [bookmark_service_1.BookmarkService])
 ], BookmarkController);
 //# sourceMappingURL=bookmark.controller.js.map

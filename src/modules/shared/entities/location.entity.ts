@@ -53,6 +53,11 @@ export class Location extends BaseEntity {
     @Prop({
         type: mongoose.SchemaTypes.Mixed
     })
+    map: any;
+
+    @Prop({
+        type: mongoose.SchemaTypes.Mixed
+    })
     special: any;
 
     @Prop({

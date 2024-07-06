@@ -27,6 +27,7 @@ const auth_1 = require("firebase-admin/auth");
 const user_info_dto_1 = require("./dto/user-info.dto");
 const uid_1 = require("uid");
 const status_enum_1 = require("../shared/enums/status.enum");
+const verify_apple_id_token_1 = require("verify-apple-id-token");
 let AuthService = class AuthService {
     constructor(config_service, users_service, jwt_service, httpService, otp_repository) {
         this.config_service = config_service;
@@ -122,6 +123,49 @@ let AuthService = class AuthService {
                 return this.httpService.get('https://www.googleapis.com/oauth2/v3/userinfo?access_token=' + sign_up_dto.token).pipe((0, rxjs_1.catchError)((error) => {
                     throw 'An error happened!';
                 }));
+            }
+            else if (sign_up_dto?.type === font_end_sign_up_dto_1.TYPEFONTENDLOGIN.FireBase_Apple) {
+                const jwtClaims = await (0, verify_apple_id_token_1.default)({
+                    idToken: sign_up_dto?.token,
+                    clientId: "yourAppleClientId",
+                    nonce: sign_up_dto?.nonce,
+                });
+                if (jwtClaims?.email) {
+                    const { email, fullName } = jwtClaims;
+                    const existed_user = await this.users_service.findOneByCondition({
+                        email: email,
+                    });
+                    if (existed_user) {
+                        if (!existed_user?.apple?.uid) {
+                            this.users_service.update(existed_user?.id, {
+                                apple: {
+                                    uid: uid_1.uid,
+                                    email: email,
+                                    token: sign_up_dto.token
+                                }
+                            });
+                        }
+                        user_info = existed_user;
+                    }
+                    else {
+                        const hashed_password = await bcrypt.hash((Math.floor(Math.random() * 1000000)).toString(), this.SALT_ROUND);
+                        const user = await this.users_service.create({
+                            name: fullName?.familyName + fullName?.givenName,
+                            email: email,
+                            apple: {
+                                uid: uid_1.uid,
+                                email: email,
+                            },
+                            username: `${email.split('@')[0]}${Math.floor(10 + Math.random() * (999 - 10))}`,
+                            password: hashed_password,
+                        });
+                        user_info = user;
+                        first_login = true;
+                    }
+                }
+                else {
+                    throw new common_1.BadRequestException('Wrong credentials!!');
+                }
             }
             else if (sign_up_dto?.type === font_end_sign_up_dto_1.TYPEFONTENDLOGIN.FireBase_Whatapp) {
                 if (sign_up_dto?.phone) {

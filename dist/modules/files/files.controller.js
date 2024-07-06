@@ -46,7 +46,7 @@ __decorate([
     (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('file')),
-    openapi.ApiResponse({ status: 201, type: require("./entities/files.entity").Files }),
+    openapi.ApiResponse({ status: 201, type: require("../shared/dto/image.dto").ImageDtoType }),
     __param(0, (0, common_1.UploadedFile)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),

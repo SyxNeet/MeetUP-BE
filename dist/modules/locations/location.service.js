@@ -22,6 +22,7 @@ const res_search_dto_1 = require("../app/dto/res.search.dto");
 const curency_service_1 = require("../curency/curency.service");
 const tour_price_service_1 = require("../tour-prices/tour-price.service");
 const weather_service_1 = require("../weathers/weather.service");
+const image_dto_1 = require("../shared/dto/image.dto");
 let LocationService = class LocationService extends base_abstract_service_1.BaseServiceAbstract {
     constructor(main_repository, tour_repository, configService, curency_service, price_service, weather_service, cacheService) {
         super(main_repository);
@@ -36,16 +37,47 @@ let LocationService = class LocationService extends base_abstract_service_1.Base
     async createModify(create_dto, user) {
         try {
             const lang = nestjs_i18n_1.I18nContext.current().lang;
-            const { name, location, images, ...createDto } = create_dto;
+            const { name, lat, long, images, ...createDto } = create_dto;
             const tour = await this.main_repository.create({
                 ...createDto,
-                images: images.map(item => item._id),
+                images: images._id,
+                location: {
+                    "type": "Point",
+                    "coordinates": [
+                        long,
+                        lat
+                    ]
+                },
                 content: {
                     [lang]: {
                         name: name,
                     }
                 },
                 author: user?._id
+            });
+            return await this.genContent(tour._id, lang);
+        }
+        catch (error) {
+            throw error;
+        }
+    }
+    async update(id, update_dto) {
+        try {
+            const lang = nestjs_i18n_1.I18nContext.current().lang;
+            const { name, lat, long, images, ...createDto } = update_dto;
+            let dataUpdate = {};
+            if (update_dto?.images) {
+                dataUpdate.images = images?._id;
+            }
+            if (update_dto?.name) {
+                dataUpdate[`content.${lang}.name`] = name;
+            }
+            if (update_dto?.lat && update_dto?.long) {
+                dataUpdate[`location.coordinates`] = [long, lat];
+            }
+            const tour = await this.main_repository.update(id, {
+                ...update_dto,
+                ...dataUpdate,
             });
             return await this.genContent(tour._id, lang);
         }
@@ -177,7 +209,10 @@ let LocationService = class LocationService extends base_abstract_service_1.Base
         }
         return {
             ...content_detail,
+            images: content_detail?.images ? new image_dto_1.ImageDtoType(content_detail?.images) : content_detail?.images,
             name: content_detail_lang?.name,
+            long: content_detail?.location?.coordinates[0],
+            lat: content_detail?.location?.coordinates[1]
         };
     }
 };

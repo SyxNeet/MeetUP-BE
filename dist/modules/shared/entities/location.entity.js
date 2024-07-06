@@ -19,7 +19,7 @@ const mongoose_1 = require("@nestjs/mongoose");
 const mongoose = require("mongoose");
 let Location = class Location extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { content: { required: true, type: () => Object }, images: { required: true, type: () => require("../../files/entities/files.entity").Files }, travelTypeList: { required: true, type: () => [require("../../travel-type/entities/travel.type.entity").TravelType] }, location: { required: true, type: () => Object }, special: { required: true, type: () => Object }, gift: { required: true, type: () => Object }, is_active: { required: true, enum: require("../enums/status.enum").EStatus } };
+        return { content: { required: true, type: () => Object }, images: { required: true, type: () => require("../../files/entities/files.entity").Files }, travelTypeList: { required: true, type: () => [require("../../travel-type/entities/travel.type.entity").TravelType] }, location: { required: true, type: () => Object }, map: { required: true, type: () => Object }, special: { required: true, type: () => Object }, gift: { required: true, type: () => Object }, is_active: { required: true, enum: require("../enums/status.enum").EStatus } };
     }
 };
 exports.Location = Location;
@@ -56,6 +56,12 @@ __decorate([
     }),
     __metadata("design:type", Object)
 ], Location.prototype, "location", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: mongoose.SchemaTypes.Mixed
+    }),
+    __metadata("design:type", Object)
+], Location.prototype, "map", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose.SchemaTypes.Mixed

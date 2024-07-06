@@ -24,7 +24,7 @@ export class GoogleMapService {
     // }
 
     async placesSearchText(
-        textQuery: string
+        textQuery: string,
     ): Promise<any> {
         if (textQuery) {
             const GOOGLE_MAP_API_KEY = this.config_service.get("GOOGLE_MAP_API_KEY")
@@ -47,6 +47,5 @@ export class GoogleMapService {
         } else {
             return []
         }
-
     }
 }

@@ -17,6 +17,7 @@ const base_abstract_service_1 = require("../shared/services/base.abstract.servic
 const common_1 = require("@nestjs/common");
 const AWS = require("aws-sdk");
 const config_1 = require("@nestjs/config");
+const image_dto_1 = require("../shared/dto/image.dto");
 let FilesService = class FilesService extends base_abstract_service_1.BaseServiceAbstract {
     constructor(main_repository, configService) {
         super(main_repository);
@@ -54,7 +55,7 @@ let FilesService = class FilesService extends base_abstract_service_1.BaseServic
                 size: size,
                 name: name
             });
-            return fileUpload;
+            return new image_dto_1.ImageDtoType(fileUpload);
         }
         catch (error) {
             throw error;

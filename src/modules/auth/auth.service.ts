@@ -27,6 +27,7 @@ import { UserInfoDto } from './dto/user-info.dto';
 import { OtpRepositoryInterface } from './interfaces/otp.interface';
 import { uid } from 'uid';
 import { EStatus } from '@modules/shared/enums/status.enum';
+import verifyAppleToken from "verify-apple-id-token";
 
 @Injectable()
 export class AuthService {
@@ -139,6 +140,52 @@ export class AuthService {
             throw 'An error happened!';
           }));
         // console.log('req_google_verify_token', req_google_verify_token);
+      } else if (sign_up_dto?.type === TYPEFONTENDLOGIN.FireBase_Apple) {
+        const jwtClaims = await verifyAppleToken({
+          idToken: sign_up_dto?.token,
+          clientId: "yourAppleClientId",  // or ["app1ClientId", "app2ClientId"]
+          nonce: sign_up_dto?.nonce, // optional
+        });
+        if (jwtClaims?.email) {
+          const { email, fullName } = jwtClaims;
+          const existed_user = await this.users_service.findOneByCondition({
+            email: email,
+          });
+          if (existed_user) {
+            // throw new ConflictException('Email already existed!!');
+            if (!existed_user?.apple?.uid) {
+              this.users_service.update(existed_user?.id, {
+                apple: {
+                  uid: uid,
+                  email: email,
+                  token: sign_up_dto.token
+                }
+              });
+            }
+            user_info = existed_user;
+          } else {
+            const hashed_password = await bcrypt.hash(
+              (Math.floor(Math.random() * 1000000)).toString(),
+              this.SALT_ROUND,
+            );
+            const user = await this.users_service.create({
+              name: fullName?.familyName + fullName?.givenName,
+              email: email,
+              apple: {
+                uid: uid,
+                email: email,
+              },
+              username: `${email.split('@')[0]}${Math.floor(
+                10 + Math.random() * (999 - 10),
+              )}`, // Random username
+              password: hashed_password,
+            } as any);
+            user_info = user;
+            first_login = true;
+          }
+        } else {
+          throw new BadRequestException('Wrong credentials!!');
+        }
       } else if (sign_up_dto?.type === TYPEFONTENDLOGIN.FireBase_Whatapp) {
         if (sign_up_dto?.phone) {
           const checkOtp = await this.otp_repository.findOneByCondition({
@@ -214,7 +261,7 @@ export class AuthService {
           phone: sign_up_dto.phone,
           day: dayjs().format("DD/MM/YYYY")
         })
-        console.log("phone",sign_up_dto.phone.slice(1));
+        console.log("phone", sign_up_dto.phone.slice(1));
         if (checkCountOtp && checkCountOtp.count >= 5) {
           throw new BadRequestException('Limit request one day!');
         } else {

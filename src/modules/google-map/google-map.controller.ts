@@ -42,6 +42,7 @@ export class GoogleMapController {
             ),
         );
         return data;
+        // return this.mainService.placesSearchText(queryText);
     }
 
 }

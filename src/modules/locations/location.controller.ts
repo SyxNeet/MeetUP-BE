@@ -25,7 +25,7 @@ const className = 'location';
 @Controller(className)
 @ApiTags(className)
 // @UseGuards(JwtAccessTokenGuard)
-@UseInterceptors(MongooseClassSerializerInterceptor(Location))
+// @UseInterceptors(MongooseClassSerializerInterceptor(Location))
 export class LocationController {
 	constructor(private readonly mainService: LocationService) { }
 

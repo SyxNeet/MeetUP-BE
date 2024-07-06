@@ -3,6 +3,8 @@ import {
 	IsBooleanString,
 	IsEnum,
 	IsNotEmpty,
+	IsNumber,
+	IsObject,
 	IsOptional,
 	IsString,
 	MaxLength,
@@ -13,14 +15,22 @@ import { Files } from '@modules/files/entities/files.entity';
 
 export class CreateLocationDto {
 	@IsOptional()
-	@IsArray()
-	images?: Files[];
+	@IsObject()
+	images?: Files;
 
 	@IsNotEmpty()
 	@IsString()
 	name: string
 
 	@IsNotEmpty()
-	@IsString()
-	location: string
+	@IsObject()
+	map: string[];
+
+	@IsNotEmpty()
+	@IsNumber()
+	lat: number
+
+	@IsNotEmpty()
+	@IsNumber()
+	long: number
 }

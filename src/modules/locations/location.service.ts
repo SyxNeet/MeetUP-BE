@@ -12,6 +12,7 @@ import { CurencyService } from '@modules/curency/curency.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { ToursWeatherService } from '@modules/weathers/weather.service';
 import { CreateLocationDto } from './dto/create-location.dto';
+import { ImageDtoType } from '@modules/shared/dto/image.dto';
 @Injectable()
 export class LocationService extends BaseServiceAbstract<Location> {
 	constructor(
@@ -30,34 +31,67 @@ export class LocationService extends BaseServiceAbstract<Location> {
 	}
 
 	async createModify(create_dto: CreateLocationDto, user): Promise<Location> {
-        try {
-            // let user_role = await this.user_roles_service.findOneByCondition({
-            //   name: USER_ROLE.USER,
-            // });
-            // if (!user_role) {
-            //   user_role = await this.user_roles_service.create({
-            //     name: USER_ROLE.USER,
-            //   });
-            // }
-            const lang = I18nContext.current().lang;
-            const { name,  location, images, ...createDto } = create_dto
-            const tour = await this.main_repository.create({
-                ...createDto,
-                images: images.map(item => item._id),
-                content: {
-                    [lang]: {
-                        name: name,
-                    }
-                },
-                author: user?._id
-                //   role: user_role,
-            });
+		try {
+			// let user_role = await this.user_roles_service.findOneByCondition({
+			//   name: USER_ROLE.USER,
+			// });
+			// if (!user_role) {
+			//   user_role = await this.user_roles_service.create({
+			//     name: USER_ROLE.USER,
+			//   });
+			// }
+			const lang = I18nContext.current().lang;
+			const { name, lat, long, images, ...createDto } = create_dto
+			const tour = await this.main_repository.create({
+				...createDto,
+				images: images._id,
+				location: {
+					"type": "Point",
+					"coordinates": [
+						long,
+						lat
+					]
+				},
+				content: {
+					[lang]: {
+						name: name,
+					}
+				},
+				author: user?._id
+				//   role: user_role,
+			});
 
-            return await this.genContent(tour._id, lang);
-        } catch (error) {
-            throw error;
-        }
-    }
+			return await this.genContent(tour._id, lang);
+		} catch (error) {
+			throw error;
+		}
+	}
+
+	async update(id: IdMongodb, update_dto) {
+		try {
+			const lang = I18nContext.current().lang;
+			const { name, lat, long, images, ...createDto } = update_dto
+			let dataUpdate: any = {};
+			if (update_dto?.images) {
+				dataUpdate.images = images?._id
+			}
+			if (update_dto?.name) {
+				dataUpdate[`content.${lang}.name`] = name
+			}
+			if (update_dto?.lat && update_dto?.long) {
+				dataUpdate[`location.coordinates`] = [long, lat]
+			}
+
+			const tour = await this.main_repository.update(id, {
+				...update_dto,
+				...dataUpdate,
+			});
+
+			return await this.genContent(tour._id, lang);
+		} catch (error) {
+			throw error;
+		}
+	}
 
 	async findOne(id: IdMongodb) {
 		try {
@@ -187,7 +221,10 @@ export class LocationService extends BaseServiceAbstract<Location> {
 		}
 		return {
 			...content_detail,
+			images: content_detail?.images ? new ImageDtoType(content_detail?.images) : content_detail?.images,
 			name: content_detail_lang?.name,
+			long: content_detail?.location?.coordinates[0],
+			lat: content_detail?.location?.coordinates[1]
 		};
 	}
 

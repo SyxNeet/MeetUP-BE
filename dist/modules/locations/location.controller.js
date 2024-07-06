@@ -17,11 +17,9 @@ const openapi = require("@nestjs/swagger");
 const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
 const auth_decorator_1 = require("../../decorators/auth.decorator");
-const mongoose_class_serializer_interceptor_1 = require("../../interceptors/mongoose-class-serializer.interceptor");
 const location_service_1 = require("./location.service");
 const create_location_dto_1 = require("./dto/create-location.dto");
 const update_location_dto_1 = require("./dto/update-location.dto");
-const location_entity_1 = require("../shared/entities/location.entity");
 const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard");
 const className = 'location';
 let LocationController = class LocationController {
@@ -75,7 +73,7 @@ __decorate([
 ], LocationController.prototype, "findOne", null);
 __decorate([
     (0, common_1.Patch)(':id'),
-    openapi.ApiResponse({ status: 200, type: require("../shared/entities/location.entity").Location }),
+    openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
@@ -93,7 +91,6 @@ __decorate([
 exports.LocationController = LocationController = __decorate([
     (0, common_1.Controller)(className),
     (0, swagger_1.ApiTags)(className),
-    (0, common_1.UseInterceptors)((0, mongoose_class_serializer_interceptor_1.default)(location_entity_1.Location)),
     __metadata("design:paramtypes", [location_service_1.LocationService])
 ], LocationController);
 //# sourceMappingURL=location.controller.js.map

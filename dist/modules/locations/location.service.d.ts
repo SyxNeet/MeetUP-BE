@@ -19,6 +19,7 @@ export declare class LocationService extends BaseServiceAbstract<Location> {
     private cacheService;
     constructor(main_repository: LocationRepositoryInterface, tour_repository: ToursRepositoryInterface, configService: ConfigService, curency_service: CurencyService, price_service: TourPriceService, weather_service: ToursWeatherService, cacheService: Cache);
     createModify(create_dto: CreateLocationDto, user: any): Promise<Location>;
+    update(id: IdMongodb, update_dto: any): Promise<any>;
     findOne(id: IdMongodb): Promise<any>;
     serviceAddLocation(id: IdMongodb, user: any): Promise<{
         status: boolean;

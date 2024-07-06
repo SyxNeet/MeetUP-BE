@@ -164,6 +164,11 @@ export class User extends BaseEntity {
   @Prop({
     type: SchemaTypes.Mixed,
   })
+  apple: Record<string, any>;
+
+  @Prop({
+    type: SchemaTypes.Mixed,
+  })
   wechat: Record<string, any>;
 
   @Prop({ default: null })
