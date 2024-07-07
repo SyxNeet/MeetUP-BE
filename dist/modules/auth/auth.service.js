@@ -27,7 +27,6 @@ const auth_1 = require("firebase-admin/auth");
 const user_info_dto_1 = require("./dto/user-info.dto");
 const uid_1 = require("uid");
 const status_enum_1 = require("../shared/enums/status.enum");
-const verify_apple_id_token_1 = require("verify-apple-id-token");
 let AuthService = class AuthService {
     constructor(config_service, users_service, jwt_service, httpService, otp_repository) {
         this.config_service = config_service;
@@ -125,22 +124,25 @@ let AuthService = class AuthService {
                 }));
             }
             else if (sign_up_dto?.type === font_end_sign_up_dto_1.TYPEFONTENDLOGIN.FireBase_Apple) {
-                const jwtClaims = await (0, verify_apple_id_token_1.default)({
-                    idToken: sign_up_dto?.token,
-                    clientId: "910151676691-5eajhgbknmoag7jnkjsl0djdg1empeik.apps.googleusercontent.com",
-                    nonce: sign_up_dto?.nonce,
+                const info = await (0, auth_1.getAuth)()
+                    .verifyIdToken(sign_up_dto.token)
+                    .then((decodedToken) => {
+                    return decodedToken;
+                })
+                    .catch((error) => {
+                    return false;
                 });
-                console.log('jwtClaims', jwtClaims);
-                if (jwtClaims?.email) {
-                    const { email, fullName } = jwtClaims;
+                if (typeof info === 'object') {
+                    const { exp, email, name, picture, user_id, uid } = info;
                     const existed_user = await this.users_service.findOneByCondition({
                         email: email,
                     });
                     if (existed_user) {
-                        if (!existed_user?.apple?.uid) {
+                        if (!existed_user?.google?.uid) {
                             this.users_service.update(existed_user?.id, {
                                 apple: {
-                                    uid: uid_1.uid,
+                                    uid: uid,
+                                    user_id: user_id,
                                     email: email,
                                     token: sign_up_dto.token
                                 }
@@ -151,12 +153,14 @@ let AuthService = class AuthService {
                     else {
                         const hashed_password = await bcrypt.hash((Math.floor(Math.random() * 1000000)).toString(), this.SALT_ROUND);
                         const user = await this.users_service.create({
-                            name: fullName?.familyName + fullName?.givenName,
+                            name: name,
                             email: email,
-                            apple: {
-                                uid: uid_1.uid,
+                            google: {
+                                uid: uid,
+                                user_id: user_id,
                                 email: email,
                             },
+                            avatar: picture,
                             username: `${email.split('@')[0]}${Math.floor(10 + Math.random() * (999 - 10))}`,
                             password: hashed_password,
                         });

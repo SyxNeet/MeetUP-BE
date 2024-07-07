@@ -141,23 +141,29 @@ export class AuthService {
           }));
         // console.log('req_google_verify_token', req_google_verify_token);
       } else if (sign_up_dto?.type === TYPEFONTENDLOGIN.FireBase_Apple) {
-        const jwtClaims = await verifyAppleToken({
-          idToken: sign_up_dto?.token,
-          clientId: "910151676691-5eajhgbknmoag7jnkjsl0djdg1empeik.apps.googleusercontent.com",  // or ["app1ClientId", "app2ClientId"]
-          nonce: sign_up_dto?.nonce, // optional
-        });
-        console.log('jwtClaims',jwtClaims);
-        if (jwtClaims?.email) {
-          const { email, fullName } = jwtClaims;
+        const info = await getAuth()
+          .verifyIdToken(sign_up_dto.token)
+          .then((decodedToken) => {
+            return decodedToken;
+            // ...
+          })
+          .catch((error) => {
+            // Handle error
+            // throw error;
+            return false
+          });
+        if (typeof info === 'object') {
+          const { exp, email, name, picture, user_id, uid } = info;
           const existed_user = await this.users_service.findOneByCondition({
             email: email,
           });
           if (existed_user) {
             // throw new ConflictException('Email already existed!!');
-            if (!existed_user?.apple?.uid) {
+            if (!existed_user?.google?.uid) {
               this.users_service.update(existed_user?.id, {
                 apple: {
                   uid: uid,
+                  user_id: user_id,
                   email: email,
                   token: sign_up_dto.token
                 }
@@ -170,12 +176,14 @@ export class AuthService {
               this.SALT_ROUND,
             );
             const user = await this.users_service.create({
-              name: fullName?.familyName + fullName?.givenName,
+              name: name,
               email: email,
-              apple: {
+              google: {
                 uid: uid,
+                user_id: user_id,
                 email: email,
               },
+              avatar: picture,
               username: `${email.split('@')[0]}${Math.floor(
                 10 + Math.random() * (999 - 10),
               )}`, // Random username
