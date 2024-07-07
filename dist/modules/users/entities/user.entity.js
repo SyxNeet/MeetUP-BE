@@ -35,9 +35,7 @@ let User = class User extends base_entity_1.BaseEntity {
 };
 exports.User = User;
 __decorate([
-    (0, mongoose_1.Prop)({
-        required: true,
-    }),
+    (0, mongoose_1.Prop)({}),
     __metadata("design:type", String)
 ], User.prototype, "name", void 0);
 __decorate([

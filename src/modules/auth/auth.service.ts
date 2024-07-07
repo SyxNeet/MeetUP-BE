@@ -144,7 +144,7 @@ export class AuthService {
           }));
         // console.log('req_google_verify_token', req_google_verify_token);
       } else if (sign_up_dto?.type === TYPEFONTENDLOGIN.FireBase_Apple) {
-        const info = await getAuth()
+        const info: any = await getAuth()
           .verifyIdToken(sign_up_dto.token)
           .then((decodedToken) => {
             return decodedToken;
@@ -156,7 +156,7 @@ export class AuthService {
             return false
           });
         if (typeof info === 'object') {
-          const { exp, email, name, picture, user_id, uid } = info;
+          const { exp, email,  user_id, uid } = info;
           const existed_user = await this.users_service.findOneByCondition({
             email: email,
           });
@@ -179,14 +179,13 @@ export class AuthService {
               this.SALT_ROUND,
             );
             const user = await this.users_service.create({
-              name: name,
+              name: "",
               email: email,
-              google: {
+              apple: {
                 uid: uid,
                 user_id: user_id,
                 email: email,
               },
-              avatar: picture,
               username: `${email.split('@')[0]}${Math.floor(
                 10 + Math.random() * (999 - 10),
               )}`, // Random username

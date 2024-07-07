@@ -52,7 +52,6 @@ export class User extends BaseEntity {
   // last_name: string;
 
   @Prop({
-    required: true,
   })
   name: string;
 

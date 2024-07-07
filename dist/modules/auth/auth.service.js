@@ -134,7 +134,7 @@ let AuthService = class AuthService {
                     return false;
                 });
                 if (typeof info === 'object') {
-                    const { exp, email, name, picture, user_id, uid } = info;
+                    const { exp, email, user_id, uid } = info;
                     const existed_user = await this.users_service.findOneByCondition({
                         email: email,
                     });
@@ -154,14 +154,13 @@ let AuthService = class AuthService {
                     else {
                         const hashed_password = await bcrypt.hash((Math.floor(Math.random() * 1000000)).toString(), this.SALT_ROUND);
                         const user = await this.users_service.create({
-                            name: name,
+                            name: "",
                             email: email,
-                            google: {
+                            apple: {
                                 uid: uid,
                                 user_id: user_id,
                                 email: email,
                             },
-                            avatar: picture,
                             username: `${email.split('@')[0]}${Math.floor(10 + Math.random() * (999 - 10))}`,
                             password: hashed_password,
                         });
