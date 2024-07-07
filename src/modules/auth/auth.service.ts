@@ -28,6 +28,7 @@ import { OtpRepositoryInterface } from './interfaces/otp.interface';
 import { uid } from 'uid';
 import { EStatus } from '@modules/shared/enums/status.enum';
 import verifyAppleToken from "verify-apple-id-token";
+import { VendorRepositoryInterface } from '@modules/vendor/interfaces/vendor.interface';
 
 @Injectable()
 export class AuthService {
@@ -39,6 +40,8 @@ export class AuthService {
     private readonly httpService: HttpService,
     @Inject('OtpRepositoryInterface')
     private readonly otp_repository: OtpRepositoryInterface,
+    @Inject('VendorRepositoryInterface')
+    private readonly vendor_repository: VendorRepositoryInterface,
   ) { }
 
   async signUp(sign_up_dto: SignUpDto) {
@@ -359,6 +362,9 @@ export class AuthService {
 
   async updateProfile(body, user: User) {
     try {
+      const {provider_code, ...bodyUpdate} = body;
+      const constInfo = await this.users_service.getUserWithRole(user?._id as string);
+      const dataUpdate: any = { ...bodyUpdate }
       if (body?.whatsapp_contact) {
         const checkUser = await this.users_service.findOneByCondition({
           whatsapp_contact: body?.whatsapp_contact
@@ -369,8 +375,28 @@ export class AuthService {
           });
         }
       }
+
+      if (body?.provider_code) {
+        if (constInfo?.provider_code) {
+          throw new BadRequestException({
+            message: 'provider code is exist!'
+          });
+        } else {
+          const provider_info = await this.vendor_repository.findOneByCondition({
+            code: body?.provider_code
+          })
+          if (provider_info) {
+            dataUpdate.provider_code = provider_info._id;
+          } else {
+            throw new BadRequestException({
+              message: 'provider code is valid!'
+            });
+          }
+        }
+      }
+
       await this.users_service.update(user?._id, {
-        ...body, ...{
+        ...dataUpdate, ...{
           first_login: false,
         }
       });

@@ -28,12 +28,13 @@ const user_info_dto_1 = require("./dto/user-info.dto");
 const uid_1 = require("uid");
 const status_enum_1 = require("../shared/enums/status.enum");
 let AuthService = class AuthService {
-    constructor(config_service, users_service, jwt_service, httpService, otp_repository) {
+    constructor(config_service, users_service, jwt_service, httpService, otp_repository, vendor_repository) {
         this.config_service = config_service;
         this.users_service = users_service;
         this.jwt_service = jwt_service;
         this.httpService = httpService;
         this.otp_repository = otp_repository;
+        this.vendor_repository = vendor_repository;
         this.SALT_ROUND = 11;
     }
     async signUp(sign_up_dto) {
@@ -334,6 +335,9 @@ let AuthService = class AuthService {
     }
     async updateProfile(body, user) {
         try {
+            const { provider_code, ...bodyUpdate } = body;
+            const constInfo = await this.users_service.getUserWithRole(user?._id);
+            const dataUpdate = { ...bodyUpdate };
             if (body?.whatsapp_contact) {
                 const checkUser = await this.users_service.findOneByCondition({
                     whatsapp_contact: body?.whatsapp_contact
@@ -344,8 +348,28 @@ let AuthService = class AuthService {
                     });
                 }
             }
+            if (body?.provider_code) {
+                if (constInfo?.provider_code) {
+                    throw new common_1.BadRequestException({
+                        message: 'provider code is exist!'
+                    });
+                }
+                else {
+                    const provider_info = await this.vendor_repository.findOneByCondition({
+                        code: body?.provider_code
+                    });
+                    if (provider_info) {
+                        dataUpdate.provider_code = provider_info._id;
+                    }
+                    else {
+                        throw new common_1.BadRequestException({
+                            message: 'provider code is valid!'
+                        });
+                    }
+                }
+            }
             await this.users_service.update(user?._id, {
-                ...body, ...{
+                ...dataUpdate, ...{
                     first_login: false,
                 }
             });
@@ -438,9 +462,10 @@ exports.AuthService = AuthService;
 exports.AuthService = AuthService = __decorate([
     (0, common_1.Injectable)(),
     __param(4, (0, common_1.Inject)('OtpRepositoryInterface')),
+    __param(5, (0, common_1.Inject)('VendorRepositoryInterface')),
     __metadata("design:paramtypes", [config_1.ConfigService,
         users_service_1.UsersService,
         jwt_1.JwtService,
-        axios_1.HttpService, Object])
+        axios_1.HttpService, Object, Object])
 ], AuthService);
 //# sourceMappingURL=auth.service.js.map

@@ -27,6 +27,12 @@ export class Vendor extends BaseEntity {
     name: string;
 
     @Prop({
+        required: true,
+        unique: true,
+    })
+    code: string;
+
+    @Prop({
         match: /^([+]\d{2})?\d{10}$/,
         // get: (phone_number: string) => {
         //     if (!phone_number) {
@@ -37,6 +43,18 @@ export class Vendor extends BaseEntity {
         // },
     })
     phone: string | null;
+
+    @Prop({
+        match: /^([+]\d{2})?\d{10}$/,
+        // get: (phone_number: string) => {
+        //     if (!phone_number) {
+        //         return;
+        //     }
+        //     const last_four_digits = phone_number.slice(phone_number.length - 4);
+        //     return `***-***-${last_four_digits}`;
+        // },
+    })
+    whatsapp: string | null;
 
     @Prop({
     })
@@ -60,7 +78,7 @@ export class Vendor extends BaseEntity {
     @Prop({
         required: true,
         type: mongoose.Schema.Types.ObjectId,
-        ref: User.name,
+        ref: "User",
     })
     @Type(() => User)
     @Transform(

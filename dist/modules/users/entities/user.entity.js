@@ -21,6 +21,7 @@ const common_type_1 = require("../../shared/types/common.type");
 const lang_entity_1 = require("../../langs/entities/lang.entity");
 const curency_entity_1 = require("../../curency/entities/curency.entity");
 const status_enum_1 = require("../../shared/enums/status.enum");
+const vendor_entity_1 = require("../../vendor/entities/vendor.entity");
 var GENDER;
 (function (GENDER) {
     GENDER["MALE"] = "Male";
@@ -196,7 +197,13 @@ __decorate([
     __metadata("design:type", lang_entity_1.Lang)
 ], User.prototype, "lang", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({}),
+    (0, mongoose_1.Prop)({
+        type: mongoose_2.default.Schema.Types.ObjectId,
+        ref: vendor_entity_1.Vendor.name,
+        autopopulate: true,
+    }),
+    (0, class_transformer_1.Type)(() => vendor_entity_1.Vendor),
+    (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),
     __metadata("design:type", String)
 ], User.prototype, "provider_code", void 0);
 __decorate([

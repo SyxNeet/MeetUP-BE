@@ -74,5 +74,4 @@ export class UpdateInfoSettingDto {
     @IsOptional()
     @IsBoolean()
     localtion: boolean
-    
 }

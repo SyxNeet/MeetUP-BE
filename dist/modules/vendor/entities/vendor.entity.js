@@ -19,7 +19,7 @@ const class_transformer_1 = require("class-transformer");
 const mongoose_2 = require("mongoose");
 let Vendor = class Vendor extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, phone: { required: true, type: () => String, nullable: true }, website: { required: true, type: () => String }, email: { required: true, type: () => String }, is_active: { required: true, enum: require("../../shared/enums/status.enum").EStatus }, author: { required: true, type: () => Object } };
+        return { name: { required: true, type: () => String }, code: { required: true, type: () => String }, phone: { required: true, type: () => String, nullable: true }, whatsapp: { required: true, type: () => String, nullable: true }, website: { required: true, type: () => String }, email: { required: true, type: () => String }, is_active: { required: true, enum: require("../../shared/enums/status.enum").EStatus }, author: { required: true, type: () => Object } };
     }
 };
 exports.Vendor = Vendor;
@@ -32,10 +32,23 @@ __decorate([
 ], Vendor.prototype, "name", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
+        required: true,
+        unique: true,
+    }),
+    __metadata("design:type", String)
+], Vendor.prototype, "code", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
         match: /^([+]\d{2})?\d{10}$/,
     }),
     __metadata("design:type", String)
 ], Vendor.prototype, "phone", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        match: /^([+]\d{2})?\d{10}$/,
+    }),
+    __metadata("design:type", String)
+], Vendor.prototype, "whatsapp", void 0);
 __decorate([
     (0, mongoose_1.Prop)({}),
     __metadata("design:type", String)
@@ -60,7 +73,7 @@ __decorate([
     (0, mongoose_1.Prop)({
         required: true,
         type: mongoose_2.default.Schema.Types.ObjectId,
-        ref: user_entity_1.User.name,
+        ref: "User",
     }),
     (0, class_transformer_1.Type)(() => user_entity_1.User),
     (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),

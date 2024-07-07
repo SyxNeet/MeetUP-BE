@@ -11,6 +11,8 @@ import { HttpModule } from '@nestjs/axios';
 import { OtpRepository } from './repositories/otp.repository';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Otp, OtpSchema } from './entities/otp.entity';
+import { Vendor, VendorSchema } from '@modules/vendor/entities/vendor.entity';
+import { VendorRepository } from '@modules/shared/repositories/vendor.repository';
 
 
 @Module({
@@ -21,6 +23,7 @@ import { Otp, OtpSchema } from './entities/otp.entity';
     JwtModule.register({}),
     MongooseModule.forFeature([
 			{ name: Otp.name, schema: OtpSchema },
+			{ name: Vendor.name, schema: VendorSchema },
 		]),
   ],
   controllers: [AuthController],
@@ -31,6 +34,7 @@ import { Otp, OtpSchema } from './entities/otp.entity';
     JwtAccessTokenStrategy,
     JwtRefreshTokenStrategy,
     { provide: 'OtpRepositoryInterface', useClass: OtpRepository },
+    { provide: 'VendorRepositoryInterface', useClass: VendorRepository },
   ],
 })
 export class AuthModule { }

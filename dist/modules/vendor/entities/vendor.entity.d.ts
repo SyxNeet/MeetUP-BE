@@ -5,7 +5,9 @@ import mongoose, { HydratedDocument } from 'mongoose';
 export type VendorDocument = HydratedDocument<Vendor>;
 export declare class Vendor extends BaseEntity {
     name: string;
+    code: string;
     phone: string | null;
+    whatsapp: string | null;
     website: string;
     email: string;
     is_active: EStatus;

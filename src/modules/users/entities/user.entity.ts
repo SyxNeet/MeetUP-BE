@@ -11,6 +11,7 @@ import { LANGUAGES } from '@modules/shared/types/common.type';
 import { Lang } from '@modules/langs/entities/lang.entity';
 import { Curency } from '@modules/curency/entities/curency.entity';
 import { EStatus } from '@modules/shared/enums/status.enum';
+import { Vendor } from '@modules/vendor/entities/vendor.entity';
 export enum GENDER {
   MALE = 'Male',
   FEMALE = 'Female',
@@ -194,7 +195,16 @@ export class User extends BaseEntity {
   })
   lang: Lang;
 
-  @Prop({})
+  @Prop({
+    type: mongoose.Schema.Types.ObjectId,
+    ref: Vendor.name,
+    autopopulate: true,
+  })
+  @Type(() => Vendor)
+  @Transform(
+      (value) => value.obj.id,
+      { toClassOnly: true },
+  )
   provider_code: string;
 
   @Prop({
