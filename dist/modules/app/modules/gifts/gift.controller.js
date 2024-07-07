@@ -21,6 +21,7 @@ const request_header_decorator_1 = require("../../../shared/decorators/request-h
 const header_curency_dto_1 = require("../../../shared/dto/header-curency.dto");
 const req_filter_1 = require("./dto/req.filter");
 const gift_service_1 = require("./gift.service");
+const search_dto_1 = require("../../dto/search.dto");
 const className = 'app';
 let AppGiftController = class AppGiftController {
     constructor(mainService) {
@@ -32,6 +33,14 @@ let AppGiftController = class AppGiftController {
         return this.mainService.getGiftFilter(query, {
             user,
             curency
+        });
+    }
+    async getTourByGift(id, req, headers, query) {
+        const { user } = req;
+        const { curency } = headers;
+        return this.mainService.serviceGetTourByGift(id, query, {
+            curency,
+            user
         });
     }
 };
@@ -49,6 +58,20 @@ __decorate([
         header_curency_dto_1.CustomeHeaderDTO]),
     __metadata("design:returntype", Promise)
 ], AppGiftController.prototype, "getGiftDetail", null);
+__decorate([
+    (0, common_1.Get)('gift/:id/tour'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Request)()),
+    __param(2, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
+    __param(3, (0, common_1.Query)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, Object, header_curency_dto_1.CustomeHeaderDTO,
+        search_dto_1.RelatedDto]),
+    __metadata("design:returntype", Promise)
+], AppGiftController.prototype, "getTourByGift", null);
 exports.AppGiftController = AppGiftController = __decorate([
     (0, swagger_1.ApiTags)(className),
     (0, common_1.Controller)(className),

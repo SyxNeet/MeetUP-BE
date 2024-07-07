@@ -4,6 +4,8 @@ import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interfa
 import { CurencyService } from '@modules/curency/curency.service';
 import { ResGiftByTourId } from './dto/res.gift';
 import { SearchGiftFilterDto } from './dto/req.filter';
+import { RelatedDto } from '@modules/app/dto/search.dto';
+import { IdMongodb } from '@modules/shared/types/common.type';
 export declare class AppGiftService {
     private readonly main_repository;
     private readonly configService;
@@ -14,4 +16,5 @@ export declare class AppGiftService {
         count: number;
         items: ResGiftByTourId[];
     }>;
+    serviceGetTourByGift(id: IdMongodb, query: RelatedDto, other: any): Promise<{}>;
 }

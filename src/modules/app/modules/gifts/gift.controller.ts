@@ -2,6 +2,7 @@ import { JwtAccessTokenGuard } from '@modules/auth/guards/jwt-access-token.guard
 import {
     Controller,
     Get,
+    Param,
     Query,
     Request,
     UseGuards
@@ -12,6 +13,8 @@ import { RequestHeader } from '@modules/shared/decorators/request-header.decorat
 import { CustomeHeaderDTO } from '@modules/shared/dto/header-curency.dto';
 import { SearchGiftFilterDto } from './dto/req.filter';
 import { AppGiftService } from './gift.service';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { RelatedDto } from '@modules/app/dto/search.dto';
 
 const className = 'app';
 @ApiTags(className)
@@ -37,15 +40,20 @@ export class AppGiftController {
         });
     }
 
-    // @Get('gift/:id')
-    // @ApiBearerAuth()
-    // @UseGuards(JwtAccessTokenGuard)
-    // async getGiftDetail(
-    //     @Param('id') id: IdMongodb,
-    //     @Request() req,
-    //     @Query() query: RelatedDto,
-    // ): Promise<any> {
-    //     const { user } = req
-    //     return this.mainService.serviceGetSpecialByLocation(id, query, user);
-    // }
+    @Get('gift/:id/tour')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async getTourByGift(
+        @Param('id') id: IdMongodb,
+        @Request() req,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
+        @Query() query: RelatedDto,
+    ): Promise<any> {
+        const { user } = req
+        const { curency } = headers
+        return this.mainService.serviceGetTourByGift(id, query, {
+            curency,
+            user
+        });
+    }
 }

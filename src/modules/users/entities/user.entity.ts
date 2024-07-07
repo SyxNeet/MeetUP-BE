@@ -58,7 +58,7 @@ export class User extends BaseEntity {
   @Prop({
     match: /^[0-9]{2}\/[0-9]{2}\/[0-9]{4}$/,
   })
-  birtday: string;
+  birthday: string;
 
   @Prop({
     required: true,

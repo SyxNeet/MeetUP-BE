@@ -45,7 +45,7 @@ export class UpdateInfoDto {
     @IsOptional()
     @IsString()
     @Matches(/^[0-9]{2}\/[0-9]{2}\/[0-9]{4}$/)
-    birtday: string;
+    birthday: string;
 }
 
 export class UpdateInfoSettingDto {
@@ -83,5 +83,5 @@ export class UpdateInfoSettingDto {
     @IsOptional()
     @IsString()
     @Matches(/^[0-9]{2}\/[0-9]{2}\/[0-9]{4}$/)
-    birtday: string;
+    birthday: string;
 }

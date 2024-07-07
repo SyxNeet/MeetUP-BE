@@ -51,6 +51,15 @@ let AppGiftService = class AppGiftService {
             })),
         };
     }
+    async serviceGetTourByGift(id, query, other) {
+        const { curency, user } = other;
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        const { limit, ...filter } = query;
+        const data = await this.main_repository.findOneById(id);
+        return {};
+    }
 };
 exports.AppGiftService = AppGiftService;
 exports.AppGiftService = AppGiftService = __decorate([

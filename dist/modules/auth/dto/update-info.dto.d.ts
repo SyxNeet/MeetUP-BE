@@ -8,7 +8,7 @@ export declare class UpdateInfoDto {
     lang: Lang;
     curency: Curency;
     whatsapp_contact: string;
-    birtday: string;
+    birthday: string;
 }
 export declare class UpdateInfoSettingDto {
     provider_code: string;
@@ -18,5 +18,5 @@ export declare class UpdateInfoSettingDto {
     whatsapp_contact: string;
     notication: boolean;
     localtion: boolean;
-    birtday: string;
+    birthday: string;
 }
