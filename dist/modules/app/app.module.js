@@ -33,6 +33,7 @@ const tour_module_1 = require("./modules/tours/tour.module");
 const gift_module_1 = require("./modules/gifts/gift.module");
 const gift_entity_1 = require("../shared/entities/gift.entity");
 const gift_repository_1 = require("../shared/repositories/gift.repository");
+const wifi_module_1 = require("./modules/wifis/wifi.module");
 let AppClientModule = class AppClientModule {
 };
 exports.AppClientModule = AppClientModule;
@@ -67,6 +68,7 @@ exports.AppClientModule = AppClientModule = __decorate([
             special_module_2.AppSpecialModule,
             tour_module_1.AppTourModule,
             gift_module_1.AppGiftModule,
+            wifi_module_1.AppWifiModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [

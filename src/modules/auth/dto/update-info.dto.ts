@@ -41,6 +41,11 @@ export class UpdateInfoDto {
     @IsString()
     @Matches(/^\+[1-9]\d{1,14}$/)
     whatsapp_contact: string;
+
+    @IsOptional()
+    @IsString()
+    @Matches(/^[0-9]{2}\/[0-9]{2}\/[0-9]{4}$/)
+    birtday: string;
 }
 
 export class UpdateInfoSettingDto {
@@ -74,4 +79,9 @@ export class UpdateInfoSettingDto {
     @IsOptional()
     @IsBoolean()
     localtion: boolean
+
+    @IsOptional()
+    @IsString()
+    @Matches(/^[0-9]{2}\/[0-9]{2}\/[0-9]{4}$/)
+    birtday: string;
 }

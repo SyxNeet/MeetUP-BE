@@ -43,7 +43,7 @@ async function bootstrap() {
   );
   // app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
   app.useGlobalFilters(
-    // new AllExceptionsFilter(),
+    new AllExceptionsFilter(),
     new I18nValidationExceptionFilter({
       detailedErrors: false,
     }),

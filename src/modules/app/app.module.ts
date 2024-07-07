@@ -26,6 +26,7 @@ import { AppTourModule } from './modules/tours/tour.module';
 import { AppGiftModule } from './modules/gifts/gift.module';
 import { Gift, GiftSchemaFactory } from '@modules/shared/entities/gift.entity';
 import { GiftRepository } from '@modules/shared/repositories/gift.repository';
+import { AppWifiModule } from './modules/wifis/wifi.module';
 
 @Module({
     imports: [
@@ -57,6 +58,7 @@ import { GiftRepository } from '@modules/shared/repositories/gift.repository';
         AppSpecialModule,
         AppTourModule,
         AppGiftModule,
+        AppWifiModule,
     ],
     controllers: [AppController],
     providers: [

@@ -31,6 +31,7 @@ export class UserInfoDto {
     notication: boolean
     localtion: boolean
     isFirstOrder: boolean
+    options: Record<string, any>
 
     constructor(user: User) {
         this.name = user?.name
@@ -53,6 +54,15 @@ export class UserInfoDto {
         this.notication = user?.notication;
         this.localtion = user?.localtion;
         this.isFirstOrder = user?.isFirstOrder ? user?.isFirstOrder : true;
-        
+        this.options = {
+            email : false,
+            whatsapp : false,
+        }
+        if(user?.google || user.apple){
+            this.options.email = true
+        }
+        if(user?.whatsapp){
+            this.options.whatsapp = true
+        }
     }
 }

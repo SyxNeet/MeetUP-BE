@@ -16,6 +16,7 @@ export declare enum GENDER {
 export type UserDocument = HydratedDocument<User>;
 export declare class User extends BaseEntity {
     name: string;
+    birtday: string;
     username: string;
     phone: string;
     email: string;

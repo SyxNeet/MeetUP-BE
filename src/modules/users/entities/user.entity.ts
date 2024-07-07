@@ -56,6 +56,11 @@ export class User extends BaseEntity {
   name: string;
 
   @Prop({
+    match: /^[0-9]{2}\/[0-9]{2}\/[0-9]{4}$/,
+  })
+  birtday: string;
+
+  @Prop({
     required: true,
     unique: true,
   })
