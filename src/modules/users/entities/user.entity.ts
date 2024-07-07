@@ -64,13 +64,13 @@ export class User extends BaseEntity {
 
   @Prop({
     match: /^([+]\d{2})?\d{10}$/,
-    get: (phone_number: string) => {
-      if (!phone_number) {
-        return;
-      }
-      const last_four_digits = phone_number.slice(phone_number.length - 4);
-      return `***-***-${last_four_digits}`;
-    },
+    // get: (phone_number: string) => {
+    //   if (!phone_number) {
+    //     return;
+    //   }
+    //   const last_four_digits = phone_number.slice(phone_number.length - 4);
+    //   return `***-***-${last_four_digits}`;
+    // },
   })
   phone: string;
 
