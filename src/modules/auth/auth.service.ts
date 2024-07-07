@@ -143,9 +143,10 @@ export class AuthService {
       } else if (sign_up_dto?.type === TYPEFONTENDLOGIN.FireBase_Apple) {
         const jwtClaims = await verifyAppleToken({
           idToken: sign_up_dto?.token,
-          clientId: "yourAppleClientId",  // or ["app1ClientId", "app2ClientId"]
+          clientId: "910151676691-5eajhgbknmoag7jnkjsl0djdg1empeik.apps.googleusercontent.com",  // or ["app1ClientId", "app2ClientId"]
           nonce: sign_up_dto?.nonce, // optional
         });
+        console.log('jwtClaims',jwtClaims);
         if (jwtClaims?.email) {
           const { email, fullName } = jwtClaims;
           const existed_user = await this.users_service.findOneByCondition({

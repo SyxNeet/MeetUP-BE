@@ -127,9 +127,10 @@ let AuthService = class AuthService {
             else if (sign_up_dto?.type === font_end_sign_up_dto_1.TYPEFONTENDLOGIN.FireBase_Apple) {
                 const jwtClaims = await (0, verify_apple_id_token_1.default)({
                     idToken: sign_up_dto?.token,
-                    clientId: "yourAppleClientId",
+                    clientId: "910151676691-5eajhgbknmoag7jnkjsl0djdg1empeik.apps.googleusercontent.com",
                     nonce: sign_up_dto?.nonce,
                 });
+                console.log('jwtClaims', jwtClaims);
                 if (jwtClaims?.email) {
                     const { email, fullName } = jwtClaims;
                     const existed_user = await this.users_service.findOneByCondition({
