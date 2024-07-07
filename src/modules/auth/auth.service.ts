@@ -383,7 +383,7 @@ export class AuthService {
           });
         } else {
           const provider_info = await this.vendor_repository.findOneByCondition({
-            code: body?.provider_code
+            code: body?.provider_code ?  body?.provider_code.toLowerCase() : ""
           })
           if (provider_info) {
             dataUpdate.provider_code = provider_info._id;
