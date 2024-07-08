@@ -16,7 +16,7 @@ import {
 import { SignInDto } from './dto/sign-in.dto';
 import { JwtAccessTokenGuard } from './guards/jwt-access-token.guard';
 import { FontEndSendOtpDto, FontEndSignUpDto } from './dto/font-end-sign-up.dto';
-import { UpdateInfoDto, UpdateInfoSettingDto } from './dto/update-info.dto';
+import {  UpdateInfoSettingDto } from './dto/update-info.dto';
 
 @ApiTags('auth')
 @Controller('auth')
@@ -208,7 +208,7 @@ export class AuthController {
 
   @Put('profile')
   @UseGuards(JwtAccessTokenGuard)
-  async updateProfile(@Body() body: UpdateInfoDto, @Req() request: RequestWithUser) {
+  async updateProfile(@Body() body: UpdateInfoSettingDto, @Req() request: RequestWithUser) {
     const { user } = request;
     return await this.auth_service.updateProfile(body, user);
   }

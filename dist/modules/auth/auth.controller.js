@@ -268,7 +268,7 @@ __decorate([
     __param(0, (0, common_1.Body)()),
     __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [update_info_dto_1.UpdateInfoDto, Object]),
+    __metadata("design:paramtypes", [update_info_dto_1.UpdateInfoSettingDto, Object]),
     __metadata("design:returntype", Promise)
 ], AuthController.prototype, "updateProfile", null);
 __decorate([
