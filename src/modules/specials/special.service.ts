@@ -7,7 +7,7 @@ import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interf
 import { ConfigService } from '@nestjs/config';
 import { CACHE_MANAGER, Cache } from '@nestjs/cache-manager';
 import { I18nContext } from 'nestjs-i18n';
-import { ResTourByTravelType } from '@modules/app/dto/res.search.dto';
+import { ResTourStyleList } from '@modules/app/dto/res.search.dto';
 import { CurencyService } from '@modules/curency/curency.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { ToursWeatherService } from '@modules/weathers/weather.service';
@@ -89,7 +89,7 @@ export class SpecialService extends BaseServiceAbstract<Special> {
 				}
 			}
 
-			dataItems.push(new ResTourByTravelType(item?.product_id as any, lang, default_lang, {
+			dataItems.push(new ResTourStyleList(item?.product_id as any, lang, default_lang, {
 				weather: weatherData,
 				curency: curency_setting,
 				price: minPrice,

@@ -2,6 +2,7 @@ import { BookmarkService } from '@modules/bookmark/bookmark.service';
 import { CurencyService } from '@modules/curency/curency.service';
 import { LangService } from '@modules/langs/lang.service';
 import { OrderService } from '@modules/orders/order.service';
+import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { ToursReviewService } from '@modules/tour-reviews/tours-review.service';
@@ -18,10 +19,6 @@ import { Cache } from 'cache-manager';
 import { I18nContext } from 'nestjs-i18n';
 import { uid } from 'uid';
 import { AppCreateOrderDto } from './dto/app-create-order.dto';
-import { ResTourByTravelType } from './dto/res.search.dto';
-import { ResTourById } from './dto/res.tour-detai.dto';
-import { RelatedDto, SearchDto } from './dto/search.dto';
-import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 
 @Injectable()
 export class AppService {

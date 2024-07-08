@@ -1,6 +1,6 @@
 import { IdMongodb } from "@modules/shared/types/common.type";
 import { Tour } from "@modules/tours/entities/tour.entity";
-export declare class ResTourByTravelType {
+export declare class ResTourStyleList {
     id: IdMongodb;
     name: string;
     created_at: Date;
@@ -23,5 +23,6 @@ export declare class ResTourByTravelType {
     salePrice: number;
     symbol: string;
     bookmark: boolean;
+    gift: object[];
     constructor(tour: Tour, lang: string, default_lang: string, extend: any);
 }

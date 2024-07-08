@@ -14,6 +14,7 @@ import { TourType, TourTypeSchema } from '../tour-type/entities/tour.type.entity
 import { Tour, TourSchemaFactory } from './entities/tour.entity';
 import { ToursController } from './tours.controller';
 import { ToursService } from './tours.service';
+import { Gift, GiftSchema } from '@modules/shared/entities/gift.entity';
 
 @Module({
     imports: [

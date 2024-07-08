@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ResTourByTravelType = void 0;
+exports.ResTourStyleList = void 0;
 const openapi = require("@nestjs/swagger");
 const image_dto_1 = require("../../shared/dto/image.dto");
-class ResTourByTravelType {
+class ResTourStyleList {
     constructor(tour, lang, default_lang, extend) {
-        const { curency, price, bookmark } = extend;
+        const { curency, price, bookmark, gift } = extend;
         const transfer = (curency?.transfer ? curency?.transfer : 1);
         const itemPrice = price ? price : 0;
         this.bookmark = bookmark ? bookmark : false;
@@ -61,10 +61,11 @@ class ResTourByTravelType {
         this.countReview = tour?.countReview ? tour?.countReview : 0;
         this.price = itemPrice * transfer;
         this.symbol = curency?.symbol ? curency?.symbol : "$";
+        this.gift = gift;
     }
     static _OPENAPI_METADATA_FACTORY() {
-        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, lang: { required: true, type: () => [String] }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, countReview: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number }, symbol: { required: true, type: () => String }, bookmark: { required: true, type: () => Boolean } };
+        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, lang: { required: true, type: () => [String] }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, countReview: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number }, symbol: { required: true, type: () => String }, bookmark: { required: true, type: () => Boolean }, gift: { required: true, type: () => [Object] } };
     }
 }
-exports.ResTourByTravelType = ResTourByTravelType;
+exports.ResTourStyleList = ResTourStyleList;
 //# sourceMappingURL=res.search.dto.js.map

@@ -1,6 +1,5 @@
 import { IdMongodb } from "@modules/shared/types/common.type";
 import { Tour } from "@modules/tours/entities/tour.entity";
-import { ResTourByTravelType } from "./res.search.dto";
 import { Lang } from "@modules/langs/entities/lang.entity";
 import { ImageDtoType } from "@modules/shared/dto/image.dto";
 

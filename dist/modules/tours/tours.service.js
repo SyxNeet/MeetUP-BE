@@ -382,6 +382,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             this.schedule_service.findByLangAndTourId(tour_before._id),
             this.price_service.findByLangAndTourId(tour_before._id),
             this.service_service.findByLangAndTourId(tour_before._id),
+            this.service_service.findByLangAndTourId(tour_before._id),
         ]);
         const content_detail = tour_before.toJSON();
         let content_detail_lang = {};

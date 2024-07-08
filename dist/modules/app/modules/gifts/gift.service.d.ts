@@ -6,14 +6,14 @@ import { ResGiftByTourId } from './dto/res.gift';
 import { SearchGiftFilterDto } from './dto/req.filter';
 import { RelatedDto } from '@modules/app/dto/search.dto';
 import { IdMongodb } from '@modules/shared/types/common.type';
-import { ToursService } from '@modules/tours/tours.service';
+import { AppTourService } from '../tours/tour.service';
 export declare class AppGiftService {
     private readonly main_repository;
     private readonly configService;
     private readonly curency_service;
     private readonly tour_service;
     private cacheService;
-    constructor(main_repository: GiftRepositoryInterface, configService: ConfigService, curency_service: CurencyService, tour_service: ToursService, cacheService: Cache);
+    constructor(main_repository: GiftRepositoryInterface, configService: ConfigService, curency_service: CurencyService, tour_service: AppTourService, cacheService: Cache);
     getGiftFilter(query: SearchGiftFilterDto, other: any): Promise<{
         count: number;
         items: ResGiftByTourId[];

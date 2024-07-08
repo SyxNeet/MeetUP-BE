@@ -19,7 +19,7 @@ const config_1 = require("@nestjs/config");
 const nestjs_i18n_1 = require("nestjs-i18n");
 const curency_service_1 = require("../../../curency/curency.service");
 const res_gift_1 = require("./dto/res.gift");
-const tours_service_1 = require("../../../tours/tours.service");
+const tour_service_1 = require("../tours/tour.service");
 let AppGiftService = class AppGiftService {
     constructor(main_repository, configService, curency_service, tour_service, cacheService) {
         this.main_repository = main_repository;
@@ -62,7 +62,10 @@ let AppGiftService = class AppGiftService {
         const data = await this.main_repository.findOneById(id);
         let listTour = [];
         for await (const item of data?.tourId) {
-            const content = await this.tour_service.genContent(item, lang);
+            const content = await this.tour_service.genContent(item, {
+                curency,
+                user
+            });
             listTour.push(content);
         }
         return {
@@ -78,6 +81,6 @@ exports.AppGiftService = AppGiftService = __decorate([
     __param(4, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
     __metadata("design:paramtypes", [Object, config_1.ConfigService,
         curency_service_1.CurencyService,
-        tours_service_1.ToursService, Object])
+        tour_service_1.AppTourService, Object])
 ], AppGiftService);
 //# sourceMappingURL=gift.service.js.map

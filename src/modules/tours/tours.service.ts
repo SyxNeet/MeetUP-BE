@@ -402,6 +402,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             this.schedule_service.findByLangAndTourId(tour_before._id),
             this.price_service.findByLangAndTourId(tour_before._id),
             this.service_service.findByLangAndTourId(tour_before._id),
+            this.service_service.findByLangAndTourId(tour_before._id),
         ]);
         const content_detail = tour_before.toJSON();
         let content_detail_lang: any = {};

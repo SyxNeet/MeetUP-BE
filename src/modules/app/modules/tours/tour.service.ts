@@ -1,4 +1,4 @@
-import { ResTourByTravelType } from '@modules/app/dto/res.search.dto';
+import { ResTourStyleList } from '@modules/app/dto/res.search.dto';
 import { ResTourById } from '@modules/app/dto/res.tour-detai.dto';
 import { RelatedDto, SearchDto } from '@modules/app/dto/search.dto';
 import { BookmarkService } from '@modules/bookmark/bookmark.service';
@@ -30,6 +30,7 @@ import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interfa
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { ImageDtoType } from '@modules/shared/dto/image.dto';
 import { ResGiftByTourId } from '../gifts/dto/res.gift';
+import { ResGiftInListTour } from './dto/res.gift.dto';
 
 @Injectable()
 export class AppTourService {
@@ -206,23 +207,12 @@ export class AppTourService {
         let dataItems = [];
         for (let index = 0; index < data.items.length; index++) {
             const item = data.items[index];
-            const [weatherData, listPrice, bookmark] = await Promise.all([
-                this.weather_service.getTourWeatherById(item?._id),
-                this.price_service.findByLangAndTourId(item?._id),
-                this.bookmark_service.serviceCheckBookmark(item?._id, user)
-            ])
-            let minPrice = 0;
-            for await (const item of listPrice) {
-                if (item?.price < minPrice || minPrice == 0) {
-                    minPrice = item?.price;
-                }
-            }
-            dataItems.push(new ResTourByTravelType(item, lang, default_lang, {
-                weather: weatherData,
-                curency: curency_setting,
-                price: minPrice,
-                bookmark
-            }))
+            const itemContent = await this.genContentForList(item, {
+                curency_setting,
+                lang,
+                user
+            })
+            dataItems.push(itemContent)
         }
 
         return {
@@ -262,23 +252,12 @@ export class AppTourService {
         let dataItems = [];
         for (let index = 0; index < data.items.length; index++) {
             const item = data.items[index];
-            const [weatherData, listPrice, bookmark] = await Promise.all([
-                this.weather_service.getTourWeatherById(item?._id),
-                this.price_service.findByLangAndTourId(item?._id),
-                this.bookmark_service.serviceCheckBookmark(item?._id, user)
-            ])
-            let minPrice = 0;
-            for await (const item of listPrice) {
-                if (item?.price < minPrice || minPrice == 0) {
-                    minPrice = item?.price;
-                }
-            }
-            dataItems.push(new ResTourByTravelType(item, lang, default_lang, {
-                weather: weatherData,
-                curency: curency_setting,
-                price: minPrice,
-                bookmark
-            }))
+            const itemContent = await this.genContentForList(item, {
+                curency_setting,
+                lang,
+                user
+            })
+            dataItems.push(itemContent)
         }
 
         return {
@@ -317,22 +296,12 @@ export class AppTourService {
         let dataItems = [];
         for (let index = 0; index < data.items.length; index++) {
             const item = data.items[index];
-            const [weatherData, listPrice, bookmark] = await Promise.all([
-                this.weather_service.getTourWeatherById(item?._id),
-                this.price_service.findByLangAndTourId(item?._id),
-                this.bookmark_service.serviceCheckBookmark(item?._id, user)
-            ])
-            let minPrice = 0;
-            for await (const item of listPrice) {
-                if (item?.price < minPrice || minPrice == 0) {
-                    minPrice = item?.price;
-                }
-            }
-            dataItems.push(new ResTourByTravelType(item, lang, default_lang, {
-                weather: weatherData, curency: curency_setting,
-                price: minPrice,
-                bookmark
-            }))
+            const itemContent = await this.genContentForList(item, {
+                curency_setting,
+                lang,
+                user
+            })
+            dataItems.push(itemContent)
         }
 
         return {
@@ -518,22 +487,12 @@ export class AppTourService {
             let dataItems = [];
             for (let index = 0; index < data.items.length; index++) {
                 const item = data.items[index];
-                const [weatherData, listPrice, bookmark] = await Promise.all([
-                    this.weather_service.getTourWeatherById(item?._id),
-                    this.price_service.findByLangAndTourId(item?._id),
-                    this.bookmark_service.serviceCheckBookmark(item?._id, user)
-                ])
-                let minPrice = 0;
-                for await (const item of listPrice) {
-                    if (item?.price < minPrice || minPrice == 0) {
-                        minPrice = item?.price;
-                    }
-                }
-                dataItems.push(new ResTourByTravelType(item, lang, default_lang, {
-                    weather: weatherData, curency: curency_setting,
-                    price: minPrice,
-                    bookmark
-                }))
+                const itemContent = await this.genContentForList(item, {
+                    curency_setting,
+                    lang,
+                    user
+                })
+                dataItems.push(itemContent)
             }
             return {
                 location: google_data,
@@ -562,22 +521,12 @@ export class AppTourService {
             let dataItems = [];
             for (let index = 0; index < data.items.length; index++) {
                 const item = data.items[index];
-                const [weatherData, listPrice, bookmark] = await Promise.all([
-                    this.weather_service.getTourWeatherById(item?._id),
-                    this.price_service.findByLangAndTourId(item?._id),
-                    this.bookmark_service.serviceCheckBookmark(item?._id, user)
-                ])
-                let minPrice = 0;
-                for await (const item of listPrice) {
-                    if (item?.price < minPrice || minPrice == 0) {
-                        minPrice = item?.price;
-                    }
-                }
-                dataItems.push(new ResTourByTravelType(item, lang, default_lang, {
-                    weather: weatherData, curency: curency_setting,
-                    price: minPrice,
-                    bookmark
-                }))
+                const itemContent = await this.genContentForList(item, {
+                    curency_setting,
+                    lang,
+                    user
+                })
+                dataItems.push(itemContent)
             }
             return {
                 history: [
@@ -588,5 +537,46 @@ export class AppTourService {
                 data_tour: dataItems
             }
         }
+    }
+
+    async genContent(id: IdMongodb, other) {
+        const { curency, user } = other
+        const lang = I18nContext.current().lang;
+        const data = await this.main_repository.findOneById(id)
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        return this.genContentForList(data, {
+            curency_setting,
+            lang,
+            user
+        })
+    }
+
+    async genContentForList(item: Tour, {
+        curency_setting,
+        lang,
+        user
+    }) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+
+        const [weatherData, listPrice, bookmark, listGift] = await Promise.all([
+            this.weather_service.getTourWeatherById(item?._id),
+            this.price_service.findByLangAndTourId(item?._id),
+            this.bookmark_service.serviceCheckBookmark(item?._id, user),
+            this.gift_repository.findAllNoCount({
+                tourId: item?._id
+            })
+        ])
+        let minPrice = 0;
+        for await (const item of listPrice) {
+            if (item?.price < minPrice || minPrice == 0) {
+                minPrice = item?.price;
+            }
+        }
+        return new ResTourStyleList(item, lang, default_lang, {
+            weather: weatherData, curency: curency_setting,
+            price: minPrice,
+            bookmark,
+            gift: listGift ? listGift.map(item => new ResGiftInListTour(item, lang, default_lang)) : []
+        })
     }
 }

@@ -10,7 +10,7 @@ import { ResGiftByTourId } from './dto/res.gift';
 import { SearchGiftFilterDto } from './dto/req.filter';
 import { RelatedDto } from '@modules/app/dto/search.dto';
 import { IdMongodb } from '@modules/shared/types/common.type';
-import { ToursService } from '@modules/tours/tours.service';
+import { AppTourService } from '../tours/tour.service';
 
 @Injectable()
 export class AppGiftService {
@@ -19,7 +19,7 @@ export class AppGiftService {
         private readonly main_repository: GiftRepositoryInterface,
         private readonly configService: ConfigService,
         private readonly curency_service: CurencyService,
-        private readonly tour_service: ToursService,
+        private readonly tour_service: AppTourService,
         @Inject(CACHE_MANAGER)
         private cacheService: Cache,
 
@@ -63,7 +63,10 @@ export class AppGiftService {
         const data = await this.main_repository.findOneById(id)
         let listTour:any = [];
         for await(const item of data?.tourId) {
-            const content = await this.tour_service.genContent(item, lang);
+            const content = await this.tour_service.genContent(item, {
+                curency,
+                user
+            });
             listTour.push(content)
         }
         return {

@@ -2,7 +2,7 @@ import { ImageDtoType } from "@modules/shared/dto/image.dto";
 import { IdMongodb } from "@modules/shared/types/common.type";
 import { Tour } from "@modules/tours/entities/tour.entity";
 
-export class ResTourByTravelType {
+export class ResTourStyleList {
     id: IdMongodb;
     name: string;
     created_at: Date;
@@ -25,10 +25,11 @@ export class ResTourByTravelType {
     salePrice: number;
     symbol: string;
     bookmark: boolean;
+    gift: object[];
 
     constructor(tour: Tour, lang: string, default_lang: string, extend: any) {
 
-        const { curency, price, bookmark } = extend
+        const { curency, price, bookmark,  gift } = extend
         const transfer = (curency?.transfer ? curency?.transfer : 1)
         const itemPrice = price ? price : 0
         this.bookmark = bookmark ? bookmark : false
@@ -83,6 +84,7 @@ export class ResTourByTravelType {
         this.countReview = tour?.countReview ? tour?.countReview : 0;
         this.price = itemPrice * transfer;
         this.symbol = curency?.symbol ? curency?.symbol : "$"
+        this.gift = gift
         // this.salePrice = 400;
     }
 }

@@ -1,3 +1,4 @@
+import { ResTourStyleList } from '@modules/app/dto/res.search.dto';
 import { ResTourById } from '@modules/app/dto/res.tour-detai.dto';
 import { RelatedDto, SearchDto } from '@modules/app/dto/search.dto';
 import { BookmarkService } from '@modules/bookmark/bookmark.service';
@@ -16,6 +17,7 @@ import { Cache } from 'cache-manager';
 import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { GoogleMapService } from '@modules/google-map/google-map.service';
 import { SearchFilterDto } from './dto/req.filter.dto';
+import { Tour } from '@modules/tours/entities/tour.entity';
 import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { ResGiftByTourId } from '../gifts/dto/res.gift';
@@ -81,4 +83,10 @@ export declare class AppTourService {
         data_tour: any[];
         location?: undefined;
     }>;
+    genContent(id: IdMongodb, other: any): Promise<ResTourStyleList>;
+    genContentForList(item: Tour, { curency_setting, lang, user }: {
+        curency_setting: any;
+        lang: any;
+        user: any;
+    }): Promise<ResTourStyleList>;
 }

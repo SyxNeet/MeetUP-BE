@@ -92,7 +92,7 @@ let SpecialService = class SpecialService extends base_abstract_service_1.BaseSe
                     minPrice = item?.price;
                 }
             }
-            dataItems.push(new res_search_dto_1.ResTourByTravelType(item?.product_id, lang, default_lang, {
+            dataItems.push(new res_search_dto_1.ResTourStyleList(item?.product_id, lang, default_lang, {
                 weather: weatherData,
                 curency: curency_setting,
                 price: minPrice,

@@ -2,6 +2,7 @@ import { BookmarkService } from '@modules/bookmark/bookmark.service';
 import { CurencyService } from '@modules/curency/curency.service';
 import { LangService } from '@modules/langs/lang.service';
 import { OrderService } from '@modules/orders/order.service';
+import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { ToursReviewService } from '@modules/tour-reviews/tours-review.service';
@@ -14,7 +15,6 @@ import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
 import { Cache } from 'cache-manager';
 import { AppCreateOrderDto } from './dto/app-create-order.dto';
-import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 export declare class AppService {
     private readonly main_repository;
     private readonly gift_repository;

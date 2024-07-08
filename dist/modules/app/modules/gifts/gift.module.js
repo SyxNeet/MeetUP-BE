@@ -15,7 +15,7 @@ const gift_service_1 = require("./gift.service");
 const gift_entity_1 = require("../../../shared/entities/gift.entity");
 const gift_repository_1 = require("../../../shared/repositories/gift.repository");
 const gift_controller_1 = require("./gift.controller");
-const tours_module_1 = require("../../../tours/tours.module");
+const tour_module_1 = require("../tours/tour.module");
 let AppGiftModule = class AppGiftModule {
 };
 exports.AppGiftModule = AppGiftModule;
@@ -30,7 +30,7 @@ exports.AppGiftModule = AppGiftModule = __decorate([
                 },
             ]),
             curency_module_1.CurencyModule,
-            tours_module_1.ToursModule,
+            tour_module_1.AppTourModule,
         ],
         controllers: [
             gift_controller_1.AppGiftController
