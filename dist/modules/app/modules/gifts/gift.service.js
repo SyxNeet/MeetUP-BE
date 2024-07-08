@@ -19,11 +19,13 @@ const config_1 = require("@nestjs/config");
 const nestjs_i18n_1 = require("nestjs-i18n");
 const curency_service_1 = require("../../../curency/curency.service");
 const res_gift_1 = require("./dto/res.gift");
+const tours_service_1 = require("../../../tours/tours.service");
 let AppGiftService = class AppGiftService {
-    constructor(main_repository, configService, curency_service, cacheService) {
+    constructor(main_repository, configService, curency_service, tour_service, cacheService) {
         this.main_repository = main_repository;
         this.configService = configService;
         this.curency_service = curency_service;
+        this.tour_service = tour_service;
         this.cacheService = cacheService;
     }
     async getGiftFilter(query, other) {
@@ -58,15 +60,24 @@ let AppGiftService = class AppGiftService {
         const curency_setting = await this.curency_service.serviceGetOne(curency);
         const { limit, ...filter } = query;
         const data = await this.main_repository.findOneById(id);
-        return {};
+        let listTour = [];
+        for await (const item of data?.tourId) {
+            const content = await this.tour_service.genContent(item, lang);
+            listTour.push(content);
+        }
+        return {
+            count: data?.tourId ? data?.tourId.length : 0,
+            data: listTour
+        };
     }
 };
 exports.AppGiftService = AppGiftService;
 exports.AppGiftService = AppGiftService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('GiftRepositoryInterface')),
-    __param(3, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __param(4, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
     __metadata("design:paramtypes", [Object, config_1.ConfigService,
-        curency_service_1.CurencyService, Object])
+        curency_service_1.CurencyService,
+        tours_service_1.ToursService, Object])
 ], AppGiftService);
 //# sourceMappingURL=gift.service.js.map

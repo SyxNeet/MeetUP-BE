@@ -15,6 +15,7 @@ const gift_service_1 = require("./gift.service");
 const gift_entity_1 = require("../../../shared/entities/gift.entity");
 const gift_repository_1 = require("../../../shared/repositories/gift.repository");
 const gift_controller_1 = require("./gift.controller");
+const tours_module_1 = require("../../../tours/tours.module");
 let AppGiftModule = class AppGiftModule {
 };
 exports.AppGiftModule = AppGiftModule;
@@ -28,7 +29,8 @@ exports.AppGiftModule = AppGiftModule = __decorate([
                     useFactory: gift_entity_1.GiftSchemaFactory,
                 },
             ]),
-            curency_module_1.CurencyModule
+            curency_module_1.CurencyModule,
+            tours_module_1.ToursModule,
         ],
         controllers: [
             gift_controller_1.AppGiftController

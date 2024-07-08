@@ -10,6 +10,7 @@ import { ResGiftByTourId } from './dto/res.gift';
 import { SearchGiftFilterDto } from './dto/req.filter';
 import { RelatedDto } from '@modules/app/dto/search.dto';
 import { IdMongodb } from '@modules/shared/types/common.type';
+import { ToursService } from '@modules/tours/tours.service';
 
 @Injectable()
 export class AppGiftService {
@@ -18,6 +19,7 @@ export class AppGiftService {
         private readonly main_repository: GiftRepositoryInterface,
         private readonly configService: ConfigService,
         private readonly curency_service: CurencyService,
+        private readonly tour_service: ToursService,
         @Inject(CACHE_MANAGER)
         private cacheService: Cache,
 
@@ -57,14 +59,16 @@ export class AppGiftService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         const curency_setting = await this.curency_service.serviceGetOne(curency);
-        const {  limit, ...filter } = query;
+        const { limit, ...filter } = query;
         const data = await this.main_repository.findOneById(id)
-
+        let listTour:any = [];
+        for await(const item of data?.tourId) {
+            const content = await this.tour_service.genContent(item, lang);
+            listTour.push(content)
+        }
         return {
-            // count: data.count,
-            // items: data.items.map(i => new ResGiftByTourId(i, lang, default_lang, {
-            //     curency: curency_setting,
-            // })),
+            count: data?.tourId ? data?.tourId.length : 0,
+            data: listTour
         }
     }
 }

@@ -8,6 +8,7 @@ import { AppGiftService } from './gift.service';
 import { Gift, GiftSchemaFactory } from '@modules/shared/entities/gift.entity';
 import { GiftRepository } from '@modules/shared/repositories/gift.repository';
 import { AppGiftController } from './gift.controller';
+import { ToursModule } from '@modules/tours/tours.module';
 
 @Module({
     imports: [
@@ -18,7 +19,8 @@ import { AppGiftController } from './gift.controller';
                 useFactory: GiftSchemaFactory,
             },
         ]),
-        CurencyModule
+        CurencyModule,
+        ToursModule,
     ],
     controllers: [
         AppGiftController
