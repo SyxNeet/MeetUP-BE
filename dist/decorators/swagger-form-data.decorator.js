@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ApiDocsPagination = ApiDocsPagination;
-exports.ApiBodyWithSingleFile = ApiBodyWithSingleFile;
+exports.ApiBodyWithSingleFile = exports.ApiDocsPagination = void 0;
 const common_1 = require("@nestjs/common");
 const platform_express_1 = require("@nestjs/platform-express");
 const swagger_1 = require("@nestjs/swagger");
@@ -34,6 +33,7 @@ function ApiDocsPagination(entity) {
         },
     }));
 }
+exports.ApiDocsPagination = ApiDocsPagination;
 function ApiBodyWithSingleFile(name = 'file', body_properties, required_properties, local_options) {
     let properties;
     const api_body = {
@@ -68,4 +68,5 @@ function ApiBodyWithSingleFile(name = 'file', body_properties, required_properti
     }
     return (0, common_1.applyDecorators)((0, swagger_1.ApiConsumes)('multipart/form-data'), (0, swagger_1.ApiBody)(api_body), (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)(name, local_options)));
 }
+exports.ApiBodyWithSingleFile = ApiBodyWithSingleFile;
 //# sourceMappingURL=swagger-form-data.decorator.js.map

@@ -1,3 +1,4 @@
+/// <reference types="multer" />
 import { FilesService } from './files.service';
 export declare class FileController {
     private readonly mainService;

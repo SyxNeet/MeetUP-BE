@@ -24,6 +24,7 @@ class UserInfoDto {
         this.notication = user?.notication;
         this.localtion = user?.localtion;
         this.isFirstOrder = user?.isFirstOrder ? user?.isFirstOrder : true;
+        this.birthday = user?.birthday;
         this.options = {
             email: false,
             whatsapp: false,
@@ -36,7 +37,7 @@ class UserInfoDto {
         }
     }
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, email: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, username: { required: true, type: () => String }, avatar: { required: true, type: () => String }, price: { required: true, type: () => Number }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, stripe_customer_id: { required: true, type: () => String }, address: { required: true, type: () => [require("../../users/entities/address.entity").Address] }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, phone: { required: true, type: () => String }, first_login: { required: true, type: () => Boolean }, curency: { required: true, type: () => require("../../curency/entities/curency.entity").Curency }, lang: { required: true, type: () => require("../../langs/entities/lang.entity").Lang }, provider_code: { required: true, type: () => String }, whatsapp_contact: { required: true, type: () => String }, notication: { required: true, type: () => Boolean }, localtion: { required: true, type: () => Boolean }, isFirstOrder: { required: true, type: () => Boolean }, options: { required: true, type: () => Object } };
+        return { name: { required: true, type: () => String }, email: { required: true, type: () => String }, interested_languages: { required: true, enum: require("../../shared/types/common.type").LANGUAGES, isArray: true }, username: { required: true, type: () => String }, avatar: { required: true, type: () => String }, price: { required: true, type: () => Number }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, stripe_customer_id: { required: true, type: () => String }, address: { required: true, type: () => [require("../../users/entities/address.entity").Address] }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, phone: { required: true, type: () => String }, first_login: { required: true, type: () => Boolean }, curency: { required: true, type: () => require("../../curency/entities/curency.entity").Curency }, lang: { required: true, type: () => require("../../langs/entities/lang.entity").Lang }, provider_code: { required: true, type: () => String }, whatsapp_contact: { required: true, type: () => String }, notication: { required: true, type: () => Boolean }, localtion: { required: true, type: () => Boolean }, isFirstOrder: { required: true, type: () => Boolean }, birthday: { required: true, type: () => String }, options: { required: true, type: () => Object } };
     }
 }
 exports.UserInfoDto = UserInfoDto;

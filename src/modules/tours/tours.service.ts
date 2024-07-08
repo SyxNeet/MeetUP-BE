@@ -357,7 +357,6 @@ export class ToursService extends BaseServiceAbstract<Tour> {
 
     async delete(id: IdMongodb, user) {
         try {
-
             const ability = this.caslAbilityFactory.createForUser(user);
             const tour = await this.main_repository.findOneById(id)
             const tour_check = new Tour();

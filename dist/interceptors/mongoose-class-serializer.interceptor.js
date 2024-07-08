@@ -1,6 +1,5 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = MongooseClassSerializerInterceptor;
 const common_1 = require("@nestjs/common");
 const class_transformer_1 = require("class-transformer");
 const mongoose_1 = require("mongoose");
@@ -32,4 +31,5 @@ function MongooseClassSerializerInterceptor(classToIntercept) {
         }
     };
 }
+exports.default = MongooseClassSerializerInterceptor;
 //# sourceMappingURL=mongoose-class-serializer.interceptor.js.map

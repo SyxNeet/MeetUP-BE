@@ -25,6 +25,7 @@ export declare class UserInfoDto {
     notication: boolean;
     localtion: boolean;
     isFirstOrder: boolean;
+    birthday: string;
     options: Record<string, any>;
     constructor(user: User);
 }
