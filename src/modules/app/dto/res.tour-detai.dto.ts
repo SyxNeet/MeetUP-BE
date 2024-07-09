@@ -65,6 +65,8 @@ export class ResTourById {
             formatted_address: item.formatted_address,
             lat: item?.geometry?.location?.lat,
             lng: item?.geometry?.location?.lng,
+            price: item?.price || 0,
+            price_convert: (item?.price || 0 ) *  transfer
         }));
         this.destination = {
             name: tour?.destination.displayName,

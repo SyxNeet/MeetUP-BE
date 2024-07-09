@@ -82,11 +82,12 @@ export declare class AppService {
     getHome(): Promise<any>;
     getHomeTour(): Promise<any>;
     createOrder(body: AppCreateOrderDto, user: any, other: any): Promise<import("../orders/entities/order.entity").Order>;
-    getPrice(id: IdMongodb, quality: number): Promise<{
+    getPrice(id: IdMongodb, quality: number, cost_location_go: number): Promise<{
         id: IdMongodb;
         quality: number;
         price: number;
         total: number;
+        total_cost: number;
         discount: number;
     }>;
     getPriceService(id: IdMongodb, quality: number, type: string): Promise<{

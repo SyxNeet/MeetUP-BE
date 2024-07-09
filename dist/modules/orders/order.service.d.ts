@@ -30,7 +30,7 @@ export declare class OrderService extends BaseServiceAbstract<Order> {
     serviceGetOne(id: IdMongodb, user: any): Promise<Order>;
     serviceGetAll(user: any): Promise<Order[]>;
     serviceGetInfo(orderContent: any, other: any): Promise<Order>;
-    serviceGetPayData(orderContent: any): Promise<Order>;
+    serviceGetPayData(orderContent: any, lang: any): Promise<Order>;
     updateThankOrder(code: any, pay_data: any, user: any, other: any): Promise<{
         message: string;
     }>;

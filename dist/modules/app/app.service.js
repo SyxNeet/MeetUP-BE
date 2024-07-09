@@ -251,13 +251,21 @@ let AppService = class AppService {
         const checkProductId = await this.tourService.findOne(body?.product_id);
         if (checkProductId) {
             let total = 0;
+            let total_cost = 0;
             let discount = 0;
             let line_item = [];
             let extension = [];
-            const line_item_getPrice = body?.line_item.map(item => this.getPrice(item?.id, item?.quality));
+            let cost_location_go = 0;
+            for await (const item_location_go of checkProductId?.location_go) {
+                if (item_location_go?.displayName === body?.pick_up) {
+                    cost_location_go = item_location_go?.price || 0;
+                }
+            }
+            const line_item_getPrice = body?.line_item.map(item => this.getPrice(item?.id, item?.quality, cost_location_go));
             const line_item_getPriceService = body?.extension.map(item => this.getPriceService(item?.id, item?.quality, item?.type));
             for await (const item of line_item_getPrice) {
                 total += item.total;
+                total_cost += item.total_cost;
                 line_item.push(item);
             }
             for await (const item of line_item_getPriceService) {
@@ -270,6 +278,7 @@ let AppService = class AppService {
             orderDetail.price = {
                 total: total,
                 discount: discount,
+                total_cost: total_cost,
                 total_convert_vn: total * curency_setting.transfer
             };
             const infoCreate = await this.order_service.serviceCreate(orderDetail, user);
@@ -278,25 +287,27 @@ let AppService = class AppService {
                 default_lang: default_lang,
                 curency
             });
-            return this.order_service.serviceGetPayData(serviceInfo);
+            return this.order_service.serviceGetPayData(serviceInfo, lang);
         }
         else {
             throw new common_1.NotFoundException();
         }
     }
-    async getPrice(id, quality) {
+    async getPrice(id, quality, cost_location_go) {
         let total = 0;
         let price = 0;
         let discount = 0;
+        let total_cost = 0;
         const priceInfoItem = await this.price_service.findOneById(id);
         const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
         price = priceProduct;
-        total = priceProduct * quality;
+        total_cost = quality * cost_location_go;
+        total = priceProduct * quality + total_cost;
         if (priceInfoItem?.children && priceInfoItem?.children.length > 0) {
             for await (const item of priceInfoItem?.children) {
                 if (quality >= item?.number) {
                     const priceProduct = item?.price ? item?.price : 0;
-                    const priceItem = quality * priceProduct;
+                    const priceItem = quality * priceProduct + total_cost;
                     if (priceItem < total && priceProduct != 0) {
                         total = priceItem;
                         price = priceProduct;
@@ -309,6 +320,7 @@ let AppService = class AppService {
             quality: quality,
             price: price,
             total: total,
+            total_cost: total_cost,
             discount: discount,
         };
     }
@@ -370,7 +382,7 @@ let AppService = class AppService {
                 lang: lang,
                 default_lang: default_lang
             });
-            return this.order_service.serviceGetPayData(serviceInfo);
+            return this.order_service.serviceGetPayData(serviceInfo, lang);
         }
         else {
             throw new common_1.NotFoundException();

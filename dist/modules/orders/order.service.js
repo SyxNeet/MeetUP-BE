@@ -144,6 +144,8 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
                     quality: item?.quality,
                     total: item?.total,
                     total_convert: item?.total * curency_setting?.transfer,
+                    total_cost: item?.total_cost ? item?.total_cost : 0,
+                    total_cost_convert: (item?.total_cost ? item?.total_cost : 0) * curency_setting?.transfer,
                     discount: 0,
                     name: content_detail_lang?.name
                 });
@@ -202,7 +204,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         orderDetail.extension = extension;
         return orderDetail;
     }
-    async serviceGetPayData(orderContent) {
+    async serviceGetPayData(orderContent, lang) {
         let pay_data = {
             vpc_Merchant: this.config_service.get("PAY_MERCHANT"),
             vpc_AccessCode: this.config_service.get("PAY_ACCESSCODE"),
@@ -210,7 +212,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
             vpc_OrderInfo: orderContent?.code,
             vpc_Amount: orderContent?.price?.total_convert_vn * 10,
             vpc_ReturnURL: this.config_service.get("PAY_RETURN") + orderContent.code + "/thank",
-            vpc_Locale: "vn",
+            vpc_Locale: lang == "vn" ? "vn" : "en",
             vpc_Currency: "VND",
             vpc_Version: 2,
             vpc_Command: "pay",
