@@ -105,6 +105,17 @@ export class AppTourController {
         return this.mainService.getTourReviewByIdOverview(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
     }
 
+    @Get('tours/detail/:id/reviews-google')
+    // @ApiBearerAuth()
+    // @UseGuards(JwtAuthGuard)
+    async getTourReviewByGoogle(
+        @Param('id') id: IdMongodb,
+        @Query() query: ReviewOverviewDto,
+        @Request() req
+    ): Promise<any> {
+        return this.mainService.getTourReviewByGoogle(id);
+    }
+
     @Get('tours/detail/:id/weather')
     // @ApiBearerAuth()
     // @UseGuards(JwtAuthGuard)

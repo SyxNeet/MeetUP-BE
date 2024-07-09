@@ -48,4 +48,27 @@ export class GoogleMapService {
             return []
         }
     }
+
+    async getReviewGoogleByPlaceId(
+        id: string,
+    ): Promise<any> {
+        if (id) {
+            const GOOGLE_MAP_API_KEY = this.config_service.get("GOOGLE_MAP_API_KEY")
+            const { data } = await firstValueFrom(
+                this.httpService.get(`https://places.googleapis.com/v1/places/` + id, {
+                    headers: {
+                        "X-Goog-FieldMask": "formattedAddress,displayName,reviews,rating,userRatingCount", // *
+                        "X-Goog-Api-Key": GOOGLE_MAP_API_KEY,
+                    }
+                })
+            );
+            if (data) {
+                return data;
+            } else {
+                return {}
+            }
+        } else {
+            return {}
+        }
+    }
 }

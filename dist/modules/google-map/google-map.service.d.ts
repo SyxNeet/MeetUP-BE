@@ -5,4 +5,5 @@ export declare class GoogleMapService {
     private readonly config_service;
     constructor(httpService: HttpService, config_service: ConfigService);
     placesSearchText(textQuery: string): Promise<any>;
+    getReviewGoogleByPlaceId(id: string): Promise<any>;
 }

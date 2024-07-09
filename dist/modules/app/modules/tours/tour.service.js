@@ -310,6 +310,17 @@ let AppTourService = class AppTourService {
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         return this.review_service.findOverviewByTourId(id, options);
     }
+    async getTourReviewByGoogle(id) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const tourInfo = await this.main_repository.findOneById(id);
+        if (tourInfo?.destination?.place_id) {
+            return this.google_map_service.getReviewGoogleByPlaceId(tourInfo?.destination?.place_id);
+        }
+        else {
+            return new common_1.NotFoundException();
+        }
+    }
     async getPrice(id, quality) {
         let total = 0;
         let price = 0;

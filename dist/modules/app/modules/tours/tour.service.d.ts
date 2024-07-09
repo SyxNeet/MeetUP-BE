@@ -56,6 +56,7 @@ export declare class AppTourService {
     }>;
     getTourById(id: IdMongodb, other: any): Promise<ResTourById>;
     getTourReviewByIdOverview(id: IdMongodb, options: any): Promise<import("@modules/shared/types/common.type").FindAllResponse<import("../../../tour-reviews/entities/tour.review.entity").TourReview>>;
+    getTourReviewByGoogle(id: IdMongodb): Promise<any>;
     getPrice(id: IdMongodb, quality: number): Promise<{
         id: IdMongodb;
         quality: number;
