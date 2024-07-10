@@ -34,7 +34,7 @@ export class GoogleMapService {
                     "pageSize": 5
                 }, {
                     headers: {
-                        "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.types,places.websiteUri,places.location", // *
+                        "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,places.types,places.websiteUri,places.location", // *
                         "X-Goog-Api-Key": GOOGLE_MAP_API_KEY,
                     }
                 })

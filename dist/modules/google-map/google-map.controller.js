@@ -20,7 +20,6 @@ const google_map_service_1 = require("./google-map.service");
 const axios_1 = require("@nestjs/axios");
 const config_1 = require("@nestjs/config");
 const get_map_dto_1 = require("./dto/get-map.dto");
-const rxjs_1 = require("rxjs");
 const className = 'google-map';
 let GoogleMapController = class GoogleMapController {
     constructor(config_service, mainService, httpService) {
@@ -30,11 +29,7 @@ let GoogleMapController = class GoogleMapController {
     }
     async findAll(query, req) {
         const { queryText, type = "textquery" } = query;
-        const GOOGLE_MAP_API_KEY = this.config_service.get("GOOGLE_MAP_API_KEY");
-        const { data } = await (0, rxjs_1.firstValueFrom)(this.httpService.get(`https://maps.googleapis.com/maps/api/place/textsearch/json?query=${queryText}&inputtype=${type}&key=${GOOGLE_MAP_API_KEY}`).pipe((0, rxjs_1.catchError)((error) => {
-            throw 'An error happened!';
-        })));
-        return data;
+        return this.mainService.placesSearchText(queryText);
     }
 };
 exports.GoogleMapController = GoogleMapController;

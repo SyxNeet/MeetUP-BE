@@ -33,16 +33,16 @@ export class GoogleMapController {
         @Request() req
     ): Promise<any> {
         const { queryText, type = "textquery" } = query
-        const GOOGLE_MAP_API_KEY = this.config_service.get("GOOGLE_MAP_API_KEY")
-        const { data } = await firstValueFrom(
-            this.httpService.get(`https://maps.googleapis.com/maps/api/place/textsearch/json?query=${queryText}&inputtype=${type}&key=${GOOGLE_MAP_API_KEY}`).pipe(
-                catchError((error: AxiosError) => {
-                    throw 'An error happened!';
-                }),
-            ),
-        );
-        return data;
-        // return this.mainService.placesSearchText(queryText);
+        // const GOOGLE_MAP_API_KEY = this.config_service.get("GOOGLE_MAP_API_KEY")
+        // const { data } = await firstValueFrom(
+        //     this.httpService.get(`https://places.googleapis.com/v1/places:searchText?query=${queryText}&inputtype=${type}&key=${GOOGLE_MAP_API_KEY}`).pipe(
+        //         catchError((error: AxiosError) => {
+        //             throw 'An error happened!';
+        //         }),
+        //     ),
+        // );
+        // return data;
+        return this.mainService.placesSearchText(queryText);
     }
 
 }
