@@ -314,8 +314,8 @@ let AppTourService = class AppTourService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const tourInfo = await this.main_repository.findOneById(id);
-        if (tourInfo?.destination?.place_id) {
-            return this.google_map_service.getReviewGoogleByPlaceId(tourInfo?.destination?.place_id);
+        if (tourInfo?.google_map_url?.id) {
+            return this.google_map_service.getReviewGoogleByPlaceId(tourInfo?.google_map_url?.id);
         }
         else {
             return new common_1.NotFoundException();

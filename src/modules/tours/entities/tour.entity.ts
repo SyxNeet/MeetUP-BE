@@ -247,8 +247,11 @@ export class Tour extends BaseEntity {
     @Prop()
     video_url: string
 
-    @Prop()
-    google_map_url: string
+    @Prop({
+        type: SchemaTypes.Mixed,
+        required: true
+    })
+    google_map_url: Record<string, any>;
 
     @Prop()
     trip_advisor_url: string

@@ -38,7 +38,7 @@ export declare class CreateTourDto {
     extra_service?: CreateTourServiceDto[];
     startDayRelay: string[];
     video_url: string;
-    google_map_url: string;
+    google_map_url: Record<string, any>;
     trip_advisor_url: string;
     vendorId: Vendor;
     commission_firstdeal: number;

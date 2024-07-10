@@ -377,11 +377,11 @@ export class AppTourService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         const tourInfo = await this.main_repository.findOneById(id)
-        
+
         // Lấy ratetour
-        if(tourInfo?.destination?.place_id){
-            return this.google_map_service.getReviewGoogleByPlaceId(tourInfo?.destination?.place_id)
-        }else{
+        if (tourInfo?.google_map_url?.id) {
+            return this.google_map_service.getReviewGoogleByPlaceId(tourInfo?.google_map_url?.id)
+        } else {
             return new NotFoundException();
         }
     }

@@ -17,7 +17,7 @@ export declare class ResTourById {
     travel_type: any[];
     cat: any;
     rate: number;
-    google_map_url: string;
+    google_map_url: Record<string, any>;
     trip_advisor_url: string;
     extra_service: string;
     schedules: any;

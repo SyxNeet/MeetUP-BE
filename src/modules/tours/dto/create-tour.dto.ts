@@ -164,8 +164,8 @@ export class CreateTourDto {
 	video_url: string
 
 	@IsOptional()
-	@IsString()
-	google_map_url: string
+	@IsObject()
+	google_map_url: Record<string, any>
 
 	@IsOptional()
 	@IsString()

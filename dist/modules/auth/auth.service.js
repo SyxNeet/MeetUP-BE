@@ -22,11 +22,11 @@ const bcrypt = require("bcryptjs");
 const rxjs_1 = require("rxjs");
 const jwt_constraint_1 = require("../../constraints/jwt.constraint");
 const font_end_sign_up_dto_1 = require("./dto/font-end-sign-up.dto");
+const status_enum_1 = require("../shared/enums/status.enum");
 const dayjs = require("dayjs");
 const auth_1 = require("firebase-admin/auth");
-const user_info_dto_1 = require("./dto/user-info.dto");
 const uid_1 = require("uid");
-const status_enum_1 = require("../shared/enums/status.enum");
+const user_info_dto_1 = require("./dto/user-info.dto");
 let AuthService = class AuthService {
     constructor(config_service, users_service, jwt_service, httpService, otp_repository, vendor_repository) {
         this.config_service = config_service;

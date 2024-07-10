@@ -21,14 +21,13 @@ import { FontEndSendOtpDto, FontEndSignUpDto, TYPEFONTENDLOGIN } from './dto/fon
 import { SignUpDto } from './dto/sign-up.dto';
 import { TokenPayload } from './interfaces/token.interface';
 
-import * as dayjs from 'dayjs'
+import { EStatus } from '@modules/shared/enums/status.enum';
+import { VendorRepositoryInterface } from '@modules/vendor/interfaces/vendor.interface';
+import * as dayjs from 'dayjs';
 import { getAuth } from "firebase-admin/auth";
+import { uid } from 'uid';
 import { UserInfoDto } from './dto/user-info.dto';
 import { OtpRepositoryInterface } from './interfaces/otp.interface';
-import { uid } from 'uid';
-import { EStatus } from '@modules/shared/enums/status.enum';
-import verifyAppleToken from "verify-apple-id-token";
-import { VendorRepositoryInterface } from '@modules/vendor/interfaces/vendor.interface';
 
 @Injectable()
 export class AuthService {

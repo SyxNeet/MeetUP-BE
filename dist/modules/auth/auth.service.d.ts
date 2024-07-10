@@ -6,9 +6,9 @@ import { JwtService } from '@nestjs/jwt';
 import { FontEndSendOtpDto, FontEndSignUpDto } from './dto/font-end-sign-up.dto';
 import { SignUpDto } from './dto/sign-up.dto';
 import { TokenPayload } from './interfaces/token.interface';
+import { VendorRepositoryInterface } from '@modules/vendor/interfaces/vendor.interface';
 import { UserInfoDto } from './dto/user-info.dto';
 import { OtpRepositoryInterface } from './interfaces/otp.interface';
-import { VendorRepositoryInterface } from '@modules/vendor/interfaces/vendor.interface';
 export declare class AuthService {
     private config_service;
     private readonly users_service;
