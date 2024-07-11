@@ -23,6 +23,8 @@ import { ImageDtoType } from '@modules/shared/dto/image.dto';
 import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import { ListOrderDto } from './dto/list-order.dto';
+import * as dayjs from 'dayjs';
 
 @Injectable()
 export class OrderService extends BaseServiceAbstract<Order> {
@@ -43,16 +45,28 @@ export class OrderService extends BaseServiceAbstract<Order> {
     super(main_repository);
   }
 
-  async findAllOrder(
-    filter?: object,
-    projection?: string,
-    options?: {
-      skip: number;
-      limit: number;
-    },
-  ) {
-    const { skip, limit } = options;
-    const listOrder = await this.orderModel.aggregate([
+  async findAllOrder(query: ListOrderDto) {
+    const { offset, limit, search, dateFrom, dateTo } = query;
+    let to, from;
+
+    if (!dateFrom && !!dateTo) {
+      to = dateTo;
+      from = dayjs(dateTo).startOf('month').format('YYYY-MM-DD');
+    }
+    if (!!dateFrom && !dateTo) {
+      from = dateFrom;
+      to = dayjs(dateFrom).endOf('month').format('YYYY-MM-DD');
+    }
+    if (!!dateFrom && !!dateTo) {
+      to = dateTo;
+      from = dateFrom;
+    }
+    // if (!dateFrom && !dateTo) {
+    //   to = dayjs().endOf('month').format('YYYY-MM-DD');
+    //   from = dayjs().startOf('month').format('YYYY-MM-DD');
+    // }
+
+    const pipeline: any = [
       {
         $lookup: {
           from: 'users',
@@ -95,22 +109,69 @@ export class OrderService extends BaseServiceAbstract<Order> {
           preserveNullAndEmptyArrays: true,
         },
       },
+      // {
+      //   $project: {
+      //     'customer.fullName': {
+      //       $concat: ['$customer.first_name', ' ', '$customer.last_name'],
+      //     },
+      //     'customer.email': '$customer.email',
+      //     'customer.phone': '$customer.phone',
+      //     pax: { $size: '$line_item' },
+      //     price: 1,
+      //     date: 1,
+      //     status: true,
+      //   },
+      // },
       {
-        $project: {
-            "customer.fullName": { $concat: ["$customer.first_name", " ", "$customer.last_name"] },
-            "customer.email": "$customer.email",
-            "customer.phone": "$customer.phone",
+        $match: {
+          $or: [
+            { 'customer.fullName': { $regex: new RegExp(search, 'i') } },
+            { 'customer.email': { $regex: new RegExp(search, 'i') } },
+            { 'customer.phone': { $regex: new RegExp(search, 'i') } },
+          ],
         },
       },
+    ];
+    let pipelineData: any = [];
+    let pipelineCount: any = [];
+
+    if (from && to) {
+      pipeline.push({
+        $match: {
+          date: {
+            $gte: from,
+            $lte: to,
+          },
+        },
+      });
+    }
+
+    pipelineData = [
+      ...pipeline,
       {
-        $skip: (skip - 1) * limit,
+        $skip: (Number(offset) - 1) * Number(limit),
       },
       {
-        $limit: limit,
+        $limit: Number(limit),
       },
+    ];
+
+    pipelineCount = [
+      ...pipeline,
+      {
+        $count: 'total',
+      },
+    ];
+
+    const [listOrder, count] = await Promise.all([
+      this.orderModel.aggregate(pipelineData),
+      this.orderModel.aggregate(pipelineCount),
     ]);
-    return listOrder;
- 
+
+    return {
+      count: count[0].total || 0,
+      items: listOrder,
+    };
   }
 
   async createBy(
