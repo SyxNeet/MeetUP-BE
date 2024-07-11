@@ -36,7 +36,7 @@ export class OrderController {
         @Query('limit', ParseIntPipe) limit: number,
         @Query() query: any, @Request() req
     ): Promise<any> {
-        return this.mainService.findAll({}, null, {
+        return this.mainService.findAllOrder({}, null, {
             skip: offset,
             limit: limit
         });
