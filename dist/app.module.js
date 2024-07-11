@@ -40,6 +40,7 @@ const bookmark_module_1 = require("./modules/bookmark/bookmark.module");
 const location_module_1 = require("./modules/locations/location.module");
 const special_module_1 = require("./modules/specials/special.module");
 const cms_module_1 = require("./modules/cms/cms.module");
+const hotel_scraper_module_1 = require("./modules/tripadvisor/hotel-scraper.module");
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(i18n_middleware_1.I18nMiddleware).exclude('app/order/(.*)/thank', 'app/order/ipn').forRoutes('*');
@@ -134,6 +135,7 @@ exports.AppModule = AppModule = __decorate([
             location_module_1.LocationModule,
             special_module_1.SpecialModule,
             cms_module_1.CMSModule,
+            hotel_scraper_module_1.HotelScraperModule,
         ],
         controllers: [],
         providers: [],

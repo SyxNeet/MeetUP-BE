@@ -38,6 +38,7 @@ import { LocationModule } from '@modules/locations/location.module';
 import { SpecialModule } from '@modules/specials/special.module';
 import { AppLocationModule } from '@modules/app/modules/locations/location.module';
 import { CMSModule } from '@modules/cms/cms.module';
+import { HotelScraperModule } from '@modules/tripadvisor/hotel-scraper.module';
 
 @Module({
   imports: [
@@ -149,6 +150,7 @@ import { CMSModule } from '@modules/cms/cms.module';
     LocationModule,
     SpecialModule,
     CMSModule,
+    HotelScraperModule,
     // TourScheduleModule,
     // TourPriceModule,
     // TourHiglightModule,
