@@ -109,19 +109,21 @@ export class OrderService extends BaseServiceAbstract<Order> {
           preserveNullAndEmptyArrays: true,
         },
       },
-      // {
-      //   $project: {
-      //     'customer.fullName': {
-      //       $concat: ['$customer.first_name', ' ', '$customer.last_name'],
-      //     },
-      //     'customer.email': '$customer.email',
-      //     'customer.phone': '$customer.phone',
-      //     pax: { $size: '$line_item' },
-      //     price: 1,
-      //     date: 1,
-      //     status: true,
-      //   },
-      // },
+      {
+        $project: {
+          'customer.fullName': {
+            $concat: ['$customer.first_name', ' ', '$customer.last_name'],
+          },
+          'customer.email': '$customer.email',
+          'customer.phone': '$customer.phone',
+          pax: { $sum: '$line_item.quality' },
+          price: 1,
+          date: 1,
+          status: true,
+          created_at: 1,
+          vendors: 1,
+        },
+      },
       {
         $match: {
           $or: [
