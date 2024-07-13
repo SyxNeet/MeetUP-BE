@@ -19,7 +19,7 @@ const status_enum_1 = require("../enums/status.enum");
 const base_entity_1 = require("../base/base.entity");
 let Notication = class Notication extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { data: { required: true, type: () => Object }, is_read: { required: true, type: () => Boolean }, is_status: { required: true, enum: require("../enums/status.enum").EStatus }, userId: { required: true, type: () => String } };
+        return { data: { required: true, type: () => Object }, content: { required: true, type: () => Object }, type: { required: true, type: () => Object }, is_read: { required: true, type: () => Boolean }, is_status: { required: true, enum: require("../enums/status.enum").EStatus }, userId: { required: true, type: () => String } };
     }
 };
 exports.Notication = Notication;
@@ -29,6 +29,18 @@ __decorate([
     }),
     __metadata("design:type", Object)
 ], Notication.prototype, "data", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String
+    }),
+    __metadata("design:type", String)
+], Notication.prototype, "content", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String
+    }),
+    __metadata("design:type", String)
+], Notication.prototype, "type", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         type: Boolean,

@@ -29,6 +29,8 @@ import { BaseEntity } from '../base/base.entity';
 export type NoticationDocument = HydratedDocument<Notication>;
 export declare class Notication extends BaseEntity {
     data: Record<string, any>;
+    content: String;
+    type: String;
     is_read: boolean;
     is_status: EStatus;
     userId: string;

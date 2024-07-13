@@ -24,6 +24,16 @@ export class Notication extends BaseEntity {
     data: Record<string, any>;
 
     @Prop({
+        type: String
+    })
+    content: String;
+
+    @Prop({
+        type: String
+    })
+    type: String;
+
+    @Prop({
         type: Boolean,
         default: false,
     })

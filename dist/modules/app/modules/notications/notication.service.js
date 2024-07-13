@@ -56,7 +56,12 @@ let AppNoticationService = class AppNoticationService {
             limit: limit,
         };
         return await this.main_repository.findAll({
-            userId: user?._id
+            $or: [
+                { type: "all" },
+                {
+                    userId: user?._id
+                }
+            ]
         }, null, options);
     }
     async readNotication(body, user) {
