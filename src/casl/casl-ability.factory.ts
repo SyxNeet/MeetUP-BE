@@ -1,5 +1,4 @@
 import { USER_ROLE } from "@modules/user-roles/entities/user-role.entity";
-import { User } from "@modules/users/entities/user.entity";
 import { Injectable } from "@nestjs/common";
 import { Action } from "@modules/shared/types/common.type";
 import { AbilityBuilder, createMongoAbility, AbilityClass, Ability, InferSubjects, ExtractSubjectType } from '@casl/ability';
@@ -12,8 +11,9 @@ import { TourHighlight } from "@modules/tour-higlights/entities/tour.highlight.e
 import { Vendor } from "@modules/vendor/entities/vendor.entity";
 import { Lang } from "@modules/langs/entities/lang.entity";
 import { TourReview } from "@modules/tour-reviews/entities/tour.review.entity";
-import { FirebaseToken } from "@modules/firebase/entities/firebase-token.entity";
+import { FirebaseToken } from "@modules/shared/entities/firebase-token.entity";
 import { Order } from "@modules/orders/entities/order.entity";
+import { User } from "@modules/shared/entities/user.entity";
 
 type Subjects = InferSubjects<
     typeof TourType |

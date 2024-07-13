@@ -1,8 +1,8 @@
 /// <reference types="multer" />
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { User } from './entities/user.entity';
 import { UsersService } from './users.service';
+import { User } from '@modules/shared/entities/user.entity';
 export declare class UsersController {
     private readonly users_service;
     constructor(users_service: UsersService);

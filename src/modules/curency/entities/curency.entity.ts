@@ -1,5 +1,4 @@
 import { BaseEntity } from '@modules/shared/base/base.entity';
-import { User } from '@modules/users/entities/user.entity';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import mongoose, { HydratedDocument } from 'mongoose';
 import { IdMongodb } from '@modules/shared/types/common.type';

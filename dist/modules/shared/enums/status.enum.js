@@ -9,6 +9,11 @@ var EStatus;
     EStatus["disbursed"] = "disbursed";
     EStatus["finish"] = "finish";
     EStatus["stop"] = "stop";
+    EStatus["delete"] = "delete";
     EStatus["draft"] = "draft";
+    EStatus["sendcreate"] = "sendcreate";
+    EStatus["sending"] = "sending";
+    EStatus["sended"] = "sended";
+    EStatus["senderor"] = "senderor";
 })(EStatus || (exports.EStatus = EStatus = {}));
 //# sourceMappingURL=status.enum.js.map

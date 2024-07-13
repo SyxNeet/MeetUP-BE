@@ -11,9 +11,9 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TourPriceSchemaFactory = exports.TourPriceSchema = exports.TourPrice = void 0;
 const openapi = require("@nestjs/swagger");
+const base_entity_1 = require("../../shared/base/base.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
-const base_entity_1 = require("../../shared/base/base.entity");
 class ContentEntity {
     static _OPENAPI_METADATA_FACTORY() {
         return { name: { required: true, type: () => String } };

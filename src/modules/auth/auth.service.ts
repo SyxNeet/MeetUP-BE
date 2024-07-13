@@ -1,4 +1,3 @@
-import { User } from '@modules/users/entities/user.entity';
 import { UsersService } from '@modules/users/users.service';
 import { HttpService } from '@nestjs/axios';
 import {
@@ -28,6 +27,7 @@ import { getAuth } from "firebase-admin/auth";
 import { uid } from 'uid';
 import { UserInfoDto } from './dto/user-info.dto';
 import { OtpRepositoryInterface } from './interfaces/otp.interface';
+import { User } from '@modules/shared/entities/user.entity';
 
 @Injectable()
 export class AuthService {
@@ -155,7 +155,7 @@ export class AuthService {
             return false
           });
         if (typeof info === 'object') {
-          const { exp, email,  user_id, uid } = info;
+          const { exp, email, user_id, uid } = info;
           const existed_user = await this.users_service.findOneByCondition({
             email: email,
           });
@@ -419,8 +419,6 @@ export class AuthService {
     plain_text: string,
     hashed_text: string,
   ) {
-    console.log('plain_text', plain_text);
-    console.log('hashed_text', hashed_text);
     const is_matching = await bcrypt.compare(plain_text, hashed_text);
     if (!is_matching) {
       throw new BadRequestException();

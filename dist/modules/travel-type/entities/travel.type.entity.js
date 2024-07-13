@@ -13,10 +13,10 @@ exports.TravelTypeSchemaFactory = exports.TravelTypeSchema = exports.TravelType 
 const openapi = require("@nestjs/swagger");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
-const user_entity_1 = require("../../users/entities/user.entity");
 const base_entity_1 = require("../../shared/base/base.entity");
 const class_transformer_1 = require("class-transformer");
 const files_entity_1 = require("../../files/entities/files.entity");
+const user_entity_1 = require("../../shared/entities/user.entity");
 let TravelType = class TravelType extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
         return { name: { required: true, type: () => String }, slug: { required: true, type: () => String }, content: { required: true, type: () => String }, description: { required: true, type: () => String }, images: { required: true, type: () => require("../../files/entities/files.entity").Files }, author: { required: true, type: () => Object } };

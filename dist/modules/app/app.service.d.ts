@@ -41,6 +41,7 @@ import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
 import { Cache } from 'cache-manager';
 import { AppCreateOrderDto } from './dto/app-create-order.dto';
+import { CommissionService } from '@modules/commission/commission.service';
 export declare class AppService {
     private readonly main_repository;
     private readonly gift_repository;
@@ -57,7 +58,8 @@ export declare class AppService {
     private readonly bookmark_service;
     private readonly httpService;
     private cacheService;
-    constructor(main_repository: ToursRepositoryInterface, gift_repository: GiftRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, order_service: OrderService, lang_service: LangService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, httpService: HttpService, cacheService: Cache);
+    private readonly commissionService;
+    constructor(main_repository: ToursRepositoryInterface, gift_repository: GiftRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, order_service: OrderService, lang_service: LangService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, httpService: HttpService, cacheService: Cache, commissionService: CommissionService);
     getAppConfig(): Promise<{
         in_review: boolean;
         curency: {

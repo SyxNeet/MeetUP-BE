@@ -10,7 +10,7 @@ import { PassportModule } from '@nestjs/passport';
 import { HttpModule } from '@nestjs/axios';
 import { OtpRepository } from './repositories/otp.repository';
 import { MongooseModule } from '@nestjs/mongoose';
-import { Otp, OtpSchema } from './entities/otp.entity';
+import { Otp, OtpSchema } from '../shared/entities/otp.entity';
 import { Vendor, VendorSchema } from '@modules/vendor/entities/vendor.entity';
 import { VendorRepository } from '@modules/shared/repositories/vendor.repository';
 

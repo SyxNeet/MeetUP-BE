@@ -3,10 +3,11 @@ import { OrderService } from './order.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { Order } from './entities/order.entity';
 import { UpdateOrderDto } from './dto/update-order.dto';
+import { ListOrderDto } from './dto/list-order.dto';
 export declare class OrderController {
     private readonly mainService;
     constructor(mainService: OrderService);
-    findAll(idTour: IdMongodb, offset: number, limit: number, query: any, req: any): Promise<any>;
+    findAll(idTour: IdMongodb, query: ListOrderDto): Promise<any>;
     GetById(id: IdMongodb): Promise<any>;
     create(idTour: IdMongodb, body: CreateOrderDto, req: any): Promise<Order>;
     update(id: string, body: UpdateOrderDto, req: any): Promise<void>;

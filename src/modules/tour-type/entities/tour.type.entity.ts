@@ -5,9 +5,9 @@ import { Lang } from '../../langs/entities/lang.entity';
 import { TourHighlight } from '../../tour-higlights/entities/tour.highlight.entity';
 import { NextFunction } from 'express';
 import { BaseEntity } from '@modules/shared/base/base.entity';
-import { User } from '@modules/users/entities/user.entity';
 import { Transform, Type } from 'class-transformer';
 import { IdMongodb } from '@modules/shared/types/common.type';
+import { User } from '@modules/shared/entities/user.entity';
 
 export type TourTypeDocument = HydratedDocument<TourType>;
 

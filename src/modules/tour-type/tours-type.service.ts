@@ -3,7 +3,6 @@ import { CreateTourTypeDto } from './dto/create-tour-type.dto';
 import { TourType } from './entities/tour.type.entity';
 import { TourTypeRepositoryInterface } from './interfaces/tour-type.interface';
 import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.service';
-import { User } from '@modules/users/entities/user.entity';
 import { CaslAbilityFactory } from '@Acl/casl-ability.factory';
 import { Action, IdMongodb } from '@modules/shared/types/common.type';
 import { UpdateTourTypeDto } from './dto/update-tour-type.dto';

@@ -24,7 +24,7 @@
 /// <reference types="mongoose/types/inferschematype" />
 /// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
-import { User } from '@modules/users/entities/user.entity';
+import { User } from '@modules/shared/entities/user.entity';
 import * as mongoose from 'mongoose';
 export declare enum COLLECTION_LEVEL {
     EASY = "easy",

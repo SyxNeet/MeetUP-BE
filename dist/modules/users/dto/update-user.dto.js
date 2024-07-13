@@ -13,11 +13,11 @@ exports.UpdateStudentCardDto = exports.UpdateUserDto = void 0;
 const openapi = require("@nestjs/swagger");
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
-const user_entity_1 = require("../entities/user.entity");
 const create_user_dto_1 = require("./create-user.dto");
+const user_entity_1 = require("../../shared/entities/user.entity");
 class UpdateUserDto extends (0, swagger_1.PartialType)((0, swagger_1.OmitType)(create_user_dto_1.CreateUserDto, ['email', 'password', 'username'])) {
     static _OPENAPI_METADATA_FACTORY() {
-        return { phone_number: { required: false, type: () => String }, date_of_birth: { required: false, type: () => Date }, gender: { required: false, enum: require("../entities/user.entity").GENDER }, headline: { required: false, type: () => String, maxLength: 200 } };
+        return { phone_number: { required: false, type: () => String }, date_of_birth: { required: false, type: () => Date }, gender: { required: false, enum: require("../../shared/entities/user.entity").GENDER }, headline: { required: false, type: () => String, maxLength: 200 } };
     }
 }
 exports.UpdateUserDto = UpdateUserDto;

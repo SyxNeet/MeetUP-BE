@@ -29,8 +29,9 @@ const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const nestjs_i18n_1 = require("nestjs-i18n");
 const uid_1 = require("uid");
+const commission_service_1 = require("../commission/commission.service");
 let AppService = class AppService {
-    constructor(main_repository, gift_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, order_service, lang_service, weather_service, bookmark_service, httpService, cacheService) {
+    constructor(main_repository, gift_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, order_service, lang_service, weather_service, bookmark_service, httpService, cacheService, commissionService) {
         this.main_repository = main_repository;
         this.gift_repository = gift_repository;
         this.tourService = tourService;
@@ -46,15 +47,16 @@ let AppService = class AppService {
         this.bookmark_service = bookmark_service;
         this.httpService = httpService;
         this.cacheService = cacheService;
+        this.commissionService = commissionService;
     }
     async getAppConfig() {
         const [curency, langs] = await Promise.all([
             this.curency_service.getAll(),
-            this.lang_service.getAll()
+            this.lang_service.getAll(),
         ]);
         return {
             in_review: false,
-            curency: curency.map(item => ({
+            curency: curency.map((item) => ({
                 id: item?._id,
                 slug: item?.slug,
                 name: item?.name,
@@ -65,7 +67,7 @@ let AppService = class AppService {
                 icon: item?.icon,
                 symbol: item?.symbol,
             })),
-            langs: langs.map(item => ({
+            langs: langs.map((item) => ({
                 id: item?._id,
                 slug: item?.slug,
                 name: item?.name,
@@ -78,120 +80,120 @@ let AppService = class AppService {
         let data = [
             {
                 id: 'menu',
-                title: "",
+                title: '',
                 type: 'menu',
                 style: 'menu-horizontal',
                 option: {
-                    "show": 5
+                    show: 5,
                 },
                 children: [
                     {
-                        title: "Translate",
-                        router: "translate"
+                        title: 'Translate',
+                        router: 'translate',
                     },
                     {
-                        title: "Money transfer",
-                        router: "money_transfer"
+                        title: 'Money transfer',
+                        router: 'money_transfer',
                     },
                     {
-                        title: "Vietnam AI travel",
-                        router: "vietnam_ai_travel"
+                        title: 'Vietnam AI travel',
+                        router: 'vietnam_ai_travel',
                     },
                     {
-                        title: "Meetup Camera",
-                        router: "meetup_camera"
+                        title: 'Meetup Camera',
+                        router: 'meetup_camera',
                     },
                     {
-                        title: "Emergency contact",
-                        router: "emergency_contact"
-                    }
-                ]
+                        title: 'Emergency contact',
+                        router: 'emergency_contact',
+                    },
+                ],
             },
             {
-                id: "Recently Viewed",
-                title: "Recently Viewed",
+                id: 'Recently Viewed',
+                title: 'Recently Viewed',
                 type: 'travel-tour-recently-viewed',
-                style: "horizontal",
+                style: 'horizontal',
                 options: {
-                    limit: 6
-                }
+                    limit: 6,
+                },
             },
             {
-                id: "Location",
-                title: "Location",
-                "type": "travel-tour-location",
-                "style": "horizontal",
+                id: 'Location',
+                title: 'Location',
+                type: 'travel-tour-location',
+                style: 'horizontal',
                 options: {
-                    limit: 5
-                }
+                    limit: 5,
+                },
             },
             {
-                id: "menu-travel",
-                title: "Activities",
+                id: 'menu-travel',
+                title: 'Activities',
                 type: 'menu-travel',
                 style: 'horizontal',
                 children: [
                     {
-                        id: "66482a90684a48719f0eec46",
-                        title: "Motorbike"
+                        id: '66482a90684a48719f0eec46',
+                        title: 'Motorbike',
                     },
                     {
-                        id: "66482a94684a48719f0eec47",
-                        title: "Trekking"
+                        id: '66482a94684a48719f0eec47',
+                        title: 'Trekking',
                     },
                     {
-                        id: "66482aac684a48719f0eec48",
-                        title: "Paragliding"
+                        id: '66482aac684a48719f0eec48',
+                        title: 'Paragliding',
                     },
                     {
-                        id: "66482aaf684a48719f0eec49",
-                        title: "Surf"
+                        id: '66482aaf684a48719f0eec49',
+                        title: 'Surf',
                     },
                     {
-                        id: "66482a4a684a48719f0eec45",
-                        title: "Diving"
+                        id: '66482a4a684a48719f0eec45',
+                        title: 'Diving',
                     },
                     {
-                        id: "66482a42684a48719f0eec43",
-                        title: "Food"
+                        id: '66482a42684a48719f0eec43',
+                        title: 'Food',
                     },
                     {
-                        id: "66482aca684a48719f0eec4a",
-                        title: "Nature"
+                        id: '66482aca684a48719f0eec4a',
+                        title: 'Nature',
                     },
                     {
-                        id: "662f68a40952fc0c15589399",
-                        title: "Culture"
-                    }
-                ]
+                        id: '662f68a40952fc0c15589399',
+                        title: 'Culture',
+                    },
+                ],
             },
             {
-                id: "66482a46684a48719f0eec44",
-                title: "Best choice this month",
-                "type": "travel-tour",
-                "style": "slide",
+                id: '66482a46684a48719f0eec44',
+                title: 'Best choice this month',
+                type: 'travel-tour',
+                style: 'slide',
                 options: {
-                    limit: 4
-                }
+                    limit: 4,
+                },
             },
             {
-                id: "664c5bd3684a48719f0eec4c",
-                title: "Tour from Hanoi",
-                "type": "travel-tour",
-                "style": "horizontal",
+                id: '664c5bd3684a48719f0eec4c',
+                title: 'Tour from Hanoi',
+                type: 'travel-tour',
+                style: 'horizontal',
                 options: {
-                    limit: 5
-                }
+                    limit: 5,
+                },
             },
             {
-                id: "664c5bd7684a48719f0eec4d",
-                title: "Explore Hanoi",
-                "type": "travel-tour",
-                "style": "horizontal",
+                id: '664c5bd7684a48719f0eec4d',
+                title: 'Explore Hanoi',
+                type: 'travel-tour',
+                style: 'horizontal',
                 options: {
-                    limit: 5
-                }
-            }
+                    limit: 5,
+                },
+            },
         ];
         return data;
     }
@@ -199,34 +201,34 @@ let AppService = class AppService {
         let data = [
             {
                 id: 'travel-tour-location',
-                title: "Location",
+                title: 'Location',
                 type: 'travel-tour-location',
                 style: 'horizontal',
             },
             {
-                id: "66482a46684a48719f0eec44",
-                title: "Best choice this month",
+                id: '66482a46684a48719f0eec44',
+                title: 'Best choice this month',
                 type: 'travel-tour',
-                style: "slide",
+                style: 'slide',
             },
             {
-                id: "662f68a40952fc0c15589399",
-                title: "Culture",
+                id: '662f68a40952fc0c15589399',
+                title: 'Culture',
                 type: 'travel-tour',
                 style: 'horizontal',
             },
             {
-                id: "66482a24684a48719f0eec42",
-                title: "Advantures",
+                id: '66482a24684a48719f0eec42',
+                title: 'Advantures',
                 type: 'travel-tour',
                 style: 'horizontal',
             },
             {
-                id: "66482a42684a48719f0eec43",
-                title: "Food tour",
+                id: '66482a42684a48719f0eec43',
+                title: 'Food tour',
                 type: 'travel-tour',
                 style: 'horizontal',
-            }
+            },
         ];
         return data;
     }
@@ -245,7 +247,7 @@ let AppService = class AppService {
             type: body?.type,
             type_pay: body?.type_pay,
             product_id: body?.product_id,
-            status: "paying",
+            status: 'paying',
             code: (0, uid_1.uid)(10),
         };
         const checkProductId = await this.tourService.findOne(body?.product_id);
@@ -261,8 +263,8 @@ let AppService = class AppService {
                     cost_location_go = item_location_go?.price || 0;
                 }
             }
-            const line_item_getPrice = body?.line_item.map(item => this.getPrice(item?.id, item?.quality, cost_location_go));
-            const line_item_getPriceService = body?.extension.map(item => this.getPriceService(item?.id, item?.quality, item?.type));
+            const line_item_getPrice = body?.line_item.map((item) => this.getPrice(item?.id, item?.quality, cost_location_go));
+            const line_item_getPriceService = body?.extension.map((item) => this.getPriceService(item?.id, item?.quality, item?.type));
             for await (const item of line_item_getPrice) {
                 total += item.total;
                 total_cost += item.total_cost;
@@ -272,20 +274,27 @@ let AppService = class AppService {
                 total += item.total;
                 extension.push(item);
             }
-            const curency_setting = await this.curency_service.serviceGetOne("vnd");
+            const curency_setting = await this.curency_service.serviceGetOne('vnd');
             orderDetail.line_item = line_item;
             orderDetail.extension = extension;
             orderDetail.price = {
                 total: total,
                 discount: discount,
                 total_cost: total_cost,
-                total_convert_vn: total * curency_setting.transfer
+                total_convert_vn: total * curency_setting.transfer,
             };
             const infoCreate = await this.order_service.serviceCreate(orderDetail, user);
             const serviceInfo = await this.order_service.serviceGetInfo({ ...orderDetail, _id: infoCreate?._id }, {
                 lang: lang,
                 default_lang: default_lang,
-                curency
+                curency,
+            });
+            const paxQuantity = body.line_item.reduce((sum, item) => sum + item.quality, 0);
+            await this.commissionService.createCommission({
+                orderId: infoCreate?._id,
+                paxQuantity,
+                commission: checkProductId.commisison,
+                commissionFirstDeal: checkProductId.commisison_first_deal,
             });
             return this.order_service.serviceGetPayData(serviceInfo, lang);
         }
@@ -325,7 +334,7 @@ let AppService = class AppService {
         };
     }
     async getPriceService(id, quality, type) {
-        if (type == "service") {
+        if (type == 'service') {
             let total = 0;
             let price = 0;
             let discount = 0;
@@ -342,7 +351,7 @@ let AppService = class AppService {
                 discount: discount,
             };
         }
-        else if (type == "gift") {
+        else if (type == 'gift') {
             let total = 0;
             let price = 0;
             let discount = 0;
@@ -364,7 +373,7 @@ let AppService = class AppService {
         else {
             return {
                 id: id,
-                type: "unknown",
+                type: 'unknown',
                 quality: quality,
                 price: 0,
                 total: 0,
@@ -380,7 +389,7 @@ let AppService = class AppService {
             const serviceInfo = await this.order_service.serviceGetInfo(orderDetail.toJSON(), {
                 ...other,
                 lang: lang,
-                default_lang: default_lang
+                default_lang: default_lang,
             });
             return this.order_service.serviceGetPayData(serviceInfo, lang);
         }
@@ -396,7 +405,7 @@ let AppService = class AppService {
             return Promise.all(orderList.map((item) => this.order_service.serviceGetInfo(item.toJSON(), {
                 ...other,
                 lang: lang,
-                default_lang: default_lang
+                default_lang: default_lang,
             })));
         }
         else {
@@ -421,6 +430,6 @@ exports.AppService = AppService = __decorate([
         lang_service_1.LangService,
         weather_service_1.ToursWeatherService,
         bookmark_service_1.BookmarkService,
-        axios_1.HttpService, Object])
+        axios_1.HttpService, Object, commission_service_1.CommissionService])
 ], AppService);
 //# sourceMappingURL=app.service.js.map

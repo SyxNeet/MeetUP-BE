@@ -1,7 +1,6 @@
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { Topic } from '@modules/topics/entities/topic.entity';
-import { User } from '@modules/users/entities/user.entity';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { NextFunction } from 'express';
 import * as mongoose from 'mongoose';

@@ -390,8 +390,6 @@ let AuthService = class AuthService {
         }
     }
     async verifyPlainContentWithHashedContent(plain_text, hashed_text) {
-        console.log('plain_text', plain_text);
-        console.log('hashed_text', hashed_text);
         const is_matching = await bcrypt.compare(plain_text, hashed_text);
         if (!is_matching) {
             throw new common_1.BadRequestException();

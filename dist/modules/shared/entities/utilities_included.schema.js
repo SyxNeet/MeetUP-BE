@@ -12,7 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.UtilitiesIncludedSchema = exports.UtilitiesIncluded = void 0;
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
-const user_entity_1 = require("../../users/entities/user.entity");
+const user_entity_1 = require("./user.entity");
 let UtilitiesIncluded = class UtilitiesIncluded {
 };
 exports.UtilitiesIncluded = UtilitiesIncluded;

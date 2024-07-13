@@ -5,5 +5,11 @@ export enum EStatus {
     disbursed = 'disbursed',
     finish = 'finish',
     stop = 'stop',
-    draft = 'draft'
+    delete = 'delete',
+    draft = 'draft',
+    // Job
+    sendcreate = 'sendcreate',
+    sending = 'sending',
+    sended = 'sended',
+    senderor = 'senderor',
 }

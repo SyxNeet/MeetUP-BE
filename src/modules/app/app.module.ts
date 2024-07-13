@@ -30,6 +30,8 @@ import { AppWifiModule } from './modules/wifis/wifi.module';
 import { CommissionService } from '@modules/commission/commission.service';
 import { CommisisonSchemaFactory, Commission } from '@modules/commission/entities/commission.entity';
 import { Order, OrderSchema, OrderSchemaFactory } from '@modules/orders/entities/order.entity';
+import { AppUserModule } from './modules/users/user.module';
+import { AppNoticationModule } from './modules/notications/notication.module';
 
 @Module({
     imports: [
@@ -70,6 +72,8 @@ import { Order, OrderSchema, OrderSchemaFactory } from '@modules/orders/entities
         AppTourModule,
         AppGiftModule,
         AppWifiModule,
+        AppUserModule,
+        AppNoticationModule,
     ],
     controllers: [AppController],
     providers: [

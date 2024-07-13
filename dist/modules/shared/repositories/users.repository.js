@@ -13,11 +13,11 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UsersRepository = void 0;
-const user_entity_1 = require("../../users/entities/user.entity");
 const common_1 = require("@nestjs/common");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 const base_abstract_repository_1 = require("./base.abstract.repository");
+const user_entity_1 = require("../entities/user.entity");
 let UsersRepository = class UsersRepository extends base_abstract_repository_1.BaseRepositoryAbstract {
     constructor(user_model) {
         super(user_model);

@@ -11,8 +11,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateLocationDto = void 0;
 const openapi = require("@nestjs/swagger");
-const class_validator_1 = require("class-validator");
 const files_entity_1 = require("../../files/entities/files.entity");
+const class_validator_1 = require("class-validator");
 class CreateLocationDto {
     static _OPENAPI_METADATA_FACTORY() {
         return { images: { required: false, type: () => require("../../files/entities/files.entity").Files }, name: { required: true, type: () => String }, map: { required: true, type: () => [String] }, lat: { required: true, type: () => Number }, long: { required: true, type: () => Number } };

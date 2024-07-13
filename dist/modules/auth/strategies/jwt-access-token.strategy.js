@@ -15,6 +15,7 @@ const common_1 = require("@nestjs/common");
 const passport_1 = require("@nestjs/passport");
 const passport_jwt_1 = require("passport-jwt");
 const jwt_constraint_1 = require("../../../constraints/jwt.constraint");
+const status_enum_1 = require("../../shared/enums/status.enum");
 let JwtAccessTokenStrategy = class JwtAccessTokenStrategy extends (0, passport_1.PassportStrategy)(passport_jwt_1.Strategy) {
     constructor(users_service) {
         super({
@@ -25,7 +26,13 @@ let JwtAccessTokenStrategy = class JwtAccessTokenStrategy extends (0, passport_1
         this.users_service = users_service;
     }
     async validate(payload) {
-        return await this.users_service.getUserWithRole(payload.user_id);
+        const userInfo = await this.users_service.getUserWithRole(payload.user_id);
+        if (userInfo && userInfo?.is_active == status_enum_1.EStatus.approved) {
+            return userInfo;
+        }
+        else {
+            return false;
+        }
     }
 };
 exports.JwtAccessTokenStrategy = JwtAccessTokenStrategy;

@@ -12,12 +12,12 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.FlashCardSchema = exports.FlashCard = void 0;
 const openapi = require("@nestjs/swagger");
 const base_entity_1 = require("../../shared/base/base.entity");
-const user_entity_1 = require("../../users/entities/user.entity");
+const user_entity_1 = require("../../shared/entities/user.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose = require("mongoose");
 let FlashCard = class FlashCard extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { vocabulary: { required: true, type: () => String }, image: { required: true, type: () => String }, definition: { required: true, type: () => String }, meaning: { required: true, type: () => String }, pronunciation: { required: false, type: () => String }, examples: { required: true, type: () => [String] }, is_public: { required: true, type: () => Boolean }, user: { required: true, type: () => require("../../users/entities/user.entity").User }, topics: { required: true, type: () => [require("../../topics/entities/topic.entity").Topic] } };
+        return { vocabulary: { required: true, type: () => String }, image: { required: true, type: () => String }, definition: { required: true, type: () => String }, meaning: { required: true, type: () => String }, pronunciation: { required: false, type: () => String }, examples: { required: true, type: () => [String] }, is_public: { required: true, type: () => Boolean }, user: { required: true, type: () => require("../../shared/entities/user.entity").User }, topics: { required: true, type: () => [require("../../topics/entities/topic.entity").Topic] } };
     }
 };
 exports.FlashCard = FlashCard;

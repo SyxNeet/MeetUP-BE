@@ -5,7 +5,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { CreateFirebaseTokenDto } from './dto/create-firebase.dto';
 import { UpdateFirebaseTokenDto } from './dto/update-firebase.dto';
 import { FirebaseTokenRepositoryInterface } from './interfaces/firebase-token.interface';
-import { FirebaseToken } from './entities/firebase-token.entity';
+import { FirebaseToken } from '../shared/entities/firebase-token.entity';
 
 @Injectable()
 export class FirebaseTokenService extends BaseServiceAbstract<FirebaseToken> {

@@ -12,25 +12,29 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.VendorListDto = void 0;
 const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
+const swagger_1 = require("@nestjs/swagger");
 class VendorListDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, limit: { required: true, type: () => String }, page: { required: true, type: () => String } };
+        return { limit: { required: true, type: () => Number }, offset: { required: true, type: () => Number }, search: { required: true, type: () => String } };
     }
 }
 exports.VendorListDto = VendorListDto;
 __decorate([
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], VendorListDto.prototype, "name", void 0);
-__decorate([
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
+    (0, class_validator_1.IsNumberString)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, swagger_1.ApiProperty)({ name: 'limit', required: true, type: Number, example: 10 }),
+    __metadata("design:type", Number)
 ], VendorListDto.prototype, "limit", void 0);
 __decorate([
+    (0, class_validator_1.IsNumberString)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, swagger_1.ApiProperty)({ name: 'offset', required: true, type: Number, example: 1 }),
+    __metadata("design:type", Number)
+], VendorListDto.prototype, "offset", void 0);
+__decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
+    (0, swagger_1.ApiProperty)({ name: 'search', required: false, type: String }),
     __metadata("design:type", String)
-], VendorListDto.prototype, "page", void 0);
+], VendorListDto.prototype, "search", void 0);
 //# sourceMappingURL=vendor-list.dto.js.map

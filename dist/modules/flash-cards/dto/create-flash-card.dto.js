@@ -14,7 +14,7 @@ const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class CreateFlashCardDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { vocabulary: { required: true, type: () => String }, image: { required: true, type: () => String }, definition: { required: true, type: () => String }, meaning: { required: true, type: () => String }, examples: { required: false, type: () => [String] }, pronunciation: { required: true, type: () => String }, user: { required: false, type: () => require("../../users/entities/user.entity").User } };
+        return { vocabulary: { required: true, type: () => String }, image: { required: true, type: () => String }, definition: { required: true, type: () => String }, meaning: { required: true, type: () => String }, examples: { required: false, type: () => [String] }, pronunciation: { required: true, type: () => String }, user: { required: false, type: () => require("../../shared/entities/user.entity").User } };
     }
 }
 exports.CreateFlashCardDto = CreateFlashCardDto;

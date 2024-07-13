@@ -1,4 +1,3 @@
-import { User, UserDocument } from '@modules/users/entities/user.entity';
 import { UsersRepositoryInterface } from '@modules/users/interfaces/users.interface';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
@@ -8,6 +7,7 @@ import { UserRole } from '@modules/user-roles/entities/user-role.entity';
 import { BaseRepositoryAbstract } from './base.abstract.repository';
 import { Curency } from '@modules/curency/entities/curency.entity';
 import { Lang } from '@modules/langs/entities/lang.entity';
+import { User, UserDocument } from '../entities/user.entity';
 
 @Injectable()
 export class UsersRepository

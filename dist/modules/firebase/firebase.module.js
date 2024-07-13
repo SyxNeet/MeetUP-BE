@@ -12,7 +12,7 @@ const config_1 = require("@nestjs/config");
 const mongoose_1 = require("@nestjs/mongoose");
 const firebase_controller_1 = require("./firebase.controller");
 const firebase_sevice_1 = require("./firebase.sevice");
-const firebase_token_entity_1 = require("./entities/firebase-token.entity");
+const firebase_token_entity_1 = require("../shared/entities/firebase-token.entity");
 const curency_repository_1 = require("./repositorires/curency.repository");
 let FirebaseTokenModule = class FirebaseTokenModule {
 };

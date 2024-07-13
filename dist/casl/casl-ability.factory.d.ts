@@ -1,4 +1,3 @@
-import { User } from "@modules/users/entities/user.entity";
 import { Action } from "@modules/shared/types/common.type";
 import { Ability, InferSubjects } from '@casl/ability';
 import { TourType } from "@modules/tour-type/entities/tour.type.entity";
@@ -10,8 +9,9 @@ import { TourHighlight } from "@modules/tour-higlights/entities/tour.highlight.e
 import { Vendor } from "@modules/vendor/entities/vendor.entity";
 import { Lang } from "@modules/langs/entities/lang.entity";
 import { TourReview } from "@modules/tour-reviews/entities/tour.review.entity";
-import { FirebaseToken } from "@modules/firebase/entities/firebase-token.entity";
+import { FirebaseToken } from "@modules/shared/entities/firebase-token.entity";
 import { Order } from "@modules/orders/entities/order.entity";
+import { User } from "@modules/shared/entities/user.entity";
 type Subjects = InferSubjects<typeof TourType | typeof User | typeof Tour | typeof TravelType | typeof TourSchedule | typeof TourPrice | typeof TourHighlight | typeof Vendor | typeof Lang | typeof TourReview | typeof FirebaseToken | typeof Order> | 'all';
 export type AppAbility = Ability<[Action, Subjects]>;
 export declare class CaslAbilityFactory {

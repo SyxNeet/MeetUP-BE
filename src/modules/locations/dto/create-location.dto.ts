@@ -1,17 +1,11 @@
+import { Files } from '@modules/files/entities/files.entity';
 import {
-	IsArray,
-	IsBooleanString,
-	IsEnum,
 	IsNotEmpty,
 	IsNumber,
 	IsObject,
 	IsOptional,
-	IsString,
-	MaxLength,
+	IsString
 } from 'class-validator';
-import { User } from '@modules/users/entities/user.entity';
-import { IdMongodb } from '@modules/shared/types/common.type';
-import { Files } from '@modules/files/entities/files.entity';
 
 export class CreateLocationDto {
 	@IsOptional()

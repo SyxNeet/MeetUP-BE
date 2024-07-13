@@ -2,14 +2,14 @@ import { Curency } from '@modules/curency/entities/curency.entity';
 import { Lang } from '@modules/langs/entities/lang.entity';
 import { LANGUAGES } from '@modules/shared/types/common.type';
 import { UserRole } from '@modules/user-roles/entities/user-role.entity';
-import { Address } from '@modules/users/entities/address.entity';
-import { User } from '@modules/users/entities/user.entity';
+import { Address } from '@modules/shared/entities/address.entity';
 import {
     IsEmail,
     IsNotEmpty,
     IsStrongPassword,
     MaxLength,
 } from 'class-validator';
+import { User } from '@modules/shared/entities/user.entity';
 export class UserInfoDto {
     name: string
     email: string

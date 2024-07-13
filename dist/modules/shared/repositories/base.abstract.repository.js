@@ -44,6 +44,13 @@ class BaseRepositoryAbstract {
             .exec();
         return await this.model.findById(id).exec();
     }
+    async updateCondition(condition, dto) {
+        await this.model
+            .updateMany({ ...condition }, dto, { new: true })
+            .exec();
+        return true;
+    }
+    ;
     async softDelete(id) {
         const delete_item = await this.model.findById(id);
         if (!delete_item) {

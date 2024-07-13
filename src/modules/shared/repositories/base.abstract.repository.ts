@@ -71,6 +71,14 @@ export abstract class BaseRepositoryAbstract<T extends BaseEntity>
     return await this.model.findById(id).exec();
   }
 
+  async updateCondition(condition: FilterQuery<T>, dto: Partial<T>): Promise<boolean> {
+    await this.model
+      .updateMany({ ...condition }, dto, { new: true })
+      .exec();
+    return true
+  };
+
+
   async softDelete(id: string): Promise<boolean> {
     const delete_item = await this.model.findById(id);
     if (!delete_item) {

@@ -1,35 +1,24 @@
+import { Files } from '@modules/files/entities/files.entity';
+import { Lang } from '@modules/langs/entities/lang.entity';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { TravelType } from '@modules/travel-type/entities/travel.type.entity';
+import { Vendor } from '@modules/vendor/entities/vendor.entity';
 import { Type } from 'class-transformer';
 import {
 	ArrayMinSize,
 	IsArray,
 	IsBoolean,
-	IsEmail,
-	IsEnum,
 	IsNotEmpty,
 	IsNumber,
 	IsObject,
 	IsOptional,
-	IsPhoneNumber,
 	IsString,
-	IsStrongPassword,
-	MaxLength,
 	Min,
-	ValidateNested,
+	ValidateNested
 } from 'class-validator';
 import { TourType } from '../../tour-type/entities/tour.type.entity';
-import { TourPrice } from '../../tour-prices/entities/tour.price.entity';
-import { TourSchedule } from '../../tour-schedule/entities/tour.schedule.entity';
-import { TourHighlight } from '../../tour-higlights/entities/tour.highlight.entity';
-import { User } from '@modules/users/entities/user.entity';
-import { TravelType } from '@modules/travel-type/entities/travel.type.entity';
-import { Image } from '@modules/shared/entities/images.schema';
-import { Lang } from '@modules/langs/entities/lang.entity';
-import { IdMongodb } from '@modules/shared/types/common.type';
-import { CreateTourContentDto } from '../../tour-content/dto/create-content.dto';
-import { CreateTourScheduleDto } from './create-tour-schedule.dto';
 import { CreateTourPriceDto } from './create-tour-price.dto';
-import { Files } from '@modules/files/entities/files.entity';
-import { Vendor } from '@modules/vendor/entities/vendor.entity';
+import { CreateTourScheduleDto } from './create-tour-schedule.dto';
 import { CreateTourServiceDto } from './create-tour-service.dto';
 
 export class CreateTourDto {

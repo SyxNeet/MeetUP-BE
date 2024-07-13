@@ -18,11 +18,29 @@ const base_abstract_service_1 = require("../shared/services/base.abstract.servic
 const casl_ability_factory_1 = require("../../casl/casl-ability.factory");
 const common_type_1 = require("../shared/types/common.type");
 const vendor_entity_1 = require("./entities/vendor.entity");
+const mongoose_1 = require("@nestjs/mongoose");
+const mongoose_2 = require("mongoose");
 let VendorService = class VendorService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(main_repository, caslAbilityFactory) {
+    constructor(main_repository, caslAbilityFactory, vendorModel) {
         super(main_repository);
         this.main_repository = main_repository;
         this.caslAbilityFactory = caslAbilityFactory;
+        this.vendorModel = vendorModel;
+    }
+    async findAllVendor(query) {
+        console.log('query', query);
+        const pipeline = [
+            {
+                $lookup: {
+                    from: 'tours',
+                    localField: '_id',
+                    foreignField: 'vendorId',
+                    as: 'tours',
+                },
+            },
+        ];
+        const listVendor = await this.vendorModel.aggregate(pipeline);
+        return listVendor;
     }
     async create(create_dto) {
         try {
@@ -89,6 +107,8 @@ exports.VendorService = VendorService;
 exports.VendorService = VendorService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('VendorRepositoryInterface')),
-    __metadata("design:paramtypes", [Object, casl_ability_factory_1.CaslAbilityFactory])
+    __param(2, (0, mongoose_1.InjectModel)(vendor_entity_1.Vendor.name)),
+    __metadata("design:paramtypes", [Object, casl_ability_factory_1.CaslAbilityFactory,
+        mongoose_2.Model])
 ], VendorService);
 //# sourceMappingURL=vendor.service.js.map

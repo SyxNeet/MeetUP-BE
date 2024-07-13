@@ -24,8 +24,8 @@
 /// <reference types="mongoose/types/inferschematype" />
 /// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
+import { User } from '@modules/shared/entities/user.entity';
 import { Topic } from '@modules/topics/entities/topic.entity';
-import { User } from '@modules/users/entities/user.entity';
 import * as mongoose from 'mongoose';
 export type FlashCardDocument = mongoose.HydratedDocument<FlashCard>;
 export declare class FlashCard extends BaseEntity {

@@ -22,8 +22,8 @@ const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard"
 const firebase_sevice_1 = require("./firebase.sevice");
 const create_firebase_dto_1 = require("./dto/create-firebase.dto");
 const update_firebase_dto_1 = require("./dto/update-firebase.dto");
-const firebase_token_entity_1 = require("./entities/firebase-token.entity");
-const className = 'curency';
+const firebase_token_entity_1 = require("../shared/entities/firebase-token.entity");
+const className = 'firebase';
 let FirebaseTokenController = class FirebaseTokenController {
     constructor(mainService) {
         this.mainService = mainService;
@@ -77,7 +77,7 @@ __decorate([
     (0, common_1.Post)(),
     (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
-    openapi.ApiResponse({ status: 201, type: require("./entities/firebase-token.entity").FirebaseToken }),
+    openapi.ApiResponse({ status: 201, type: require("../shared/entities/firebase-token.entity").FirebaseToken }),
     __param(0, (0, common_1.Param)('idTour')),
     __param(1, (0, common_1.Body)()),
     __param(2, (0, common_1.Request)()),
@@ -91,7 +91,7 @@ __decorate([
     (0, common_1.UseGuards)(Policies_guard_1.PoliciesGuard),
     (0, Policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Update, firebase_token_entity_1.FirebaseToken)),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
-    openapi.ApiResponse({ status: 200, type: require("./entities/firebase-token.entity").FirebaseToken }),
+    openapi.ApiResponse({ status: 200, type: require("../shared/entities/firebase-token.entity").FirebaseToken }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
     __param(2, (0, common_1.Request)()),

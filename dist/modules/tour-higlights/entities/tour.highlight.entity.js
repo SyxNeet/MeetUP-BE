@@ -11,10 +11,10 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TourHighlightSchemaFactory = exports.TourHighlightSchema = exports.TourHighlight = void 0;
 const openapi = require("@nestjs/swagger");
+const base_entity_1 = require("../../shared/base/base.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
-const user_entity_1 = require("../../users/entities/user.entity");
-const base_entity_1 = require("../../shared/base/base.entity");
+const lang_entity_1 = require("../../langs/entities/lang.entity");
 let TourHighlight = class TourHighlight extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
         return { name: { required: true, type: () => String }, lang: { required: true, type: () => [require("../../langs/entities/lang.entity").Lang] }, tourId: { required: true, type: () => Object } };
@@ -30,7 +30,7 @@ __decorate([
         type: [
             {
                 type: mongoose_2.default.Schema.Types.ObjectId,
-                ref: user_entity_1.User.name,
+                ref: lang_entity_1.Lang.name,
             }
         ]
     }),

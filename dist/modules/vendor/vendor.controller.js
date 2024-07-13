@@ -29,32 +29,22 @@ let VendorController = class VendorController {
         this.mainService = mainService;
     }
     async findAll(query, req) {
-        const { page, limit, ...filter } = query;
-        let queryArr = {};
-        if (filter?.name) {
-            queryArr.name = {
-                '$regex': filter?.name,
-                '$options': 'i'
-            };
-        }
-        return this.mainService.findAll(queryArr, null, {
-            skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
-            limit: parseInt(limit)
-        });
+        return this.mainService.findAllVendor(query);
     }
     async GetById(id) {
         return this.mainService.findOne(id);
     }
     async create(body, req) {
         return this.mainService.create({
-            ...body, ...{
-                author: req.user.id
-            }
+            ...body,
+            ...{
+                author: req.user.id,
+            },
         });
     }
     async update(id, body, req) {
         return this.mainService.update_by(id, {
-            ...body
+            ...body,
         }, req.user);
     }
     async delete(id, req) {

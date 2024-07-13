@@ -1,4 +1,3 @@
-import { User } from '@modules/users/entities/user.entity';
 import {
 	IsArray,
 	IsNotEmpty,

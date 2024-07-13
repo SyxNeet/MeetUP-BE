@@ -3,12 +3,12 @@ import mongoose, { HydratedDocument, SchemaTypes } from 'mongoose';
 import { Image } from '../../shared/entities/images.schema';
 import { Lang } from '../../langs/entities/lang.entity';
 import { TourHighlight } from '../../tour-higlights/entities/tour.highlight.entity';
-import { User } from '@modules/users/entities/user.entity';
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { Transform, Type } from 'class-transformer';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { NextFunction } from 'express';
 import { Tour } from '@modules/tours/entities/tour.entity';
+import { User } from '@modules/shared/entities/user.entity';
 
 export type TourReviewDocument = HydratedDocument<TourReview>;
 

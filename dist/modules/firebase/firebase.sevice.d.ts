@@ -4,7 +4,7 @@ import { IdMongodb } from '@modules/shared/types/common.type';
 import { CreateFirebaseTokenDto } from './dto/create-firebase.dto';
 import { UpdateFirebaseTokenDto } from './dto/update-firebase.dto';
 import { FirebaseTokenRepositoryInterface } from './interfaces/firebase-token.interface';
-import { FirebaseToken } from './entities/firebase-token.entity';
+import { FirebaseToken } from '../shared/entities/firebase-token.entity';
 export declare class FirebaseTokenService extends BaseServiceAbstract<FirebaseToken> {
     private readonly main_repository;
     private caslAbilityFactory;

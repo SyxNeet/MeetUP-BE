@@ -11,10 +11,10 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TourWeatherSchemaFactory = exports.TourWeatherSchema = exports.TourWeather = void 0;
 const openapi = require("@nestjs/swagger");
-const mongoose_1 = require("@nestjs/mongoose");
-const mongoose_2 = require("mongoose");
 const base_entity_1 = require("../../shared/base/base.entity");
 const tour_entity_1 = require("../../tours/entities/tour.entity");
+const mongoose_1 = require("@nestjs/mongoose");
+const mongoose_2 = require("mongoose");
 let TourWeather = class TourWeather extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
         return { tourId: { required: true, type: () => Object }, temperature: { required: true, type: () => String }, min: { required: true, type: () => String }, max: { required: true, type: () => String }, temp: { required: true, type: () => Object }, feels_like: { required: true, type: () => Object }, main: { required: true, type: () => String }, description: { required: true, type: () => String }, day: { required: true, type: () => String }, time: { required: true, type: () => Number }, icon: { required: true, type: () => String } };

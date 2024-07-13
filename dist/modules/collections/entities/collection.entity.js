@@ -12,7 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CollectionSchema = exports.Collection = exports.COLLECTION_LEVEL = void 0;
 const openapi = require("@nestjs/swagger");
 const base_entity_1 = require("../../shared/base/base.entity");
-const user_entity_1 = require("../../users/entities/user.entity");
+const user_entity_1 = require("../../shared/entities/user.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose = require("mongoose");
 var COLLECTION_LEVEL;
@@ -24,7 +24,7 @@ var COLLECTION_LEVEL;
 })(COLLECTION_LEVEL || (exports.COLLECTION_LEVEL = COLLECTION_LEVEL = {}));
 let Collection = class Collection extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, description: { required: true, type: () => String }, level: { required: true, enum: require("./collection.entity").COLLECTION_LEVEL }, order: { required: true, type: () => Number }, image: { required: true, type: () => String }, total_flash_cards: { required: true, type: () => Number }, is_public: { required: true, type: () => Boolean }, user: { required: true, type: () => require("../../users/entities/user.entity").User } };
+        return { name: { required: true, type: () => String }, description: { required: true, type: () => String }, level: { required: true, enum: require("./collection.entity").COLLECTION_LEVEL }, order: { required: true, type: () => Number }, image: { required: true, type: () => String }, total_flash_cards: { required: true, type: () => Number }, is_public: { required: true, type: () => Boolean }, user: { required: true, type: () => require("../../shared/entities/user.entity").User } };
     }
 };
 exports.Collection = Collection;

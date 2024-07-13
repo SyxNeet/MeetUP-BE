@@ -19,9 +19,9 @@ import { JwtAccessTokenGuard } from '../auth/guards/jwt-access-token.guard';
 import { FirebaseTokenService } from './firebase.sevice';
 import { CreateFirebaseTokenDto } from './dto/create-firebase.dto';
 import { UpdateFirebaseTokenDto } from './dto/update-firebase.dto';
-import { FirebaseToken } from './entities/firebase-token.entity';
+import { FirebaseToken } from '../shared/entities/firebase-token.entity';
 
-const className = 'curency';
+const className = 'firebase';
 @ApiTags(className)
 @Controller(className)
 export class FirebaseTokenController {

@@ -24,8 +24,8 @@
 /// <reference types="mongoose/types/inferschematype" />
 /// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
-import mongoose, { HydratedDocument } from 'mongoose';
 import { IdMongodb } from '@modules/shared/types/common.type';
+import mongoose, { HydratedDocument } from 'mongoose';
 export type TourScheduleDocument = HydratedDocument<TourSchedule>;
 export declare class TourSchedule extends BaseEntity {
     content: Record<string, any>;

@@ -11,9 +11,9 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TourCalendarSchemaFactory = exports.TourCalendarSchema = exports.TourCalendar = void 0;
 const openapi = require("@nestjs/swagger");
+const base_entity_1 = require("../../shared/base/base.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
-const base_entity_1 = require("../../shared/base/base.entity");
 let TourCalendar = class TourCalendar extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
         return { day: { required: true, type: () => String }, type: { required: true, type: () => String }, tourId: { required: true, type: () => Object } };

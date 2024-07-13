@@ -23,11 +23,11 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
 /// <reference types="mongoose/types/inferrawdoctype" />
-import { User, UserDocument } from '@modules/users/entities/user.entity';
 import { UsersRepositoryInterface } from '@modules/users/interfaces/users.interface';
 import { FilterQuery, Model } from 'mongoose';
 import { FindAllResponse } from '@modules/shared/types/common.type';
 import { BaseRepositoryAbstract } from './base.abstract.repository';
+import { User, UserDocument } from '../entities/user.entity';
 export declare class UsersRepository extends BaseRepositoryAbstract<UserDocument> implements UsersRepositoryInterface {
     private readonly user_model;
     constructor(user_model: Model<UserDocument>);

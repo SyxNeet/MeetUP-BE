@@ -24,8 +24,8 @@ const roles_decorator_1 = require("../../decorators/roles.decorator");
 const mongoose_class_serializer_interceptor_1 = require("../../interceptors/mongoose-class-serializer.interceptor");
 const create_user_dto_1 = require("./dto/create-user.dto");
 const update_user_dto_1 = require("./dto/update-user.dto");
-const user_entity_1 = require("./entities/user.entity");
 const users_service_1 = require("./users.service");
+const user_entity_1 = require("../shared/entities/user.entity");
 let UsersController = class UsersController {
     constructor(users_service) {
         this.users_service = users_service;
@@ -59,7 +59,7 @@ __decorate([
 
 * Admin create user and give some specific information`,
     }),
-    openapi.ApiResponse({ status: 201, type: require("./entities/user.entity").User }),
+    openapi.ApiResponse({ status: 201, type: require("../shared/entities/user.entity").User }),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [create_user_dto_1.CreateUserDto]),
@@ -80,7 +80,7 @@ __decorate([
 ], UsersController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)(':id'),
-    openapi.ApiResponse({ status: 200, type: require("./entities/user.entity").User }),
+    openapi.ApiResponse({ status: 200, type: require("../shared/entities/user.entity").User }),
     __param(0, (0, common_1.Param)('id')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
@@ -124,7 +124,7 @@ __decorate([
 ], UsersController.prototype, "updateStudentCard", null);
 __decorate([
     (0, common_1.Patch)(':id'),
-    openapi.ApiResponse({ status: 200, type: require("./entities/user.entity").User }),
+    openapi.ApiResponse({ status: 200, type: require("../shared/entities/user.entity").User }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),

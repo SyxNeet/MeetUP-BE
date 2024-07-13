@@ -33,6 +33,7 @@ export interface BaseRepositoryInterface<T> {
     findCount(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<number>;
     findAllNoCount(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<T[]>;
     update(id: IdMongodb, dto: Partial<T>): Promise<T>;
+    updateCondition(condition: FilterQuery<T>, dto: Partial<T>): Promise<boolean>;
     softDelete(id: IdMongodb): Promise<boolean>;
     permanentlyDelete(id: IdMongodb): Promise<boolean>;
 }

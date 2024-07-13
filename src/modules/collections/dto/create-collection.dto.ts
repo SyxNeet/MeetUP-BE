@@ -6,7 +6,7 @@ import {
 	MaxLength,
 } from 'class-validator';
 import { COLLECTION_LEVEL } from '../entities/collection.entity';
-import { User } from '@modules/users/entities/user.entity';
+import { User } from '@modules/shared/entities/user.entity';
 
 export class CreateCollectionDto {
 	@IsNotEmpty()

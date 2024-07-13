@@ -37,6 +37,7 @@ export declare abstract class BaseRepositoryAbstract<T extends BaseEntity> imple
     findCount(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<number>;
     findAllNoCount(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<T[]>;
     update(id: string, dto: Partial<T>): Promise<T>;
+    updateCondition(condition: FilterQuery<T>, dto: Partial<T>): Promise<boolean>;
     softDelete(id: string): Promise<boolean>;
     permanentlyDelete(id: string): Promise<boolean>;
 }

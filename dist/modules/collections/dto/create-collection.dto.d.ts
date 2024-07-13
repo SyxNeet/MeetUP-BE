@@ -1,5 +1,5 @@
 import { COLLECTION_LEVEL } from '../entities/collection.entity';
-import { User } from '@modules/users/entities/user.entity';
+import { User } from '@modules/shared/entities/user.entity';
 export declare class CreateCollectionDto {
     name: string;
     description: string;

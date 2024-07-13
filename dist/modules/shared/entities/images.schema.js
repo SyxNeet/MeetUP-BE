@@ -11,9 +11,9 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ImageSchema = exports.Image = void 0;
 const base_entity_1 = require("../base/base.entity");
-const user_entity_1 = require("../../users/entities/user.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
+const user_entity_1 = require("./user.entity");
 let Image = class Image extends base_entity_1.BaseEntity {
 };
 exports.Image = Image;

@@ -12,8 +12,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.VendorSchemaFactory = exports.VendorSchema = exports.Vendor = void 0;
 const openapi = require("@nestjs/swagger");
 const base_entity_1 = require("../../shared/base/base.entity");
+const user_entity_1 = require("../../shared/entities/user.entity");
 const status_enum_1 = require("../../shared/enums/status.enum");
-const user_entity_1 = require("../../users/entities/user.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const class_transformer_1 = require("class-transformer");
 const mongoose_2 = require("mongoose");
@@ -73,7 +73,7 @@ __decorate([
     (0, mongoose_1.Prop)({
         required: true,
         type: mongoose_2.default.Schema.Types.ObjectId,
-        ref: "User",
+        ref: 'User',
     }),
     (0, class_transformer_1.Type)(() => user_entity_1.User),
     (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),

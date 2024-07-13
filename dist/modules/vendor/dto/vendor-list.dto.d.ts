@@ -1,5 +1,5 @@
 export declare class VendorListDto {
-    name: string;
-    limit: string;
-    page: string;
+    limit: number;
+    offset: number;
+    search: string;
 }

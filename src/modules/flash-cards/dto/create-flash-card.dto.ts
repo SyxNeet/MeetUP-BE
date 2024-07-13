@@ -1,4 +1,4 @@
-import { User } from '@modules/users/entities/user.entity';
+import { User } from '@modules/shared/entities/user.entity';
 import { ArrayMinSize, IsArray, IsNotEmpty, IsOptional } from 'class-validator';
 
 export class CreateFlashCardDto {

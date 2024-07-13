@@ -1,4 +1,3 @@
-import { User } from '@modules/users/entities/user.entity';
 import { UsersService } from '@modules/users/users.service';
 import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
@@ -9,6 +8,7 @@ import { TokenPayload } from './interfaces/token.interface';
 import { VendorRepositoryInterface } from '@modules/vendor/interfaces/vendor.interface';
 import { UserInfoDto } from './dto/user-info.dto';
 import { OtpRepositoryInterface } from './interfaces/otp.interface';
+import { User } from '@modules/shared/entities/user.entity';
 export declare class AuthService {
     private config_service;
     private readonly users_service;

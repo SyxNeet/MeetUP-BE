@@ -1,13 +1,9 @@
 import { BaseEntity } from '@modules/shared/base/base.entity';
-import { User } from '@modules/users/entities/user.entity';
-import { Prop, Schema, SchemaFactory, raw } from '@nestjs/mongoose';
-import { Transform, Type } from 'class-transformer';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { NextFunction } from 'express';
 import mongoose, { HydratedDocument, SchemaTypes } from 'mongoose';
-import { IdMongodb } from '@modules/shared/types/common.type';
 import { Image } from '../../shared/entities/images.schema';
-import { Tour } from '@modules/tours/entities/tour.entity';
-import { Lang } from '@modules/langs/entities/lang.entity';
 
 export type TourScheduleDocument = HydratedDocument<TourSchedule>;
 

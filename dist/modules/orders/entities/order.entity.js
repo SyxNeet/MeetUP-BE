@@ -13,9 +13,9 @@ exports.OrderSchemaFactory = exports.OrderSchema = exports.Order = void 0;
 const openapi = require("@nestjs/swagger");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
-const user_entity_1 = require("../../users/entities/user.entity");
 const base_entity_1 = require("../../shared/base/base.entity");
 const class_transformer_1 = require("class-transformer");
+const user_entity_1 = require("../../shared/entities/user.entity");
 class TotalPrice {
     static _OPENAPI_METADATA_FACTORY() {
         return { total: { required: true, type: () => Number }, discount: { required: true, type: () => Number } };

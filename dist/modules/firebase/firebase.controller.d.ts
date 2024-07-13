@@ -2,7 +2,7 @@ import { IdMongodb } from '@modules/shared/types/common.type';
 import { FirebaseTokenService } from './firebase.sevice';
 import { CreateFirebaseTokenDto } from './dto/create-firebase.dto';
 import { UpdateFirebaseTokenDto } from './dto/update-firebase.dto';
-import { FirebaseToken } from './entities/firebase-token.entity';
+import { FirebaseToken } from '../shared/entities/firebase-token.entity';
 export declare class FirebaseTokenController {
     private readonly mainService;
     constructor(mainService: FirebaseTokenService);

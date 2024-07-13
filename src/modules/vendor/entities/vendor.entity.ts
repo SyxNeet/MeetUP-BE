@@ -1,7 +1,7 @@
 import { BaseEntity } from '@modules/shared/base/base.entity';
+import { User } from '@modules/shared/entities/user.entity';
 import { EStatus } from '@modules/shared/enums/status.enum';
 import { IdMongodb } from '@modules/shared/types/common.type';
-import { User } from '@modules/users/entities/user.entity';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Transform, Type } from 'class-transformer';
 import { NextFunction } from 'express';

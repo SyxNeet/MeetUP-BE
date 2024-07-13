@@ -1,9 +1,9 @@
 import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.service';
-import { User } from './entities/user.entity';
 import { UsersRepositoryInterface } from './interfaces/users.interface';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UserRolesService } from '@modules/user-roles/user-roles.service';
 import { FindAllResponse } from '@modules/shared/types/common.type';
+import { User } from '@modules/shared/entities/user.entity';
 export declare class UsersService extends BaseServiceAbstract<User> {
     private readonly users_repository;
     private readonly user_roles_service;

@@ -1,15 +1,9 @@
-import { User } from '@modules/users/entities/user.entity';
 import {
 	IsArray,
 	IsNotEmpty,
-	IsNumber,
 	IsOptional,
-	IsString,
-	MaxLength,
-	MinLength
+	IsString
 } from 'class-validator';
-import { ObjectId } from 'mongoose';
-import { IdMongodb } from '@modules/shared/types/common.type';
 
 export class CreateOrderDto {
 	@IsNotEmpty()

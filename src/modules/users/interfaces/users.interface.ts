@@ -1,7 +1,7 @@
-import { User, UserDocument } from '@modules/users/entities/user.entity';
 import { BaseRepositoryInterface } from '@modules/shared/base/base.interface.repository';
 import { FilterQuery, PopulateOptions } from 'mongoose';
 import { FindAllResponse } from '@modules/shared/types/common.type';
+import { User, UserDocument } from '@modules/shared/entities/user.entity';
 
 export interface UsersRepositoryInterface
 	extends BaseRepositoryInterface<User> {

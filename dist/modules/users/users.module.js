@@ -11,13 +11,13 @@ const common_1 = require("@nestjs/common");
 const users_service_1 = require("./users.service");
 const users_controller_1 = require("./users.controller");
 const mongoose_1 = require("@nestjs/mongoose");
-const user_entity_1 = require("./entities/user.entity");
 const users_repository_1 = require("../shared/repositories/users.repository");
 const user_roles_module_1 = require("../user-roles/user-roles.module");
 const flash_card_entity_1 = require("../flash-cards/entities/flash-card.entity");
 const mongoose_2 = require("mongoose");
 const collection_entity_1 = require("../collections/entities/collection.entity");
 const permission_entity_1 = require("../permissions/entities/permission.entity");
+const user_entity_1 = require("../shared/entities/user.entity");
 let UsersModule = class UsersModule {
 };
 exports.UsersModule = UsersModule;

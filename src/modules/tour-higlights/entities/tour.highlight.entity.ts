@@ -1,13 +1,9 @@
+import { BaseEntity } from '@modules/shared/base/base.entity';
+import { IdMongodb } from '@modules/shared/types/common.type';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { ApiProperty } from '@nestjs/swagger';
+import { NextFunction } from 'express';
 import mongoose, { HydratedDocument } from 'mongoose';
 import { Lang } from '../../langs/entities/lang.entity';
-import { Image } from '../../shared/entities/images.schema';
-import { User } from '@modules/users/entities/user.entity';
-import { BaseEntity } from '@modules/shared/base/base.entity';
-import { Transform, Type } from 'class-transformer';
-import { IdMongodb } from '@modules/shared/types/common.type';
-import { NextFunction } from 'express';
 
 export type TourHighlightDocument = HydratedDocument<TourHighlight>;
 
@@ -29,7 +25,7 @@ export class TourHighlight extends BaseEntity {
         type: [
             {
                 type: mongoose.Schema.Types.ObjectId,
-                ref: User.name,
+                ref: Lang.name,
             }
         ]
     })

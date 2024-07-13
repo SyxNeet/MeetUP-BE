@@ -15,7 +15,7 @@ const class_validator_1 = require("class-validator");
 const collection_entity_1 = require("../entities/collection.entity");
 class CreateCollectionDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String, maxLength: 100 }, description: { required: true, type: () => String }, level: { required: true, enum: require("../entities/collection.entity").COLLECTION_LEVEL }, image: { required: true, type: () => String }, is_public: { required: true, type: () => Boolean }, user: { required: false, type: () => require("../../users/entities/user.entity").User } };
+        return { name: { required: true, type: () => String, maxLength: 100 }, description: { required: true, type: () => String }, level: { required: true, enum: require("../entities/collection.entity").COLLECTION_LEVEL }, image: { required: true, type: () => String }, is_public: { required: true, type: () => Boolean }, user: { required: false, type: () => require("../../shared/entities/user.entity").User } };
     }
 }
 exports.CreateCollectionDto = CreateCollectionDto;

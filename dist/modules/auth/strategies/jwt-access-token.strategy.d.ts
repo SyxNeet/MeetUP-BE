@@ -5,6 +5,6 @@ declare const JwtAccessTokenStrategy_base: new (...args: any[]) => Strategy;
 export declare class JwtAccessTokenStrategy extends JwtAccessTokenStrategy_base {
     private readonly users_service;
     constructor(users_service: UsersService);
-    validate(payload: TokenPayload): Promise<import("../../users/entities/user.entity").User>;
+    validate(payload: TokenPayload): Promise<false | import("../../shared/entities/user.entity").User>;
 }
 export {};

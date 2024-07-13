@@ -6,8 +6,8 @@ import {
 	IsPhoneNumber,
 	MaxLength,
 } from 'class-validator';
-import { GENDER } from '../entities/user.entity';
 import { CreateUserDto } from './create-user.dto';
+import { GENDER } from '@modules/shared/entities/user.entity';
 
 export class UpdateUserDto extends PartialType(
 	OmitType(CreateUserDto, ['email', 'password', 'username'] as const),

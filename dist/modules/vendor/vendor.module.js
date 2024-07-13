@@ -19,14 +19,10 @@ exports.VendorModule = VendorModule;
 exports.VendorModule = VendorModule = __decorate([
     (0, common_1.Module)({
         imports: [
-            mongoose_1.MongooseModule.forFeatureAsync([
+            mongoose_1.MongooseModule.forFeature([
                 {
                     name: vendor_entity_1.Vendor.name,
-                    useFactory: vendor_entity_1.VendorSchemaFactory,
-                    inject: [],
-                    imports: [
-                        mongoose_1.MongooseModule.forFeature([]),
-                    ],
+                    schema: vendor_entity_1.VendorSchema,
                 },
             ]),
         ],

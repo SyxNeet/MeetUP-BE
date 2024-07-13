@@ -17,7 +17,7 @@ const base_abstract_repository_1 = require("../../shared/repositories/base.abstr
 const common_1 = require("@nestjs/common");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
-const firebase_token_entity_1 = require("../entities/firebase-token.entity");
+const firebase_token_entity_1 = require("../../shared/entities/firebase-token.entity");
 let FirebaseTokenRepository = class FirebaseTokenRepository extends base_abstract_repository_1.BaseRepositoryAbstract {
     constructor(main_model) {
         super(main_model);

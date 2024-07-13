@@ -14,8 +14,8 @@ const openapi = require("@nestjs/swagger");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 const base_entity_1 = require("../../shared/base/base.entity");
-const user_entity_1 = require("../../users/entities/user.entity");
 const class_transformer_1 = require("class-transformer");
+const user_entity_1 = require("../../shared/entities/user.entity");
 let TourType = class TourType extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
         return { name: { required: true, type: () => String }, slug: { required: true, type: () => String }, content: { required: true, type: () => String }, description: { required: true, type: () => String }, author: { required: true, type: () => Object } };

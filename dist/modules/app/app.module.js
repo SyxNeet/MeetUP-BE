@@ -34,6 +34,11 @@ const gift_module_1 = require("./modules/gifts/gift.module");
 const gift_entity_1 = require("../shared/entities/gift.entity");
 const gift_repository_1 = require("../shared/repositories/gift.repository");
 const wifi_module_1 = require("./modules/wifis/wifi.module");
+const commission_service_1 = require("../commission/commission.service");
+const commission_entity_1 = require("../commission/entities/commission.entity");
+const order_entity_1 = require("../orders/entities/order.entity");
+const user_module_1 = require("./modules/users/user.module");
+const notication_module_1 = require("./modules/notications/notication.module");
 let AppClientModule = class AppClientModule {
 };
 exports.AppClientModule = AppClientModule;
@@ -49,6 +54,14 @@ exports.AppClientModule = AppClientModule = __decorate([
                 {
                     name: gift_entity_1.Gift.name,
                     useFactory: gift_entity_1.GiftSchemaFactory,
+                },
+                {
+                    name: commission_entity_1.Commission.name,
+                    useFactory: commission_entity_1.CommisisonSchemaFactory,
+                },
+                {
+                    name: order_entity_1.Order.name,
+                    useFactory: order_entity_1.OrderSchemaFactory,
                 },
             ]),
             axios_1.HttpModule,
@@ -69,10 +82,13 @@ exports.AppClientModule = AppClientModule = __decorate([
             tour_module_1.AppTourModule,
             gift_module_1.AppGiftModule,
             wifi_module_1.AppWifiModule,
+            user_module_1.AppUserModule,
+            notication_module_1.AppNoticationModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [
             app_service_1.AppService,
+            commission_service_1.CommissionService,
             { provide: 'ToursRepositoryInterface', useClass: tour_repository_1.TourRepository },
             { provide: 'GiftRepositoryInterface', useClass: gift_repository_1.GiftRepository },
         ],

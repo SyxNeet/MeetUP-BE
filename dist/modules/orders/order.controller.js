@@ -23,16 +23,14 @@ const order_service_1 = require("./order.service");
 const create_order_dto_1 = require("./dto/create-order.dto");
 const order_entity_1 = require("./entities/order.entity");
 const update_order_dto_1 = require("./dto/update-order.dto");
+const list_order_dto_1 = require("./dto/list-order.dto");
 const className = 'order';
 let OrderController = class OrderController {
     constructor(mainService) {
         this.mainService = mainService;
     }
-    async findAll(idTour, offset, limit, query, req) {
-        return this.mainService.findAll({}, null, {
-            skip: offset,
-            limit: limit
-        });
+    async findAll(idTour, query) {
+        return this.mainService.findAllOrder(query);
     }
     async GetById(id) {
         return this.mainService.findOne(id);
@@ -42,7 +40,7 @@ let OrderController = class OrderController {
     }
     async update(id, body, req) {
         return this.mainService.update_by(id, {
-            ...body
+            ...body,
         }, req.user);
     }
     async delete(id, req) {
@@ -57,12 +55,9 @@ __decorate([
     (0, common_1.Get)(),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('idTour')),
-    __param(1, (0, common_1.Query)('offset', common_1.ParseIntPipe)),
-    __param(2, (0, common_1.Query)('limit', common_1.ParseIntPipe)),
-    __param(3, (0, common_1.Query)()),
-    __param(4, (0, common_1.Request)()),
+    __param(1, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Number, Number, Object, Object]),
+    __metadata("design:paramtypes", [Object, list_order_dto_1.ListOrderDto]),
     __metadata("design:returntype", Promise)
 ], OrderController.prototype, "findAll", null);
 __decorate([

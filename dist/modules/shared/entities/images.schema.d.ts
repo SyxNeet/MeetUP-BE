@@ -24,8 +24,8 @@
 /// <reference types="mongoose/types/inferschematype" />
 /// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
-import { User } from '@modules/users/entities/user.entity';
 import mongoose, { HydratedDocument } from 'mongoose';
+import { User } from './user.entity';
 export type ImageDocument = HydratedDocument<Image>;
 export declare class Image extends BaseEntity {
     url: string;

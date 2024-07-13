@@ -20,8 +20,8 @@ import { Roles } from 'src/decorators/roles.decorator';
 import MongooseClassSerializerInterceptor from 'src/interceptors/mongoose-class-serializer.interceptor';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { User } from './entities/user.entity';
 import { UsersService } from './users.service';
+import { User } from '@modules/shared/entities/user.entity';
 
 @Controller('users')
 @ApiTags('users')

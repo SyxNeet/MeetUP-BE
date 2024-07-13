@@ -28,14 +28,14 @@ exports.OrderModule = OrderModule = __decorate([
     (0, common_1.Module)({
         imports: [
             config_1.ConfigModule,
-            mongoose_1.MongooseModule.forFeatureAsync([
+            mongoose_1.MongooseModule.forFeature([
                 {
                     name: order_entity_1.Order.name,
-                    useFactory: order_entity_1.OrderSchemaFactory,
+                    schema: order_entity_1.OrderSchema,
                 },
                 {
                     name: gift_entity_1.Gift.name,
-                    useFactory: gift_entity_1.GiftSchemaFactory,
+                    schema: gift_entity_1.GiftSchema,
                 },
             ]),
             curency_module_1.CurencyModule,
@@ -50,7 +50,7 @@ exports.OrderModule = OrderModule = __decorate([
             { provide: 'OrderRepositoryInterface', useClass: order_repository_1.OrderRepository },
             { provide: 'GiftRepositoryInterface', useClass: gift_repository_1.GiftRepository },
         ],
-        exports: [order_service_1.OrderService]
+        exports: [order_service_1.OrderService],
     })
 ], OrderModule);
 //# sourceMappingURL=order.module.js.map

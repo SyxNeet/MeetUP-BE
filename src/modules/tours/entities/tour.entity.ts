@@ -1,7 +1,6 @@
 import { Files } from '@modules/files/entities/files.entity';
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
-import { User } from '@modules/users/entities/user.entity';
 import { Vendor } from '@modules/vendor/entities/vendor.entity';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Exclude, Transform, Type } from 'class-transformer';
@@ -10,6 +9,7 @@ import mongoose, { HydratedDocument, SchemaTypes } from 'mongoose';
 import { Lang } from '../../langs/entities/lang.entity';
 import { TourType } from '../../tour-type/entities/tour.type.entity';
 import { TravelType } from '../../travel-type/entities/travel.type.entity';
+import { User } from '@modules/shared/entities/user.entity';
 
 export type TourDocument = HydratedDocument<Tour>;
 

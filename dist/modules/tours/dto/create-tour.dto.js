@@ -11,12 +11,12 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateTourDto = void 0;
 const openapi = require("@nestjs/swagger");
+const vendor_entity_1 = require("../../vendor/entities/vendor.entity");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const tour_type_entity_1 = require("../../tour-type/entities/tour.type.entity");
-const create_tour_schedule_dto_1 = require("./create-tour-schedule.dto");
 const create_tour_price_dto_1 = require("./create-tour-price.dto");
-const vendor_entity_1 = require("../../vendor/entities/vendor.entity");
+const create_tour_schedule_dto_1 = require("./create-tour-schedule.dto");
 const create_tour_service_dto_1 = require("./create-tour-service.dto");
 class CreateTourDto {
     static _OPENAPI_METADATA_FACTORY() {
