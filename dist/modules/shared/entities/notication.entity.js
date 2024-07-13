@@ -60,7 +60,6 @@ __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
         ref: user_entity_1.User.name,
-        autopopulate: true,
     }),
     (0, class_transformer_1.Type)(() => user_entity_1.User),
     (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),

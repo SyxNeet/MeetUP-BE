@@ -49,7 +49,6 @@ export class Notication extends BaseEntity {
     @Prop({
         type: mongoose.Schema.Types.ObjectId,
         ref: User.name,
-        autopopulate: true,
     })
     @Type(() => User)
     @Transform(

@@ -57,6 +57,9 @@ export class AppNoticationService {
         let options: QueryOptions<Notication> = {
             skip: page > 0 ? (page - 1) * limit : 0,
             limit: limit,
+            sort: {
+                created_at: -1,
+            }
         }
         return await this.main_repository.findAll({
             $or: [
