@@ -27,6 +27,9 @@ import { AppGiftModule } from './modules/gifts/gift.module';
 import { Gift, GiftSchemaFactory } from '@modules/shared/entities/gift.entity';
 import { GiftRepository } from '@modules/shared/repositories/gift.repository';
 import { AppWifiModule } from './modules/wifis/wifi.module';
+import { CommissionService } from '@modules/commission/commission.service';
+import { CommisisonSchemaFactory, Commission } from '@modules/commission/entities/commission.entity';
+import { Order, OrderSchema, OrderSchemaFactory } from '@modules/orders/entities/order.entity';
 
 @Module({
     imports: [
@@ -39,6 +42,14 @@ import { AppWifiModule } from './modules/wifis/wifi.module';
             {
                 name: Gift.name,
                 useFactory: GiftSchemaFactory,
+            },
+            {
+                name: Commission.name,
+                useFactory: CommisisonSchemaFactory,
+            },
+            {
+                name: Order.name,
+                useFactory: OrderSchemaFactory,
             },
         ]),
         HttpModule,
@@ -63,6 +74,7 @@ import { AppWifiModule } from './modules/wifis/wifi.module';
     controllers: [AppController],
     providers: [
         AppService,
+        CommissionService,
         { provide: 'ToursRepositoryInterface', useClass: TourRepository },
         { provide: 'GiftRepositoryInterface', useClass: GiftRepository },
     ],

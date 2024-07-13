@@ -1,23 +1,24 @@
-import { User } from '@modules/users/entities/user.entity';
 import {
-	IsNotEmpty,
-	IsOptional,
-	IsString,
-	MaxLength,
-	MinLength
+  IsNotEmpty,
+  IsNumberString,
+  IsOptional,
+  IsString,
 } from 'class-validator';
-import { IdMongodb } from '@modules/shared/types/common.type';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class VendorListDto {
-	@IsOptional()
-	@IsString()
-	name: string;
+  @IsNumberString()
+  @IsNotEmpty()
+  @ApiProperty({ name: 'limit', required: true, type: Number, example: 10 })
+  limit: number;
 
-	@IsOptional()
-	@IsString()
-	limit: string;
+  @IsNumberString()
+  @IsNotEmpty()
+  @ApiProperty({ name: 'offset', required: true, type: Number, example: 1 })
+  offset: number;
 
-	@IsOptional()
-	@IsString()
-	page: string;
+  @IsOptional()
+  @IsString()
+  @ApiProperty({ name: 'search', required: false, type: String })
+  search: string;
 }
