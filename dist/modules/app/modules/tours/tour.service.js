@@ -34,10 +34,11 @@ const image_dto_1 = require("../../../shared/dto/image.dto");
 const res_gift_1 = require("../gifts/dto/res.gift");
 const res_gift_dto_1 = require("./dto/res.gift.dto");
 let AppTourService = class AppTourService {
-    constructor(main_repository, travel_tour_repository, gift_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, cacheService) {
+    constructor(main_repository, travel_tour_repository, gift_repository, recentlViewed_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, cacheService) {
         this.main_repository = main_repository;
         this.travel_tour_repository = travel_tour_repository;
         this.gift_repository = gift_repository;
+        this.recentlViewed_repository = recentlViewed_repository;
         this.tourService = tourService;
         this.configService = configService;
         this.schedule_service = schedule_service;
@@ -214,30 +215,56 @@ let AppTourService = class AppTourService {
             skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
             limit: parseInt(limit),
         };
-        if (type === "travel-tour") {
-            reSearch.travel_type = id;
-        }
-        else {
-            options.sort = {
-                updated_at: -1
+        if (type === "travel-tour-recently-viewed") {
+            const recentlViewed = await this.recentlViewed_repository.findAll({
+                userId: user?._id,
+            }, null, {
+                ...options,
+                sort: {
+                    timestamp: -1
+                }
+            });
+            let dataItems = [];
+            for await (const item of recentlViewed.items) {
+                const itemContent = await this.genContentForList(item?.tourId, {
+                    curency_setting,
+                    lang,
+                    user
+                });
+                dataItems.push(itemContent);
+            }
+            return {
+                type: type,
+                count: recentlViewed.count,
+                items: dataItems,
             };
         }
-        const data = await this.main_repository.findAll(reSearch, null, options);
-        let dataItems = [];
-        for (let index = 0; index < data.items.length; index++) {
-            const item = data.items[index];
-            const itemContent = await this.genContentForList(item, {
-                curency_setting,
-                lang,
-                user
-            });
-            dataItems.push(itemContent);
+        else {
+            if (type === "travel-tour") {
+                reSearch.travel_type = id;
+            }
+            else {
+                options.sort = {
+                    updated_at: -1
+                };
+            }
+            const data = await this.main_repository.findAll(reSearch, null, options);
+            let dataItems = [];
+            for (let index = 0; index < data.items.length; index++) {
+                const item = data.items[index];
+                const itemContent = await this.genContentForList(item, {
+                    curency_setting,
+                    lang,
+                    user
+                });
+                dataItems.push(itemContent);
+            }
+            return {
+                type: type,
+                count: data.count,
+                items: dataItems,
+            };
         }
-        return {
-            type: type,
-            count: data.count,
-            items: dataItems,
-        };
     }
     async getTourRelatedById(id, body, other) {
         const { curency, user } = other;
@@ -296,6 +323,22 @@ let AppTourService = class AppTourService {
             this.weather_service.getTourWeatherById(id),
             this.bookmark_service.serviceCheckBookmark(id, user)
         ]);
+        const recentlViewedCheck = await this.recentlViewed_repository.findOneByCondition({
+            userId: user?._id,
+            tourId: id
+        });
+        if (recentlViewedCheck) {
+            await this.recentlViewed_repository.update(recentlViewedCheck?._id, {
+                timestamp: Math.floor(Date.now() / 1000) | 0
+            });
+        }
+        else {
+            await this.recentlViewed_repository.create({
+                userId: user?._id,
+                tourId: id,
+                timestamp: Math.floor(Date.now() / 1000) | 0
+            });
+        }
         return new res_tour_detai_dto_1.ResTourById(data, lang, default_lang, {
             schedule_beforce,
             price_before,
@@ -505,8 +548,9 @@ exports.AppTourService = AppTourService = __decorate([
     __param(0, (0, common_1.Inject)('ToursRepositoryInterface')),
     __param(1, (0, common_1.Inject)('TravelTypeRepositoryInterface')),
     __param(2, (0, common_1.Inject)('GiftRepositoryInterface')),
-    __param(13, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
-    __metadata("design:paramtypes", [Object, Object, Object, tours_service_1.ToursService,
+    __param(3, (0, common_1.Inject)('RecentlViewedRepositoryInterface')),
+    __param(14, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __metadata("design:paramtypes", [Object, Object, Object, Object, tours_service_1.ToursService,
         config_1.ConfigService,
         tour_schedule_service_1.TourScheduleService,
         tour_price_service_1.TourPriceService,

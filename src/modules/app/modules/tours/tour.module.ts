@@ -25,7 +25,9 @@ import { TravelType, TravelTypeSchemaFactory } from '@modules/travel-type/entiti
 import { TravelTypeRepository } from '@modules/shared/repositories/travel-type.repository';
 import { GoogleMapModule } from '@modules/google-map/google-map.module';
 import { Gift, GiftSchemaFactory } from '@modules/shared/entities/gift.entity';
-import { GiftRepository } from '@modules/shared/repositories/gift.repository';
+import { RecentlViewed, RecentlViewedSchemaFactory } from '@modules/shared/entities/recently-viewed.entity';
+import { GiftRepository } from './repositories/gift.repository';
+import { RecentlViewedRepository } from './repositories/recentl-viewed.repository';
 
 @Module({
     imports: [
@@ -42,6 +44,10 @@ import { GiftRepository } from '@modules/shared/repositories/gift.repository';
             {
                 name: Gift.name,
                 useFactory: GiftSchemaFactory,
+            },
+            {
+                name: RecentlViewed.name,
+                useFactory: RecentlViewedSchemaFactory,
             },
         ]),
         HttpModule,
@@ -62,7 +68,7 @@ import { GiftRepository } from '@modules/shared/repositories/gift.repository';
         { provide: 'ToursRepositoryInterface', useClass: TourRepository },
         { provide: 'TravelTypeRepositoryInterface', useClass: TravelTypeRepository },
         { provide: 'GiftRepositoryInterface', useClass: GiftRepository },
-
+        { provide: 'RecentlViewedRepositoryInterface', useClass: RecentlViewedRepository },
     ],
     exports: [AppTourService]
 })

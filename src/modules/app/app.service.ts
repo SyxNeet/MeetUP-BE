@@ -107,7 +107,7 @@ export class AppService {
         ],
       },
       {
-        id: 'Recently Viewed',
+        id: 'Recently-Viewed',
         title: 'Recently Viewed',
         type: 'travel-tour-recently-viewed',
         style: 'horizontal',
