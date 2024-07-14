@@ -179,7 +179,9 @@ let AppTourService = class AppTourService {
             }
         }
         if (filter?.travel_type) {
-            reSearch.travel_type = filter?.travel_type;
+            if (filter?.travel_type != "all" && filter?.travel_type != "All") {
+                reSearch.travel_type = filter?.travel_type;
+            }
         }
         else if (query?.keyword) {
             reSearch[`content.${lang}.name`] = {
