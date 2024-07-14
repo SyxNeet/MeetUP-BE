@@ -110,7 +110,7 @@ let AppService = class AppService {
                 ],
             },
             {
-                id: 'Recently-Viewed',
+                id: 'recently-viewed',
                 title: 'Recently Viewed',
                 type: 'travel-tour-recently-viewed',
                 style: 'horizontal',

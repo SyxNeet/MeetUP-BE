@@ -63,11 +63,18 @@ let AppTourService = class AppTourService {
         else {
             const travelTour = await this.travel_tour_repository.findAll({});
             const data = {
-                travelType: travelTour.items.map(item => ({
-                    id: item._id,
-                    name: item.name,
-                    images: item?.images ? new image_dto_1.ImageDtoType(item?.images) : null
-                })),
+                travelType: [
+                    {
+                        "id": "recently-viewed",
+                        "name": "Recently Viewed",
+                        "images": null
+                    },
+                    ...travelTour.items.map(item => ({
+                        id: item._id,
+                        name: item.name,
+                        images: item?.images ? new image_dto_1.ImageDtoType(item?.images) : null
+                    })),
+                ],
                 duration: [
                     {
                         name: "All",
