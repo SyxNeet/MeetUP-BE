@@ -168,7 +168,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                     dataUpdate[`content.${lang}.exclusionUtility_input`] = exclusionUtility_input;
                 }
                 if (images) {
-                    dataUpdate[`images`] = images.map(item => typeof item == "string" ? item : item._id);
+                    dataUpdate[`images`] = images.map(item => typeof item == "string" ? item : (item?.id ? item?.id : item?._id));
                 }
                 if (shortVideo) {
                     dataUpdate[`shortVideo`] = shortVideo.map(item => typeof item == "string" ? item : item._id);
