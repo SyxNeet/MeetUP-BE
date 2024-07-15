@@ -16,7 +16,9 @@ async function bootstrap() {
     app.enableCors({
         origin: [
             'http://localhost:8081',
-            'https://meetup-backend-7.vercel.app'
+            'https://meetup-backend-7.vercel.app',
+            'https://partner.meetuptravel.com',
+            'https://admin.meetuptravel.com'
         ],
         methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
         credentials: true,

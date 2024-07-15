@@ -23,18 +23,24 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
 /// <reference types="mongoose/types/inferrawdoctype" />
+import { Files } from '@modules/files/entities/files.entity';
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { EStatus } from '@modules/shared/enums/status.enum';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import mongoose, { HydratedDocument } from 'mongoose';
 export type VendorDocument = HydratedDocument<Vendor>;
 export declare class Vendor extends BaseEntity {
+    content: Record<string, any>;
     name: string;
     code: string;
     phone: string | null;
     whatsapp: string | null;
     website: string;
     email: string;
+    representative: string;
+    companyName: string;
+    avatar: Files;
+    hotline: Record<string, any>;
     is_active: EStatus;
     author: IdMongodb;
 }

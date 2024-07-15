@@ -11,6 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VendorSchemaFactory = exports.VendorSchema = exports.Vendor = void 0;
 const openapi = require("@nestjs/swagger");
+const files_entity_1 = require("../../files/entities/files.entity");
 const base_entity_1 = require("../../shared/base/base.entity");
 const user_entity_1 = require("../../shared/entities/user.entity");
 const status_enum_1 = require("../../shared/enums/status.enum");
@@ -19,10 +20,17 @@ const class_transformer_1 = require("class-transformer");
 const mongoose_2 = require("mongoose");
 let Vendor = class Vendor extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, code: { required: true, type: () => String }, phone: { required: true, type: () => String, nullable: true }, whatsapp: { required: true, type: () => String, nullable: true }, website: { required: true, type: () => String }, email: { required: true, type: () => String }, is_active: { required: true, enum: require("../../shared/enums/status.enum").EStatus }, author: { required: true, type: () => Object } };
+        return { content: { required: true, type: () => Object }, name: { required: true, type: () => String }, code: { required: true, type: () => String }, phone: { required: true, type: () => String, nullable: true }, whatsapp: { required: true, type: () => String, nullable: true }, website: { required: true, type: () => String }, email: { required: true, type: () => String }, representative: { required: true, type: () => String }, companyName: { required: true, type: () => String }, avatar: { required: true, type: () => require("../../files/entities/files.entity").Files }, hotline: { required: true, type: () => Object }, is_active: { required: true, enum: require("../../shared/enums/status.enum").EStatus }, author: { required: true, type: () => Object } };
     }
 };
 exports.Vendor = Vendor;
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: mongoose_2.SchemaTypes.Mixed,
+        required: true
+    }),
+    __metadata("design:type", Object)
+], Vendor.prototype, "content", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         required: true,
@@ -61,6 +69,29 @@ __decorate([
     }),
     __metadata("design:type", String)
 ], Vendor.prototype, "email", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({}),
+    __metadata("design:type", String)
+], Vendor.prototype, "representative", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({}),
+    __metadata("design:type", String)
+], Vendor.prototype, "companyName", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: mongoose_2.default.Schema.Types.ObjectId,
+        ref: files_entity_1.Files.name,
+        autopopulate: true,
+    }),
+    __metadata("design:type", files_entity_1.Files)
+], Vendor.prototype, "avatar", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: mongoose_2.SchemaTypes.Mixed,
+        required: true
+    }),
+    __metadata("design:type", Object)
+], Vendor.prototype, "hotline", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         type: String,

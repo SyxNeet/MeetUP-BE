@@ -77,7 +77,7 @@ export class VendorService extends BaseServiceAbstract<Vendor> {
       const tour_check = new Vendor();
       tour_check.author = tour.author;
       if (ability.can(Action.Update, tour_check)) {
-        return this.main_repository.update(id, update_dto);
+        return this.main_repository.update(id, update_dto as any);
       } else {
         throw new BadRequestException('Wrong permission!!', 'not-permission');
       }

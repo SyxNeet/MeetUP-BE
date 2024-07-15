@@ -1,3 +1,4 @@
+import { Files } from '@modules/files/entities/files.entity';
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { User } from '@modules/shared/entities/user.entity';
 import { EStatus } from '@modules/shared/enums/status.enum';
@@ -5,7 +6,7 @@ import { IdMongodb } from '@modules/shared/types/common.type';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Transform, Type } from 'class-transformer';
 import { NextFunction } from 'express';
-import mongoose, { HydratedDocument } from 'mongoose';
+import mongoose, { HydratedDocument, SchemaTypes } from 'mongoose';
 
 export type VendorDocument = HydratedDocument<Vendor>;
 
@@ -20,6 +21,12 @@ export type VendorDocument = HydratedDocument<Vendor>;
   },
 })
 export class Vendor extends BaseEntity {
+  @Prop({
+    type: SchemaTypes.Mixed,
+    required: true
+  })
+  content: Record<string, any>;
+
   @Prop({
     required: true,
     unique: true,
@@ -66,6 +73,25 @@ export class Vendor extends BaseEntity {
   })
   // @Expose({ name: 'mail', toPlainOnly: true })
   email: string;
+
+  @Prop({})
+  representative: string;
+
+  @Prop({})
+  companyName: string;
+
+  @Prop({
+    type: mongoose.Schema.Types.ObjectId,
+    ref: Files.name,
+    autopopulate: true,
+  })
+  avatar: Files;
+
+  @Prop({
+    type: SchemaTypes.Mixed,
+    required: true
+  })
+  hotline: Record<string, any>;
 
   @Prop({
     type: String,
