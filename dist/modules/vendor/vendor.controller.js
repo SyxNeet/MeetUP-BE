@@ -32,7 +32,7 @@ let VendorController = class VendorController {
         return this.mainService.findAllVendor(query);
     }
     async GetById(id) {
-        return this.mainService.findOne(id);
+        return this.mainService.findOneById(id);
     }
     async create(body, req) {
         return this.mainService.create({

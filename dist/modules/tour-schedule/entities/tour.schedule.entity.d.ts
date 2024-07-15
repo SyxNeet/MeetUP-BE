@@ -26,11 +26,12 @@
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import mongoose, { HydratedDocument } from 'mongoose';
+import { Files } from '@modules/files/entities/files.entity';
 export type TourScheduleDocument = HydratedDocument<TourSchedule>;
 export declare class TourSchedule extends BaseEntity {
     content: Record<string, any>;
     slug: string;
-    images: string[];
+    images: Files[];
     transport: string[];
     hotel: string | object;
     tourId: IdMongodb;

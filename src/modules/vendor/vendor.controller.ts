@@ -40,7 +40,7 @@ export class VendorController {
   // @ApiBearerAuth()
   // @UseGuards(JwtAccessTokenGuard)
   async GetById(@Param('id') id: string): Promise<any> {
-    return this.mainService.findOne(id);
+    return this.mainService.findOneById(id);
   }
 
   @Post()

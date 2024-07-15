@@ -23,6 +23,7 @@ const mongoose_2 = require("mongoose");
 const nestjs_i18n_1 = require("nestjs-i18n");
 const config_1 = require("@nestjs/config");
 const uid_1 = require("uid");
+const res_vendor_dto_1 = require("./dto/res.vendor.dto");
 let VendorService = class VendorService extends base_abstract_service_1.BaseServiceAbstract {
     constructor(main_repository, caslAbilityFactory, configService, vendorModel) {
         super(main_repository);
@@ -53,6 +54,12 @@ let VendorService = class VendorService extends base_abstract_service_1.BaseServ
             count: dataList?.count,
             items: data
         };
+    }
+    async findOneById(id) {
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const data = await this.main_repository.findOneById(id);
+        return new res_vendor_dto_1.ResVendorDto(data, lang, default_lang);
     }
     async create(create_dto) {
         try {
@@ -117,10 +124,7 @@ let VendorService = class VendorService extends base_abstract_service_1.BaseServ
     async genContent(id, lang) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const tour_before = await this.main_repository.findOneById(id);
-        const content_detail = tour_before.toJSON();
-        return {
-            ...content_detail,
-        };
+        return new res_vendor_dto_1.ResVendorDto(tour_before, lang, default_lang);
     }
 };
 exports.VendorService = VendorService;

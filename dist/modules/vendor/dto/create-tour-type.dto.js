@@ -12,9 +12,10 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateVendorDto = void 0;
 const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
+const files_entity_1 = require("../../files/entities/files.entity");
 class CreateVendorDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String, maxLength: 50 }, slug: { required: false, type: () => String, minLength: 50 }, content: { required: false, type: () => String }, description: { required: false, type: () => String }, author: { required: false, type: () => Object } };
+        return { name: { required: true, type: () => String, maxLength: 50 }, slug: { required: false, type: () => String, minLength: 50 }, content: { required: false, type: () => String }, description: { required: false, type: () => String }, author: { required: false, type: () => Object }, avatar: { required: false, type: () => require("../../files/entities/files.entity").Files }, email: { required: true, type: () => String }, representative: { required: true, type: () => String }, companyName: { required: true, type: () => String }, hotline: { required: true, type: () => Object } };
     }
 }
 exports.CreateVendorDto = CreateVendorDto;
@@ -40,4 +41,29 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
 ], CreateVendorDto.prototype, "author", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsObject)(),
+    __metadata("design:type", files_entity_1.Files)
+], CreateVendorDto.prototype, "avatar", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsEmail)(),
+    __metadata("design:type", String)
+], CreateVendorDto.prototype, "email", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateVendorDto.prototype, "representative", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateVendorDto.prototype, "companyName", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsObject)(),
+    __metadata("design:type", Object)
+], CreateVendorDto.prototype, "hotline", void 0);
 //# sourceMappingURL=create-tour-type.dto.js.map

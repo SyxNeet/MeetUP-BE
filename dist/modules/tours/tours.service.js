@@ -97,9 +97,10 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             }
             if (schedules) {
                 schedules.map(item => {
-                    const { name, content, description, activities, time, ...content_before } = item;
+                    const { name, content, images, description, activities, time, ...content_before } = item;
                     this.schedule_service.create({
                         ...content_before,
+                        images: images.map((i) => (i?.id ? i?.id : i?._id)),
                         content: {
                             [lang]: {
                                 name: name,
@@ -290,7 +291,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                     ]);
                     await Promise.all([
                         listScheduleUpdate.map(async (v) => {
-                            const { id, name, content, description, activities, time, ...contentScheduleUpdateItem } = v;
+                            const { id, name, images, content, description, activities, time, ...contentScheduleUpdateItem } = v;
                             let scheduleUpdateItem = contentScheduleUpdateItem;
                             if (name) {
                                 scheduleUpdateItem[`content.${lang}.name`] = name;
@@ -307,14 +308,18 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                             if (time) {
                                 scheduleUpdateItem[`content.${lang}.time`] = time;
                             }
+                            if (images) {
+                                scheduleUpdateItem.images = images.map(k => (k?.id ? k?.id : k?._id));
+                            }
                             if (scheduleUpdateItem) {
                                 await this.schedule_service.update(id, scheduleUpdateItem);
                             }
                         }),
                         listScheduleNew.map(async (v) => {
-                            const { id, name, content, description, activities, ...contentScheduleUpdateItem } = v;
+                            const { id, name, images, content, description, activities, ...contentScheduleUpdateItem } = v;
                             await this.schedule_service.create({
                                 ...contentScheduleUpdateItem,
+                                images: images.map((i) => (i?.id ? i?.id : i?._id)),
                                 content: {
                                     [lang]: {
                                         name: name,

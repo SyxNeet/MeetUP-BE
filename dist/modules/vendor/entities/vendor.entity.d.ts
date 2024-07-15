@@ -41,6 +41,7 @@ export declare class Vendor extends BaseEntity {
     companyName: string;
     avatar: Files;
     hotline: Record<string, any>;
+    is_verify: string;
     is_active: EStatus;
     author: IdMongodb;
 }

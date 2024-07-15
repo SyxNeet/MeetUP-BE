@@ -14,10 +14,10 @@ const openapi = require("@nestjs/swagger");
 const base_entity_1 = require("../../shared/base/base.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
-const images_schema_1 = require("../../shared/entities/images.schema");
+const files_entity_1 = require("../../files/entities/files.entity");
 let TourSchedule = class TourSchedule extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { content: { required: true, type: () => Object }, slug: { required: true, type: () => String }, images: { required: true, type: () => [String] }, transport: { required: true, type: () => [String] }, hotel: { required: true, type: () => Object }, tourId: { required: true, type: () => Object } };
+        return { content: { required: true, type: () => Object }, slug: { required: true, type: () => String }, images: { required: true, type: () => [require("../../files/entities/files.entity").Files] }, transport: { required: true, type: () => [String] }, hotel: { required: true, type: () => Object }, tourId: { required: true, type: () => Object } };
     }
 };
 exports.TourSchedule = TourSchedule;
@@ -37,7 +37,7 @@ __decorate([
         type: [
             {
                 type: mongoose_2.default.Schema.Types.ObjectId,
-                ref: images_schema_1.Image.name,
+                ref: files_entity_1.Files.name,
                 autopopulate: true,
             }
         ]

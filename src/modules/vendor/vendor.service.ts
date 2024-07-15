@@ -12,6 +12,7 @@ import { Model, QueryOptions } from 'mongoose';
 import { I18nContext } from 'nestjs-i18n';
 import { ConfigService } from '@nestjs/config';
 import { uid } from 'uid';
+import { ResVendorDto } from './dto/res.vendor.dto';
 
 @Injectable()
 export class VendorService extends BaseServiceAbstract<Vendor> {
@@ -59,6 +60,14 @@ export class VendorService extends BaseServiceAbstract<Vendor> {
       count: dataList?.count,
       items: data
     };
+  }
+
+  async findOneById(id: IdMongodb) {
+    const lang = I18nContext.current().lang;
+    const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+    const data = await this.main_repository.findOneById(id);
+
+    return new ResVendorDto(data, lang, default_lang);
   }
 
   async create(create_dto: CreateVendorDto): Promise<Vendor> {
@@ -123,9 +132,6 @@ export class VendorService extends BaseServiceAbstract<Vendor> {
   async genContent(id: IdMongodb, lang: string) {
     const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
     const tour_before: any = await this.main_repository.findOneById(id);
-    const content_detail = tour_before.toJSON();
-    return {
-      ...content_detail,
-    };
+    return new ResVendorDto(tour_before, lang, default_lang);
   }
 }

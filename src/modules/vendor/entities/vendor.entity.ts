@@ -95,6 +95,12 @@ export class Vendor extends BaseEntity {
 
   @Prop({
     type: String,
+    default: "verifying"
+  })
+  is_verify: string;
+
+  @Prop({
+    type: String,
     enum: EStatus,
     default: EStatus.waitingForApproval,
   })

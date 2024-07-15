@@ -4,6 +4,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { NextFunction } from 'express';
 import mongoose, { HydratedDocument, SchemaTypes } from 'mongoose';
 import { Image } from '../../shared/entities/images.schema';
+import { Files } from '@modules/files/entities/files.entity';
 
 export type TourScheduleDocument = HydratedDocument<TourSchedule>;
 
@@ -31,12 +32,12 @@ export class TourSchedule extends BaseEntity {
         type: [
             {
                 type: mongoose.Schema.Types.ObjectId,
-                ref: Image.name,
+                ref: Files.name,
                 autopopulate: true,
             }
         ]
     })
-    images: string[];
+    images: Files[];
 
     // @Prop()
     // accommodation: string;
