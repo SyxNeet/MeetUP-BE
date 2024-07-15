@@ -56,8 +56,8 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             const { name, description, content, highlight, schedules, QandA, langs, extra_service, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto;
             const tour = await this.main_repository.create({
                 ...createDto,
-                images: images.map(item => item._id),
-                shortVideo: shortVideo.map(item => item._id),
+                images: images.map(item => (item?.id ? item?.id : item?._id)),
+                shortVideo: shortVideo.map(item => (item?.id ? item?.id : item?._id)),
                 lang: langs.map(item => {
                     if (typeof item == "string") {
                         return item;
@@ -171,7 +171,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                     dataUpdate[`images`] = images.map(item => typeof item == "string" ? item : (item?.id ? item?.id : item?._id));
                 }
                 if (shortVideo) {
-                    dataUpdate[`shortVideo`] = shortVideo.map(item => typeof item == "string" ? item : item._id);
+                    dataUpdate[`shortVideo`] = shortVideo.map(item => typeof item == "string" ? item : (item?.id ? item?.id : item?._id));
                 }
                 if (vendorId) {
                     dataUpdate[`vendorId`] = typeof vendorId == "string" ? vendorId : vendorId?._id;
