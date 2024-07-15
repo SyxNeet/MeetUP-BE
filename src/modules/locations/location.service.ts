@@ -13,6 +13,8 @@ import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { ToursWeatherService } from '@modules/weathers/weather.service';
 import { CreateLocationDto } from './dto/create-location.dto';
 import { ImageDtoType } from '@modules/shared/dto/image.dto';
+import { CMSGetLocationDto } from './dto/req.location.dto';
+import { QueryOptions } from 'mongoose';
 @Injectable()
 export class LocationService extends BaseServiceAbstract<Location> {
 	constructor(
@@ -28,6 +30,30 @@ export class LocationService extends BaseServiceAbstract<Location> {
 		private cacheService: Cache,
 	) {
 		super(main_repository);
+	}
+
+	async getAll(query: CMSGetLocationDto, user) {
+		const lang = I18nContext.current().lang;
+		const { page, limit, ...filter } = query;
+		let data = [];
+		let options: QueryOptions<Location> = {
+			skip: page > 0 ? (page - 1) * limit : 0,
+			limit: limit,
+			sort: {
+				created_at: -1,
+			}
+		}
+		const dataList = await this.main_repository.findAll({}, null, options);
+		if (dataList) {
+			for await (const index of dataList.items) {
+				const info = await this.genContent(index?._id, lang)
+				data.push(info);
+			}
+		}
+		return {
+			count: dataList?.count,
+			items: data
+		};
 	}
 
 	async createModify(create_dto: CreateLocationDto, user): Promise<Location> {
@@ -81,9 +107,8 @@ export class LocationService extends BaseServiceAbstract<Location> {
 			if (update_dto?.lat && update_dto?.long) {
 				dataUpdate[`location.coordinates`] = [long, lat]
 			}
-
 			const tour = await this.main_repository.update(id, {
-				...update_dto,
+				...createDto,
 				...dataUpdate,
 			});
 

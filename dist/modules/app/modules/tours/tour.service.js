@@ -185,31 +185,51 @@ let AppTourService = class AppTourService {
                 break;
             }
         }
-        if (filter?.travel_type) {
-            if (filter?.travel_type != "all" && filter?.travel_type != "All") {
-                reSearch.travel_type = filter?.travel_type;
+        let dataItems = [];
+        if (filter?.travel_type == "recently-viewed") {
+            const recentlViewed = await this.recentlViewed_repository.findAll({
+                userId: user?._id,
+            }, null, options);
+            let dataItems = [];
+            for await (const item of recentlViewed.items) {
+                const itemContent = await this.genContentForList(item?.tourId, {
+                    curency_setting,
+                    lang,
+                    user
+                });
+                dataItems.push(itemContent);
             }
-        }
-        else if (query?.keyword) {
-            reSearch[`content.${lang}.name`] = {
-                $regex: keyword, $options: 'i'
+            return {
+                count: recentlViewed.count,
+                items: dataItems,
             };
         }
-        const data = await this.main_repository.findAll(reSearch, null, options);
-        let dataItems = [];
-        for (let index = 0; index < data.items.length; index++) {
-            const item = data.items[index];
-            const itemContent = await this.genContentForList(item, {
-                curency_setting,
-                lang,
-                user
-            });
-            dataItems.push(itemContent);
+        else {
+            if (filter?.travel_type) {
+                if (filter?.travel_type != "all" && filter?.travel_type != "All") {
+                    reSearch.travel_type = filter?.travel_type;
+                }
+            }
+            else if (query?.keyword) {
+                reSearch[`content.${lang}.name`] = {
+                    $regex: keyword, $options: 'i'
+                };
+            }
+            const data = await this.main_repository.findAll(reSearch, null, options);
+            for (let index = 0; index < data.items.length; index++) {
+                const item = data.items[index];
+                const itemContent = await this.genContentForList(item, {
+                    curency_setting,
+                    lang,
+                    user
+                });
+                dataItems.push(itemContent);
+            }
+            return {
+                count: data.count,
+                items: dataItems,
+            };
         }
-        return {
-            count: data.count,
-            items: dataItems,
-        };
     }
     async getTourByTravelTour(id, body, other) {
         const { curency, user } = other;

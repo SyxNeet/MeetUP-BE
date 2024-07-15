@@ -28,19 +28,11 @@ const className = 'vendor';
 @ApiTags(className)
 @Controller(className)
 export class VendorController {
-  constructor(private readonly mainService: VendorService) {}
+  constructor(private readonly mainService: VendorService) { }
   @Get()
-  // @ApiBearerAuth()
-  // @UseGuards(JwtAccessTokenGuard)
+  @ApiBearerAuth()
+  @UseGuards(JwtAccessTokenGuard)
   async findAll(@Query() query: VendorListDto, @Request() req): Promise<any> {
-    // const { page, limit, ...filter } = query;
-    // let queryArr: any = {};
-    // if (filter?.name) {
-    //   queryArr.name = {
-    //     $regex: filter?.name,
-    //     $options: 'i',
-    //   };
-    // }
     return this.mainService.findAllVendor(query);
   }
 

@@ -32,14 +32,20 @@ import { Vendor } from './entities/vendor.entity';
 import { VendorRepositoryInterface } from './interfaces/vendor.interface';
 import { VendorListDto } from './dto/vendor-list.dto';
 import { Model } from 'mongoose';
+import { ConfigService } from '@nestjs/config';
 export declare class VendorService extends BaseServiceAbstract<Vendor> {
     private readonly main_repository;
     private caslAbilityFactory;
+    private readonly configService;
     protected vendorModel: Model<Vendor>;
-    constructor(main_repository: VendorRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, vendorModel: Model<Vendor>);
-    findAllVendor(query: VendorListDto): Promise<any[]>;
+    constructor(main_repository: VendorRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, configService: ConfigService, vendorModel: Model<Vendor>);
+    findAllVendor(query: VendorListDto): Promise<{
+        count: number;
+        items: any[];
+    }>;
     create(create_dto: CreateVendorDto): Promise<Vendor>;
     update_by(id: IdMongodb, update_dto: UpdateVendorDto, user: any): Promise<Vendor>;
     delete(id: IdMongodb, user: any): Promise<boolean>;
     permanentlyDelete(id: IdMongodb, user: any): Promise<boolean>;
+    genContent(id: IdMongodb, lang: string): Promise<any>;
 }

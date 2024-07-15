@@ -20,31 +20,43 @@ const common_type_1 = require("../shared/types/common.type");
 const vendor_entity_1 = require("./entities/vendor.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
+const nestjs_i18n_1 = require("nestjs-i18n");
+const config_1 = require("@nestjs/config");
+const uid_1 = require("uid");
 let VendorService = class VendorService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(main_repository, caslAbilityFactory, vendorModel) {
+    constructor(main_repository, caslAbilityFactory, configService, vendorModel) {
         super(main_repository);
         this.main_repository = main_repository;
         this.caslAbilityFactory = caslAbilityFactory;
+        this.configService = configService;
         this.vendorModel = vendorModel;
     }
     async findAllVendor(query) {
-        console.log('query', query);
-        const pipeline = [
-            {
-                $lookup: {
-                    from: 'tours',
-                    localField: '_id',
-                    foreignField: 'vendorId',
-                    as: 'tours',
-                },
-            },
-        ];
-        const listVendor = await this.vendorModel.aggregate(pipeline);
-        return listVendor;
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const { page, limit, ...filter } = query;
+        let data = [];
+        let options = {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
+            sort: {
+                created_at: -1,
+            }
+        };
+        const dataList = await this.main_repository.findAll({}, null, options);
+        if (dataList) {
+            for await (const index of dataList.items) {
+                const info = await this.genContent(index?._id, lang);
+                data.push(info);
+            }
+        }
+        return {
+            count: dataList?.count,
+            items: data
+        };
     }
     async create(create_dto) {
         try {
-            const tour = await this.main_repository.create(create_dto);
+            const tour = await this.main_repository.create({ ...create_dto, code: (0, uid_1.uid)(6) });
             return tour;
         }
         catch (error) {
@@ -102,13 +114,22 @@ let VendorService = class VendorService extends base_abstract_service_1.BaseServ
             throw error;
         }
     }
+    async genContent(id, lang) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const tour_before = await this.main_repository.findOneById(id);
+        const content_detail = tour_before.toJSON();
+        return {
+            ...content_detail,
+        };
+    }
 };
 exports.VendorService = VendorService;
 exports.VendorService = VendorService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('VendorRepositoryInterface')),
-    __param(2, (0, mongoose_1.InjectModel)(vendor_entity_1.Vendor.name)),
+    __param(3, (0, mongoose_1.InjectModel)(vendor_entity_1.Vendor.name)),
     __metadata("design:paramtypes", [Object, casl_ability_factory_1.CaslAbilityFactory,
+        config_1.ConfigService,
         mongoose_2.Model])
 ], VendorService);
 //# sourceMappingURL=vendor.service.js.map

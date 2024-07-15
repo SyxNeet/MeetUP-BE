@@ -9,6 +9,7 @@ import { CurencyService } from '@modules/curency/curency.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { ToursWeatherService } from '@modules/weathers/weather.service';
 import { CreateLocationDto } from './dto/create-location.dto';
+import { CMSGetLocationDto } from './dto/req.location.dto';
 export declare class LocationService extends BaseServiceAbstract<Location> {
     private readonly main_repository;
     private readonly tour_repository;
@@ -18,6 +19,10 @@ export declare class LocationService extends BaseServiceAbstract<Location> {
     private readonly weather_service;
     private cacheService;
     constructor(main_repository: LocationRepositoryInterface, tour_repository: ToursRepositoryInterface, configService: ConfigService, curency_service: CurencyService, price_service: TourPriceService, weather_service: ToursWeatherService, cacheService: Cache);
+    getAll(query: CMSGetLocationDto, user: any): Promise<{
+        count: number;
+        items: any[];
+    }>;
     createModify(create_dto: CreateLocationDto, user: any): Promise<Location>;
     update(id: IdMongodb, update_dto: any): Promise<any>;
     findOne(id: IdMongodb): Promise<any>;

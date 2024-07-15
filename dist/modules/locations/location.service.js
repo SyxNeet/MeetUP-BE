@@ -34,6 +34,29 @@ let LocationService = class LocationService extends base_abstract_service_1.Base
         this.weather_service = weather_service;
         this.cacheService = cacheService;
     }
+    async getAll(query, user) {
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const { page, limit, ...filter } = query;
+        let data = [];
+        let options = {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
+            sort: {
+                created_at: -1,
+            }
+        };
+        const dataList = await this.main_repository.findAll({}, null, options);
+        if (dataList) {
+            for await (const index of dataList.items) {
+                const info = await this.genContent(index?._id, lang);
+                data.push(info);
+            }
+        }
+        return {
+            count: dataList?.count,
+            items: data
+        };
+    }
     async createModify(create_dto, user) {
         try {
             const lang = nestjs_i18n_1.I18nContext.current().lang;
@@ -76,7 +99,7 @@ let LocationService = class LocationService extends base_abstract_service_1.Base
                 dataUpdate[`location.coordinates`] = [long, lat];
             }
             const tour = await this.main_repository.update(id, {
-                ...update_dto,
+                ...createDto,
                 ...dataUpdate,
             });
             return await this.genContent(tour._id, lang);

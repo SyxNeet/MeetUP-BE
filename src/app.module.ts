@@ -118,8 +118,8 @@ import { HotelScraperModule } from '@modules/tripadvisor/hotel-scraper.module';
       }),
       resolvers: [
         { use: QueryResolver, options: ['lang'] },
-        AcceptLanguageResolver,
         new HeaderResolver(['x-lang']),
+        AcceptLanguageResolver,
       ],
       inject: [ConfigService],
     }),

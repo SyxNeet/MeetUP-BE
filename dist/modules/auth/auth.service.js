@@ -215,7 +215,7 @@ let AuthService = class AuthService {
                     });
                 }
             }
-            if (user_info) {
+            if (user_info && user_info?.is_active == status_enum_1.EStatus.approved) {
                 const refresh_token = this.generateRefreshToken({
                     user_id: user_info._id.toString(),
                 });
@@ -231,11 +231,11 @@ let AuthService = class AuthService {
                 };
             }
             else {
-                throw new common_1.BadRequestException('Wrong credentials!!');
+                throw new common_1.ForbiddenException();
             }
         }
         catch (error) {
-            throw error;
+            throw new common_1.BadRequestException('Wrong credentials!!');
         }
     }
     async signUpFontendSendOtp(sign_up_dto) {

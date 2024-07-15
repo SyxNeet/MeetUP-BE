@@ -107,8 +107,8 @@ exports.AppModule = AppModule = __decorate([
                 }),
                 resolvers: [
                     { use: nestjs_i18n_1.QueryResolver, options: ['lang'] },
-                    nestjs_i18n_1.AcceptLanguageResolver,
                     new nestjs_i18n_1.HeaderResolver(['x-lang']),
+                    nestjs_i18n_1.AcceptLanguageResolver,
                 ],
                 inject: [config_1.ConfigService],
             }),

@@ -6,6 +6,7 @@ import {
 	Param,
 	Patch,
 	Post,
+	Query,
 	Request,
 	UploadedFiles,
 	UseGuards,
@@ -20,6 +21,7 @@ import { CreateLocationDto } from './dto/create-location.dto';
 import { UpdateLocationDto } from './dto/update-location.dto';
 import { Location } from '../shared/entities/location.entity';
 import { JwtAccessTokenGuard } from '@modules/auth/guards/jwt-access-token.guard';
+import { CMSGetLocationDto } from './dto/req.location.dto';
 
 const className = 'location';
 @Controller(className)
@@ -64,17 +66,20 @@ export class LocationController {
 	// }
 
 	@Post()
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
-    async create(@Body() body: CreateLocationDto, @Request() req): Promise<Location> {
-        const { user } = req
-        return this.mainService.createModify(body, user);
-    }
+	@ApiBearerAuth()
+	@UseGuards(JwtAccessTokenGuard)
+	async create(@Body() body: CreateLocationDto, @Request() req): Promise<Location> {
+		const { user } = req
+		return this.mainService.createModify(body, user);
+	}
 
 	@Get()
 	@Public()
-	findAll() {
-		return this.mainService.findAll();
+	findAll(
+		@Query() query: CMSGetLocationDto, @Request() req
+	) {
+		const { user } = req
+		return this.mainService.getAll(query, user);
 	}
 
 	@Get(':id')

@@ -3,6 +3,7 @@ import { HttpService } from '@nestjs/axios';
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Inject,
   Injectable,
   UnauthorizedException,
@@ -240,7 +241,7 @@ export class AuthService {
           });
         }
       }
-      if (user_info) {
+      if (user_info && user_info?.is_active == EStatus.approved) {
         const refresh_token = this.generateRefreshToken({
           user_id: user_info._id.toString(),
         });
@@ -256,10 +257,12 @@ export class AuthService {
           first_login
         };
       } else {
-        throw new BadRequestException('Wrong credentials!!');
+        throw new ForbiddenException();
+        // throw new BadRequestException('Wrong credentials!!');
       }
     } catch (error) {
-      throw error;
+        throw new BadRequestException('Wrong credentials!!');
+      // throw error;
     }
   }
 

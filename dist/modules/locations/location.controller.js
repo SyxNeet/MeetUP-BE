@@ -21,6 +21,7 @@ const location_service_1 = require("./location.service");
 const create_location_dto_1 = require("./dto/create-location.dto");
 const update_location_dto_1 = require("./dto/update-location.dto");
 const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard");
+const req_location_dto_1 = require("./dto/req.location.dto");
 const className = 'location';
 let LocationController = class LocationController {
     constructor(mainService) {
@@ -30,8 +31,9 @@ let LocationController = class LocationController {
         const { user } = req;
         return this.mainService.createModify(body, user);
     }
-    findAll() {
-        return this.mainService.findAll();
+    findAll(query, req) {
+        const { user } = req;
+        return this.mainService.getAll(query, user);
     }
     findOne(id) {
         return this.mainService.findOne(id);
@@ -58,9 +60,11 @@ __decorate([
 __decorate([
     (0, common_1.Get)(),
     (0, auth_decorator_1.Public)(),
-    openapi.ApiResponse({ status: 200, type: Object }),
+    openapi.ApiResponse({ status: 200 }),
+    __param(0, (0, common_1.Query)()),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [req_location_dto_1.CMSGetLocationDto, Object]),
     __metadata("design:returntype", void 0)
 ], LocationController.prototype, "findAll", null);
 __decorate([

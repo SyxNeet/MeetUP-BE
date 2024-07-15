@@ -8,6 +8,7 @@ import { QueryOptions } from 'mongoose';
 import { FirebaseToken } from '@modules/shared/entities/firebase-token.entity';
 import { NoticationRepositoryInterface } from './interfaces/notication.interface';
 import { Notication } from '@modules/shared/entities/notication.entity';
+import { I18nContext } from 'nestjs-i18n';
 
 @Injectable()
 export class AppNoticationService {
@@ -62,33 +63,31 @@ export class AppNoticationService {
             }
         }
         return await this.main_repository.findAll({
-            $or: [
-                { type: "all" },
-                {
-                    userId: user?._id
-                }
-            ]
-
+            userId: user?._id
         }, null, options)
     }
 
     async readNotication(body: AppReadNoticationDto, user) {
-        if (body.id == "all") {
-            return await this.main_repository.updateCondition({
-                userId: user?._id,
-                is_read: false
-            }, {
-                is_read: true
-            })
-        } else {
-            return await this.main_repository.updateCondition({
-                userId: user?._id,
-                id: body.id,
-                is_read: false
-            }, {
-                is_read: true
-            })
+        try {
+            if (body.id == "all") {
+                await this.main_repository.updateCondition({
+                    userId: user?._id,
+                    is_read: false
+                }, {
+                    is_read: true
+                })
+            } else {
+                await this.main_repository.updateCondition({
+                    userId: user?._id,
+                    _id: body.id,
+                    is_read: false
+                }, {
+                    is_read: true
+                })
+            }
+            return true
+        } catch (error) {
+            return false
         }
-
     }
 }

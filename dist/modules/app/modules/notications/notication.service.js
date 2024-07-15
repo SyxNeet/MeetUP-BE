@@ -59,31 +59,32 @@ let AppNoticationService = class AppNoticationService {
             }
         };
         return await this.main_repository.findAll({
-            $or: [
-                { type: "all" },
-                {
-                    userId: user?._id
-                }
-            ]
+            userId: user?._id
         }, null, options);
     }
     async readNotication(body, user) {
-        if (body.id == "all") {
-            return await this.main_repository.updateCondition({
-                userId: user?._id,
-                is_read: false
-            }, {
-                is_read: true
-            });
+        try {
+            if (body.id == "all") {
+                await this.main_repository.updateCondition({
+                    userId: user?._id,
+                    is_read: false
+                }, {
+                    is_read: true
+                });
+            }
+            else {
+                await this.main_repository.updateCondition({
+                    userId: user?._id,
+                    _id: body.id,
+                    is_read: false
+                }, {
+                    is_read: true
+                });
+            }
+            return true;
         }
-        else {
-            return await this.main_repository.updateCondition({
-                userId: user?._id,
-                id: body.id,
-                is_read: false
-            }, {
-                is_read: true
-            });
+        catch (error) {
+            return false;
         }
     }
 };
