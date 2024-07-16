@@ -116,7 +116,7 @@ class ResTourById {
                 return {
                     id: content_detail_schedules?.id,
                     name: content_detail_lang?.name,
-                    content: content_detail_lang?.content,
+                    content: content_detail_lang?.description,
                     description: content_detail_lang?.description,
                     activities: content_detail_lang?.activities,
                     time: content_detail_lang?.time,

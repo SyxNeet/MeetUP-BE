@@ -266,6 +266,7 @@ let AuthService = class AuthService {
                         }
                     }).pipe((0, rxjs_1.catchError)((error) => {
                         const data = error?.response?.data;
+                        console.log('error', error);
                         if (data?.error) {
                             throw new common_1.BadRequestException(data?.error, "OAuthException");
                         }
@@ -273,6 +274,7 @@ let AuthService = class AuthService {
                             message: 'An error happened!'
                         });
                     })));
+                    console.log('data', data);
                     this.otp_repository.create({
                         phone: sign_up_dto.phone,
                         otp: code,

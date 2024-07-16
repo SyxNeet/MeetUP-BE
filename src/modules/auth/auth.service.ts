@@ -261,7 +261,7 @@ export class AuthService {
         // throw new BadRequestException('Wrong credentials!!');
       }
     } catch (error) {
-        throw new BadRequestException('Wrong credentials!!');
+      throw new BadRequestException('Wrong credentials!!');
       // throw error;
     }
   }
@@ -295,6 +295,7 @@ export class AuthService {
           }).pipe(
             catchError((error: AxiosError) => {
               const data: any = error?.response?.data;
+              console.log('error', error);
               if (data?.error) {
                 throw new BadRequestException(data?.error, "OAuthException");
               }
@@ -303,6 +304,7 @@ export class AuthService {
               });
             }),
           ));
+          console.log('data', data);
           this.otp_repository.create({
             phone: sign_up_dto.phone,
             otp: code,
@@ -363,7 +365,7 @@ export class AuthService {
 
   async updateProfile(body, user: User) {
     try {
-      const {provider_code, ...bodyUpdate} = body;
+      const { provider_code, ...bodyUpdate } = body;
       const constInfo = await this.users_service.getUserWithRole(user?._id as string);
       const dataUpdate: any = { ...bodyUpdate }
       if (body?.whatsapp_contact) {
@@ -384,7 +386,7 @@ export class AuthService {
           });
         } else {
           const provider_info = await this.vendor_repository.findOneByCondition({
-            code: body?.provider_code ?  body?.provider_code.toLowerCase() : ""
+            code: body?.provider_code ? body?.provider_code.toLowerCase() : ""
           })
           if (provider_info) {
             dataUpdate.provider_code = provider_info._id;
