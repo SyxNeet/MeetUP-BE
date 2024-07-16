@@ -54,6 +54,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
         try {
             const lang = nestjs_i18n_1.I18nContext.current().lang;
             const { name, description, content, highlight, vendorId, schedules, QandA, langs, extra_service, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto;
+            console.log('vendorId', vendorId);
             const tour = await this.main_repository.create({
                 ...createDto,
                 images: images.map(item => (item?.id ? item?.id : item?._id)),
