@@ -56,7 +56,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             //   });
             // }
             const lang = I18nContext.current().lang;
-            const { name, description, content, highlight, schedules, QandA, langs, extra_service, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto
+            const { name, description, content, highlight, vendorId, schedules, QandA, langs, extra_service, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto
             const tour = await this.main_repository.create({
                 ...createDto,
                 images: images.map(item => (item?.id ? item?.id : item?._id)),
@@ -81,7 +81,8 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                         exclusionUtility_input
                     }
                 },
-                author: user?._id
+                author: user?._id,
+                vendorId: typeof vendorId == "string" ? vendorId : vendorId?._id
                 //   role: user_role,
             });
 
