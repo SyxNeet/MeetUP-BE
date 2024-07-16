@@ -83,7 +83,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                     }
                 },
                 author: user?._id,
-                vendorId: typeof vendorId == "string" ? vendorId : vendorId?._id
+                vendorId: typeof vendorId == "string" ? vendorId : (vendorId?.id ? vendorId?.id : vendorId?._id)
                 //   role: user_role,
             });
 
@@ -185,7 +185,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                     dataUpdate[`shortVideo`] = shortVideo.map(item => typeof item == "string" ? item : (item?.id ? item?.id : item?._id));
                 }
                 if (vendorId) {
-                    dataUpdate[`vendorId`] = typeof vendorId == "string" ? vendorId : vendorId?._id;
+                    dataUpdate[`vendorId`] = typeof vendorId == "string" ? vendorId : (vendorId?.id ? vendorId?.id : vendorId?._id);
                 }
                 if (langs) {
                     dataUpdate.langs = langs.map(item => {
