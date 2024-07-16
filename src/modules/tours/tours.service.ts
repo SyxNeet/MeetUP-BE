@@ -57,7 +57,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             // }
             const lang = I18nContext.current().lang;
             const { name, description, content, highlight, vendorId, schedules, QandA, langs, extra_service, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto
-            console.log('vendorId',vendorId);
+            console.log('vendorId', vendorId);
             const tour = await this.main_repository.create({
                 ...createDto,
                 images: images.map(item => (item?.id ? item?.id : item?._id)),
@@ -108,7 +108,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                     const { name, content, images, description, activities, time, ...content_before } = item;
                     this.schedule_service.create({
                         ...content_before,
-                        images: images.map((i: any) => (i?.id ? i?.id : i?._id)),
+                        images: images?.length > 0 ? images.map((i: any) => (i?.id ? i?.id : i?._id)) : null,
                         content: {
                             [lang]: {
                                 name: name,

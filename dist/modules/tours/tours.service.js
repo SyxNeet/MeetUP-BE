@@ -102,7 +102,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                     const { name, content, images, description, activities, time, ...content_before } = item;
                     this.schedule_service.create({
                         ...content_before,
-                        images: images.map((i) => (i?.id ? i?.id : i?._id)),
+                        images: images?.length > 0 ? images.map((i) => (i?.id ? i?.id : i?._id)) : null,
                         content: {
                             [lang]: {
                                 name: name,
