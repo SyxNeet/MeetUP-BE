@@ -23,7 +23,6 @@ export type VendorDocument = HydratedDocument<Vendor>;
 export class Vendor extends BaseEntity {
   @Prop({
     type: SchemaTypes.Mixed,
-    required: true
   })
   content: Record<string, any>;
 
@@ -102,7 +101,7 @@ export class Vendor extends BaseEntity {
   @Prop({
     type: String,
     enum: EStatus,
-    default: EStatus.waitingForApproval,
+    default: EStatus.approved,
   })
   is_active: EStatus;
 

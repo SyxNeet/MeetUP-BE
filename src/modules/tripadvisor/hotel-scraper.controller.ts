@@ -7,6 +7,5 @@ export class HotelScraperController {
 
     @Get()
     async scrapeHotel(@Query('url') url: string, @Query('maxReviewPages') maxReviewPages?: number): Promise<any> {
-        return this.hotelScraperService.scrapeHotel(url, maxReviewPages);
     }
 }

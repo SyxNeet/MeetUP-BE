@@ -21,7 +21,6 @@ let HotelScraperController = class HotelScraperController {
         this.hotelScraperService = hotelScraperService;
     }
     async scrapeHotel(url, maxReviewPages) {
-        return this.hotelScraperService.scrapeHotel(url, maxReviewPages);
     }
 };
 exports.HotelScraperController = HotelScraperController;

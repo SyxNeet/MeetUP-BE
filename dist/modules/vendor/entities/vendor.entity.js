@@ -27,7 +27,6 @@ exports.Vendor = Vendor;
 __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.SchemaTypes.Mixed,
-        required: true
     }),
     __metadata("design:type", Object)
 ], Vendor.prototype, "content", void 0);
@@ -103,7 +102,7 @@ __decorate([
     (0, mongoose_1.Prop)({
         type: String,
         enum: status_enum_1.EStatus,
-        default: status_enum_1.EStatus.waitingForApproval,
+        default: status_enum_1.EStatus.approved,
     }),
     __metadata("design:type", String)
 ], Vendor.prototype, "is_active", void 0);
