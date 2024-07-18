@@ -173,7 +173,7 @@ export class ResTourById {
                     activities: content_detail_lang?.activities,
                     time: content_detail_lang?.time,
                     transport: content_detail_schedules?.transport,
-                    images: content_detail_schedules?.images.map(item => new ImageDtoType(item)),
+                    images: content_detail_schedules?.images ? content_detail_schedules?.images.map(item => new ImageDtoType(item)) : [],
                     accommodation: { name: content_detail_schedules?.hotel?.displayName, address: content_detail_schedules?.hotel?.formatted_address },
                 }
             })
@@ -251,7 +251,7 @@ export class ResTourById {
                 min: tour?.min_client,
                 max: tour?.max_client,
             },
-            travel_type: tour.travel_type.map((item: any) => item?.name),
+            travel_type: tour?.travel_type ? tour.travel_type.map((item: any) => item?.name) : [],
             lang: []
         }
         this.lang = []
@@ -280,12 +280,12 @@ export class ResTourById {
                 slug: item.slug
             })
             this.subtitle.push({
-                title: item.name + "tour guide",
+                title: item.name + " tour guide",
                 type: "extension",
             })
         })
         this.included = [];
-        tour.utilitiesIncluded.map(item => {
+        tour?.utilitiesIncluded && tour.utilitiesIncluded.map(item => {
             this.included.push({
                 type: "utilitiesIncluded",
                 item: item
@@ -297,7 +297,7 @@ export class ResTourById {
                 item: item
             })
         })
-        tour.exclusionUtility.map(item => {
+       tour?.exclusionUtility && tour.exclusionUtility.map(item => {
             this.included.push({
                 type: "exclusionUtility",
                 item: item
