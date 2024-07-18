@@ -37,5 +37,6 @@ export declare class ResTourById {
     price: number;
     salePrice: number;
     bookmark: boolean;
+    video_url: string;
     constructor(tour: Tour, lang: string, default_lang: string, other: any);
 }

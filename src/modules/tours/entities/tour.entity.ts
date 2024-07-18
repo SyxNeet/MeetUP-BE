@@ -78,10 +78,10 @@ export class Tour extends BaseEntity {
     langs: string[];
 
     @Prop()
-    accept_cancel: Boolean;
+    accept_cancel: boolean;
 
     @Prop()
-    cancel_before_day: Number;
+    cancel_before_day: number;
 
     @Prop()
     video: string;
@@ -128,16 +128,16 @@ export class Tour extends BaseEntity {
     travel_type: TravelType[]
 
     @Prop()
-    utilitiesIncluded: String[];
+    utilitiesIncluded: string[];
 
     @Prop()
-    exclusionUtility: String[];
+    exclusionUtility: string[];
 
     // @Prop()
-    // utilitiesIncluded_input: String[];
+    // utilitiesIncluded_input: string[];
 
     // @Prop()
-    // exclusionUtility_input: String[];
+    // exclusionUtility_input: string[];
 
     // @Prop({
     //     type: String,

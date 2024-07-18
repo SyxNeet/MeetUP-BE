@@ -40,6 +40,7 @@ export class ResTourById {
     price: number
     salePrice: number
     bookmark: boolean
+    video_url: string
 
     constructor(tour: Tour, lang: string, default_lang: string, other: any) {
         const { curency, weather, bookmark } = other
@@ -66,7 +67,7 @@ export class ResTourById {
             lat: item?.geometry?.location?.lat,
             lng: item?.geometry?.location?.lng,
             price: item?.price || 0,
-            price_convert: (item?.price || 0 ) *  transfer
+            price_convert: (item?.price || 0) * transfer
         }));
         this.destination = {
             name: tour?.destination.displayName,
@@ -81,62 +82,62 @@ export class ResTourById {
                 type: item?.type
             }
         });
-        // this.shortVideo = tour.shortVideo.map((item: any) => {
-        //     return {
-        //         preview: item?.storage?.domain + item?.path,
-        //         type: item?.type
-        //     }
-        // });
-        this.shortVideo = [
-            {
-                id: 1,
-                preview: 'http://sample.vodobox.net/skate_phantom_flex_4k/skate_phantom_flex_4k.m3u8',
-                image:
-                    'https://vnpay.vn/s1/statics.vnpay.vn/2023/11/0chuyxig1f1698812283872.jpg',
-            },
-            {
-                id: 2,
-                preview: 'http://sample.vodobox.net/skate_phantom_flex_4k/skate_phantom_flex_4k.m3u8',
-                image:
-                    'https://gcs.tripi.vn/public-tripi/tripi-feed/img/474068mXu/anh-dep-cau-vang-da-nang-viet-nam_055418993.jpg',
-            },
-            {
-                id: 3,
-                preview: 'http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8',
-                image:
-                    'https://i.pinimg.com/originals/f8/91/18/f891189c726008ba110868ed1e1fabcf.jpg',
-            },
-            {
-                id: 4,
-                preview: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8',
-                image:
-                    'https://amia.vn/wp-content/uploads/2017/09/tranh-phong-canh-vinh-ha-long-989-718x380.jpg',
-            },
-            {
-                id: 5,
-                preview: 'http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8',
-                image:
-                    'https://bizweb.dktcdn.net/100/438/408/files/phong-canh-dep-o-viet-nam-yody-vn-13.jpg?v=1697610777516',
-            },
-            {
-                id: 6,
-                preview: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8',
-                image:
-                    'https://cdn.pixabay.com/photo/2017/11/28/13/07/sunset-2983614_640.jpg',
-            },
-            {
-                id: 7,
-                preview: 'http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8',
-                image:
-                    'https://cellphones.com.vn/sforum/wp-content/uploads/2023/10/canh-dep-49.jpg',
-            },
-            {
-                id: 8,
-                preview: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8',
-                image:
-                    'https://vnpay.vn/s1/statics.vnpay.vn/2023/11/0chuyxig1f1698812283872.jpg',
-            },
-        ]
+        this.shortVideo = tour.shortVideo.map((item: any) => {
+            return {
+                preview: item?.storage?.domain + item?.path,
+                type: item?.type
+            }
+        });
+        // this.shortVideo = [
+        //     {
+        //         id: 1,
+        //         preview: 'http://sample.vodobox.net/skate_phantom_flex_4k/skate_phantom_flex_4k.m3u8',
+        //         image:
+        //             'https://vnpay.vn/s1/statics.vnpay.vn/2023/11/0chuyxig1f1698812283872.jpg',
+        //     },
+        //     {
+        //         id: 2,
+        //         preview: 'http://sample.vodobox.net/skate_phantom_flex_4k/skate_phantom_flex_4k.m3u8',
+        //         image:
+        //             'https://gcs.tripi.vn/public-tripi/tripi-feed/img/474068mXu/anh-dep-cau-vang-da-nang-viet-nam_055418993.jpg',
+        //     },
+        //     {
+        //         id: 3,
+        //         preview: 'http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8',
+        //         image:
+        //             'https://i.pinimg.com/originals/f8/91/18/f891189c726008ba110868ed1e1fabcf.jpg',
+        //     },
+        //     {
+        //         id: 4,
+        //         preview: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8',
+        //         image:
+        //             'https://amia.vn/wp-content/uploads/2017/09/tranh-phong-canh-vinh-ha-long-989-718x380.jpg',
+        //     },
+        //     {
+        //         id: 5,
+        //         preview: 'http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8',
+        //         image:
+        //             'https://bizweb.dktcdn.net/100/438/408/files/phong-canh-dep-o-viet-nam-yody-vn-13.jpg?v=1697610777516',
+        //     },
+        //     {
+        //         id: 6,
+        //         preview: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8',
+        //         image:
+        //             'https://cdn.pixabay.com/photo/2017/11/28/13/07/sunset-2983614_640.jpg',
+        //     },
+        //     {
+        //         id: 7,
+        //         preview: 'http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8',
+        //         image:
+        //             'https://cellphones.com.vn/sforum/wp-content/uploads/2023/10/canh-dep-49.jpg',
+        //     },
+        //     {
+        //         id: 8,
+        //         preview: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8',
+        //         image:
+        //             'https://vnpay.vn/s1/statics.vnpay.vn/2023/11/0chuyxig1f1698812283872.jpg',
+        //     },
+        // ]
         this.travel_type = tour.travel_type.map((item: any) => {
             return {
                 name: item?.name,
@@ -178,6 +179,7 @@ export class ResTourById {
             })
         }
         let minPrice = 0;
+        let isGroupPrice: boolean = false;
         if (other?.price_before) {
             this.prices = other?.price_before.map((i: any) => {
                 const content_detail_price = i.toJSON();
@@ -189,6 +191,9 @@ export class ResTourById {
                 }
                 if (minPrice == 0 || i?.price < minPrice) {
                     minPrice = i?.price;
+                }
+                if (isGroupPrice != true && i?.children) {
+                    isGroupPrice = true
                 }
                 return {
                     id: i?.id,
@@ -223,32 +228,22 @@ export class ResTourById {
             })
         }
         this.video = tour.video
+        this.video_url = tour.video_url
         this.google_map_url = tour.google_map_url
         this.trip_advisor_url = tour.trip_advisor_url
-        this.subtitle = [{
-            title: "Cancel up to 24 hours in advance for a full refund",
-            type: "accept_cancel",
-            color: "#51C293"
-        },
-        {
-            title: "Discount 10%",
-            type: "discount",
-            color: "#51C293"
-        }, {
-            title: "Price varies by group size",
-            type: "price_varies",
-            color: "#51C293"
-        }, {
-            title: "English tour guide",
-            type: "extension",
-        }, {
-            title: "Vietnam tour guide",
-            type: "extension",
-        }]
-        this.lang = tour.langs.map((item: any) => ({
-            name: item.name,
-            slug: item.slug
-        }))
+        this.subtitle = []
+
+        // this.subtitle = [
+        // {
+        //     title: "Discount 10%",
+        //     type: "discount",
+        //     color: "#51C293"
+        // }, {
+        //     title: "Price varies by group size",
+        //     type: "price_varies",
+        //     color: "#51C293"
+        // }]
+
 
         this.overview = {
             pick_up: tour?.location_go.map((item: any) => item.displayName),
@@ -257,11 +252,38 @@ export class ResTourById {
                 max: tour?.max_client,
             },
             travel_type: tour.travel_type.map((item: any) => item?.name),
-            lang: tour.langs.map((item: any) => ({
+            lang: []
+        }
+        this.lang = []
+
+        if (tour?.accept_cancel == true && tour?.cancel_before_day > 0) {
+            this.subtitle.push({
+                title: `Cancel up to ${tour?.cancel_before_day * 24} hours in advance for a full refund`,
+                type: "accept_cancel",
+                color: "#51C293"
+            })
+        }
+        // if (isGroupPrice == true) {
+        //     this.overview.lang.push({
+        //         title: "Price varies by group size",
+        //         type: "price_varies",
+        //         color: "#51C293"
+        //     })
+        // }
+        tour.langs.map((item: any) => {
+            this.overview.lang.push({
                 name: item.name,
                 slug: item.slug
-            }))
-        }
+            })
+            this.lang.push({
+                name: item.name,
+                slug: item.slug
+            })
+            this.subtitle.push({
+                title: item.name + "tour guide",
+                type: "extension",
+            })
+        })
         this.included = [];
         tour.utilitiesIncluded.map(item => {
             this.included.push({

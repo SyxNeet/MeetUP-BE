@@ -45,48 +45,12 @@ class ResTourById {
                 type: item?.type
             };
         });
-        this.shortVideo = [
-            {
-                id: 1,
-                preview: 'http://sample.vodobox.net/skate_phantom_flex_4k/skate_phantom_flex_4k.m3u8',
-                image: 'https://vnpay.vn/s1/statics.vnpay.vn/2023/11/0chuyxig1f1698812283872.jpg',
-            },
-            {
-                id: 2,
-                preview: 'http://sample.vodobox.net/skate_phantom_flex_4k/skate_phantom_flex_4k.m3u8',
-                image: 'https://gcs.tripi.vn/public-tripi/tripi-feed/img/474068mXu/anh-dep-cau-vang-da-nang-viet-nam_055418993.jpg',
-            },
-            {
-                id: 3,
-                preview: 'http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8',
-                image: 'https://i.pinimg.com/originals/f8/91/18/f891189c726008ba110868ed1e1fabcf.jpg',
-            },
-            {
-                id: 4,
-                preview: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8',
-                image: 'https://amia.vn/wp-content/uploads/2017/09/tranh-phong-canh-vinh-ha-long-989-718x380.jpg',
-            },
-            {
-                id: 5,
-                preview: 'http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8',
-                image: 'https://bizweb.dktcdn.net/100/438/408/files/phong-canh-dep-o-viet-nam-yody-vn-13.jpg?v=1697610777516',
-            },
-            {
-                id: 6,
-                preview: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8',
-                image: 'https://cdn.pixabay.com/photo/2017/11/28/13/07/sunset-2983614_640.jpg',
-            },
-            {
-                id: 7,
-                preview: 'http://content.jwplatform.com/manifests/vM7nH0Kl.m3u8',
-                image: 'https://cellphones.com.vn/sforum/wp-content/uploads/2023/10/canh-dep-49.jpg',
-            },
-            {
-                id: 8,
-                preview: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8',
-                image: 'https://vnpay.vn/s1/statics.vnpay.vn/2023/11/0chuyxig1f1698812283872.jpg',
-            },
-        ];
+        this.shortVideo = tour.shortVideo.map((item) => {
+            return {
+                preview: item?.storage?.domain + item?.path,
+                type: item?.type
+            };
+        });
         this.travel_type = tour.travel_type.map((item) => {
             return {
                 name: item?.name,
@@ -127,6 +91,7 @@ class ResTourById {
             });
         }
         let minPrice = 0;
+        let isGroupPrice = false;
         if (other?.price_before) {
             this.prices = other?.price_before.map((i) => {
                 const content_detail_price = i.toJSON();
@@ -139,6 +104,9 @@ class ResTourById {
                 }
                 if (minPrice == 0 || i?.price < minPrice) {
                     minPrice = i?.price;
+                }
+                if (isGroupPrice != true && i?.children) {
+                    isGroupPrice = true;
                 }
                 return {
                     id: i?.id,
@@ -173,32 +141,10 @@ class ResTourById {
             });
         }
         this.video = tour.video;
+        this.video_url = tour.video_url;
         this.google_map_url = tour.google_map_url;
         this.trip_advisor_url = tour.trip_advisor_url;
-        this.subtitle = [{
-                title: "Cancel up to 24 hours in advance for a full refund",
-                type: "accept_cancel",
-                color: "#51C293"
-            },
-            {
-                title: "Discount 10%",
-                type: "discount",
-                color: "#51C293"
-            }, {
-                title: "Price varies by group size",
-                type: "price_varies",
-                color: "#51C293"
-            }, {
-                title: "English tour guide",
-                type: "extension",
-            }, {
-                title: "Vietnam tour guide",
-                type: "extension",
-            }];
-        this.lang = tour.langs.map((item) => ({
-            name: item.name,
-            slug: item.slug
-        }));
+        this.subtitle = [];
         this.overview = {
             pick_up: tour?.location_go.map((item) => item.displayName),
             group_size: {
@@ -206,11 +152,30 @@ class ResTourById {
                 max: tour?.max_client,
             },
             travel_type: tour.travel_type.map((item) => item?.name),
-            lang: tour.langs.map((item) => ({
+            lang: []
+        };
+        this.lang = [];
+        if (tour?.accept_cancel == true && tour?.cancel_before_day > 0) {
+            this.subtitle.push({
+                title: `Cancel up to ${tour?.cancel_before_day * 24} hours in advance for a full refund`,
+                type: "accept_cancel",
+                color: "#51C293"
+            });
+        }
+        tour.langs.map((item) => {
+            this.overview.lang.push({
                 name: item.name,
                 slug: item.slug
-            }))
-        };
+            });
+            this.lang.push({
+                name: item.name,
+                slug: item.slug
+            });
+            this.subtitle.push({
+                title: item.name + "tour guide",
+                type: "extension",
+            });
+        });
         this.included = [];
         tour.utilitiesIncluded.map(item => {
             this.included.push({
@@ -242,7 +207,7 @@ class ResTourById {
         this.symbol = curency?.symbol ? curency?.symbol : "$";
     }
     static _OPENAPI_METADATA_FACTORY() {
-        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, google_map_url: { required: true, type: () => Object }, trip_advisor_url: { required: true, type: () => String }, extra_service: { required: true, type: () => String }, schedules: { required: true, type: () => Object }, video: { required: true, type: () => String }, highlight: { required: true, type: () => [String] }, tags: { required: true, type: () => [String] }, QandA: { required: true, type: () => [Object] }, infoOther: { required: true, type: () => [Object] }, description: { required: true, type: () => [Object] }, subtitle: { required: true, type: () => [Object] }, lang: { required: true, type: () => Object }, overview: { required: true, type: () => Object }, prices: { required: true, type: () => Object }, included: { required: true, type: () => [Object] }, symbol: { required: true, type: () => String }, countReview: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number }, bookmark: { required: true, type: () => Boolean } };
+        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, google_map_url: { required: true, type: () => Object }, trip_advisor_url: { required: true, type: () => String }, extra_service: { required: true, type: () => String }, schedules: { required: true, type: () => Object }, video: { required: true, type: () => String }, highlight: { required: true, type: () => [String] }, tags: { required: true, type: () => [String] }, QandA: { required: true, type: () => [Object] }, infoOther: { required: true, type: () => [Object] }, description: { required: true, type: () => [Object] }, subtitle: { required: true, type: () => [Object] }, lang: { required: true, type: () => Object }, overview: { required: true, type: () => Object }, prices: { required: true, type: () => Object }, included: { required: true, type: () => [Object] }, symbol: { required: true, type: () => String }, countReview: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number }, bookmark: { required: true, type: () => Boolean }, video_url: { required: true, type: () => String } };
     }
 }
 exports.ResTourById = ResTourById;
