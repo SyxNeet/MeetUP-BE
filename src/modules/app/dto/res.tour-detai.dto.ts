@@ -85,7 +85,8 @@ export class ResTourById {
         this.shortVideo = tour.shortVideo.map((item: any) => {
             return {
                 preview: item?.storage?.domain + item?.path,
-                type: item?.type
+                type: item?.type,
+                thumnail: tour?.images ? new ImageDtoType(tour?.images[0]) : null,
             }
         });
         // this.shortVideo = [
@@ -297,7 +298,7 @@ export class ResTourById {
                 item: item
             })
         })
-       tour?.exclusionUtility && tour.exclusionUtility.map(item => {
+        tour?.exclusionUtility && tour.exclusionUtility.map(item => {
             this.included.push({
                 type: "exclusionUtility",
                 item: item

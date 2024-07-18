@@ -48,7 +48,8 @@ class ResTourById {
         this.shortVideo = tour.shortVideo.map((item) => {
             return {
                 preview: item?.storage?.domain + item?.path,
-                type: item?.type
+                type: item?.type,
+                thumnail: tour?.images ? new image_dto_1.ImageDtoType(tour?.images[0]) : null,
             };
         });
         this.travel_type = tour.travel_type.map((item) => {
