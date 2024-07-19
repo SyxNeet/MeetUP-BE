@@ -170,4 +170,12 @@ export class CreateTourDto {
 	@IsOptional()
 	@IsNumber()
 	commission: number
+
+	@IsOptional()
+	@IsNumber()
+	rate: number
+
+	@IsOptional()
+	@IsNumber()
+	countReview: number
 }

@@ -43,4 +43,6 @@ export declare class CreateTourDto {
     vendorId: Vendor;
     commission_firstdeal: number;
     commission: number;
+    rate: number;
+    countReview: number;
 }

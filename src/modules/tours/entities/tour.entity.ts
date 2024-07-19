@@ -269,7 +269,7 @@ export class Tour extends BaseEntity {
     commission: number
 
     @Prop({
-        default: 5,
+        default: 4.9,
         type: Number
     })
     rate: number

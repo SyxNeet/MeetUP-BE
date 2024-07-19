@@ -216,7 +216,7 @@ __decorate([
 ], Tour.prototype, "commission", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
-        default: 5,
+        default: 4.9,
         type: Number
     }),
     __metadata("design:type", Number)
