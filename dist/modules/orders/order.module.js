@@ -10,7 +10,6 @@ exports.OrderModule = void 0;
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const mongoose_1 = require("@nestjs/mongoose");
-const order_entity_1 = require("./entities/order.entity");
 const order_service_1 = require("./order.service");
 const order_repository_1 = require("./repositories/order.repository");
 const order_controller_1 = require("./order.controller");
@@ -21,6 +20,7 @@ const tours_module_1 = require("../tours/tours.module");
 const gift_entity_1 = require("../shared/entities/gift.entity");
 const gift_module_1 = require("../cms/modules/gift/gift.module");
 const gift_repository_1 = require("../shared/repositories/gift.repository");
+const order_entity_1 = require("../shared/entities/order.entity");
 let OrderModule = class OrderModule {
 };
 exports.OrderModule = OrderModule;

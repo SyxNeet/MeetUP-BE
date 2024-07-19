@@ -38,7 +38,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             if (tour) {
                 return await this.genContent(id, lang);
             } else {
-                throw new NotFoundException();
+                return {};
             }
         } catch (error) {
             throw error;

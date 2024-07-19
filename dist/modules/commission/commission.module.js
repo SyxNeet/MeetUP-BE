@@ -11,7 +11,7 @@ const mongoose_1 = require("@nestjs/mongoose");
 const commission_entity_1 = require("./entities/commission.entity");
 const common_1 = require("@nestjs/common");
 const commission_service_1 = require("./commission.service");
-const order_entity_1 = require("../orders/entities/order.entity");
+const order_entity_1 = require("../shared/entities/order.entity");
 let CommissionModule = class CommissionModule {
 };
 exports.CommissionModule = CommissionModule;

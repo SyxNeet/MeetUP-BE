@@ -21,9 +21,9 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAccessTokenGuard } from '../auth/guards/jwt-access-token.guard';
 import { OrderService } from './order.service';
 import { CreateOrderDto } from './dto/create-order.dto';
-import { Order } from './entities/order.entity';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { ListOrderDto } from './dto/list-order.dto';
+import { Order } from '@modules/shared/entities/order.entity';
 
 const className = 'order';
 @ApiTags(className)

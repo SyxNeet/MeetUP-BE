@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Commission } from './entities/commission.entity';
 import mongoose, { Model } from 'mongoose';
-import { Order } from '@modules/orders/entities/order.entity';
+import { Order } from '@modules/shared/entities/order.entity';
 
 @Injectable()
 export class CommissionService {

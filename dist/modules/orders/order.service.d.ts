@@ -28,7 +28,6 @@ import { IdMongodb } from '@modules/shared/types/common.type';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { OrderRepositoryInterface } from './interfaces/order.interface';
-import { Order } from './entities/order.entity';
 import { CurencyService } from '@modules/curency/curency.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
@@ -37,6 +36,7 @@ import { ConfigService } from '@nestjs/config';
 import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 import { Model } from 'mongoose';
 import { ListOrderDto } from './dto/list-order.dto';
+import { Order } from '@modules/shared/entities/order.entity';
 export declare class OrderService extends BaseServiceAbstract<Order> {
     private readonly main_repository;
     private readonly gift_repository;

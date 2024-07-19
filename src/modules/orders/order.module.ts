@@ -1,11 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
-import {
-  Order,
-  OrderSchema,
-  OrderSchemaFactory,
-} from './entities/order.entity';
 import { OrderService } from './order.service';
 import { OrderRepository } from './repositories/order.repository';
 import { OrderController } from './order.controller';
@@ -20,6 +15,7 @@ import {
 } from '@modules/shared/entities/gift.entity';
 import { GiftModule } from '@modules/cms/modules/gift/gift.module';
 import { GiftRepository } from '@modules/shared/repositories/gift.repository';
+import { Order, OrderSchema } from '@modules/shared/entities/order.entity';
 
 @Module({
   imports: [

@@ -2,8 +2,8 @@ import { BaseRepositoryAbstract } from '@modules/shared/repositories/base.abstra
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { Order, OrderDocument } from '../entities/order.entity';
 import { OrderRepositoryInterface } from '../interfaces/order.interface';
+import { Order, OrderDocument } from '@modules/shared/entities/order.entity';
 
 @Injectable()
 export class OrderRepository

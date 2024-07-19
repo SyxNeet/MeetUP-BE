@@ -17,7 +17,7 @@ const base_abstract_repository_1 = require("../../shared/repositories/base.abstr
 const common_1 = require("@nestjs/common");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
-const order_entity_1 = require("../entities/order.entity");
+const order_entity_1 = require("../../shared/entities/order.entity");
 let OrderRepository = class OrderRepository extends base_abstract_repository_1.BaseRepositoryAbstract {
     constructor(main_model) {
         super(main_model);

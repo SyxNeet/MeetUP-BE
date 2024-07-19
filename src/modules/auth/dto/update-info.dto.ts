@@ -11,7 +11,7 @@ import {
 } from 'class-validator';
 
 export class UpdateInfoSettingDto {
-    @IsNotEmpty()
+    @IsOptional()
     @IsString()
     @MaxLength(50)
     name: string;

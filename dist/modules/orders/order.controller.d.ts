@@ -1,9 +1,9 @@
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { OrderService } from './order.service';
 import { CreateOrderDto } from './dto/create-order.dto';
-import { Order } from './entities/order.entity';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { ListOrderDto } from './dto/list-order.dto';
+import { Order } from '@modules/shared/entities/order.entity';
 export declare class OrderController {
     private readonly mainService;
     constructor(mainService: OrderService);

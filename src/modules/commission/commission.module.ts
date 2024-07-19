@@ -2,7 +2,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { Commission, CommissionSchema } from './entities/commission.entity';
 import { Module } from '@nestjs/common';
 import { CommissionService } from './commission.service';
-import { Order, OrderSchema } from '@modules/orders/entities/order.entity';
+import { Order, OrderSchema } from '@modules/shared/entities/order.entity';
 
 @Module({
   imports: [

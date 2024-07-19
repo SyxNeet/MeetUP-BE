@@ -14,24 +14,19 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppController = void 0;
 const openapi = require("@nestjs/swagger");
+const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard");
+const bookmark_service_1 = require("../bookmark/bookmark.service");
+const request_header_decorator_1 = require("../shared/decorators/request-header.decorator");
+const header_curency_dto_1 = require("../shared/dto/header-curency.dto");
 const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
 const app_service_1 = require("./app.service");
 const search_dto_1 = require("./dto/search.dto");
-const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard");
-const app_create_order_dto_1 = require("./dto/app-create-order.dto");
-const header_curency_dto_1 = require("../shared/dto/header-curency.dto");
-const request_header_decorator_1 = require("../shared/decorators/request-header.decorator");
-const order_service_1 = require("../orders/order.service");
-const bookmark_service_1 = require("../bookmark/bookmark.service");
-const weather_service_1 = require("../weathers/weather.service");
 const className = 'app';
 let AppController = class AppController {
-    constructor(mainService, order_service, bookmark_service, weather_service) {
+    constructor(mainService, bookmark_service) {
         this.mainService = mainService;
-        this.order_service = order_service;
         this.bookmark_service = bookmark_service;
-        this.weather_service = weather_service;
     }
     async home() {
         return this.mainService.getHome();
@@ -41,36 +36,6 @@ let AppController = class AppController {
     }
     async getAppConfig() {
         return this.mainService.getAppConfig();
-    }
-    async createOrder(body, headers, req) {
-        const { user } = req;
-        const { curency } = headers;
-        return this.mainService.createOrder(body, user, {
-            curency
-        });
-    }
-    async getOrderIPN(update) {
-        console.log('ipn', update);
-        return this.order_service.updateIPNOrder(update);
-    }
-    async getOrder(id, headers, req) {
-        const { user } = req;
-        const { curency } = headers;
-        return this.mainService.getOrder(id, user, {
-            curency: curency
-        });
-    }
-    async getOrderThanks(code, req, update) {
-        const { user } = req;
-        console.log('update', update);
-        return this.order_service.updateThankOrder(code, update, user, {});
-    }
-    async getAllOrder(id, headers, req) {
-        const { user } = req;
-        const { curency } = headers;
-        return this.mainService.getAllOrder(user, {
-            curency: curency
-        });
     }
     async getBookmark(query, req, headers) {
         const { user } = req;
@@ -111,61 +76,6 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "getAppConfig", null);
 __decorate([
-    (0, common_1.Post)('order'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
-    openapi.ApiResponse({ status: 201, type: Object }),
-    __param(0, (0, common_1.Body)()),
-    __param(1, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
-    __param(2, (0, common_1.Request)()),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [app_create_order_dto_1.AppCreateOrderDto,
-        header_curency_dto_1.CustomeHeaderDTO, Object]),
-    __metadata("design:returntype", Promise)
-], AppController.prototype, "createOrder", null);
-__decorate([
-    (0, common_1.Get)('order/ipn'),
-    openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Query)()),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
-    __metadata("design:returntype", Promise)
-], AppController.prototype, "getOrderIPN", null);
-__decorate([
-    (0, common_1.Get)('order/:id'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
-    openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Param)('id')),
-    __param(1, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
-    __param(2, (0, common_1.Request)()),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, header_curency_dto_1.CustomeHeaderDTO, Object]),
-    __metadata("design:returntype", Promise)
-], AppController.prototype, "getOrder", null);
-__decorate([
-    (0, common_1.Get)('order/:code/thank'),
-    openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Param)('code')),
-    __param(1, (0, common_1.Request)()),
-    __param(2, (0, common_1.Query)()),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Object, Object]),
-    __metadata("design:returntype", Promise)
-], AppController.prototype, "getOrderThanks", null);
-__decorate([
-    (0, common_1.Get)('order'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
-    openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Param)('id')),
-    __param(1, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
-    __param(2, (0, common_1.Request)()),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, header_curency_dto_1.CustomeHeaderDTO, Object]),
-    __metadata("design:returntype", Promise)
-], AppController.prototype, "getAllOrder", null);
-__decorate([
     (0, common_1.Get)('bookmark'),
     (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
@@ -203,8 +113,6 @@ exports.AppController = AppController = __decorate([
     (0, swagger_1.ApiTags)(className),
     (0, common_1.Controller)(className),
     __metadata("design:paramtypes", [app_service_1.AppService,
-        order_service_1.OrderService,
-        bookmark_service_1.BookmarkService,
-        weather_service_1.ToursWeatherService])
+        bookmark_service_1.BookmarkService])
 ], AppController);
 //# sourceMappingURL=app.controller.js.map

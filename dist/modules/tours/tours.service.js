@@ -43,7 +43,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                 return await this.genContent(id, lang);
             }
             else {
-                throw new common_1.NotFoundException();
+                return {};
             }
         }
         catch (error) {

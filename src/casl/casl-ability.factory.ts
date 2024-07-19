@@ -12,8 +12,8 @@ import { Vendor } from "@modules/vendor/entities/vendor.entity";
 import { Lang } from "@modules/langs/entities/lang.entity";
 import { TourReview } from "@modules/tour-reviews/entities/tour.review.entity";
 import { FirebaseToken } from "@modules/shared/entities/firebase-token.entity";
-import { Order } from "@modules/orders/entities/order.entity";
 import { User } from "@modules/shared/entities/user.entity";
+import { Order } from "@modules/shared/entities/order.entity";
 
 type Subjects = InferSubjects<
     typeof TourType |

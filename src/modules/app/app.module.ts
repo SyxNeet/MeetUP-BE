@@ -29,44 +29,30 @@ import { GiftRepository } from '@modules/shared/repositories/gift.repository';
 import { AppWifiModule } from './modules/wifis/wifi.module';
 import { CommissionService } from '@modules/commission/commission.service';
 import { CommisisonSchemaFactory, Commission } from '@modules/commission/entities/commission.entity';
-import { Order, OrderSchema, OrderSchemaFactory } from '@modules/orders/entities/order.entity';
 import { AppUserModule } from './modules/users/user.module';
 import { AppNoticationModule } from './modules/notications/notication.module';
+import { Order, OrderSchemaFactory } from '@modules/shared/entities/order.entity';
+import { AppOrderModule } from './modules/orders/order.module';
 
 @Module({
     imports: [
         ConfigModule,
-        MongooseModule.forFeatureAsync([
-            {
-                name: Tour.name,
-                useFactory: TourSchemaFactory,
-            },
-            {
-                name: Gift.name,
-                useFactory: GiftSchemaFactory,
-            },
-            {
-                name: Commission.name,
-                useFactory: CommisisonSchemaFactory,
-            },
-            {
-                name: Order.name,
-                useFactory: OrderSchemaFactory,
-            },
-        ]),
+        MongooseModule.forFeatureAsync([]),
         HttpModule,
-        ToursModule,
-        LocationModule,
-        TourServiceModule,
-        TourScheduleModule,
-        TourPriceModule,
-        TourReviewModule,
-        TourWeatherModule,
         CurencyModule,
         LangModule,
-        OrderModule,
         BookmarkModule,
-        SpecialModule,
+
+        // ToursModule,
+        // LocationModule,
+        // TourServiceModule,
+        // TourScheduleModule,
+        // TourPriceModule,
+        // TourReviewModule,
+        // TourWeatherModule,
+
+        // OrderModule,
+        // SpecialModule,
         AppLocationModule,
         AppSpecialModule,
         AppTourModule,
@@ -74,13 +60,11 @@ import { AppNoticationModule } from './modules/notications/notication.module';
         AppWifiModule,
         AppUserModule,
         AppNoticationModule,
+        AppOrderModule,
     ],
     controllers: [AppController],
     providers: [
         AppService,
-        CommissionService,
-        { provide: 'ToursRepositoryInterface', useClass: TourRepository },
-        { provide: 'GiftRepositoryInterface', useClass: GiftRepository },
     ],
     exports: [AppService]
 })

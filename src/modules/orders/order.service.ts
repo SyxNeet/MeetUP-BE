@@ -11,7 +11,6 @@ import { Action, IdMongodb } from '@modules/shared/types/common.type';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { OrderRepositoryInterface } from './interfaces/order.interface';
-import { Order } from './entities/order.entity';
 import { CurencyService } from '@modules/curency/curency.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
@@ -25,6 +24,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { ListOrderDto } from './dto/list-order.dto';
 import * as dayjs from 'dayjs';
+import { Order } from '@modules/shared/entities/order.entity';
 
 @Injectable()
 export class OrderService extends BaseServiceAbstract<Order> {
@@ -285,7 +285,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
     if (tourInfo) {
       orderDetail.info = {
         ...tourInfo,
-        images: tourInfo?.images.map((i: any) => new ImageDtoType(i)),
+        images: tourInfo?.images ? tourInfo?.images.map((i: any) => new ImageDtoType(i)) : [],
         provider: {
           ...tourInfo?.vendorId,
           website: tourInfo?.vendorId?.website

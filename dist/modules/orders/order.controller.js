@@ -21,9 +21,9 @@ const swagger_1 = require("@nestjs/swagger");
 const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard");
 const order_service_1 = require("./order.service");
 const create_order_dto_1 = require("./dto/create-order.dto");
-const order_entity_1 = require("./entities/order.entity");
 const update_order_dto_1 = require("./dto/update-order.dto");
 const list_order_dto_1 = require("./dto/list-order.dto");
+const order_entity_1 = require("../shared/entities/order.entity");
 const className = 'order';
 let OrderController = class OrderController {
     constructor(mainService) {
@@ -72,7 +72,7 @@ __decorate([
     (0, common_1.Post)(),
     (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
-    openapi.ApiResponse({ status: 201, type: require("./entities/order.entity").Order }),
+    openapi.ApiResponse({ status: 201, type: require("../shared/entities/order.entity").Order }),
     __param(0, (0, common_1.Param)('idTour')),
     __param(1, (0, common_1.Body)()),
     __param(2, (0, common_1.Request)()),

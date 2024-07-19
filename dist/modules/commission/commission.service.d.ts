@@ -24,7 +24,7 @@
 /// <reference types="mongoose/types/inferschematype" />
 import { Commission } from './entities/commission.entity';
 import { Model } from 'mongoose';
-import { Order } from '@modules/orders/entities/order.entity';
+import { Order } from '@modules/shared/entities/order.entity';
 export declare class CommissionService {
     protected commissionModel: Model<Commission>;
     protected orderModel: Model<Order>;

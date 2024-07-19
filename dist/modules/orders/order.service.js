@@ -16,7 +16,6 @@ exports.OrderService = void 0;
 const casl_ability_factory_1 = require("../../casl/casl-ability.factory");
 const common_1 = require("@nestjs/common");
 const base_abstract_service_1 = require("../shared/services/base.abstract.service");
-const order_entity_1 = require("./entities/order.entity");
 const curency_service_1 = require("../curency/curency.service");
 const tour_price_service_1 = require("../tour-prices/tour-price.service");
 const tour_service_service_1 = require("../tour-service/tour-service.service");
@@ -28,6 +27,7 @@ const image_dto_1 = require("../shared/dto/image.dto");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 const dayjs = require("dayjs");
+const order_entity_1 = require("../shared/entities/order.entity");
 let OrderService = class OrderService extends base_abstract_service_1.BaseServiceAbstract {
     constructor(main_repository, gift_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service, config_service, orderModel) {
         super(main_repository);
@@ -233,7 +233,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         if (tourInfo) {
             orderDetail.info = {
                 ...tourInfo,
-                images: tourInfo?.images.map((i) => new image_dto_1.ImageDtoType(i)),
+                images: tourInfo?.images ? tourInfo?.images.map((i) => new image_dto_1.ImageDtoType(i)) : [],
                 provider: {
                     ...tourInfo?.vendorId,
                     website: tourInfo?.vendorId?.website
