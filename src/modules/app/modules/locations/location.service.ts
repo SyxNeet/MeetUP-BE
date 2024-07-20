@@ -77,15 +77,15 @@ export class AppLocationService {
                     limit: 4
                 }
             },
-            {
-                id: id,
-                title: "Special things in " + info.name,
-                "type": "location-special",
-                "style": "grid",
-                options: {
-                    limit: 4
-                }
-            },
+            // {
+            //     id: id,
+            //     title: "Special things in " + info.name,
+            //     "type": "location-special",
+            //     "style": "grid",
+            //     options: {
+            //         limit: 4
+            //     }
+            // },
             {
                 id: id,
                 title: "Weather",
