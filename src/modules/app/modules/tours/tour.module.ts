@@ -28,6 +28,8 @@ import { Gift, GiftSchemaFactory } from '@modules/shared/entities/gift.entity';
 import { RecentlViewed, RecentlViewedSchemaFactory } from '@modules/shared/entities/recently-viewed.entity';
 import { GiftRepository } from './repositories/gift.repository';
 import { RecentlViewedRepository } from './repositories/recentl-viewed.repository';
+import { HistorySearch, HistorySearchSchemaFactory } from '@modules/shared/entities/history-search.entity';
+import { HistorySearchRepository } from './repositories/history-search.repository';
 
 @Module({
     imports: [
@@ -49,6 +51,10 @@ import { RecentlViewedRepository } from './repositories/recentl-viewed.repositor
                 name: RecentlViewed.name,
                 useFactory: RecentlViewedSchemaFactory,
             },
+            {
+                name: HistorySearch.name,
+                useFactory: HistorySearchSchemaFactory,
+            },
         ]),
         HttpModule,
         ToursModule,
@@ -69,6 +75,7 @@ import { RecentlViewedRepository } from './repositories/recentl-viewed.repositor
         { provide: 'TravelTypeRepositoryInterface', useClass: TravelTypeRepository },
         { provide: 'GiftRepositoryInterface', useClass: GiftRepository },
         { provide: 'RecentlViewedRepositoryInterface', useClass: RecentlViewedRepository },
+        { provide: 'HistorySearchRepositoryInterface', useClass: HistorySearchRepository },
     ],
     exports: [AppTourService]
 })

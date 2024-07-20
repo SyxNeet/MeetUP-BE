@@ -34,11 +34,12 @@ const image_dto_1 = require("../../../shared/dto/image.dto");
 const res_gift_1 = require("../gifts/dto/res.gift");
 const res_gift_dto_1 = require("./dto/res.gift.dto");
 let AppTourService = class AppTourService {
-    constructor(main_repository, travel_tour_repository, gift_repository, recentlViewed_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, cacheService) {
+    constructor(main_repository, travel_tour_repository, gift_repository, recentlViewed_repository, historySearch_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, cacheService) {
         this.main_repository = main_repository;
         this.travel_tour_repository = travel_tour_repository;
         this.gift_repository = gift_repository;
         this.recentlViewed_repository = recentlViewed_repository;
+        this.historySearch_repository = historySearch_repository;
         this.tourService = tourService;
         this.configService = configService;
         this.schedule_service = schedule_service;
@@ -211,6 +212,10 @@ let AppTourService = class AppTourService {
                 }
             }
             else if (query?.keyword) {
+                this.historySearch_repository.create({
+                    userId: user?._id,
+                    searchText: keyword
+                });
                 reSearch[`content.${lang}.name`] = {
                     $regex: keyword, $options: 'i'
                 };
@@ -526,12 +531,17 @@ let AppTourService = class AppTourService {
                 });
                 dataItems.push(itemContent);
             }
+            const dataSearch = await this.historySearch_repository.findAllNoCount({
+                userId: user?._id
+            }, null, {
+                skip: 0,
+                limit: 5,
+                sort: {
+                    created_at: -1
+                }
+            });
             return {
-                history: [
-                    "Relax",
-                    "Adventurous",
-                    "Spiritual culture",
-                ],
+                history: dataSearch.length > 0 ? dataSearch.map(item => item?.searchText) : [],
                 data_tour: dataItems
             };
         }
@@ -578,8 +588,9 @@ exports.AppTourService = AppTourService = __decorate([
     __param(1, (0, common_1.Inject)('TravelTypeRepositoryInterface')),
     __param(2, (0, common_1.Inject)('GiftRepositoryInterface')),
     __param(3, (0, common_1.Inject)('RecentlViewedRepositoryInterface')),
-    __param(14, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
-    __metadata("design:paramtypes", [Object, Object, Object, Object, tours_service_1.ToursService,
+    __param(4, (0, common_1.Inject)('HistorySearchRepositoryInterface')),
+    __param(15, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __metadata("design:paramtypes", [Object, Object, Object, Object, Object, tours_service_1.ToursService,
         config_1.ConfigService,
         tour_schedule_service_1.TourScheduleService,
         tour_price_service_1.TourPriceService,

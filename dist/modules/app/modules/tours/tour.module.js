@@ -31,6 +31,8 @@ const gift_entity_1 = require("../../../shared/entities/gift.entity");
 const recently_viewed_entity_1 = require("../../../shared/entities/recently-viewed.entity");
 const gift_repository_1 = require("./repositories/gift.repository");
 const recentl_viewed_repository_1 = require("./repositories/recentl-viewed.repository");
+const history_search_entity_1 = require("../../../shared/entities/history-search.entity");
+const history_search_repository_1 = require("./repositories/history-search.repository");
 let AppTourModule = class AppTourModule {
 };
 exports.AppTourModule = AppTourModule;
@@ -55,6 +57,10 @@ exports.AppTourModule = AppTourModule = __decorate([
                     name: recently_viewed_entity_1.RecentlViewed.name,
                     useFactory: recently_viewed_entity_1.RecentlViewedSchemaFactory,
                 },
+                {
+                    name: history_search_entity_1.HistorySearch.name,
+                    useFactory: history_search_entity_1.HistorySearchSchemaFactory,
+                },
             ]),
             axios_1.HttpModule,
             tours_module_1.ToursModule,
@@ -75,6 +81,7 @@ exports.AppTourModule = AppTourModule = __decorate([
             { provide: 'TravelTypeRepositoryInterface', useClass: travel_type_repository_1.TravelTypeRepository },
             { provide: 'GiftRepositoryInterface', useClass: gift_repository_1.GiftRepository },
             { provide: 'RecentlViewedRepositoryInterface', useClass: recentl_viewed_repository_1.RecentlViewedRepository },
+            { provide: 'HistorySearchRepositoryInterface', useClass: history_search_repository_1.HistorySearchRepository },
         ],
         exports: [tour_service_1.AppTourService]
     })

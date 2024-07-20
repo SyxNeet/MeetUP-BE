@@ -32,6 +32,7 @@ import { ResGiftByTourId } from '../gifts/dto/res.gift';
 import { ResGiftInListTour } from './dto/res.gift.dto';
 import { GiftRepositoryInterface } from './interfaces/gift.interface';
 import { RecentlViewedRepositoryInterface } from './interfaces/recentl-viewed.interface';
+import { HistorySearchRepositoryInterface } from './interfaces/history-search.interface';
 
 @Injectable()
 export class AppTourService {
@@ -44,6 +45,8 @@ export class AppTourService {
         private readonly gift_repository: GiftRepositoryInterface,
         @Inject('RecentlViewedRepositoryInterface')
         private readonly recentlViewed_repository: RecentlViewedRepositoryInterface,
+        @Inject('HistorySearchRepositoryInterface')
+        private readonly historySearch_repository: HistorySearchRepositoryInterface,
         private readonly tourService: ToursService,
         private readonly configService: ConfigService,
         private readonly schedule_service: TourScheduleService,
@@ -230,6 +233,10 @@ export class AppTourService {
                     reSearch.travel_type = filter?.travel_type;
                 }
             } else if (query?.keyword) {
+                this.historySearch_repository.create({
+                    userId: user?._id,
+                    searchText: keyword
+                })
                 reSearch[`content.${lang}.name`] = {
                     $regex: keyword, $options: 'i'
                 }
@@ -614,12 +621,17 @@ export class AppTourService {
                 })
                 dataItems.push(itemContent)
             }
+            const dataSearch = await this.historySearch_repository.findAllNoCount({
+                userId: user?._id
+            }, null, {
+                skip: 0,
+                limit: 5,
+                sort: {
+                    created_at: -1
+                }
+            })
             return {
-                history: [
-                    "Relax",
-                    "Adventurous",
-                    "Spiritual culture",
-                ],
+                history: dataSearch.length > 0 ? dataSearch.map(item => item?.searchText) : [],
                 data_tour: dataItems
             }
         }
