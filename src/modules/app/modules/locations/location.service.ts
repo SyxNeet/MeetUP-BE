@@ -104,7 +104,7 @@ export class AppLocationService {
                 limit: 6
             }
         })), [{
-            id: 'another-location',
+            id: id,
             title: "Another location",
             "type": "location-another",
             "style": "slide",
