@@ -45,4 +45,7 @@ export class CreateTourScheduleDto {
 
 	@IsOptional()
 	hotel: string[];
+
+	@IsOptional()
+	food: string[];
 }

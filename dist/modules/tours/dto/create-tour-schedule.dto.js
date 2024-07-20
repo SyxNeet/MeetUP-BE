@@ -14,7 +14,7 @@ const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class CreateTourScheduleDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { id: { required: false, type: () => Object }, name: { required: true, type: () => String, maxLength: 50 }, time: { required: true, type: () => String, maxLength: 50 }, slug: { required: false, type: () => String, minLength: 50 }, content: { required: false, type: () => String }, description: { required: false, type: () => String }, images: { required: false, type: () => [String] }, accommodation: { required: true, type: () => String }, transport: { required: true, type: () => [String] }, activities: { required: true, type: () => [String] }, hotel: { required: true, type: () => [String] } };
+        return { id: { required: false, type: () => Object }, name: { required: true, type: () => String, maxLength: 50 }, time: { required: true, type: () => String, maxLength: 50 }, slug: { required: false, type: () => String, minLength: 50 }, content: { required: false, type: () => String }, description: { required: false, type: () => String }, images: { required: false, type: () => [String] }, accommodation: { required: true, type: () => String }, transport: { required: true, type: () => [String] }, activities: { required: true, type: () => [String] }, hotel: { required: true, type: () => [String] }, food: { required: true, type: () => [String] } };
     }
 }
 exports.CreateTourScheduleDto = CreateTourScheduleDto;
@@ -66,4 +66,8 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Array)
 ], CreateTourScheduleDto.prototype, "hotel", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Array)
+], CreateTourScheduleDto.prototype, "food", void 0);
 //# sourceMappingURL=create-tour-schedule.dto.js.map

@@ -57,7 +57,6 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             // }
             const lang = I18nContext.current().lang;
             const { name, description, content, highlight, vendorId, schedules, QandA, langs, extra_service, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto
-            console.log('vendorId', vendorId);
             const tour = await this.main_repository.create({
                 ...createDto,
                 images: images.map(item => (item?.id ? item?.id : item?._id)),
@@ -105,7 +104,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
 
             if (schedules) {
                 schedules.map(item => {
-                    const { name, content, images, description, activities, time, ...content_before } = item;
+                    const { name, content, images, description, activities, time, food, ...content_before } = item;
                     this.schedule_service.create({
                         ...content_before,
                         images: images?.length > 0 ? images.map((i: any) => (i?.id ? i?.id : i?._id)) : null,
@@ -115,7 +114,8 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                                 content: content,
                                 description: description,
                                 activities: activities,
-                                time: time
+                                time: time,
+                                food
                             }
                         },
                         tourId: tour._id,
@@ -304,7 +304,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                     ]);
                     await Promise.all([
                         listScheduleUpdate.map(async (v: any) => {
-                            const { id, name, images, content, description, activities, time, ...contentScheduleUpdateItem } = v
+                            const { id, name, images, content, description, activities, food, time, ...contentScheduleUpdateItem } = v
                             let scheduleUpdateItem: any = contentScheduleUpdateItem;
                             if (name) {
                                 scheduleUpdateItem[`content.${lang}.name`] = name;
@@ -321,6 +321,9 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                             if (time) {
                                 scheduleUpdateItem[`content.${lang}.time`] = time;
                             }
+                            if (food) {
+                                scheduleUpdateItem[`content.${lang}.food`] = food;
+                            }
                             if (images) {
                                 scheduleUpdateItem.images = images.map(k => (k?.id ? k?.id : k?._id));
                             }
@@ -329,7 +332,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                             }
                         }),
                         listScheduleNew.map(async (v: any) => {
-                            const { id, name, images, content, description, activities, ...contentScheduleUpdateItem } = v
+                            const { id, name, images, content, description, time, food, activities, ...contentScheduleUpdateItem } = v
                             await this.schedule_service.create({
                                 ...contentScheduleUpdateItem,
                                 images: images.map((i: any) => (i?.id ? i?.id : i?._id)),
@@ -338,7 +341,9 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                                         name: name,
                                         content: content,
                                         description: description,
-                                        activities: activities
+                                        activities: activities,
+                                        time: time,
+                                        food
                                     }
                                 },
                                 tourId: tour._id,
@@ -434,6 +439,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                     description: content_detail_lang?.description,
                     activities: content_detail_lang?.activities,
                     time: content_detail_lang?.time,
+                    food: content_detail_lang?.food,
                 }
             }),
             prices: price_before.map((i: any) => {

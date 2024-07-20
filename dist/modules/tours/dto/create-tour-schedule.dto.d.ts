@@ -11,4 +11,5 @@ export declare class CreateTourScheduleDto {
     transport: string[];
     activities: string[];
     hotel: string[];
+    food: string[];
 }
