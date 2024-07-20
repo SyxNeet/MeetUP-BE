@@ -24,8 +24,9 @@ const commission_service_1 = require("../../../commission/commission.service");
 const tours_service_1 = require("../../../tours/tours.service");
 const tour_service_service_1 = require("../../../tour-service/tour-service.service");
 const tour_price_service_1 = require("../../../tour-prices/tour-price.service");
+const user_service_1 = require("../users/user.service");
 let AppOrderService = class AppOrderService {
-    constructor(cacheService, main_repository, gift_repository, configService, curency_service, order_service, tourService, commissionService, price_service, service_service) {
+    constructor(cacheService, main_repository, gift_repository, configService, curency_service, order_service, tourService, commissionService, price_service, service_service, user_service) {
         this.cacheService = cacheService;
         this.main_repository = main_repository;
         this.gift_repository = gift_repository;
@@ -36,6 +37,7 @@ let AppOrderService = class AppOrderService {
         this.commissionService = commissionService;
         this.price_service = price_service;
         this.service_service = service_service;
+        this.user_service = user_service;
     }
     async createOrder(body, user, other) {
         const { curency } = other;
@@ -95,12 +97,15 @@ let AppOrderService = class AppOrderService {
                 curency,
             });
             const paxQuantity = body.line_item.reduce((sum, item) => sum + item.quality, 0);
-            await this.commissionService.createCommission({
-                orderId: infoCreate?._id,
-                paxQuantity,
-                commission: checkProductId.commisison,
-                commissionFirstDeal: checkProductId.commisison_first_deal,
-            });
+            await Promise.all([
+                this.commissionService.createCommission({
+                    orderId: infoCreate?._id,
+                    paxQuantity,
+                    commission: checkProductId.commisison,
+                    commissionFirstDeal: checkProductId.commisison_first_deal,
+                }),
+                this.user_service.updateFirstDeal(user)
+            ]);
             return this.order_service.serviceGetPayData(serviceInfo, lang);
         }
         else {
@@ -260,6 +265,7 @@ exports.AppOrderService = AppOrderService = __decorate([
         tours_service_1.ToursService,
         commission_service_1.CommissionService,
         tour_price_service_1.TourPriceService,
-        tour_service_service_1.TourServiceService])
+        tour_service_service_1.TourServiceService,
+        user_service_1.AppUserService])
 ], AppOrderService);
 //# sourceMappingURL=order.service.js.map

@@ -6,6 +6,9 @@ export declare class AppUserService {
     private cacheService;
     private readonly users_repository;
     constructor(configService: ConfigService, cacheService: Cache, users_repository: UsersRepositoryInterface);
+    updateFirstDeal(user: any): Promise<{
+        messager: string;
+    }>;
     deleteAccount(user: any): Promise<{
         messager: string;
     }>;

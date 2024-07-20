@@ -570,6 +570,10 @@ export class AppTourService {
             reSearch[`content.${lang}.name`] = {
                 $regex: body.keyword, $options: 'i'
             }
+            await this.historySearch_repository.create({
+                userId: user?._id,
+                searchText: body.keyword
+            })
             let options: any = {
                 skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
                 limit: parseInt(limit),

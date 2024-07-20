@@ -10,6 +10,7 @@ import { ToursService } from '@modules/tours/tours.service';
 import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
+import { AppUserService } from '../users/user.service';
 export declare class AppOrderService {
     private cacheService;
     private readonly main_repository;
@@ -21,7 +22,8 @@ export declare class AppOrderService {
     private readonly commissionService;
     private readonly price_service;
     private readonly service_service;
-    constructor(cacheService: Cache, main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, configService: ConfigService, curency_service: CurencyService, order_service: OrderService, tourService: ToursService, commissionService: CommissionService, price_service: TourPriceService, service_service: TourServiceService);
+    private readonly user_service;
+    constructor(cacheService: Cache, main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, configService: ConfigService, curency_service: CurencyService, order_service: OrderService, tourService: ToursService, commissionService: CommissionService, price_service: TourPriceService, service_service: TourServiceService, user_service: AppUserService);
     createOrder(body: AppCreateOrderDto, user: any, other: any): Promise<import("../../../shared/entities/order.entity").Order>;
     getOrder(id: IdMongodb, user: any, other: any): Promise<import("../../../shared/entities/order.entity").Order>;
     getAllOrder(query: any, user: any, other: any): Promise<{

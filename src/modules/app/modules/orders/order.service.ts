@@ -14,6 +14,7 @@ import { ToursService } from '@modules/tours/tours.service';
 import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
+import { AppUserService } from '../users/user.service';
 
 @Injectable()
 export class AppOrderService {
@@ -31,6 +32,7 @@ export class AppOrderService {
         private readonly commissionService: CommissionService,
         private readonly price_service: TourPriceService,
         private readonly service_service: TourServiceService,
+        private readonly user_service: AppUserService,
 
     ) {
     }
@@ -115,14 +117,15 @@ export class AppOrderService {
                 (sum, item) => sum + item.quality,
                 0,
             );
-
-            await this.commissionService.createCommission({
-                orderId: infoCreate?._id,
-                paxQuantity,
-                commission: checkProductId.commisison,
-                commissionFirstDeal: checkProductId.commisison_first_deal,
-            });
-
+            await Promise.all([
+                this.commissionService.createCommission({
+                    orderId: infoCreate?._id,
+                    paxQuantity,
+                    commission: checkProductId.commisison,
+                    commissionFirstDeal: checkProductId.commisison_first_deal,
+                }),
+                this.user_service.updateFirstDeal(user)
+            ])
             return this.order_service.serviceGetPayData(serviceInfo, lang);
         } else {
             throw new NotFoundException();

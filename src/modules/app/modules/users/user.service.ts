@@ -17,6 +17,21 @@ export class AppUserService {
     ) {
     }
 
+    async updateFirstDeal(
+        user,
+    ) {
+        try {
+            await this.users_repository.update(user?._id, {
+                isFirstOrder: false
+            });
+            return {
+                messager: "success"
+            }
+        } catch (error) {
+            throw error;
+        }
+    }
+
     async deleteAccount(
         user,
     ) {

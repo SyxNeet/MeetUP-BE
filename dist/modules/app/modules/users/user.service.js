@@ -23,6 +23,19 @@ let AppUserService = class AppUserService {
         this.cacheService = cacheService;
         this.users_repository = users_repository;
     }
+    async updateFirstDeal(user) {
+        try {
+            await this.users_repository.update(user?._id, {
+                isFirstOrder: false
+            });
+            return {
+                messager: "success"
+            };
+        }
+        catch (error) {
+            throw error;
+        }
+    }
     async deleteAccount(user) {
         try {
             await this.users_repository.update(user?._id, {

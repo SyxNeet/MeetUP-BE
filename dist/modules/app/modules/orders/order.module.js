@@ -25,6 +25,7 @@ const gift_entity_1 = require("../../../shared/entities/gift.entity");
 const commission_entity_1 = require("../../../commission/entities/commission.entity");
 const tour_service_module_1 = require("../../../tour-service/tour-service.module");
 const tour_price_module_1 = require("../../../tour-prices/tour-price.module");
+const user_module_1 = require("../users/user.module");
 let AppOrderModule = class AppOrderModule {
 };
 exports.AppOrderModule = AppOrderModule;
@@ -53,6 +54,7 @@ exports.AppOrderModule = AppOrderModule = __decorate([
             order_module_1.OrderModule,
             tour_service_module_1.TourServiceModule,
             tour_price_module_1.TourPriceModule,
+            user_module_1.AppUserModule,
         ],
         controllers: [order_controller_1.AppOrderController],
         providers: [

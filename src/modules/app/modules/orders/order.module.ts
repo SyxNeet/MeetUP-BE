@@ -16,6 +16,7 @@ import { Gift, GiftSchemaFactory } from '@modules/shared/entities/gift.entity';
 import { CommisisonSchemaFactory, Commission } from '@modules/commission/entities/commission.entity';
 import { TourServiceModule } from '@modules/tour-service/tour-service.module';
 import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
+import { AppUserModule } from '../users/user.module';
 
 @Module({
     imports: [
@@ -41,6 +42,7 @@ import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
         OrderModule,
         TourServiceModule,
         TourPriceModule,
+        AppUserModule,
     ],
     controllers: [AppOrderController],
     providers: [

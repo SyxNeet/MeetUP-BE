@@ -86,6 +86,7 @@ class ResTourById {
                     description: content_detail_lang?.description,
                     activities: content_detail_lang?.activities,
                     time: content_detail_lang?.time,
+                    food: content_detail_lang?.food,
                     transport: content_detail_schedules?.transport,
                     images: content_detail_schedules?.images ? content_detail_schedules?.images.map(item => new image_dto_1.ImageDtoType(item)) : [],
                     accommodation: { name: content_detail_schedules?.hotel?.displayName, address: content_detail_schedules?.hotel?.formatted_address },

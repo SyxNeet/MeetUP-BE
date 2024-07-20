@@ -51,9 +51,6 @@ let ToursWeatherService = class ToursWeatherService extends base_abstract_servic
                     const { data } = await this.httpService.axiosRef.get(`https://api.openweathermap.org/data/3.0/onecall?lat=${lat}&lon=${long}&appid=${this.configService.get('Weather_Map_API_KEY')}&exclude=minutely,hourly&units=metric`);
                     const current = data?.current ?? null;
                     const daily = data?.daily ? data?.daily : [];
-                    daily.map((item) => {
-                        console.log('item.weather', item.weather);
-                    });
                     if (current != null) {
                         const weatherData = {
                             current: {
