@@ -15,7 +15,7 @@ export declare class AppLocationService {
     private readonly curency_service;
     private cacheService;
     constructor(main_repository: LocationRepositoryInterface, gift_repository: GiftRepositoryInterface, configService: ConfigService, httpService: HttpService, curency_service: CurencyService, cacheService: Cache);
-    serviceGetLocation(query: any, user: any): Promise<{
+    serviceGetLocation(query: any, user: any, other?: any): Promise<{
         count: number;
         items: any[];
     }>;

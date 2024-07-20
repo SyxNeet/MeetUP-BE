@@ -28,12 +28,17 @@ export class AppLocationService {
     ) {
     }
 
-    async serviceGetLocation(query, user) {
+    async serviceGetLocation(query, user, other?: any) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         const { page, limit, ...filter } = query;
         let reSearch: any = {
-            is_active: "approved"
+            is_active: "approved",
+        }
+        if (other?.block) {
+            reSearch._id = {
+                $ne: other?.block,
+            }
         }
         let options: any = {
             skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,

@@ -212,7 +212,7 @@ let AppTourService = class AppTourService {
                 }
             }
             else if (query?.keyword) {
-                this.historySearch_repository.create({
+                await this.historySearch_repository.create({
                     userId: user?._id,
                     searchText: keyword
                 });

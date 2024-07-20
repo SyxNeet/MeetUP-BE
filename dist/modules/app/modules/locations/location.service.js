@@ -30,13 +30,18 @@ let AppLocationService = class AppLocationService {
         this.curency_service = curency_service;
         this.cacheService = cacheService;
     }
-    async serviceGetLocation(query, user) {
+    async serviceGetLocation(query, user, other) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const { page, limit, ...filter } = query;
         let reSearch = {
-            is_active: "approved"
+            is_active: "approved",
         };
+        if (other?.block) {
+            reSearch._id = {
+                $ne: other?.block,
+            };
+        }
         let options = {
             skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
             limit: parseInt(limit),

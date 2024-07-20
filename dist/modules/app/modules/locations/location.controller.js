@@ -37,7 +37,9 @@ let AppLocationController = class AppLocationController {
     }
     async getLocationEelated(id, req, query) {
         const { user } = req;
-        return this.mainService.serviceGetLocation(query, user);
+        return this.mainService.serviceGetLocation(query, user, {
+            block: id
+        });
     }
     async getLocationGiftById(id, req, query, headers) {
         const { user } = req;

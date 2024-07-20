@@ -60,7 +60,9 @@ export class AppLocationController {
         @Query() query: RelatedDto,
     ): Promise<any> {
         const { user } = req
-        return this.mainService.serviceGetLocation(query, user);
+        return this.mainService.serviceGetLocation(query, user, {
+            block: id
+        });
     }
 
     @Get('location/:id/gift')
