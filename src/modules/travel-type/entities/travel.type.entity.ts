@@ -9,6 +9,7 @@ import { IdMongodb } from '@modules/shared/types/common.type';
 import { NextFunction } from 'express';
 import { Files } from '@modules/files/entities/files.entity';
 import { User } from '@modules/shared/entities/user.entity';
+import { boolean } from 'joi';
 
 export type TravelTypeDocument = HydratedDocument<TravelType>;
 
@@ -34,6 +35,12 @@ export class TravelType extends BaseEntity {
 
     @Prop()
     description: string;
+
+    @Prop({
+        type: Boolean,
+        default: true
+    })
+    is_discount: boolean;
 
     @Prop({
         type: mongoose.Schema.Types.ObjectId,

@@ -176,14 +176,13 @@ export class AppOrderService {
                 dataItems.push(itemContent)
             }
             return {
-                count: orderList?.count, 
+                count: orderList?.count,
                 items: dataItems
             }
         } else {
             throw new NotFoundException();
         }
     }
-
 
     async getPrice(id: IdMongodb, quality: number, cost_location_go: number) {
         let total = 0;
@@ -263,6 +262,17 @@ export class AppOrderService {
                 total: 0,
                 discount: 0,
             };
+        }
+    }
+
+    async getIsFirstDeal(user) {
+        const firstDeal = await this.main_repository.findOneByCondition({
+            customer_id: user?._id
+        })
+        if (firstDeal) {
+            return false;
+        } else {
+            return true;
         }
     }
 }

@@ -236,6 +236,17 @@ let AppOrderService = class AppOrderService {
             };
         }
     }
+    async getIsFirstDeal(user) {
+        const firstDeal = await this.main_repository.findOneByCondition({
+            customer_id: user?._id
+        });
+        if (firstDeal) {
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
 };
 exports.AppOrderService = AppOrderService;
 exports.AppOrderService = AppOrderService = __decorate([

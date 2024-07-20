@@ -32,6 +32,7 @@ export declare class TravelType extends BaseEntity {
     slug: string;
     content: string;
     description: string;
+    is_discount: boolean;
     images: Files;
     author: IdMongodb;
 }

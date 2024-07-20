@@ -19,7 +19,7 @@ const files_entity_1 = require("../../files/entities/files.entity");
 const user_entity_1 = require("../../shared/entities/user.entity");
 let TravelType = class TravelType extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, slug: { required: true, type: () => String }, content: { required: true, type: () => String }, description: { required: true, type: () => String }, images: { required: true, type: () => require("../../files/entities/files.entity").Files }, author: { required: true, type: () => Object } };
+        return { name: { required: true, type: () => String }, slug: { required: true, type: () => String }, content: { required: true, type: () => String }, description: { required: true, type: () => String }, is_discount: { required: true, type: () => Boolean }, images: { required: true, type: () => require("../../files/entities/files.entity").Files }, author: { required: true, type: () => Object } };
     }
 };
 exports.TravelType = TravelType;
@@ -39,6 +39,13 @@ __decorate([
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], TravelType.prototype, "description", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: Boolean,
+        default: true
+    }),
+    __metadata("design:type", Boolean)
+], TravelType.prototype, "is_discount", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,

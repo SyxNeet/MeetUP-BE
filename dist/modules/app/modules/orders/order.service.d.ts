@@ -44,4 +44,5 @@ export declare class AppOrderService {
         total: number;
         discount: number;
     }>;
+    getIsFirstDeal(user: any): Promise<boolean>;
 }

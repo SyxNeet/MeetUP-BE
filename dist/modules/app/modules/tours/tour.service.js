@@ -33,8 +33,9 @@ const req_filter_dto_1 = require("./dto/req.filter.dto");
 const image_dto_1 = require("../../../shared/dto/image.dto");
 const res_gift_1 = require("../gifts/dto/res.gift");
 const res_gift_dto_1 = require("./dto/res.gift.dto");
+const order_service_1 = require("../orders/order.service");
 let AppTourService = class AppTourService {
-    constructor(main_repository, travel_tour_repository, gift_repository, recentlViewed_repository, historySearch_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, cacheService) {
+    constructor(main_repository, travel_tour_repository, gift_repository, recentlViewed_repository, historySearch_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, order_service, cacheService) {
         this.main_repository = main_repository;
         this.travel_tour_repository = travel_tour_repository;
         this.gift_repository = gift_repository;
@@ -50,6 +51,7 @@ let AppTourService = class AppTourService {
         this.weather_service = weather_service;
         this.bookmark_service = bookmark_service;
         this.google_map_service = google_map_service;
+        this.order_service = order_service;
         this.cacheService = cacheService;
     }
     async getTourSettingsFillter() {
@@ -350,12 +352,13 @@ let AppTourService = class AppTourService {
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const data = await this.main_repository.findOneById(id);
         const curency_setting = await this.curency_service.serviceGetOne(curency);
-        const [schedule_beforce, price_before, service_before, weather, bookmark,] = await Promise.all([
+        const [schedule_beforce, price_before, service_before, weather, bookmark, checkIsFirstDeal] = await Promise.all([
             this.schedule_service.findByLangAndTourId(id),
             this.price_service.findByLangAndTourId(id),
             this.service_service.findByLangAndTourId(id),
             this.weather_service.getTourWeatherById(id),
-            this.bookmark_service.serviceCheckBookmark(id, user)
+            this.bookmark_service.serviceCheckBookmark(id, user),
+            this.order_service.getIsFirstDeal(user)
         ]);
         const recentlViewedCheck = await this.recentlViewed_repository.findOneByCondition({
             userId: user?._id,
@@ -379,7 +382,8 @@ let AppTourService = class AppTourService {
             service_before,
             curency: curency_setting,
             weather,
-            bookmark
+            bookmark,
+            isFirstDeal: checkIsFirstDeal
         });
     }
     async getTourReviewByIdOverview(id, options) {
@@ -589,7 +593,7 @@ exports.AppTourService = AppTourService = __decorate([
     __param(2, (0, common_1.Inject)('GiftRepositoryInterface')),
     __param(3, (0, common_1.Inject)('RecentlViewedRepositoryInterface')),
     __param(4, (0, common_1.Inject)('HistorySearchRepositoryInterface')),
-    __param(15, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __param(16, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
     __metadata("design:paramtypes", [Object, Object, Object, Object, Object, tours_service_1.ToursService,
         config_1.ConfigService,
         tour_schedule_service_1.TourScheduleService,
@@ -599,6 +603,7 @@ exports.AppTourService = AppTourService = __decorate([
         curency_service_1.CurencyService,
         weather_service_1.ToursWeatherService,
         bookmark_service_1.BookmarkService,
-        google_map_service_1.GoogleMapService, Object])
+        google_map_service_1.GoogleMapService,
+        order_service_1.AppOrderService, Object])
 ], AppTourService);
 //# sourceMappingURL=tour.service.js.map

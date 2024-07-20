@@ -33,6 +33,7 @@ import { ResGiftInListTour } from './dto/res.gift.dto';
 import { GiftRepositoryInterface } from './interfaces/gift.interface';
 import { RecentlViewedRepositoryInterface } from './interfaces/recentl-viewed.interface';
 import { HistorySearchRepositoryInterface } from './interfaces/history-search.interface';
+import { AppOrderService } from '../orders/order.service';
 
 @Injectable()
 export class AppTourService {
@@ -57,6 +58,7 @@ export class AppTourService {
         private readonly weather_service: ToursWeatherService,
         private readonly bookmark_service: BookmarkService,
         private readonly google_map_service: GoogleMapService,
+        private readonly order_service: AppOrderService,
         @Inject(CACHE_MANAGER)
         private cacheService: Cache,
 
@@ -404,15 +406,17 @@ export class AppTourService {
             service_before,
             weather,
             bookmark,
+            checkIsFirstDeal
         ] = await Promise.all([
             // this.content_service.findByLangAndTourId(tour_before._id, lang),
             this.schedule_service.findByLangAndTourId(id),
             this.price_service.findByLangAndTourId(id),
             this.service_service.findByLangAndTourId(id),
             this.weather_service.getTourWeatherById(id),
-            this.bookmark_service.serviceCheckBookmark(id, user)
+            this.bookmark_service.serviceCheckBookmark(id, user),
+            this.order_service.getIsFirstDeal(user)
         ]);
-
+        // kiem tra xem co phai don dau tien ko
         const recentlViewedCheck = await this.recentlViewed_repository.findOneByCondition({
             userId: user?._id,
             tourId: id
@@ -435,7 +439,8 @@ export class AppTourService {
             service_before,
             curency: curency_setting,
             weather,
-            bookmark
+            bookmark,
+            isFirstDeal: checkIsFirstDeal
         })
     }
 

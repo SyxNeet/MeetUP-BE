@@ -23,6 +23,7 @@ import { ResGiftByTourId } from '../gifts/dto/res.gift';
 import { GiftRepositoryInterface } from './interfaces/gift.interface';
 import { RecentlViewedRepositoryInterface } from './interfaces/recentl-viewed.interface';
 import { HistorySearchRepositoryInterface } from './interfaces/history-search.interface';
+import { AppOrderService } from '../orders/order.service';
 export declare class AppTourService {
     private readonly main_repository;
     private readonly travel_tour_repository;
@@ -39,8 +40,9 @@ export declare class AppTourService {
     private readonly weather_service;
     private readonly bookmark_service;
     private readonly google_map_service;
+    private readonly order_service;
     private cacheService;
-    constructor(main_repository: ToursRepositoryInterface, travel_tour_repository: TravelTypeRepositoryInterface, gift_repository: GiftRepositoryInterface, recentlViewed_repository: RecentlViewedRepositoryInterface, historySearch_repository: HistorySearchRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, google_map_service: GoogleMapService, cacheService: Cache);
+    constructor(main_repository: ToursRepositoryInterface, travel_tour_repository: TravelTypeRepositoryInterface, gift_repository: GiftRepositoryInterface, recentlViewed_repository: RecentlViewedRepositoryInterface, historySearch_repository: HistorySearchRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, google_map_service: GoogleMapService, order_service: AppOrderService, cacheService: Cache);
     getTourSettingsFillter(): Promise<unknown>;
     getTourFilter(query: SearchFilterDto, other: any): Promise<{
         count: number;

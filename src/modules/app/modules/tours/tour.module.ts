@@ -30,6 +30,7 @@ import { GiftRepository } from './repositories/gift.repository';
 import { RecentlViewedRepository } from './repositories/recentl-viewed.repository';
 import { HistorySearch, HistorySearchSchemaFactory } from '@modules/shared/entities/history-search.entity';
 import { HistorySearchRepository } from './repositories/history-search.repository';
+import { AppOrderModule } from '../orders/order.module';
 
 @Module({
     imports: [
@@ -67,6 +68,7 @@ import { HistorySearchRepository } from './repositories/history-search.repositor
         LangModule,
         BookmarkModule,
         GoogleMapModule,
+        AppOrderModule,
     ],
     controllers: [AppTourController],
     providers: [
