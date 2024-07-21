@@ -22,6 +22,7 @@ const mongoose_1 = require("@nestjs/mongoose");
 const otp_entity_1 = require("../shared/entities/otp.entity");
 const vendor_entity_1 = require("../vendor/entities/vendor.entity");
 const vendor_repository_1 = require("../shared/repositories/vendor.repository");
+const order_module_1 = require("../app/modules/orders/order.module");
 let AuthModule = class AuthModule {
 };
 exports.AuthModule = AuthModule;
@@ -36,6 +37,7 @@ exports.AuthModule = AuthModule = __decorate([
                 { name: otp_entity_1.Otp.name, schema: otp_entity_1.OtpSchema },
                 { name: vendor_entity_1.Vendor.name, schema: vendor_entity_1.VendorSchema },
             ]),
+            order_module_1.AppOrderModule,
         ],
         controllers: [auth_controller_1.AuthController],
         providers: [

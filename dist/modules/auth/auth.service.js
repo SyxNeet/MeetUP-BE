@@ -27,12 +27,14 @@ const dayjs = require("dayjs");
 const auth_1 = require("firebase-admin/auth");
 const uid_1 = require("uid");
 const user_info_dto_1 = require("./dto/user-info.dto");
+const order_service_1 = require("../app/modules/orders/order.service");
 let AuthService = class AuthService {
-    constructor(config_service, users_service, jwt_service, httpService, otp_repository, vendor_repository) {
+    constructor(config_service, users_service, jwt_service, httpService, order_Service, otp_repository, vendor_repository) {
         this.config_service = config_service;
         this.users_service = users_service;
         this.jwt_service = jwt_service;
         this.httpService = httpService;
+        this.order_Service = order_Service;
         this.otp_repository = otp_repository;
         this.vendor_repository = vendor_repository;
         this.SALT_ROUND = 11;
@@ -328,7 +330,15 @@ let AuthService = class AuthService {
     async get_profile(user) {
         try {
             const usera = await this.users_service.getUserWithRole(user?._id);
-            return new user_info_dto_1.UserInfoDto(usera);
+            const isFirstDeal = await this.order_Service.getIsFirstDeal(user?._id);
+            if (usera?.isFirstOrder == true && isFirstDeal == false) {
+                await this.users_service.update(user?._id, {
+                    isFirstOrder: false,
+                });
+            }
+            return new user_info_dto_1.UserInfoDto(usera, {
+                isFirstDeal
+            });
         }
         catch (error) {
             throw error;
@@ -460,11 +470,12 @@ let AuthService = class AuthService {
 exports.AuthService = AuthService;
 exports.AuthService = AuthService = __decorate([
     (0, common_1.Injectable)(),
-    __param(4, (0, common_1.Inject)('OtpRepositoryInterface')),
-    __param(5, (0, common_1.Inject)('VendorRepositoryInterface')),
+    __param(5, (0, common_1.Inject)('OtpRepositoryInterface')),
+    __param(6, (0, common_1.Inject)('VendorRepositoryInterface')),
     __metadata("design:paramtypes", [config_1.ConfigService,
         users_service_1.UsersService,
         jwt_1.JwtService,
-        axios_1.HttpService, Object, Object])
+        axios_1.HttpService,
+        order_service_1.AppOrderService, Object, Object])
 ], AuthService);
 //# sourceMappingURL=auth.service.js.map

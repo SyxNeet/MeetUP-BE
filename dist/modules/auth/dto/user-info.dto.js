@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.UserInfoDto = void 0;
 const openapi = require("@nestjs/swagger");
 class UserInfoDto {
-    constructor(user) {
+    constructor(user, other) {
+        const { isFirstDeal } = other;
         this.name = user?.name;
         this.email = user?.email;
         this.interested_languages = user?.interested_languages;
@@ -23,7 +24,7 @@ class UserInfoDto {
         this.whatsapp_contact = user?.whatsapp_contact;
         this.notication = user?.notication;
         this.localtion = user?.localtion;
-        this.isFirstOrder = user?.isFirstOrder ? user?.isFirstOrder : true;
+        this.isFirstOrder = isFirstDeal;
         this.birthday = user?.birthday;
         this.options = {
             email: false,

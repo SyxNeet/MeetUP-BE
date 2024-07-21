@@ -9,15 +9,17 @@ import { VendorRepositoryInterface } from '@modules/vendor/interfaces/vendor.int
 import { UserInfoDto } from './dto/user-info.dto';
 import { OtpRepositoryInterface } from './interfaces/otp.interface';
 import { User } from '@modules/shared/entities/user.entity';
+import { AppOrderService } from '@modules/app/modules/orders/order.service';
 export declare class AuthService {
     private config_service;
     private readonly users_service;
     private readonly jwt_service;
     private readonly httpService;
+    private readonly order_Service;
     private readonly otp_repository;
     private readonly vendor_repository;
     private SALT_ROUND;
-    constructor(config_service: ConfigService, users_service: UsersService, jwt_service: JwtService, httpService: HttpService, otp_repository: OtpRepositoryInterface, vendor_repository: VendorRepositoryInterface);
+    constructor(config_service: ConfigService, users_service: UsersService, jwt_service: JwtService, httpService: HttpService, order_Service: AppOrderService, otp_repository: OtpRepositoryInterface, vendor_repository: VendorRepositoryInterface);
     signUp(sign_up_dto: SignUpDto): Promise<{
         access_token: string;
         refresh_token: string;

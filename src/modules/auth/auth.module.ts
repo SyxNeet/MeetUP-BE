@@ -13,6 +13,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { Otp, OtpSchema } from '../shared/entities/otp.entity';
 import { Vendor, VendorSchema } from '@modules/vendor/entities/vendor.entity';
 import { VendorRepository } from '@modules/shared/repositories/vendor.repository';
+import { AppOrderModule } from '@modules/app/modules/orders/order.module';
 
 
 @Module({
@@ -25,6 +26,7 @@ import { VendorRepository } from '@modules/shared/repositories/vendor.repository
 			{ name: Otp.name, schema: OtpSchema },
 			{ name: Vendor.name, schema: VendorSchema },
 		]),
+    AppOrderModule,
   ],
   controllers: [AuthController],
   providers: [

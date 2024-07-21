@@ -29,6 +29,7 @@ import { uid } from 'uid';
 import { UserInfoDto } from './dto/user-info.dto';
 import { OtpRepositoryInterface } from './interfaces/otp.interface';
 import { User } from '@modules/shared/entities/user.entity';
+import { AppOrderService } from '@modules/app/modules/orders/order.service';
 
 @Injectable()
 export class AuthService {
@@ -38,6 +39,7 @@ export class AuthService {
     private readonly users_service: UsersService,
     private readonly jwt_service: JwtService,
     private readonly httpService: HttpService,
+    private readonly order_Service: AppOrderService,
     @Inject('OtpRepositoryInterface')
     private readonly otp_repository: OtpRepositoryInterface,
     @Inject('VendorRepositoryInterface')
@@ -357,8 +359,15 @@ export class AuthService {
   async get_profile(user: User) {
     try {
       const usera = await this.users_service.getUserWithRole(user?._id as string);
-      
-      return new UserInfoDto(usera);
+      const isFirstDeal = await this.order_Service.getIsFirstDeal(user?._id)
+      if (usera?.isFirstOrder == true && isFirstDeal == false) {
+        await this.users_service.update(user?._id, {
+          isFirstOrder: false,
+        });
+      }
+      return new UserInfoDto(usera, {
+        isFirstDeal
+      });
     } catch (error) {
       throw error;
     }

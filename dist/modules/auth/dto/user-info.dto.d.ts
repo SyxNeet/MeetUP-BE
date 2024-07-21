@@ -27,5 +27,5 @@ export declare class UserInfoDto {
     isFirstOrder: boolean;
     birthday: string;
     options: Record<string, any>;
-    constructor(user: User);
+    constructor(user: User, other?: any);
 }
