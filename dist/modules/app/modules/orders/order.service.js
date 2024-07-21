@@ -211,7 +211,7 @@ let AppOrderService = class AppOrderService {
             skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
             limit: parseInt(limit),
             sort: {
-                created_at: -1,
+                updated_at: -1,
             }
         };
         const orderList = await this.main_repository.findAll({

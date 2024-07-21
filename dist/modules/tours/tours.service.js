@@ -56,8 +56,10 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
         try {
             const lang = nestjs_i18n_1.I18nContext.current().lang;
             const { name, description, content, highlight, vendorId, schedules, QandA, langs, extra_service, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto;
+            const priceFirst = prices.length > 0 ? prices?.[0]?.price : 0;
             const tour = await this.main_repository.create({
                 ...createDto,
+                price: priceFirst,
                 images: images.map(item => (item?.id ? item?.id : item?._id)),
                 shortVideo: shortVideo.map(item => (item?.id ? item?.id : item?._id)),
                 lang: langs.map(item => {
@@ -184,6 +186,10 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                 }
                 if (update_dto?.trip_advisor_url && update_dto?.trip_advisor_url != tour?.trip_advisor_url) {
                     await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id);
+                }
+                if (update_dto?.prices) {
+                    const priceFirst = prices.length > 0 ? prices?.[0]?.price : 0;
+                    dataUpdate[`price`] = priceFirst;
                 }
                 if (langs) {
                     dataUpdate.langs = langs.map(item => {
