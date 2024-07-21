@@ -35,7 +35,6 @@ export class UserInfoDto {
     options: Record<string, any>
 
     constructor(user: User, other?: any) {
-        const { isFirstDeal } = other
         this.name = user?.name
         this.email = user?.email
         this.interested_languages = user?.interested_languages
@@ -55,7 +54,7 @@ export class UserInfoDto {
         this.whatsapp_contact = user?.whatsapp_contact;
         this.notication = user?.notication;
         this.localtion = user?.localtion;
-        this.isFirstOrder = isFirstDeal;
+        this.isFirstOrder = other?.isFirstDeal ? other?.isFirstDeal : false;
         this.birthday = user?.birthday;
         this.options = {
             email: false,

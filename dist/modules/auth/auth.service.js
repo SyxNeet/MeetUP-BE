@@ -385,7 +385,15 @@ let AuthService = class AuthService {
                 }
             });
             const usera = await this.users_service.getUserWithRole(user?._id);
-            return new user_info_dto_1.UserInfoDto(usera);
+            const isFirstDeal = await this.order_Service.getIsFirstDeal(user?._id);
+            if (usera?.isFirstOrder == true && isFirstDeal == false) {
+                await this.users_service.update(user?._id, {
+                    isFirstOrder: false,
+                });
+            }
+            return new user_info_dto_1.UserInfoDto(usera, {
+                isFirstDeal
+            });
         }
         catch (error) {
             throw error;
