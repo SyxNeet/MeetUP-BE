@@ -63,6 +63,45 @@ export declare class AppTourService {
     getTourById(id: IdMongodb, other: any): Promise<ResTourById>;
     getTourReviewByIdOverview(id: IdMongodb, options: any): Promise<import("@modules/shared/types/common.type").FindAllResponse<import("../../../tour-reviews/entities/tour.review.entity").TourReview>>;
     getTourReviewByGoogle(id: IdMongodb): Promise<any>;
+    getTourReviewByTripadvisor(id: IdMongodb): Promise<({
+        id: number;
+        rating: number;
+        title: string;
+        text: string;
+        username: string;
+        publishedDate: string;
+        locationName: string;
+        placeType: string;
+        locationId: number;
+        createdDate: string;
+        language: string;
+        submissionDomain: string;
+        stayDate: string;
+        tripType: string;
+        profileUrl: string;
+        avatarUrl: string;
+        additionalRatings: any[];
+        reviewDetailPageRouteUrl: string;
+    } | {
+        id: number;
+        rating: number;
+        title: string;
+        text: string;
+        username: string;
+        publishedDate: string;
+        locationName: string;
+        placeType: string;
+        locationId: number;
+        createdDate: string;
+        language: string;
+        submissionDomain: string;
+        profileUrl: string;
+        avatarUrl: string;
+        additionalRatings: any[];
+        reviewDetailPageRouteUrl: string;
+        stayDate?: undefined;
+        tripType?: undefined;
+    })[]>;
     getPrice(id: IdMongodb, quality: number): Promise<{
         id: IdMongodb;
         quality: number;

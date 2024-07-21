@@ -108,6 +108,17 @@ export class AppTourController {
         return this.mainService.getTourReviewByGoogle(id);
     }
 
+    @Get('tours/detail/:id/reviews-tripadvisor')
+    // @ApiBearerAuth()
+    // @UseGuards(JwtAuthGuard)
+    async getTourReviewByTripadvisor(
+        @Param('id') id: IdMongodb,
+        @Query() query: ReviewOverviewDto,
+        @Request() req
+    ): Promise<any> {
+        return this.mainService.getTourReviewByTripadvisor(id);
+    }
+
     @Get('tours/detail/:id/weather')
     // @ApiBearerAuth()
     // @UseGuards(JwtAuthGuard)

@@ -65,6 +65,9 @@ let AppTourController = class AppTourController {
     async getTourReviewByGoogle(id, query, req) {
         return this.mainService.getTourReviewByGoogle(id);
     }
+    async getTourReviewByTripadvisor(id, query, req) {
+        return this.mainService.getTourReviewByTripadvisor(id);
+    }
     async getTourWeatherById(id, req) {
         return this.weather_service.getTourWeatherById(id);
     }
@@ -163,6 +166,16 @@ __decorate([
     __metadata("design:paramtypes", [Object, search_dto_1.ReviewOverviewDto, Object]),
     __metadata("design:returntype", Promise)
 ], AppTourController.prototype, "getTourReviewByGoogle", null);
+__decorate([
+    (0, common_1.Get)('tours/detail/:id/reviews-tripadvisor'),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Query)()),
+    __param(2, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, search_dto_1.ReviewOverviewDto, Object]),
+    __metadata("design:returntype", Promise)
+], AppTourController.prototype, "getTourReviewByTripadvisor", null);
 __decorate([
     (0, common_1.Get)('tours/detail/:id/weather'),
     openapi.ApiResponse({ status: 200, type: Object }),
