@@ -174,6 +174,15 @@ let AppLocationService = class AppLocationService {
             daily: []
         };
     }
+    async getLocationByIdMap(id) {
+        const locationInfo = await this.main_repository.findOneByCondition({
+            "map.id": id
+        });
+        if (locationInfo) {
+            return locationInfo;
+        }
+        return null;
+    }
 };
 exports.AppLocationService = AppLocationService;
 exports.AppLocationService = AppLocationService = __decorate([

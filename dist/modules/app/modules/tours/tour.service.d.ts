@@ -24,6 +24,7 @@ import { GiftRepositoryInterface } from './interfaces/gift.interface';
 import { RecentlViewedRepositoryInterface } from './interfaces/recentl-viewed.interface';
 import { HistorySearchRepositoryInterface } from './interfaces/history-search.interface';
 import { AppOrderService } from '../orders/order.service';
+import { AppLocationService } from '../locations/location.service';
 export declare class AppTourService {
     private readonly main_repository;
     private readonly travel_tour_repository;
@@ -41,8 +42,9 @@ export declare class AppTourService {
     private readonly bookmark_service;
     private readonly google_map_service;
     private readonly order_service;
+    private readonly location_service;
     private cacheService;
-    constructor(main_repository: ToursRepositoryInterface, travel_tour_repository: TravelTypeRepositoryInterface, gift_repository: GiftRepositoryInterface, recentlViewed_repository: RecentlViewedRepositoryInterface, historySearch_repository: HistorySearchRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, google_map_service: GoogleMapService, order_service: AppOrderService, cacheService: Cache);
+    constructor(main_repository: ToursRepositoryInterface, travel_tour_repository: TravelTypeRepositoryInterface, gift_repository: GiftRepositoryInterface, recentlViewed_repository: RecentlViewedRepositoryInterface, historySearch_repository: HistorySearchRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, google_map_service: GoogleMapService, order_service: AppOrderService, location_service: AppLocationService, cacheService: Cache);
     getTourSettingsFillter(): Promise<unknown>;
     getTourFilter(query: SearchFilterDto, other: any): Promise<{
         count: number;
@@ -63,45 +65,6 @@ export declare class AppTourService {
     getTourById(id: IdMongodb, other: any): Promise<ResTourById>;
     getTourReviewByIdOverview(id: IdMongodb, options: any): Promise<import("@modules/shared/types/common.type").FindAllResponse<import("../../../tour-reviews/entities/tour.review.entity").TourReview>>;
     getTourReviewByGoogle(id: IdMongodb): Promise<any>;
-    getTourReviewByTripadvisor(id: IdMongodb): Promise<({
-        id: number;
-        rating: number;
-        title: string;
-        text: string;
-        username: string;
-        publishedDate: string;
-        locationName: string;
-        placeType: string;
-        locationId: number;
-        createdDate: string;
-        language: string;
-        submissionDomain: string;
-        stayDate: string;
-        tripType: string;
-        profileUrl: string;
-        avatarUrl: string;
-        additionalRatings: any[];
-        reviewDetailPageRouteUrl: string;
-    } | {
-        id: number;
-        rating: number;
-        title: string;
-        text: string;
-        username: string;
-        publishedDate: string;
-        locationName: string;
-        placeType: string;
-        locationId: number;
-        createdDate: string;
-        language: string;
-        submissionDomain: string;
-        profileUrl: string;
-        avatarUrl: string;
-        additionalRatings: any[];
-        reviewDetailPageRouteUrl: string;
-        stayDate?: undefined;
-        tripType?: undefined;
-    })[]>;
     getPrice(id: IdMongodb, quality: number): Promise<{
         id: IdMongodb;
         quality: number;
@@ -121,7 +84,7 @@ export declare class AppTourService {
         discount: number;
     }>;
     getTourAutoComplate(body: SearchAutoCompalteDto, other: any): Promise<{
-        location: any;
+        location: any[];
         data_tour: any[];
         history?: undefined;
     } | {

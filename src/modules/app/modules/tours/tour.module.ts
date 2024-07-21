@@ -32,6 +32,7 @@ import { HistorySearch, HistorySearchSchemaFactory } from '@modules/shared/entit
 import { HistorySearchRepository } from './repositories/history-search.repository';
 import { AppOrderModule } from '../orders/order.module';
 import { TripadvisorModule } from '@modules/tripadvisor/tripadvisor.module';
+import { AppLocationModule } from '../locations/location.module';
 
 @Module({
     imports: [
@@ -71,6 +72,7 @@ import { TripadvisorModule } from '@modules/tripadvisor/tripadvisor.module';
         GoogleMapModule,
         AppOrderModule,
         TripadvisorModule,
+        AppLocationModule,
     ],
     controllers: [AppTourController],
     providers: [

@@ -33,4 +33,5 @@ export declare class AppLocationService {
         items: ResGiftByTourId[];
     }>;
     getLocationWeatherById(id: IdMongodb): Promise<unknown>;
+    getLocationByIdMap(id: string): Promise<import("../../../shared/entities/location.entity").Location>;
 }

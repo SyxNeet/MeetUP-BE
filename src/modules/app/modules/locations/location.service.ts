@@ -195,4 +195,16 @@ export class AppLocationService {
             daily: []
         }
     }
+
+    async getLocationByIdMap(
+        id: string
+    ) {
+        const locationInfo = await this.main_repository.findOneByCondition({
+            "map.id": id
+        });
+        if (locationInfo) {
+            return locationInfo
+        }
+        return null
+    }
 }
