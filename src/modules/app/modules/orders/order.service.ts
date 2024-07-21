@@ -56,16 +56,9 @@ export class AppOrderService {
             }
         );
         if (checkOrderDetail) {
-            const serviceInfo = await this.order_service.serviceGetInfo(
-                checkOrderDetail.toJSON(),
-                {
-                    ...other,
-                    lang: lang,
-                    default_lang: default_lang,
-                },
-            );
-            
-            return this.order_service.serviceGetPayData(serviceInfo, lang);
+            return this.updateOrder(checkOrderDetail?._id, body, {
+                curency, user
+            });
         } else {
             let orderDetail: any = {
                 date: body?.date,
