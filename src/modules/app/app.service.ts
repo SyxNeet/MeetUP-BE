@@ -1,25 +1,8 @@
-import { BookmarkService } from '@modules/bookmark/bookmark.service';
 import { CurencyService } from '@modules/curency/curency.service';
 import { LangService } from '@modules/langs/lang.service';
-import { OrderService } from '@modules/orders/order.service';
-import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
-import { IdMongodb } from '@modules/shared/types/common.type';
-import { TourPriceService } from '@modules/tour-prices/tour-price.service';
-import { ToursReviewService } from '@modules/tour-reviews/tours-review.service';
-import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.service';
-import { TourServiceService } from '@modules/tour-service/tour-service.service';
-import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
-import { ToursService } from '@modules/tours/tours.service';
-import { ToursWeatherService } from '@modules/weathers/weather.service';
-import { HttpService } from '@nestjs/axios';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import { Inject, Injectable } from '@nestjs/common';
 import { Cache } from 'cache-manager';
-import { I18nContext } from 'nestjs-i18n';
-import { uid } from 'uid';
-import { AppCreateOrderDto } from './dto/app-create-order.dto';
-import { CommissionService } from '@modules/commission/commission.service';
 
 @Injectable()
 export class AppService {

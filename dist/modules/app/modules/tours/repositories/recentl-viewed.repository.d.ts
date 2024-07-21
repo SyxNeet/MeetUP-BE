@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { RecentlViewedDocument } from '@modules/shared/entities/recently-viewed.entity';
 import { BaseRepositoryAbstract } from '@modules/shared/repositories/base.abstract.repository';
 import { Model } from 'mongoose';

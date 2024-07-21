@@ -1,11 +1,11 @@
-import { IdMongodb } from '@modules/shared/types/common.type';
-import { CustomeHeaderDTO } from '@modules/shared/dto/header-curency.dto';
-import { ToursWeatherService } from '@modules/weathers/weather.service';
-import { AppTourService } from './tour.service';
 import { RelatedDto, ReviewOverviewDto, SearchDto } from '@modules/app/dto/search.dto';
+import { CustomeHeaderDTO } from '@modules/shared/dto/header-curency.dto';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { ToursWeatherService } from '@modules/weathers/weather.service';
 import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { SearchFilterDto } from './dto/req.filter.dto';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
+import { AppTourService } from './tour.service';
 export declare class AppTourController {
     private readonly mainService;
     private readonly weather_service;

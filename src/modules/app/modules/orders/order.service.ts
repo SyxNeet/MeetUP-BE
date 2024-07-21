@@ -5,7 +5,6 @@ import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Cache } from 'cache-manager';
 import { OrderRepositoryInterface } from './interfaces/order.interface';
-import { AppCreateOrderDto } from '@modules/app/dto/app-create-order.dto';
 import { I18nContext } from 'nestjs-i18n';
 import { uid } from 'uid';
 import { IdMongodb } from '@modules/shared/types/common.type';
@@ -15,6 +14,8 @@ import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interfa
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { AppUserService } from '../users/user.service';
+import { AppCreateOrderDto } from './dto/app-create-order.dto';
+import { ReqUpdateOrderDto } from './dto/req.order.dto';
 
 @Injectable()
 export class AppOrderService {
@@ -126,6 +127,89 @@ export class AppOrderService {
                 }),
                 this.user_service.updateFirstDeal(user)
             ])
+            return this.order_service.serviceGetPayData(serviceInfo, lang);
+        } else {
+            throw new NotFoundException();
+        }
+    }
+
+    async updateOrder(id, body: ReqUpdateOrderDto, other) {
+        const { curency, user } = other;
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
+        const orderDetailJson: any = await this.main_repository.findOneById(id);
+        const orderDetail = orderDetailJson.toJSON()
+        const checkProductId = await this.tourService.findOne(orderDetail?.product_id);
+
+        if (checkProductId) {
+            let total = 0;
+            let total_cost = 0;
+            let discount = 0;
+            let line_item = [];
+            let extension = [];
+
+            // Pick location_go
+            let cost_location_go = 0;
+            for await (const item_location_go of checkProductId?.location_go) {
+                if (item_location_go?.displayName === body?.pick_up) {
+                    cost_location_go = item_location_go?.price || 0;
+                }
+            }
+
+            const line_item_getPrice = body?.line_item.map((item) =>
+                this.getPrice(item?.id, item?.quality, cost_location_go),
+            );
+            const line_item_getPriceService = body?.extension.map((item) =>
+                this.getPriceService(item?.id, item?.quality, item?.type),
+            );
+            for await (const item of line_item_getPrice) {
+                total += item.total;
+                total_cost += item.total_cost;
+                line_item.push(item);
+            }
+            for await (const item of line_item_getPriceService) {
+                total += item.total;
+                extension.push(item);
+            }
+
+            const curency_setting = await this.curency_service.serviceGetOne('vnd');
+            orderDetail.line_item = line_item;
+            orderDetail.extension = extension;
+            orderDetail.price = {
+                total: total,
+                discount: discount,
+                total_cost: total_cost,
+                total_convert_vn: total * curency_setting.transfer,
+            };
+            const infoCreate = await this.main_repository.update(id, {
+                ...orderDetail,
+                customer_id: user._id,
+            });
+
+            // Update user neu user la firstOrder
+            // isFirstOrder
+            const serviceInfo = await this.order_service.serviceGetInfo(
+                { ...orderDetail, _id: infoCreate?._id },
+                {
+                    lang: lang,
+                    default_lang: default_lang,
+                    curency,
+                },
+            );
+
+            const paxQuantity = body.line_item.reduce(
+                (sum, item) => sum + item.quality,
+                0,
+            );
+            // await Promise.all([
+            //     this.commissionService.createCommission({
+            //         orderId: infoCreate?._id,
+            //         paxQuantity,
+            //         commission: checkProductId.commisison,
+            //         commissionFirstDeal: checkProductId.commisison_first_deal,
+            //     }),
+            //     this.user_service.updateFirstDeal(user)
+            // ])
             return this.order_service.serviceGetPayData(serviceInfo, lang);
         } else {
             throw new NotFoundException();

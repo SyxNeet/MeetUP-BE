@@ -112,6 +112,61 @@ let AppOrderService = class AppOrderService {
             throw new common_1.NotFoundException();
         }
     }
+    async updateOrder(id, body, other) {
+        const { curency, user } = other;
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const orderDetailJson = await this.main_repository.findOneById(id);
+        const orderDetail = orderDetailJson.toJSON();
+        const checkProductId = await this.tourService.findOne(orderDetail?.product_id);
+        if (checkProductId) {
+            let total = 0;
+            let total_cost = 0;
+            let discount = 0;
+            let line_item = [];
+            let extension = [];
+            let cost_location_go = 0;
+            for await (const item_location_go of checkProductId?.location_go) {
+                if (item_location_go?.displayName === body?.pick_up) {
+                    cost_location_go = item_location_go?.price || 0;
+                }
+            }
+            const line_item_getPrice = body?.line_item.map((item) => this.getPrice(item?.id, item?.quality, cost_location_go));
+            const line_item_getPriceService = body?.extension.map((item) => this.getPriceService(item?.id, item?.quality, item?.type));
+            for await (const item of line_item_getPrice) {
+                total += item.total;
+                total_cost += item.total_cost;
+                line_item.push(item);
+            }
+            for await (const item of line_item_getPriceService) {
+                total += item.total;
+                extension.push(item);
+            }
+            const curency_setting = await this.curency_service.serviceGetOne('vnd');
+            orderDetail.line_item = line_item;
+            orderDetail.extension = extension;
+            orderDetail.price = {
+                total: total,
+                discount: discount,
+                total_cost: total_cost,
+                total_convert_vn: total * curency_setting.transfer,
+            };
+            const infoCreate = await this.main_repository.update(id, {
+                ...orderDetail,
+                customer_id: user._id,
+            });
+            const serviceInfo = await this.order_service.serviceGetInfo({ ...orderDetail, _id: infoCreate?._id }, {
+                lang: lang,
+                default_lang: default_lang,
+                curency,
+            });
+            const paxQuantity = body.line_item.reduce((sum, item) => sum + item.quality, 0);
+            return this.order_service.serviceGetPayData(serviceInfo, lang);
+        }
+        else {
+            throw new common_1.NotFoundException();
+        }
+    }
     async getOrder(id, user, other) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;

@@ -3,6 +3,7 @@ import {
     Controller,
     Get,
     Param,
+    Patch,
     Post,
     Query,
     Request,
@@ -12,11 +13,11 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AppOrderService } from './order.service';
 import { JwtAccessTokenGuard } from '@modules/auth/guards/jwt-access-token.guard';
 import { IdMongodb } from '@modules/shared/types/common.type';
-import { ReqOrderDto } from './dto/req.order.dto';
+import { ReqOrderDto, ReqUpdateOrderDto } from './dto/req.order.dto';
 import { CustomeHeaderDTO } from '@modules/shared/dto/header-curency.dto';
 import { RequestHeader } from '@modules/shared/decorators/request-header.decorator';
 import { OrderService } from '@modules/orders/order.service';
-import { AppCreateOrderDto } from '@modules/app/dto/app-create-order.dto';
+import { AppCreateOrderDto } from './dto/app-create-order.dto';
 
 const className = 'app';
 @ApiTags(className)
@@ -38,6 +39,23 @@ export class AppOrderController {
         const { curency } = headers
         return this.mainService.createOrder(body, user, {
             curency
+        });
+    }
+
+    @Patch('order/:id')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async updateOrder(
+        @Param('id') id: IdMongodb,
+        @Body() body: ReqUpdateOrderDto,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
+        @Request() req,
+    ): Promise<any> {
+        const { user } = req
+        const { curency } = headers
+        return this.mainService.updateOrder(id, body, {
+            curency: curency,
+            user
         });
     }
 

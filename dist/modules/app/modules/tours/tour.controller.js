@@ -14,17 +14,17 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppTourController = void 0;
 const openapi = require("@nestjs/swagger");
+const search_dto_1 = require("../../dto/search.dto");
+const jwt_access_token_guard_1 = require("../../../auth/guards/jwt-access-token.guard");
+const request_header_decorator_1 = require("../../../shared/decorators/request-header.decorator");
+const header_curency_dto_1 = require("../../../shared/dto/header-curency.dto");
+const weather_service_1 = require("../../../weathers/weather.service");
 const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
-const jwt_access_token_guard_1 = require("../../../auth/guards/jwt-access-token.guard");
-const header_curency_dto_1 = require("../../../shared/dto/header-curency.dto");
-const request_header_decorator_1 = require("../../../shared/decorators/request-header.decorator");
-const weather_service_1 = require("../../../weathers/weather.service");
-const tour_service_1 = require("./tour.service");
-const search_dto_1 = require("../../dto/search.dto");
 const req_autocomplate_dto_1 = require("./dto/req.autocomplate.dto");
 const req_filter_dto_1 = require("./dto/req.filter.dto");
 const req_tourgift_dto_1 = require("./dto/req.tourgift.dto");
+const tour_service_1 = require("./tour.service");
 const className = 'app';
 let AppTourController = class AppTourController {
     constructor(mainService, weather_service) {

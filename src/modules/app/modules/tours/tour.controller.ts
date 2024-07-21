@@ -1,30 +1,22 @@
+import { RelatedDto, ReviewOverviewDto, SearchDto } from '@modules/app/dto/search.dto';
+import { JwtAccessTokenGuard } from '@modules/auth/guards/jwt-access-token.guard';
+import { RequestHeader } from '@modules/shared/decorators/request-header.decorator';
+import { CustomeHeaderDTO } from '@modules/shared/dto/header-curency.dto';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { ToursWeatherService } from '@modules/weathers/weather.service';
 import {
-    Body,
     Controller,
-    Delete,
     Get,
-    Headers,
     Param,
-    Post,
     Query,
     Request,
     UseGuards
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { IdMongodb } from '@modules/shared/types/common.type';
-import { JwtAccessTokenGuard } from '@modules/auth/guards/jwt-access-token.guard';
-import { CustomeHeaderDTO } from '@modules/shared/dto/header-curency.dto';
-import { RequestHeaders } from 'src/decorators/request-headers.decorator';
-import { RequestHeader } from '@modules/shared/decorators/request-header.decorator';
-import { OrderService } from '@modules/orders/order.service';
-import { BookmarkService } from '@modules/bookmark/bookmark.service';
-import { ToursWeatherService } from '@modules/weathers/weather.service';
-import { AppTourService } from './tour.service';
-import { AppCreateOrderDto } from '@modules/app/dto/app-create-order.dto';
-import { BookmarkPaginateDto, RelatedDto, ReviewOverviewDto, SearchDto } from '@modules/app/dto/search.dto';
 import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { SearchFilterDto } from './dto/req.filter.dto';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
+import { AppTourService } from './tour.service';
 
 const className = 'app';
 @ApiTags(className)

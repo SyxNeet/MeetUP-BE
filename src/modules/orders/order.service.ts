@@ -400,7 +400,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
       vpc_AccessCode: this.config_service.get<string>('PAY_ACCESSCODE'),
       vpc_MerchTxnRef: Math.floor(Date.now() / 1000),
       vpc_OrderInfo: orderContent?.code,
-      vpc_Amount: orderContent?.price?.total_convert_vn * 10,
+      vpc_Amount: orderContent?.price?.total_convert_vn * 100,
       vpc_ReturnURL:
         this.config_service.get<string>('PAY_RETURN') +
         orderContent.code +

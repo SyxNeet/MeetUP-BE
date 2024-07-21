@@ -22,7 +22,7 @@ const req_order_dto_1 = require("./dto/req.order.dto");
 const header_curency_dto_1 = require("../../../shared/dto/header-curency.dto");
 const request_header_decorator_1 = require("../../../shared/decorators/request-header.decorator");
 const order_service_2 = require("../../../orders/order.service");
-const app_create_order_dto_1 = require("../../dto/app-create-order.dto");
+const app_create_order_dto_1 = require("./dto/app-create-order.dto");
 const className = 'app';
 let AppOrderController = class AppOrderController {
     constructor(mainService, order_service) {
@@ -34,6 +34,14 @@ let AppOrderController = class AppOrderController {
         const { curency } = headers;
         return this.mainService.createOrder(body, user, {
             curency
+        });
+    }
+    async updateOrder(id, body, headers, req) {
+        const { user } = req;
+        const { curency } = headers;
+        return this.mainService.updateOrder(id, body, {
+            curency: curency,
+            user
         });
     }
     async getOrderIPN(update) {
@@ -74,6 +82,20 @@ __decorate([
         header_curency_dto_1.CustomeHeaderDTO, Object]),
     __metadata("design:returntype", Promise)
 ], AppOrderController.prototype, "createOrder", null);
+__decorate([
+    (0, common_1.Patch)('order/:id'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Body)()),
+    __param(2, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
+    __param(3, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, req_order_dto_1.ReqUpdateOrderDto,
+        header_curency_dto_1.CustomeHeaderDTO, Object]),
+    __metadata("design:returntype", Promise)
+], AppOrderController.prototype, "updateOrder", null);
 __decorate([
     (0, common_1.Get)('order/ipn'),
     openapi.ApiResponse({ status: 200, type: Object }),

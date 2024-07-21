@@ -18,7 +18,7 @@ const class_transformer_1 = require("class-transformer");
 const user_entity_1 = require("./user.entity");
 class TotalPrice {
     static _OPENAPI_METADATA_FACTORY() {
-        return { total: { required: true, type: () => Number }, discount: { required: true, type: () => Number } };
+        return { total: { required: true, type: () => Number }, total_cost: { required: true, type: () => Number }, total_convert_vn: { required: true, type: () => Number }, discount: { required: true, type: () => Number } };
     }
 }
 __decorate([
@@ -29,6 +29,20 @@ __decorate([
     }),
     __metadata("design:type", Number)
 ], TotalPrice.prototype, "total", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        default: 0,
+        type: Number
+    }),
+    __metadata("design:type", Number)
+], TotalPrice.prototype, "total_cost", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        default: 0,
+        type: Number
+    }),
+    __metadata("design:type", Number)
+], TotalPrice.prototype, "total_convert_vn", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         required: true,

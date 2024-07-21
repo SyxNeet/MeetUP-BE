@@ -20,6 +20,18 @@ class TotalPrice {
     total: number;
 
     @Prop({
+        default: 0,
+        type: Number
+    })
+    total_cost: number;
+
+    @Prop({
+        default: 0,
+        type: Number
+    })
+    total_convert_vn: number;
+    
+    @Prop({
         required: true,
         default: 0,
         type: Number

@@ -348,7 +348,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
             vpc_AccessCode: this.config_service.get('PAY_ACCESSCODE'),
             vpc_MerchTxnRef: Math.floor(Date.now() / 1000),
             vpc_OrderInfo: orderContent?.code,
-            vpc_Amount: orderContent?.price?.total_convert_vn * 10,
+            vpc_Amount: orderContent?.price?.total_convert_vn * 100,
             vpc_ReturnURL: this.config_service.get('PAY_RETURN') +
                 orderContent.code +
                 '/thank',

@@ -3,7 +3,6 @@ import { OrderService } from '@modules/orders/order.service';
 import { ConfigService } from '@nestjs/config';
 import { Cache } from 'cache-manager';
 import { OrderRepositoryInterface } from './interfaces/order.interface';
-import { AppCreateOrderDto } from '@modules/app/dto/app-create-order.dto';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { CommissionService } from '@modules/commission/commission.service';
 import { ToursService } from '@modules/tours/tours.service';
@@ -11,6 +10,8 @@ import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interfa
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { AppUserService } from '../users/user.service';
+import { AppCreateOrderDto } from './dto/app-create-order.dto';
+import { ReqUpdateOrderDto } from './dto/req.order.dto';
 export declare class AppOrderService {
     private cacheService;
     private readonly main_repository;
@@ -25,6 +26,7 @@ export declare class AppOrderService {
     private readonly user_service;
     constructor(cacheService: Cache, main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, configService: ConfigService, curency_service: CurencyService, order_service: OrderService, tourService: ToursService, commissionService: CommissionService, price_service: TourPriceService, service_service: TourServiceService, user_service: AppUserService);
     createOrder(body: AppCreateOrderDto, user: any, other: any): Promise<import("../../../shared/entities/order.entity").Order>;
+    updateOrder(id: any, body: ReqUpdateOrderDto, other: any): Promise<import("../../../shared/entities/order.entity").Order>;
     getOrder(id: IdMongodb, user: any, other: any): Promise<import("../../../shared/entities/order.entity").Order>;
     getAllOrder(query: any, user: any, other: any): Promise<{
         count: number;
