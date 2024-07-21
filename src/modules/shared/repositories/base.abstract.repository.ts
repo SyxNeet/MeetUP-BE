@@ -24,12 +24,16 @@ export abstract class BaseRepositoryAbstract<T extends BaseEntity>
     // return item?.deleted_at ? null : item;
   }
 
-  async findOneByCondition(condition = {}): Promise<T> {
+  async findOneByCondition(
+    condition = {},
+    projection?: string | object,
+    options?: QueryOptions<T>
+  ): Promise<T> {
     return await this.model
       .findOne({
         ...condition,
         deleted_at: null,
-      })
+      }, projection, options)
       .exec();
   }
 

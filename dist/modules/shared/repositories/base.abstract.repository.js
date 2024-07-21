@@ -14,12 +14,12 @@ class BaseRepositoryAbstract {
         const item = await this.model.findById(id, projection, options);
         return item;
     }
-    async findOneByCondition(condition = {}) {
+    async findOneByCondition(condition = {}, projection, options) {
         return await this.model
             .findOne({
             ...condition,
             deleted_at: null,
-        })
+        }, projection, options)
             .exec();
     }
     async findAll(condition, projection, options) {

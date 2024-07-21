@@ -16,6 +16,7 @@ import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { AppUserService } from '../users/user.service';
 import { AppCreateOrderDto } from './dto/app-create-order.dto';
 import { ReqUpdateOrderDto } from './dto/req.order.dto';
+import { EStatusOrder } from '@modules/shared/enums/status.enum';
 
 @Injectable()
 export class AppOrderService {
@@ -41,96 +42,123 @@ export class AppOrderService {
         const { curency } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
-        let orderDetail: any = {
-            date: body?.date,
-            name: body?.name,
-            pick_up: body?.pick_up,
-            address: body?.address,
-            email: body?.email,
-            whatsapp: body?.whatsapp,
-            messager: body?.messager,
-            type: body?.type,
-            type_pay: body?.type_pay,
-            product_id: body?.product_id,
-            status: 'paying',
-            code: uid(10),
-        };
-
-        const checkProductId = await this.tourService.findOne(body?.product_id);
-
-        if (checkProductId) {
-            let total = 0;
-            let total_cost = 0;
-            let discount = 0;
-            let line_item = [];
-            let extension = [];
-
-            // Pick location_go
-            let cost_location_go = 0;
-            for await (const item_location_go of checkProductId?.location_go) {
-                if (item_location_go?.displayName === body?.pick_up) {
-                    cost_location_go = item_location_go?.price || 0;
+        const checkOrderDetail: any = await this.main_repository.findOneByCondition(
+            {
+                product_id: body?.product_id,
+                customer_id: user?._id,
+                status: EStatusOrder.processing
+            },
+            null,
+            {
+                sort: {
+                    updated_at: -1
                 }
             }
-
-            const line_item_getPrice = body?.line_item.map((item) =>
-                this.getPrice(item?.id, item?.quality, cost_location_go),
-            );
-            const line_item_getPriceService = body?.extension.map((item) =>
-                this.getPriceService(item?.id, item?.quality, item?.type),
-            );
-            for await (const item of line_item_getPrice) {
-                total += item.total;
-                total_cost += item.total_cost;
-                line_item.push(item);
-            }
-            for await (const item of line_item_getPriceService) {
-                total += item.total;
-                extension.push(item);
-            }
-
-            const curency_setting = await this.curency_service.serviceGetOne('vnd');
-            orderDetail.line_item = line_item;
-            orderDetail.extension = extension;
-            orderDetail.price = {
-                total: total,
-                discount: discount,
-                total_cost: total_cost,
-                total_convert_vn: total * curency_setting.transfer,
-            };
-            const infoCreate = await this.order_service.serviceCreate(
-                orderDetail,
-                user,
-            );
-
-            // Update user neu user la firstOrder
-            // isFirstOrder
+        );
+        if (checkOrderDetail) {
             const serviceInfo = await this.order_service.serviceGetInfo(
-                { ...orderDetail, _id: infoCreate?._id },
+                checkOrderDetail.toJSON(),
                 {
+                    ...other,
                     lang: lang,
                     default_lang: default_lang,
-                    curency,
                 },
             );
 
-            const paxQuantity = body.line_item.reduce(
-                (sum, item) => sum + item.quality,
-                0,
-            );
-            await Promise.all([
-                this.commissionService.createCommission({
-                    orderId: infoCreate?._id,
-                    paxQuantity,
-                    commission: checkProductId.commisison,
-                    commissionFirstDeal: checkProductId.commisison_first_deal,
-                }),
-                this.user_service.updateFirstDeal(user)
-            ])
             return this.order_service.serviceGetPayData(serviceInfo, lang);
         } else {
-            throw new NotFoundException();
+            let orderDetail: any = {
+                date: body?.date,
+                name: body?.name,
+                pick_up: body?.pick_up,
+                address: body?.address,
+                email: body?.email,
+                whatsapp: body?.whatsapp,
+                messager: body?.messager,
+                type: body?.type,
+                type_pay: body?.type_pay,
+                product_id: body?.product_id,
+                status: EStatusOrder.processing,
+                code: uid(10),
+            };
+
+            const checkProductId = await this.tourService.findOne(body?.product_id);
+
+            if (checkProductId) {
+                let total = 0;
+                let total_cost = 0;
+                let discount = 0;
+                let line_item = [];
+                let extension = [];
+
+                // Pick location_go
+                let cost_location_go = 0;
+                for await (const item_location_go of checkProductId?.location_go) {
+                    if (item_location_go?.displayName === body?.pick_up) {
+                        cost_location_go = item_location_go?.price || 0;
+                    }
+                }
+
+                const line_item_getPrice = body?.line_item.map((item) =>
+                    this.getPrice(item?.id, item?.quality, cost_location_go),
+                );
+                const line_item_getPriceService = body?.extension.map((item) =>
+                    this.getPriceService(item?.id, item?.quality, item?.type),
+                );
+                for await (const item of line_item_getPrice) {
+                    total += item.total;
+                    total_cost += item.total_cost;
+                    line_item.push(item);
+                }
+                for await (const item of line_item_getPriceService) {
+                    total += item.total;
+                    extension.push(item);
+                }
+
+                const curency_setting = await this.curency_service.serviceGetOne('vnd');
+                orderDetail.line_item = line_item;
+                orderDetail.extension = extension;
+                orderDetail.price = {
+                    total: total,
+                    discount: discount,
+                    total_cost: total_cost,
+                    total_convert_vn: total * curency_setting.transfer,
+                };
+                const infoCreate = await this.order_service.serviceCreate(
+                    orderDetail,
+                    user,
+                );
+
+                // Update user neu user la firstOrder
+                // isFirstOrder
+                const serviceInfo = await this.order_service.serviceGetInfo(
+                    { ...orderDetail, _id: infoCreate?._id },
+                    {
+                        lang: lang,
+                        default_lang: default_lang,
+                        curency,
+                    },
+                );
+
+                const paxQuantity = body.line_item.reduce(
+                    (sum, item) => sum + item.quality,
+                    0,
+                );
+                await Promise.all([
+                    this.commissionService.createCommission({
+                        orderId: infoCreate?._id,
+                        paxQuantity,
+                        commission: checkProductId.commisison,
+                        commissionFirstDeal: checkProductId.commisison_first_deal,
+                    }),
+                    this.user_service.updateFirstDeal(user)
+                ])
+                return this.order_service.serviceGetPayData(serviceInfo, lang);
+            } else {
+                throw new NotFoundException();
+            }
         }
+
     }
 
     async updateOrder(id, body: ReqUpdateOrderDto, other) {

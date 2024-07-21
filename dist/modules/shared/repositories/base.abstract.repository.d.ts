@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { FilterQuery, Model, QueryOptions } from 'mongoose';
 import { FindAllResponse } from '@modules/shared/types/common.type';
@@ -31,7 +32,7 @@ export declare abstract class BaseRepositoryAbstract<T extends BaseEntity> imple
     protected constructor(model: Model<T>);
     create(dto: T | any): Promise<T | any>;
     findOneById(id: string, projection?: string, options?: QueryOptions<T>): Promise<T>;
-    findOneByCondition(condition?: {}): Promise<T>;
+    findOneByCondition(condition?: {}, projection?: string | object, options?: QueryOptions<T>): Promise<T>;
     findAll(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<FindAllResponse<T>>;
     findCount(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<number>;
     findAllNoCount(condition: FilterQuery<T>, projection?: string | object, options?: QueryOptions<T>): Promise<T[]>;

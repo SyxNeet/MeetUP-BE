@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseRepositoryInterface } from '@modules/shared/base/base.interface.repository';
 import { FilterQuery, QueryOptions } from 'mongoose';
 import { FindAllResponse, IdMongodb } from '@modules/shared/types/common.type';

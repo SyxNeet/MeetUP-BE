@@ -13,3 +13,10 @@ export enum EStatus {
     sended = 'sended',
     senderor = 'senderor',
 }
+
+export enum EStatusOrder {
+    draft = 'draft',
+    created = 'created',
+    processing = 'processing',
+    success = 'success',
+}

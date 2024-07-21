@@ -6,7 +6,7 @@ export interface BaseRepositoryInterface<T> {
 
 	findOneById(id: IdMongodb, projection?: string, option?: object): Promise<T>;
 
-	findOneByCondition(condition?: object, projection?: string): Promise<T>;
+	findOneByCondition(condition?: object, projection?: string | object, option?: QueryOptions<T>): Promise<T>;
 
 	findAll(
 		condition: FilterQuery<T>,
