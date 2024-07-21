@@ -133,7 +133,6 @@ export class ResTourById {
                 }
             })
         }
-        let minPrice = 0;
         let isGroupPrice: boolean = false;
         if (other?.price_before) {
             this.prices = other?.price_before.map((i: any) => {
@@ -144,9 +143,7 @@ export class ResTourById {
                 } else {
                     content_detail_price_lang = content_detail_price?.content.hasOwnProperty(`${lang}`) ? content_detail_price?.content[`${lang}`] : content_detail_price?.content[`${default_lang}`];
                 }
-                if (minPrice == 0 || i?.price < minPrice) {
-                    minPrice = i?.price;
-                }
+               
                 if (isGroupPrice != true && i?.children) {
                     isGroupPrice = true
                 }
@@ -267,7 +264,7 @@ export class ResTourById {
 
         this.rate = tour?.rate ? tour?.rate : 5;
         this.countReview = tour?.countReview ? tour?.countReview : 0;
-        this.price = minPrice * transfer;
+        this.price = tour?.price * transfer;
         this.symbol = curency?.symbol ? curency?.symbol : "$"
         const checkIsExist = this.travel_type.find((element) => element?.is_discount == false)
         if(!checkIsExist && other?.isFirstDeal == true){

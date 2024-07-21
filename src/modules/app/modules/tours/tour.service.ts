@@ -432,7 +432,6 @@ export class AppTourService {
                 timestamp: Math.floor(Date.now() / 1000) | 0
             })
         }
-
         return new ResTourById(data, lang, default_lang, {
             schedule_beforce,
             price_before,
