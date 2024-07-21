@@ -158,11 +158,24 @@ export class AppOrderService {
         const { curency, user } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
-        const orderDetailJson: any = await this.main_repository.findOneById(id);
-        const orderDetail = orderDetailJson.toJSON()
-        const checkProductId = await this.tourService.findOne(orderDetail?.product_id);
+        const orderDetailJson = await this.main_repository.findOneById(id);
+        const checkProductId = await this.tourService.findOne(orderDetailJson?.product_id);
 
         if (checkProductId) {
+            let orderDetail: any = {
+                date: body?.date ? body?.date : orderDetailJson?.date,
+                name: body?.name ? body?.name : orderDetailJson?.name,
+                pick_up: body?.pick_up ? body?.pick_up : orderDetailJson?.pick_up,
+                address: body?.address ? body?.address : orderDetailJson?.address,
+                email: body?.email ? body?.email : orderDetailJson?.email,
+                whatsapp: body?.whatsapp ? body?.whatsapp : orderDetailJson?.whatsapp,
+                messager: body?.messager ? body?.messager : orderDetailJson?.messager,
+                type: body?.type ? body?.type : orderDetailJson?.type,
+                type_pay: body?.type_pay ? body?.type_pay : orderDetailJson?.type_pay,
+                product_id: body?.product_id ? body?.product_id : orderDetailJson?.product_id,
+                status: EStatusOrder.processing,
+                code: uid(10),
+            };
             let total = 0;
             let total_cost = 0;
             let discount = 0;
