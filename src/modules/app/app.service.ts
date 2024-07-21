@@ -173,7 +173,7 @@ export class AppService {
     let data: any = [
       {
         id: 'travel-tour-location',
-        title: 'Location',
+        title: 'Locations',
         type: 'travel-tour-location',
         style: 'horizontal', // Vertical
       },

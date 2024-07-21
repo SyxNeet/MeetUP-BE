@@ -175,7 +175,7 @@ let AppService = class AppService {
         let data = [
             {
                 id: 'travel-tour-location',
-                title: 'Location',
+                title: 'Locations',
                 type: 'travel-tour-location',
                 style: 'horizontal',
             },
