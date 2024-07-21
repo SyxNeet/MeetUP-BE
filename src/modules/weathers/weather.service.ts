@@ -65,7 +65,7 @@ export class ToursWeatherService extends BaseServiceAbstract<TourWeather> {
                                 type: item.weather[0].icon,
                             }))
                         };
-                    await this.cacheService.set(
+                        await this.cacheService.set(
                             `weather-${dd}${mm}${yyyy}-lat-${lat}-long-${long}`,
                             weatherData,
                             24 * 60 * 60 * 1000,

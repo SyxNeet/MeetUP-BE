@@ -1,36 +1,35 @@
+import { AppAbility } from '@Acl/casl-ability.factory';
+import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/Policies.guard';
+import { Action, IdMongodb } from '@modules/shared/types/common.type';
+import { TourType } from '@modules/tour-type/entities/tour.type.entity';
 import {
     Body,
-    ClassSerializerInterceptor,
     Controller,
     Delete,
     Get,
     Param,
-    ParseIntPipe,
     Patch,
     Post,
     Query,
     Request,
-    UseGuards,
-    UseInterceptors
+    UseGuards
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { ToursService } from './tours.service';
-import { Tour } from './entities/tour.entity';
-import { CreateTourDto } from './dto/create-tour.dto';
 import { JwtAccessTokenGuard } from '../auth/guards/jwt-access-token.guard';
-import { Action, IdMongodb } from '@modules/shared/types/common.type';
-import { AppAbility } from '@Acl/casl-ability.factory';
-import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/Policies.guard';
-import { TourType } from '@modules/tour-type/entities/tour.type.entity';
+import { CreateTourDto } from './dto/create-tour.dto';
 import { UpdateTourDto } from './dto/update-tour.dto';
-import MongooseClassSerializerInterceptor from 'src/interceptors/mongoose-class-serializer.interceptor';
+import { Tour } from './entities/tour.entity';
+import { ToursService } from './tours.service';
+import { TripadvisorService } from '@modules/tripadvisor/tripadvisor.service';
 
 @ApiTags('Tours')
 @Controller('tours')
 // @UseInterceptors(MongooseClassSerializerInterceptor(Tour))
 // @UseInterceptors(ClassSerializerInterceptor)
 export class ToursController {
-    constructor(private readonly mainService: ToursService) { }
+    constructor(
+        private readonly mainService: ToursService,
+    ) { }
 
     @Get()
     // @ApiBearerAuth()

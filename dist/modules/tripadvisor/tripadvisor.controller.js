@@ -12,18 +12,18 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.HotelScraperController = void 0;
+exports.TripadvisorController = void 0;
 const openapi = require("@nestjs/swagger");
 const common_1 = require("@nestjs/common");
-const hotel_scraper_service_1 = require("./hotel-scraper.service");
-let HotelScraperController = class HotelScraperController {
+const tripadvisor_service_1 = require("./tripadvisor.service");
+let TripadvisorController = class TripadvisorController {
     constructor(hotelScraperService) {
         this.hotelScraperService = hotelScraperService;
     }
     async scrapeHotel(url, maxReviewPages) {
     }
 };
-exports.HotelScraperController = HotelScraperController;
+exports.TripadvisorController = TripadvisorController;
 __decorate([
     (0, common_1.Get)(),
     openapi.ApiResponse({ status: 200, type: Object }),
@@ -32,9 +32,9 @@ __decorate([
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, Number]),
     __metadata("design:returntype", Promise)
-], HotelScraperController.prototype, "scrapeHotel", null);
-exports.HotelScraperController = HotelScraperController = __decorate([
-    (0, common_1.Controller)('hotel-scraper'),
-    __metadata("design:paramtypes", [hotel_scraper_service_1.HotelScraperService])
-], HotelScraperController);
-//# sourceMappingURL=hotel-scraper.controller.js.map
+], TripadvisorController.prototype, "scrapeHotel", null);
+exports.TripadvisorController = TripadvisorController = __decorate([
+    (0, common_1.Controller)('tripadvisor'),
+    __metadata("design:paramtypes", [tripadvisor_service_1.TripadvisorService])
+], TripadvisorController);
+//# sourceMappingURL=tripadvisor.controller.js.map

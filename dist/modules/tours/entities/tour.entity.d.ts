@@ -64,6 +64,7 @@ export declare class Tour extends BaseEntity {
     rate: number;
     countReview: number;
     extra_service: object[];
+    trip_advisor_data: Record<string, any>;
 }
 export declare const TourSchema: mongoose.Schema<Tour, mongoose.Model<Tour, any, any, any, mongoose.Document<unknown, any, Tour> & Tour & Required<{
     _id: string | mongoose.Schema.Types.ObjectId;

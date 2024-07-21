@@ -31,6 +31,7 @@ import { RecentlViewedRepository } from './repositories/recentl-viewed.repositor
 import { HistorySearch, HistorySearchSchemaFactory } from '@modules/shared/entities/history-search.entity';
 import { HistorySearchRepository } from './repositories/history-search.repository';
 import { AppOrderModule } from '../orders/order.module';
+import { TripadvisorModule } from '@modules/tripadvisor/tripadvisor.module';
 
 @Module({
     imports: [
@@ -69,6 +70,7 @@ import { AppOrderModule } from '../orders/order.module';
         BookmarkModule,
         GoogleMapModule,
         AppOrderModule,
+        TripadvisorModule,
     ],
     controllers: [AppTourController],
     providers: [

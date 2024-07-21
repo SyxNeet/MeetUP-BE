@@ -14,15 +14,15 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ToursController = void 0;
 const openapi = require("@nestjs/swagger");
+const Policies_guard_1 = require("../auth/guards/Policies.guard");
+const common_type_1 = require("../shared/types/common.type");
+const tour_type_entity_1 = require("../tour-type/entities/tour.type.entity");
 const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
-const tours_service_1 = require("./tours.service");
-const create_tour_dto_1 = require("./dto/create-tour.dto");
 const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard");
-const common_type_1 = require("../shared/types/common.type");
-const Policies_guard_1 = require("../auth/guards/Policies.guard");
-const tour_type_entity_1 = require("../tour-type/entities/tour.type.entity");
+const create_tour_dto_1 = require("./dto/create-tour.dto");
 const update_tour_dto_1 = require("./dto/update-tour.dto");
+const tours_service_1 = require("./tours.service");
 let ToursController = class ToursController {
     constructor(mainService) {
         this.mainService = mainService;

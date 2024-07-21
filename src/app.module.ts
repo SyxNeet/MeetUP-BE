@@ -38,8 +38,9 @@ import { LocationModule } from '@modules/locations/location.module';
 import { SpecialModule } from '@modules/specials/special.module';
 import { AppLocationModule } from '@modules/app/modules/locations/location.module';
 import { CMSModule } from '@modules/cms/cms.module';
-import { HotelScraperModule } from '@modules/tripadvisor/hotel-scraper.module';
-
+import { TripadvisorModule } from '@modules/tripadvisor/tripadvisor.module';
+import { RabbitMQModule } from '@golevelup/nestjs-rabbitmq';
+import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
 @Module({
   imports: [
     // ThrottlerModule.forRoot({
@@ -150,12 +151,13 @@ import { HotelScraperModule } from '@modules/tripadvisor/hotel-scraper.module';
     LocationModule,
     SpecialModule,
     CMSModule,
-    HotelScraperModule,
     // TourScheduleModule,
     // TourPriceModule,
     // TourHiglightModule,
     // Kafka
-    // KafkaModule
+    // KafkaModule,
+    TripadvisorModule,
+    RabbitMqModule,
   ],
   controllers: [],
   providers: [

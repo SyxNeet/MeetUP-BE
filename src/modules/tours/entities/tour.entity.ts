@@ -282,6 +282,11 @@ export class Tour extends BaseEntity {
 
     @Prop()
     extra_service: object[]
+
+    @Prop({
+        type: SchemaTypes.Mixed,
+    })
+    trip_advisor_data: Record<string, any>;
 }
 
 export const TourSchema = SchemaFactory.createForClass(Tour);

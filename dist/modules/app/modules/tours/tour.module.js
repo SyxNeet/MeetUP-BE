@@ -34,6 +34,7 @@ const recentl_viewed_repository_1 = require("./repositories/recentl-viewed.repos
 const history_search_entity_1 = require("../../../shared/entities/history-search.entity");
 const history_search_repository_1 = require("./repositories/history-search.repository");
 const order_module_1 = require("../orders/order.module");
+const tripadvisor_module_1 = require("../../../tripadvisor/tripadvisor.module");
 let AppTourModule = class AppTourModule {
 };
 exports.AppTourModule = AppTourModule;
@@ -75,6 +76,7 @@ exports.AppTourModule = AppTourModule = __decorate([
             bookmark_module_1.BookmarkModule,
             google_map_module_1.GoogleMapModule,
             order_module_1.AppOrderModule,
+            tripadvisor_module_1.TripadvisorModule,
         ],
         controllers: [tour_controller_1.AppTourController],
         providers: [

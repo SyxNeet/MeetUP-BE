@@ -13,6 +13,7 @@ import { TourContentService } from '@modules/tour-content/tour.content.service';
 import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
+import { RabbitMqService } from '@modules/rabbitmq/rabbitmq.service';
 
 @Injectable()
 export class ToursService extends BaseServiceAbstract<Tour> {
@@ -26,7 +27,8 @@ export class ToursService extends BaseServiceAbstract<Tour> {
         private readonly schedule_service: TourScheduleService,
         private readonly price_service: TourPriceService,
         private readonly service_service: TourServiceService,
-        private readonly configService: ConfigService
+        private readonly configService: ConfigService,
+        private readonly rabbitMqService: RabbitMqService
     ) {
         super(main_repository);
     }
@@ -138,6 +140,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                 })
             }
 
+            await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id)
             return await this.genContent(tour._id, lang);
         } catch (error) {
             throw error;
@@ -152,7 +155,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             const tour_check = new Tour();
             tour_check.author = tour.author;
             if (ability.can(Action.Update, tour_check)) {
-                const { name, langs, description, utilitiesIncluded_input, extra_service, exclusionUtility_input, content, highlight, QandA, vendorId, infoOther, images, shortVideo, schedules, prices, ...updatedto } = update_dto;
+                const { name, langs, description, utilitiesIncluded_input, extra_service, exclusionUtility_input, trip_advisor_url, content, highlight, QandA, vendorId, infoOther, images, shortVideo, schedules, prices, ...updatedto } = update_dto;
                 let dataUpdate: any = updatedto;
                 if (name) {
                     dataUpdate[`content.${lang}.name`] = name;
@@ -187,6 +190,9 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                 if (vendorId) {
                     dataUpdate[`vendorId`] = typeof vendorId == "string" ? vendorId : (vendorId?.id ? vendorId?.id : vendorId?._id);
                 }
+                // if (update_dto?.trip_advisor_url && update_dto?.trip_advisor_url != tour?.trip_advisor_url) {
+                    await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id)
+                // }
                 if (langs) {
                     dataUpdate.langs = langs.map(item => {
                         if (typeof item == "string") {

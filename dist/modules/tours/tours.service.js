@@ -24,8 +24,9 @@ const tour_content_service_1 = require("../tour-content/tour.content.service");
 const tour_schedule_service_1 = require("../tour-schedule/tour-schedule.service");
 const tour_price_service_1 = require("../tour-prices/tour-price.service");
 const tour_service_service_1 = require("../tour-service/tour-service.service");
+const rabbitmq_service_1 = require("../rabbitmq/rabbitmq.service");
 let ToursService = class ToursService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(main_repository, caslAbilityFactory, content_service, schedule_service, price_service, service_service, configService) {
+    constructor(main_repository, caslAbilityFactory, content_service, schedule_service, price_service, service_service, configService, rabbitMqService) {
         super(main_repository);
         this.main_repository = main_repository;
         this.caslAbilityFactory = caslAbilityFactory;
@@ -34,6 +35,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
         this.price_service = price_service;
         this.service_service = service_service;
         this.configService = configService;
+        this.rabbitMqService = rabbitMqService;
     }
     async findOne(id) {
         try {
@@ -130,6 +132,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                     });
                 });
             }
+            await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id);
             return await this.genContent(tour._id, lang);
         }
         catch (error) {
@@ -144,7 +147,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             const tour_check = new tour_entity_1.Tour();
             tour_check.author = tour.author;
             if (ability.can(common_type_1.Action.Update, tour_check)) {
-                const { name, langs, description, utilitiesIncluded_input, extra_service, exclusionUtility_input, content, highlight, QandA, vendorId, infoOther, images, shortVideo, schedules, prices, ...updatedto } = update_dto;
+                const { name, langs, description, utilitiesIncluded_input, extra_service, exclusionUtility_input, trip_advisor_url, content, highlight, QandA, vendorId, infoOther, images, shortVideo, schedules, prices, ...updatedto } = update_dto;
                 let dataUpdate = updatedto;
                 if (name) {
                     dataUpdate[`content.${lang}.name`] = name;
@@ -179,6 +182,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                 if (vendorId) {
                     dataUpdate[`vendorId`] = typeof vendorId == "string" ? vendorId : (vendorId?.id ? vendorId?.id : vendorId?._id);
                 }
+                await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id);
                 if (langs) {
                     dataUpdate.langs = langs.map(item => {
                         if (typeof item == "string") {
@@ -497,6 +501,7 @@ exports.ToursService = ToursService = __decorate([
         tour_schedule_service_1.TourScheduleService,
         tour_price_service_1.TourPriceService,
         tour_service_service_1.TourServiceService,
-        config_1.ConfigService])
+        config_1.ConfigService,
+        rabbitmq_service_1.RabbitMqService])
 ], ToursService);
 //# sourceMappingURL=tours.service.js.map

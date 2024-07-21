@@ -17,6 +17,7 @@ import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { SearchFilterDto } from './dto/req.filter.dto';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { AppTourService } from './tour.service';
+import { TripadvisorService } from '@modules/tripadvisor/tripadvisor.service';
 
 const className = 'app';
 @ApiTags(className)
@@ -25,6 +26,7 @@ export class AppTourController {
     constructor(
         private readonly mainService: AppTourService,
         private readonly weather_service: ToursWeatherService,
+        private readonly tripadvisor_service: TripadvisorService,
     ) { }
 
 
@@ -116,7 +118,7 @@ export class AppTourController {
         @Query() query: ReviewOverviewDto,
         @Request() req
     ): Promise<any> {
-        return this.mainService.getTourReviewByTripadvisor(id);
+        return this.tripadvisor_service.getReview(id);
     }
 
     @Get('tours/detail/:id/weather')

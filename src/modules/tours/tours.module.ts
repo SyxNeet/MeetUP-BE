@@ -15,6 +15,8 @@ import { Tour, TourSchemaFactory } from './entities/tour.entity';
 import { ToursController } from './tours.controller';
 import { ToursService } from './tours.service';
 import { Gift, GiftSchema } from '@modules/shared/entities/gift.entity';
+import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
+import { TripadvisorModule } from '@modules/tripadvisor/tripadvisor.module';
 
 @Module({
     imports: [
@@ -45,6 +47,7 @@ import { Gift, GiftSchema } from '@modules/shared/entities/gift.entity';
         TourScheduleModule,
         TourPriceModule,
         TourServiceModule,
+        RabbitMqModule,
     ],
     controllers: [ToursController],
     providers: [

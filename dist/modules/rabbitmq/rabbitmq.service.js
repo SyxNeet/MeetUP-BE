@@ -9,17 +9,20 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.HotelScraperService = void 0;
+exports.RabbitMqService = void 0;
+const nestjs_rabbitmq_1 = require("@golevelup/nestjs-rabbitmq");
 const common_1 = require("@nestjs/common");
-const axios_1 = require("@nestjs/axios");
-let HotelScraperService = class HotelScraperService {
-    constructor(httpService) {
-        this.httpService = httpService;
+let RabbitMqService = class RabbitMqService {
+    constructor(amqpConnection) {
+        this.amqpConnection = amqpConnection;
+    }
+    async addQueueExchanges(exchange, topic, data) {
+        return await this.amqpConnection.publish(exchange, topic, data);
     }
 };
-exports.HotelScraperService = HotelScraperService;
-exports.HotelScraperService = HotelScraperService = __decorate([
+exports.RabbitMqService = RabbitMqService;
+exports.RabbitMqService = RabbitMqService = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [axios_1.HttpService])
-], HotelScraperService);
-//# sourceMappingURL=hotel-scraper.service.js.map
+    __metadata("design:paramtypes", [nestjs_rabbitmq_1.AmqpConnection])
+], RabbitMqService);
+//# sourceMappingURL=rabbitmq.service.js.map

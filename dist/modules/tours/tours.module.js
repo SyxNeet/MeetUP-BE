@@ -23,6 +23,7 @@ const tour_type_entity_1 = require("../tour-type/entities/tour.type.entity");
 const tour_entity_1 = require("./entities/tour.entity");
 const tours_controller_1 = require("./tours.controller");
 const tours_service_1 = require("./tours.service");
+const rabbitmq_module_1 = require("../rabbitmq/rabbitmq.module");
 let ToursModule = class ToursModule {
 };
 exports.ToursModule = ToursModule;
@@ -56,6 +57,7 @@ exports.ToursModule = ToursModule = __decorate([
             tour_schedule_module_1.TourScheduleModule,
             tour_price_module_1.TourPriceModule,
             tour_service_module_1.TourServiceModule,
+            rabbitmq_module_1.RabbitMqModule,
         ],
         controllers: [tours_controller_1.ToursController],
         providers: [
