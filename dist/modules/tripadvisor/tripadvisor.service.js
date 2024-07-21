@@ -32,7 +32,7 @@ let TripadvisorService = class TripadvisorService {
         try {
             const Apify_Client_Token = await this.configService.get("Apify_Client_Token");
             const infoTripadvisor = await this.tour_repository.findOneById(msg);
-            if (!infoTripadvisor?.trip_advisor_data && infoTripadvisor?.trip_advisor_url) {
+            if (infoTripadvisor?.trip_advisor_url) {
                 const client = new apify_client_1.ApifyClient({
                     token: Apify_Client_Token,
                 });

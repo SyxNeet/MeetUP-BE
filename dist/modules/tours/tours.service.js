@@ -182,7 +182,9 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                 if (vendorId) {
                     dataUpdate[`vendorId`] = typeof vendorId == "string" ? vendorId : (vendorId?.id ? vendorId?.id : vendorId?._id);
                 }
-                await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id);
+                if (update_dto?.trip_advisor_url && update_dto?.trip_advisor_url != tour?.trip_advisor_url) {
+                    await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id);
+                }
                 if (langs) {
                     dataUpdate.langs = langs.map(item => {
                         if (typeof item == "string") {
