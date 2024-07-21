@@ -64,7 +64,7 @@ export class AppOrderService {
                     default_lang: default_lang,
                 },
             );
-
+            
             return this.order_service.serviceGetPayData(serviceInfo, lang);
         } else {
             let orderDetail: any = {

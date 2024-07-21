@@ -2641,15 +2641,9 @@ export class AppTourService {
                 tourId: item?._id
             })
         ])
-        let minPrice = 0;
-        for await (const item of listPrice) {
-            if (item?.price < minPrice || minPrice == 0) {
-                minPrice = item?.price;
-            }
-        }
         return new ResTourStyleList(item, lang, default_lang, {
             weather: weatherData, curency: curency_setting,
-            price: minPrice,
+            price: item?.price,
             bookmark,
             gift: listGift ? listGift.map(item => new ResGiftInListTour(item, lang, default_lang)) : []
         })

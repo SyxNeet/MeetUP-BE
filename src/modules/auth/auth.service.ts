@@ -357,6 +357,7 @@ export class AuthService {
   async get_profile(user: User) {
     try {
       const usera = await this.users_service.getUserWithRole(user?._id as string);
+      
       return new UserInfoDto(usera);
     } catch (error) {
       throw error;
