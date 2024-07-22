@@ -1,5 +1,5 @@
 import { CurencyModule } from '@modules/curency/curency.module';
-import { Transaction, TransactionSchemaFactory } from '@modules/shared/entities/Transaction.entity';
+import { Transaction, TransactionSchemaFactory } from '@modules/shared/entities/transaction.entity';
 import { HttpModule } from '@nestjs/axios';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';

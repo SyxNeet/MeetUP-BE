@@ -8,7 +8,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppTransactionModule = void 0;
 const curency_module_1 = require("../../../curency/curency.module");
-const Transaction_entity_1 = require("../../../shared/entities/Transaction.entity");
+const transaction_entity_1 = require("../../../shared/entities/transaction.entity");
 const axios_1 = require("@nestjs/axios");
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
@@ -24,8 +24,8 @@ exports.AppTransactionModule = AppTransactionModule = __decorate([
             config_1.ConfigModule,
             mongoose_1.MongooseModule.forFeatureAsync([
                 {
-                    name: Transaction_entity_1.Transaction.name,
-                    useFactory: Transaction_entity_1.TransactionSchemaFactory,
+                    name: transaction_entity_1.Transaction.name,
+                    useFactory: transaction_entity_1.TransactionSchemaFactory,
                 },
             ]),
             axios_1.HttpModule,
