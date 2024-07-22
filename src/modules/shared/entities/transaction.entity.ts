@@ -1,14 +1,7 @@
-import { Files } from '@modules/files/entities/files.entity';
 import { BaseEntity } from '@modules/shared/base/base.entity';
-import { EStatus } from '@modules/shared/enums/status.enum';
-import { TravelType } from '@modules/travel-type/entities/travel.type.entity';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { NextFunction } from 'express';
 import * as mongoose from 'mongoose';
-import { IdMongodb } from '../types/common.type';
-import { Gift } from './gift.entity';
-import { Transform, Type } from 'class-transformer';
-import { User } from './user.entity';
 import { SchemaTypes } from 'mongoose';
 
 export type TransactionDocument = mongoose.HydratedDocument<Transaction>;
