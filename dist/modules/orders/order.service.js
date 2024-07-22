@@ -110,11 +110,16 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
                     date: 1,
                     status: true,
                     created_at: 1,
+                    updated_at: 1,
                     vendors: 1,
                     tours: 1,
                 },
             },
-            {
+        ];
+        let pipelineData = [];
+        let pipelineCount = [];
+        if (search) {
+            pipeline.push({
                 $match: {
                     $or: [
                         { 'customer.name': { $regex: new RegExp(search, 'i') } },
@@ -122,10 +127,8 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
                         { 'customer.phone': { $regex: new RegExp(search, 'i') } },
                     ],
                 },
-            },
-        ];
-        let pipelineData = [];
-        let pipelineCount = [];
+            });
+        }
         if (from && to) {
             pipeline.push({
                 $match: {
@@ -139,7 +142,12 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         pipelineData = [
             ...pipeline,
             {
-                $skip: (Number(page > 0 ? (page - 1) * limit : 0)) * Number(limit),
+                $sort: {
+                    updated_at: -1
+                }
+            },
+            {
+                $skip: Number(page > 0 ? (page - 1) * limit : 0),
             },
             {
                 $limit: Number(limit),

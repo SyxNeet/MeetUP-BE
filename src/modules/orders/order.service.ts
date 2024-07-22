@@ -61,6 +61,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
       to = dateTo;
       from = dateFrom;
     }
+
     // if (!dateFrom && !dateTo) {
     //   to = dayjs().endOf('month').format('YYYY-MM-DD');
     //   from = dayjs().startOf('month').format('YYYY-MM-DD');
@@ -122,11 +123,16 @@ export class OrderService extends BaseServiceAbstract<Order> {
           date: 1,
           status: true,
           created_at: 1,
+          updated_at: 1,
           vendors: 1,
           tours: 1,
         },
       },
-      {
+    ];
+    let pipelineData: any = [];
+    let pipelineCount: any = [];
+    if (search) {
+      pipeline.push({
         $match: {
           $or: [
             { 'customer.name': { $regex: new RegExp(search, 'i') } },
@@ -134,11 +140,8 @@ export class OrderService extends BaseServiceAbstract<Order> {
             { 'customer.phone': { $regex: new RegExp(search, 'i') } },
           ],
         },
-      },
-    ];
-    let pipelineData: any = [];
-    let pipelineCount: any = [];
-
+      });
+    }
     if (from && to) {
       pipeline.push({
         $match: {
@@ -153,7 +156,12 @@ export class OrderService extends BaseServiceAbstract<Order> {
     pipelineData = [
       ...pipeline,
       {
-        $skip: (Number(page > 0 ? (page - 1) * limit : 0)) * Number(limit),
+        $sort: {
+          updated_at: -1
+        }
+      },
+      {
+        $skip: Number(page > 0 ? (page - 1) * limit : 0),
       },
       {
         $limit: Number(limit),
@@ -166,7 +174,6 @@ export class OrderService extends BaseServiceAbstract<Order> {
         $count: 'total',
       },
     ];
-
     const [listOrder, count] = await Promise.all([
       this.orderModel.aggregate(pipelineData),
       this.orderModel.aggregate(pipelineCount),
