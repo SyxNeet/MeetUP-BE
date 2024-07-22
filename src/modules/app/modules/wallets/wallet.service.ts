@@ -31,7 +31,7 @@ export class AppWalletService {
                     vpc_TokenExp: pay_data?.vpc_TokenExp,
                     vpc_Card: pay_data?.vpc_Card,
                     vpc_CardUid: pay_data?.vpc_CardUid,
-                    status: pay_data?.vpc_TokenExp,
+                    status: "success",
                     userId: orderId?.customer_id,
                     type: "onepay",
                 })
