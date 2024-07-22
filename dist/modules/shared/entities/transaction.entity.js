@@ -23,7 +23,6 @@ exports.Transaction = Transaction;
 __decorate([
     (0, mongoose_1.Prop)({
         type: String,
-        required: true
     }),
     __metadata("design:type", String)
 ], Transaction.prototype, "vpc_OrderInfo", void 0);

@@ -19,7 +19,6 @@ export type TransactionDocument = mongoose.HydratedDocument<Transaction>;
 export class Transaction extends BaseEntity {
     @Prop({
         type: String,
-        required: true
     })
     vpc_OrderInfo: string;
 
