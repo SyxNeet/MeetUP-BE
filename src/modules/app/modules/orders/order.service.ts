@@ -492,7 +492,14 @@ export class AppOrderService {
         if (type_pay == "onepay") {
             pay_data.vpc_CreateToken = true
         } else if (type_pay == "APPLEPAY") {
+            pay_data.vpc_CreateToken = true
             pay_data.vpc_CardList = type_pay
+        } else {
+            const checkWallet = await this.walletService.getOneWallet(type_pay);
+            if (checkWallet?.vpc_TokenNum && checkWallet?.vpc_TokenExp) {
+                pay_data.vpc_TokenNum = checkWallet?.vpc_TokenNum
+                pay_data.vpc_TokenExp = checkWallet?.vpc_TokenExp
+            }
         }
         const Kiss = Object.keys(pay_data).sort();
         let pay_dataAZ: any = {};

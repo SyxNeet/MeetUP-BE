@@ -65,6 +65,16 @@ export class Wallet extends BaseEntity {
     vpc_CardUid: string
 
     @Prop({
+        type: String,
+    })
+    vpc_CardNum: string
+
+    @Prop({
+        type: String,
+    })
+    vpc_ItaBank: string
+    
+    @Prop({
         type: SchemaTypes.Mixed,
     })
     data: Record<string, any>

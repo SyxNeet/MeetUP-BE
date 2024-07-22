@@ -31,6 +31,8 @@ export class AppWalletService {
                     vpc_TokenExp: pay_data?.vpc_TokenExp,
                     vpc_Card: pay_data?.vpc_Card,
                     vpc_CardUid: pay_data?.vpc_CardUid,
+                    vpc_CardNum: pay_data?.vpc_CardNum,
+                    vpc_ItaBank: pay_data?.vpc_ItaBank,
                     status: "success",
                     userId: orderId?.customer_id,
                     type: "onepay",
@@ -38,5 +40,14 @@ export class AppWalletService {
             }
         }
         return true;
+    }
+
+    async getOneWallet(id) {
+        const checkExists = await this.main_repository.findOneById(id)
+        if (checkExists) {
+            return checkExists;
+        } else {
+            return null;
+        }
     }
 }

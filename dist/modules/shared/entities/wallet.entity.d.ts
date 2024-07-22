@@ -22,7 +22,6 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import * as mongoose from 'mongoose';
 import { IdMongodb } from '../types/common.type';
@@ -34,6 +33,8 @@ export declare class Wallet extends BaseEntity {
     vpc_TokenExp: string;
     vpc_Card: string;
     vpc_CardUid: string;
+    vpc_CardNum: string;
+    vpc_ItaBank: string;
     data: Record<string, any>;
     status: string;
     messager: string;

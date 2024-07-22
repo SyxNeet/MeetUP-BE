@@ -6,4 +6,5 @@ export declare class AppWalletService {
     constructor(cacheService: Cache, main_repository: WalletRepositoryInterface);
     getAllWallet(user: any): Promise<import("../../../shared/entities/wallet.entity").Wallet[]>;
     createWallet(pay_data: any, orderId: any): Promise<boolean>;
+    getOneWallet(id: any): Promise<import("../../../shared/entities/wallet.entity").Wallet>;
 }

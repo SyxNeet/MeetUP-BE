@@ -54,9 +54,12 @@ let AppUserService = class AppUserService {
     async getPay(user) {
         const listPay = await this.walletService.getAllWallet(user);
         if (listPay) {
-            const listPayJson = listPay.map(item => item);
             return [
-                ...listPayJson,
+                ...listPay.map(item => ({
+                    id: item?._id,
+                    title: item?.vpc_CardNum,
+                    vpc_Card: item?.vpc_Card
+                })),
                 {
                     id: "onepay",
                     title: "Visa Card"
