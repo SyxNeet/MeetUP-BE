@@ -19,7 +19,7 @@ const user_entity_1 = require("./user.entity");
 const mongoose_2 = require("mongoose");
 let Wallet = class Wallet extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { userId: { required: true, type: () => Object }, type: { required: true, type: () => String }, vpc_name: { required: true, type: () => String }, vpc_tokenNum: { required: true, type: () => String }, vpc_tokenExp: { required: true, type: () => String }, vpc_Card: { required: true, type: () => String }, vpc_CardUid: { required: true, type: () => String }, data: { required: true, type: () => Object }, status: { required: true, type: () => String } };
+        return { userId: { required: true, type: () => Object }, type: { required: true, type: () => String }, vpc_TokenNum: { required: true, type: () => String }, vpc_TokenExp: { required: true, type: () => String }, vpc_Card: { required: true, type: () => String }, vpc_CardUid: { required: true, type: () => String }, data: { required: true, type: () => Object }, status: { required: true, type: () => String }, messager: { required: true, type: () => String } };
     }
 };
 exports.Wallet = Wallet;
@@ -43,23 +43,17 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         type: String,
+        required: true
     }),
     __metadata("design:type", String)
-], Wallet.prototype, "vpc_name", void 0);
+], Wallet.prototype, "vpc_TokenNum", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         type: String,
         required: true
     }),
     __metadata("design:type", String)
-], Wallet.prototype, "vpc_tokenNum", void 0);
-__decorate([
-    (0, mongoose_1.Prop)({
-        type: String,
-        required: true
-    }),
-    __metadata("design:type", String)
-], Wallet.prototype, "vpc_tokenExp", void 0);
+], Wallet.prototype, "vpc_TokenExp", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         type: String,
@@ -86,6 +80,12 @@ __decorate([
     }),
     __metadata("design:type", String)
 ], Wallet.prototype, "status", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String,
+    }),
+    __metadata("design:type", String)
+], Wallet.prototype, "messager", void 0);
 exports.Wallet = Wallet = __decorate([
     (0, mongoose_1.Schema)({
         timestamps: {

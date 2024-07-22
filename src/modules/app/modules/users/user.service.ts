@@ -63,7 +63,7 @@ export class AppUserService {
                     title: "Visa Card"
                 },
                 {
-                    id: "apple-pay",
+                    id: "APPLEPAY",
                     title: "Apple Pay"
                 }
             ]
@@ -74,7 +74,7 @@ export class AppUserService {
                     title: "Visa Card"
                 },
                 {
-                    id: "apple-pay",
+                    id: "APPLEPAY",
                     title: "Apple Pay"
                 }
             ]

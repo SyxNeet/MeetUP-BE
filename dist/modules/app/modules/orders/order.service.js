@@ -116,6 +116,7 @@ let AppOrderService = class AppOrderService {
                     lang: lang,
                     default_lang: default_lang,
                     curency,
+                    user
                 });
                 const paxQuantity = body.line_item.reduce((sum, item) => sum + item.quality, 0);
                 await Promise.all([
@@ -127,7 +128,7 @@ let AppOrderService = class AppOrderService {
                     }),
                     this.userService.updateFirstDeal(user)
                 ]);
-                return this.orderService.serviceGetPayData(serviceInfo, lang);
+                return this.serviceGetPayData(body?.type_pay, serviceInfo, lang);
             }
             else {
                 throw new common_1.NotFoundException();
@@ -194,9 +195,10 @@ let AppOrderService = class AppOrderService {
                 lang: lang,
                 default_lang: default_lang,
                 curency,
+                user
             });
             const paxQuantity = body.line_item.reduce((sum, item) => sum + item.quality, 0);
-            return this.orderService.serviceGetPayData(serviceInfo, lang);
+            return this.serviceGetPayData(body?.type_pay, serviceInfo, lang);
         }
         else {
             throw new common_1.NotFoundException();
@@ -211,8 +213,9 @@ let AppOrderService = class AppOrderService {
                 ...other,
                 lang: lang,
                 default_lang: default_lang,
+                user
             });
-            return this.orderService.serviceGetPayData(serviceInfo, lang);
+            return this.serviceGetPayData(orderDetail?.type_pay, serviceInfo, lang);
         }
         else {
             throw new common_1.NotFoundException();
@@ -355,6 +358,9 @@ let AppOrderService = class AppOrderService {
             })
         ]);
         if (orderId && orderId?.status != 'success') {
+            if (pay_data?.vpc_TokenNum && pay_data?.vpc_TokenExp) {
+                this.walletService.createWallet(pay_data, orderId);
+            }
             const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
             const lang = nestjs_i18n_1.I18nContext.current().lang;
             const Kiss = Object.keys(pay_data).sort();
@@ -397,6 +403,126 @@ let AppOrderService = class AppOrderService {
         }
         else {
             return 'responsecode=0&desc=confirm-fail';
+        }
+    }
+    async serviceGetPayData(type_pay, orderContent, lang) {
+        let pay_data = {
+            vpc_Merchant: this.configService.get('PAY_MERCHANT'),
+            vpc_AccessCode: this.configService.get('PAY_ACCESSCODE'),
+            vpc_MerchTxnRef: Math.floor(Date.now() / 1000),
+            vpc_OrderInfo: orderContent?.code,
+            vpc_Amount: orderContent?.price?.total_convert_vn * 100,
+            vpc_ReturnURL: this.configService.get('PAY_RETURN') +
+                orderContent.code +
+                '/thank',
+            vpc_Locale: lang == 'vn' ? 'vn' : 'en',
+            vpc_Currency: 'VND',
+            vpc_Version: 2,
+            vpc_Command: 'pay',
+            Title: 'One PAY',
+            AgainLink: 'onepay.vn',
+            vpc_Customer_Id: orderContent?.userId
+        };
+        if (type_pay == "onepay") {
+            pay_data.vpc_CreateToken = true;
+        }
+        else if (type_pay == "APPLEPAY") {
+            pay_data.vpc_CardList = type_pay;
+        }
+        const Kiss = Object.keys(pay_data).sort();
+        let pay_dataAZ = {};
+        let stringHashData = '';
+        let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+        for await (const item of Kiss) {
+            pay_dataAZ[item] = pay_data[item];
+            urlRedirect +=
+                encodeURIComponent(item) +
+                    '=' +
+                    encodeURIComponent(pay_data[item]) +
+                    '&';
+            if (pay_data[item] != null &&
+                (item.substring(0, 4) == 'vpc_' || item.substring(0, 5) == 'user_')) {
+                stringHashData += item + '=' + pay_data[item] + '&';
+            }
+        }
+        stringHashData = stringHashData.slice(0, -1);
+        const secureSecret = this.configService.get('PAY_SECURE_SECRET');
+        const secretBinary = Buffer.from(secureSecret, 'hex');
+        const vpc_SecureHash = (0, crypto_1.createHmac)('sha256', secretBinary)
+            .update(stringHashData)
+            .digest('hex');
+        urlRedirect += 'vpc_SecureHash=' + vpc_SecureHash.toUpperCase();
+        const responsive = {
+            ...orderContent,
+            pay_type: 'webview',
+            pay_data: pay_dataAZ,
+            pay_redirect: urlRedirect,
+            pay_data_securehash: vpc_SecureHash.toUpperCase(),
+        };
+        return responsive;
+    }
+    async updateThankOrder(code, pay_data, user, other) {
+        const [orderId, addTransaction] = await Promise.all([
+            this.main_repository.findOneByCondition({
+                code,
+            }),
+            this.transactionService.addTransaction({
+                vpc_OrderInfo: pay_data?.vpc_OrderInfo,
+                data: pay_data,
+                type: "onepay"
+            })
+        ]);
+        if (orderId
+            && orderId?.status != 'success') {
+            if (pay_data?.vpc_TokenNum && pay_data?.vpc_TokenExp) {
+                this.walletService.createWallet(pay_data, orderId);
+            }
+            const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+            const lang = nestjs_i18n_1.I18nContext.current().lang;
+            const Kiss = Object.keys(pay_data).sort();
+            let stringHashData = '';
+            let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+            let pay_dataAZ = {};
+            for await (const item of Kiss) {
+                pay_dataAZ[item] = pay_data[item];
+                if (pay_data[item] != null &&
+                    item != 'vpc_SecureHash' &&
+                    (item.substring(0, 4) == 'vpc_' || item.substring(0, 5) == 'user_')) {
+                    stringHashData += item + '=' + pay_data[item] + '&';
+                }
+            }
+            stringHashData = stringHashData.slice(0, -1);
+            const secureSecret = this.configService.get('PAY_SECURE_SECRET');
+            const secretBinary = Buffer.from(secureSecret, 'hex');
+            const vpc_SecureHash = (0, crypto_1.createHmac)('sha256', secretBinary)
+                .update(stringHashData)
+                .digest('hex');
+            if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
+                if (pay_data?.vpc_TxnResponseCode == 0) {
+                    this.main_repository.update(orderId._id, {
+                        status: 'success',
+                        data_pay: pay_data,
+                    });
+                    return {
+                        message: 'success',
+                    };
+                }
+                else {
+                    this.main_repository.update(orderId._id, {
+                        status: 'payfail',
+                        data_pay: pay_data,
+                    });
+                    return {
+                        message: 'payfail',
+                    };
+                }
+            }
+            else {
+                throw new common_1.ForbiddenException();
+            }
+        }
+        else {
+            throw new common_1.NotFoundException();
         }
     }
 };

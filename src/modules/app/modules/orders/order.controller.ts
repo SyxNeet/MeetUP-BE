@@ -89,8 +89,7 @@ export class AppOrderController {
         @Query() update: any,
     ): Promise<any> {
         const { user } = req
-        console.log('update', update);
-        return this.order_service.updateThankOrder(code, update, user, {
+        return this.mainService.updateThankOrder(code, update, user, {
         });
     }
 

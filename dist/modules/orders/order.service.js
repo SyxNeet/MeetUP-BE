@@ -21,8 +21,6 @@ const tour_price_service_1 = require("../tour-prices/tour-price.service");
 const tour_service_service_1 = require("../tour-service/tour-service.service");
 const tours_service_1 = require("../tours/tours.service");
 const config_1 = require("@nestjs/config");
-const crypto_1 = require("crypto");
-const nestjs_i18n_1 = require("nestjs-i18n");
 const image_dto_1 = require("../shared/dto/image.dto");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
@@ -224,9 +222,10 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         });
     }
     async serviceGetInfo(orderContent, other) {
-        const { curency, lang, default_lang } = other;
+        const { curency, user, lang, default_lang } = other;
         let orderDetail = {
             ...orderContent,
+            userId: user?._id
         };
         const curency_setting = await this.curency_service.serviceGetOne(curency);
         const tourInfo = await this.tour_service.findOne(orderDetail?.product_id);
@@ -341,158 +340,6 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         }
         orderDetail.extension = extension;
         return orderDetail;
-    }
-    async serviceGetPayData(orderContent, lang) {
-        let pay_data = {
-            vpc_Merchant: this.config_service.get('PAY_MERCHANT'),
-            vpc_AccessCode: this.config_service.get('PAY_ACCESSCODE'),
-            vpc_MerchTxnRef: Math.floor(Date.now() / 1000),
-            vpc_OrderInfo: orderContent?.code,
-            vpc_Amount: orderContent?.price?.total_convert_vn * 100,
-            vpc_ReturnURL: this.config_service.get('PAY_RETURN') +
-                orderContent.code +
-                '/thank',
-            vpc_Locale: lang == 'vn' ? 'vn' : 'en',
-            vpc_Currency: 'VND',
-            vpc_Version: 2,
-            vpc_Command: 'pay',
-            Title: 'One PAY',
-            AgainLink: 'onepay.vn',
-        };
-        const Kiss = Object.keys(pay_data).sort();
-        let pay_dataAZ = {};
-        let stringHashData = '';
-        let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
-        for await (const item of Kiss) {
-            pay_dataAZ[item] = pay_data[item];
-            urlRedirect +=
-                encodeURIComponent(item) +
-                    '=' +
-                    encodeURIComponent(pay_data[item]) +
-                    '&';
-            if (pay_data[item] != null &&
-                (item.substring(0, 4) == 'vpc_' || item.substring(0, 5) == 'user_')) {
-                stringHashData += item + '=' + pay_data[item] + '&';
-            }
-        }
-        stringHashData = stringHashData.slice(0, -1);
-        const secureSecret = this.config_service.get('PAY_SECURE_SECRET');
-        const secretBinary = Buffer.from(secureSecret, 'hex');
-        const vpc_SecureHash = (0, crypto_1.createHmac)('sha256', secretBinary)
-            .update(stringHashData)
-            .digest('hex');
-        urlRedirect += 'vpc_SecureHash=' + vpc_SecureHash.toUpperCase();
-        const responsive = {
-            ...orderContent,
-            pay_type: 'webview',
-            pay_data: pay_dataAZ,
-            pay_redirect: urlRedirect,
-            pay_data_securehash: vpc_SecureHash.toUpperCase(),
-        };
-        return responsive;
-    }
-    async updateThankOrder(code, pay_data, user, other) {
-        const orderId = await this.main_repository.findOneByCondition({
-            code,
-        });
-        if (orderId && orderId?.status != 'success') {
-            const default_lang = this.config_service.getOrThrow('FALLBACK_LANGUAGE');
-            const lang = nestjs_i18n_1.I18nContext.current().lang;
-            const Kiss = Object.keys(pay_data).sort();
-            let stringHashData = '';
-            let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
-            let pay_dataAZ = {};
-            for await (const item of Kiss) {
-                pay_dataAZ[item] = pay_data[item];
-                if (pay_data[item] != null &&
-                    item != 'vpc_SecureHash' &&
-                    (item.substring(0, 4) == 'vpc_' || item.substring(0, 5) == 'user_')) {
-                    stringHashData += item + '=' + pay_data[item] + '&';
-                }
-            }
-            stringHashData = stringHashData.slice(0, -1);
-            const secureSecret = this.config_service.get('PAY_SECURE_SECRET');
-            const secretBinary = Buffer.from(secureSecret, 'hex');
-            const vpc_SecureHash = (0, crypto_1.createHmac)('sha256', secretBinary)
-                .update(stringHashData)
-                .digest('hex');
-            if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
-                if (pay_data?.vpc_TxnResponseCode == 0) {
-                    this.main_repository.update(orderId._id, {
-                        status: 'success',
-                        data_pay: pay_data,
-                    });
-                    return {
-                        message: 'success',
-                    };
-                }
-                else {
-                    this.main_repository.update(orderId._id, {
-                        status: 'payfail',
-                        data_pay: pay_data,
-                    });
-                    return {
-                        message: 'payfail',
-                    };
-                }
-            }
-            else {
-                throw new common_1.ForbiddenException();
-            }
-        }
-        else {
-            throw new common_1.NotFoundException();
-        }
-    }
-    async updateIPNOrder(pay_data) {
-        const code = pay_data.vpc_OrderInfo;
-        const orderId = await this.main_repository.findOneByCondition({
-            code,
-        });
-        if (orderId && orderId?.status != 'success') {
-            const default_lang = this.config_service.getOrThrow('FALLBACK_LANGUAGE');
-            const lang = nestjs_i18n_1.I18nContext.current().lang;
-            const Kiss = Object.keys(pay_data).sort();
-            let stringHashData = '';
-            let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
-            let pay_dataAZ = {};
-            for await (const item of Kiss) {
-                pay_dataAZ[item] = pay_data[item];
-                if (pay_data[item] != null &&
-                    item != 'vpc_SecureHash' &&
-                    (item.substring(0, 4) == 'vpc_' || item.substring(0, 5) == 'user_')) {
-                    stringHashData += item + '=' + pay_data[item] + '&';
-                }
-            }
-            stringHashData = stringHashData.slice(0, -1);
-            const secureSecret = this.config_service.get('PAY_SECURE_SECRET');
-            const secretBinary = Buffer.from(secureSecret, 'hex');
-            const vpc_SecureHash = (0, crypto_1.createHmac)('sha256', secretBinary)
-                .update(stringHashData)
-                .digest('hex');
-            if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
-                if (pay_data?.vpc_TxnResponseCode == 0) {
-                    this.main_repository.update(orderId._id, {
-                        status: 'success',
-                        data_pay: pay_data,
-                    });
-                    return 'responsecode=1&desc=confirm-success';
-                }
-                else {
-                    this.main_repository.update(orderId._id, {
-                        status: 'payfail',
-                        data_pay: pay_data,
-                    });
-                    return 'responsecode=1&desc=confirm-success';
-                }
-            }
-            else {
-                return 'responsecode=0&desc=confirm-fail';
-            }
-        }
-        else {
-            return 'responsecode=0&desc=confirm-fail';
-        }
     }
 };
 exports.OrderService = OrderService;

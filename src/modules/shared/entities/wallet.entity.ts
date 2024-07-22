@@ -44,20 +44,15 @@ export class Wallet extends BaseEntity {
 
     @Prop({
         type: String,
+        required: true
     })
-    vpc_name: string
+    vpc_TokenNum: string
 
     @Prop({
         type: String,
         required: true
     })
-    vpc_tokenNum: string
-
-    @Prop({
-        type: String,
-        required: true
-    })
-    vpc_tokenExp: string
+    vpc_TokenExp: string
 
     @Prop({
         type: String,
@@ -80,6 +75,11 @@ export class Wallet extends BaseEntity {
         required: true
     })
     status: string
+
+    @Prop({
+        type: String,
+    })
+    messager: string
 }
 
 export const WalletSchema = SchemaFactory.createForClass(Wallet);

@@ -30,13 +30,13 @@ export type WalletDocument = mongoose.HydratedDocument<Wallet>;
 export declare class Wallet extends BaseEntity {
     userId: IdMongodb;
     type: string;
-    vpc_name: string;
-    vpc_tokenNum: string;
-    vpc_tokenExp: string;
+    vpc_TokenNum: string;
+    vpc_TokenExp: string;
     vpc_Card: string;
     vpc_CardUid: string;
     data: Record<string, any>;
     status: string;
+    messager: string;
 }
 export declare const WalletSchema: mongoose.Schema<Wallet, mongoose.Model<Wallet, any, any, any, mongoose.Document<unknown, any, Wallet> & Wallet & Required<{
     _id: string | mongoose.Schema.Types.ObjectId;

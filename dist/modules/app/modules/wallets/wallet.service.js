@@ -25,6 +25,25 @@ let AppWalletService = class AppWalletService {
             userId: user?._id
         });
     }
+    async createWallet(pay_data, orderId) {
+        if (pay_data?.vpc_TokenNum && pay_data?.vpc_TokenExp) {
+            const checkExists = await this.main_repository.findOneByCondition({
+                vpc_TokenNum: pay_data?.vpc_TokenNum
+            });
+            if (!checkExists) {
+                this.main_repository.create({
+                    vpc_TokenNum: pay_data?.vpc_TokenNum,
+                    vpc_TokenExp: pay_data?.vpc_TokenExp,
+                    vpc_Card: pay_data?.vpc_Card,
+                    vpc_CardUid: pay_data?.vpc_CardUid,
+                    status: pay_data?.vpc_TokenExp,
+                    userId: orderId?.customer_id,
+                    type: "onepay",
+                });
+            }
+        }
+        return true;
+    }
 };
 exports.AppWalletService = AppWalletService;
 exports.AppWalletService = AppWalletService = __decorate([
