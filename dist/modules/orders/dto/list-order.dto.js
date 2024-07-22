@@ -12,25 +12,37 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ListOrderDto = void 0;
 const openapi = require("@nestjs/swagger");
 const swagger_1 = require("@nestjs/swagger");
+const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 class ListOrderDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { limit: { required: true, type: () => Number }, offset: { required: true, type: () => Number }, search: { required: true, type: () => String }, dateFrom: { required: true, type: () => String }, dateTo: { required: true, type: () => String } };
+        return { name: { required: true, type: () => String }, limit: { required: true, type: () => Number }, page: { required: true, type: () => Number }, search: { required: true, type: () => String }, dateFrom: { required: true, type: () => String }, dateTo: { required: true, type: () => String } };
     }
 }
 exports.ListOrderDto = ListOrderDto;
 __decorate([
-    (0, class_validator_1.IsNumberString)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], ListOrderDto.prototype, "name", void 0);
+__decorate([
     (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_transformer_1.Transform)(({ value }) => {
+        return Number(value);
+    }),
     (0, swagger_1.ApiProperty)({ name: 'limit', required: true, type: Number, example: 10 }),
     __metadata("design:type", Number)
 ], ListOrderDto.prototype, "limit", void 0);
 __decorate([
-    (0, class_validator_1.IsNumberString)(),
     (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_transformer_1.Transform)(({ value }) => {
+        return Number(value);
+    }),
     (0, swagger_1.ApiProperty)({ name: 'offset', required: true, type: Number, example: 1 }),
     __metadata("design:type", Number)
-], ListOrderDto.prototype, "offset", void 0);
+], ListOrderDto.prototype, "page", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),

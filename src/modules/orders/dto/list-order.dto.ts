@@ -1,21 +1,33 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Transform } from 'class-transformer';
 import {
   IsNotEmpty,
+  IsNumber,
   IsNumberString,
   IsOptional,
   IsString,
 } from 'class-validator';
 
 export class ListOrderDto {
-  @IsNumberString()
+  @IsOptional()
+  @IsString()
+  name: string;
+
   @IsNotEmpty()
+  @IsNumber()
+  @Transform(({ value }) => {
+    return Number(value);
+  })
   @ApiProperty({ name: 'limit', required: true, type: Number, example: 10 })
   limit: number;
 
-  @IsNumberString()
   @IsNotEmpty()
+  @IsNumber()
+  @Transform(({ value }) => {
+    return Number(value);
+  })
   @ApiProperty({ name: 'offset', required: true, type: Number, example: 1 })
-  offset: number;
+  page: number;
 
   @IsOptional()
   @IsString()

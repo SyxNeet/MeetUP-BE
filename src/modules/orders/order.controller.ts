@@ -24,19 +24,20 @@ import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { ListOrderDto } from './dto/list-order.dto';
 import { Order } from '@modules/shared/entities/order.entity';
+import { RolesGuard } from '@modules/auth/guards/roles.guard';
+import { ReqUserDto } from '@modules/users/dto/req.user.dto';
 
 const className = 'order';
 @ApiTags(className)
 @Controller(className)
 export class OrderController {
-  constructor(private readonly mainService: OrderService) {}
+  constructor(private readonly mainService: OrderService) { }
 
   @Get()
-  // @ApiBearerAuth()
-  // @UseGuards(JwtAuthGuard)
+  @UseGuards(RolesGuard)
+  @UseGuards(JwtAccessTokenGuard)
   async findAll(
-    @Param('idTour') idTour: IdMongodb,
-    @Query() query: ListOrderDto,
+    @Query() query: ListOrderDto, @Request() req
   ): Promise<any> {
     return this.mainService.findAllOrder(query);
   }

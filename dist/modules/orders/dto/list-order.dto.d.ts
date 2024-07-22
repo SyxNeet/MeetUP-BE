@@ -1,6 +1,7 @@
 export declare class ListOrderDto {
+    name: string;
     limit: number;
-    offset: number;
+    page: number;
     search: string;
     dateFrom: string;
     dateTo: string;

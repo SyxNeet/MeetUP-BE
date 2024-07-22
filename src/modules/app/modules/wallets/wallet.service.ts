@@ -21,6 +21,7 @@ export class AppWalletService {
     }
 
     async createWallet(pay_data, orderId) {
+        console.log('pay_data',pay_data);
         if (pay_data?.vpc_TokenNum && pay_data?.vpc_TokenExp) {
             const checkExists = await this.main_repository.findOneByCondition({
                 vpc_TokenNum: pay_data?.vpc_TokenNum

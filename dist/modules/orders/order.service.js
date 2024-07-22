@@ -40,7 +40,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         this.orderModel = orderModel;
     }
     async findAllOrder(query) {
-        const { offset, limit, search, dateFrom, dateTo } = query;
+        const { page, limit, search, dateFrom, dateTo } = query;
         let to, from;
         if (!dateFrom && !!dateTo) {
             to = dateTo;
@@ -103,6 +103,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
                         $concat: ['$customer.first_name', ' ', '$customer.last_name'],
                     },
                     'customer.email': '$customer.email',
+                    'customer.name': '$customer.name',
                     'customer.phone': '$customer.phone',
                     pax: { $sum: '$line_item.quality' },
                     price: 1,
@@ -110,12 +111,13 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
                     status: true,
                     created_at: 1,
                     vendors: 1,
+                    tours: 1,
                 },
             },
             {
                 $match: {
                     $or: [
-                        { 'customer.fullName': { $regex: new RegExp(search, 'i') } },
+                        { 'customer.name': { $regex: new RegExp(search, 'i') } },
                         { 'customer.email': { $regex: new RegExp(search, 'i') } },
                         { 'customer.phone': { $regex: new RegExp(search, 'i') } },
                     ],
@@ -137,7 +139,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         pipelineData = [
             ...pipeline,
             {
-                $skip: (Number(offset) - 1) * Number(limit),
+                $skip: (Number(page > 0 ? (page - 1) * limit : 0)) * Number(limit),
             },
             {
                 $limit: Number(limit),

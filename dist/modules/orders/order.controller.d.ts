@@ -7,7 +7,7 @@ import { Order } from '@modules/shared/entities/order.entity';
 export declare class OrderController {
     private readonly mainService;
     constructor(mainService: OrderService);
-    findAll(idTour: IdMongodb, query: ListOrderDto): Promise<any>;
+    findAll(query: ListOrderDto, req: any): Promise<any>;
     GetById(id: IdMongodb): Promise<any>;
     create(idTour: IdMongodb, body: CreateOrderDto, req: any): Promise<Order>;
     update(id: string, body: UpdateOrderDto, req: any): Promise<void>;

@@ -24,12 +24,13 @@ const create_order_dto_1 = require("./dto/create-order.dto");
 const update_order_dto_1 = require("./dto/update-order.dto");
 const list_order_dto_1 = require("./dto/list-order.dto");
 const order_entity_1 = require("../shared/entities/order.entity");
+const roles_guard_1 = require("../auth/guards/roles.guard");
 const className = 'order';
 let OrderController = class OrderController {
     constructor(mainService) {
         this.mainService = mainService;
     }
-    async findAll(idTour, query) {
+    async findAll(query, req) {
         return this.mainService.findAllOrder(query);
     }
     async GetById(id) {
@@ -53,11 +54,13 @@ let OrderController = class OrderController {
 exports.OrderController = OrderController;
 __decorate([
     (0, common_1.Get)(),
+    (0, common_1.UseGuards)(roles_guard_1.RolesGuard),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Param)('idTour')),
-    __param(1, (0, common_1.Query)()),
+    __param(0, (0, common_1.Query)()),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, list_order_dto_1.ListOrderDto]),
+    __metadata("design:paramtypes", [list_order_dto_1.ListOrderDto, Object]),
     __metadata("design:returntype", Promise)
 ], OrderController.prototype, "findAll", null);
 __decorate([
