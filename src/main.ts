@@ -56,6 +56,7 @@ async function bootstrap() {
     "privateKey": firebase_config.private_key,
     "clientEmail": firebase_config.client_email,
   };
+  
   admin.initializeApp({
     credential: admin.credential.cert(firebase_config as any),
     // databaseURL: "https://xxxxx.firebaseio.com",
