@@ -26,19 +26,24 @@ const tour_service_service_1 = require("../../../tour-service/tour-service.servi
 const tour_price_service_1 = require("../../../tour-prices/tour-price.service");
 const user_service_1 = require("../users/user.service");
 const status_enum_1 = require("../../../shared/enums/status.enum");
+const wallet_service_1 = require("../wallets/wallet.service");
+const transaction_service_1 = require("../transactions/transaction.service");
+const crypto_1 = require("crypto");
 let AppOrderService = class AppOrderService {
-    constructor(cacheService, main_repository, gift_repository, configService, curency_service, order_service, tourService, commissionService, price_service, service_service, user_service) {
+    constructor(cacheService, main_repository, gift_repository, configService, curencyService, orderService, tourService, commissionService, priceService, serviceService, userService, walletService, transactionService) {
         this.cacheService = cacheService;
         this.main_repository = main_repository;
         this.gift_repository = gift_repository;
         this.configService = configService;
-        this.curency_service = curency_service;
-        this.order_service = order_service;
+        this.curencyService = curencyService;
+        this.orderService = orderService;
         this.tourService = tourService;
         this.commissionService = commissionService;
-        this.price_service = price_service;
-        this.service_service = service_service;
-        this.user_service = user_service;
+        this.priceService = priceService;
+        this.serviceService = serviceService;
+        this.userService = userService;
+        this.walletService = walletService;
+        this.transactionService = transactionService;
     }
     async createOrder(body, user, other) {
         const { curency } = other;
@@ -97,7 +102,7 @@ let AppOrderService = class AppOrderService {
                     total += item.total;
                     extension.push(item);
                 }
-                const curency_setting = await this.curency_service.serviceGetOne('vnd');
+                const curency_setting = await this.curencyService.serviceGetOne('vnd');
                 orderDetail.line_item = line_item;
                 orderDetail.extension = extension;
                 orderDetail.price = {
@@ -106,8 +111,8 @@ let AppOrderService = class AppOrderService {
                     total_cost: total_cost,
                     total_convert_vn: total * curency_setting.transfer,
                 };
-                const infoCreate = await this.order_service.serviceCreate(orderDetail, user);
-                const serviceInfo = await this.order_service.serviceGetInfo({ ...orderDetail, _id: infoCreate?._id }, {
+                const infoCreate = await this.orderService.serviceCreate(orderDetail, user);
+                const serviceInfo = await this.orderService.serviceGetInfo({ ...orderDetail, _id: infoCreate?._id }, {
                     lang: lang,
                     default_lang: default_lang,
                     curency,
@@ -120,9 +125,9 @@ let AppOrderService = class AppOrderService {
                         commission: checkProductId.commisison,
                         commissionFirstDeal: checkProductId.commisison_first_deal,
                     }),
-                    this.user_service.updateFirstDeal(user)
+                    this.userService.updateFirstDeal(user)
                 ]);
-                return this.order_service.serviceGetPayData(serviceInfo, lang);
+                return this.orderService.serviceGetPayData(serviceInfo, lang);
             }
             else {
                 throw new common_1.NotFoundException();
@@ -172,7 +177,7 @@ let AppOrderService = class AppOrderService {
                 total += item.total;
                 extension.push(item);
             }
-            const curency_setting = await this.curency_service.serviceGetOne('vnd');
+            const curency_setting = await this.curencyService.serviceGetOne('vnd');
             orderDetail.line_item = line_item;
             orderDetail.extension = extension;
             orderDetail.price = {
@@ -185,13 +190,13 @@ let AppOrderService = class AppOrderService {
                 ...orderDetail,
                 customer_id: user._id,
             });
-            const serviceInfo = await this.order_service.serviceGetInfo({ ...orderDetail, _id: infoCreate?._id }, {
+            const serviceInfo = await this.orderService.serviceGetInfo({ ...orderDetail, _id: infoCreate?._id }, {
                 lang: lang,
                 default_lang: default_lang,
                 curency,
             });
             const paxQuantity = body.line_item.reduce((sum, item) => sum + item.quality, 0);
-            return this.order_service.serviceGetPayData(serviceInfo, lang);
+            return this.orderService.serviceGetPayData(serviceInfo, lang);
         }
         else {
             throw new common_1.NotFoundException();
@@ -200,14 +205,14 @@ let AppOrderService = class AppOrderService {
     async getOrder(id, user, other) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
-        const orderDetail = await this.order_service.serviceGetOne(id, user);
+        const orderDetail = await this.orderService.serviceGetOne(id, user);
         if (orderDetail) {
-            const serviceInfo = await this.order_service.serviceGetInfo(orderDetail.toJSON(), {
+            const serviceInfo = await this.orderService.serviceGetInfo(orderDetail.toJSON(), {
                 ...other,
                 lang: lang,
                 default_lang: default_lang,
             });
-            return this.order_service.serviceGetPayData(serviceInfo, lang);
+            return this.orderService.serviceGetPayData(serviceInfo, lang);
         }
         else {
             throw new common_1.NotFoundException();
@@ -231,7 +236,7 @@ let AppOrderService = class AppOrderService {
             let dataItems = [];
             for (let index = 0; index < orderList.items.length; index++) {
                 const item = orderList.items[index];
-                const itemContent = await this.order_service.serviceGetInfo(item.toJSON(), {
+                const itemContent = await this.orderService.serviceGetInfo(item.toJSON(), {
                     ...other,
                     lang: lang,
                     default_lang: default_lang,
@@ -252,7 +257,7 @@ let AppOrderService = class AppOrderService {
         let price = 0;
         let discount = 0;
         let total_cost = 0;
-        const priceInfoItem = await this.price_service.findOneById(id);
+        const priceInfoItem = await this.priceService.findOneById(id);
         const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
         price = priceProduct;
         total_cost = quality * cost_location_go;
@@ -283,7 +288,7 @@ let AppOrderService = class AppOrderService {
             let total = 0;
             let price = 0;
             let discount = 0;
-            const priceInfoItem = await this.service_service.findOneById(id);
+            const priceInfoItem = await this.serviceService.findOneById(id);
             const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
             price = priceProduct;
             total = priceProduct * quality;
@@ -337,6 +342,63 @@ let AppOrderService = class AppOrderService {
             return true;
         }
     }
+    async updateIPNOrder(pay_data) {
+        const code = pay_data.vpc_OrderInfo;
+        const [orderId, addTransaction] = await Promise.all([
+            this.main_repository.findOneByCondition({
+                code,
+            }),
+            this.transactionService.addTransaction({
+                vpc_OrderInfo: pay_data?.vpc_OrderInfo,
+                data: pay_data,
+                type: "onepay"
+            })
+        ]);
+        if (orderId && orderId?.status != 'success') {
+            const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+            const lang = nestjs_i18n_1.I18nContext.current().lang;
+            const Kiss = Object.keys(pay_data).sort();
+            let stringHashData = '';
+            let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+            let pay_dataAZ = {};
+            for await (const item of Kiss) {
+                pay_dataAZ[item] = pay_data[item];
+                if (pay_data[item] != null &&
+                    item != 'vpc_SecureHash' &&
+                    (item.substring(0, 4) == 'vpc_' || item.substring(0, 5) == 'user_')) {
+                    stringHashData += item + '=' + pay_data[item] + '&';
+                }
+            }
+            stringHashData = stringHashData.slice(0, -1);
+            const secureSecret = this.configService.get('PAY_SECURE_SECRET');
+            const secretBinary = Buffer.from(secureSecret, 'hex');
+            const vpc_SecureHash = (0, crypto_1.createHmac)('sha256', secretBinary)
+                .update(stringHashData)
+                .digest('hex');
+            if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
+                if (pay_data?.vpc_TxnResponseCode == 0) {
+                    this.main_repository.update(orderId._id, {
+                        status: 'success',
+                        data_pay: pay_data,
+                    });
+                    return 'responsecode=1&desc=confirm-success';
+                }
+                else {
+                    this.main_repository.update(orderId._id, {
+                        status: 'payfail',
+                        data_pay: pay_data,
+                    });
+                    return 'responsecode=1&desc=confirm-success';
+                }
+            }
+            else {
+                return 'responsecode=0&desc=confirm-fail';
+            }
+        }
+        else {
+            return 'responsecode=0&desc=confirm-fail';
+        }
+    }
 };
 exports.AppOrderService = AppOrderService;
 exports.AppOrderService = AppOrderService = __decorate([
@@ -344,6 +406,8 @@ exports.AppOrderService = AppOrderService = __decorate([
     __param(0, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
     __param(1, (0, common_1.Inject)('OrderRepositoryInterface')),
     __param(2, (0, common_1.Inject)('GiftRepositoryInterface')),
+    __param(11, (0, common_1.Inject)((0, common_1.forwardRef)(() => wallet_service_1.AppWalletService))),
+    __param(12, (0, common_1.Inject)((0, common_1.forwardRef)(() => transaction_service_1.AppTransactionService))),
     __metadata("design:paramtypes", [Object, Object, Object, config_1.ConfigService,
         curency_service_1.CurencyService,
         order_service_1.OrderService,
@@ -351,6 +415,8 @@ exports.AppOrderService = AppOrderService = __decorate([
         commission_service_1.CommissionService,
         tour_price_service_1.TourPriceService,
         tour_service_service_1.TourServiceService,
-        user_service_1.AppUserService])
+        user_service_1.AppUserService,
+        wallet_service_1.AppWalletService,
+        transaction_service_1.AppTransactionService])
 ], AppOrderService);
 //# sourceMappingURL=order.service.js.map

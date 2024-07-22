@@ -1,7 +1,7 @@
 import { CurencyModule } from '@modules/curency/curency.module';
 import { LangModule } from '@modules/langs/lang.module';
 import { HttpModule } from '@nestjs/axios';
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AppOrderController } from './order.controller';
@@ -17,6 +17,9 @@ import { CommisisonSchemaFactory, Commission } from '@modules/commission/entitie
 import { TourServiceModule } from '@modules/tour-service/tour-service.module';
 import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
 import { AppUserModule } from '../users/user.module';
+import { Wallet, WalletSchemaFactory } from '@modules/shared/entities/wallet.entity';
+import { AppWalletModule } from '../wallets/wallet.module';
+import { AppTransactionModule } from '../transactions/transaction.module';
 
 @Module({
     imports: [
@@ -34,6 +37,10 @@ import { AppUserModule } from '../users/user.module';
                 name: Commission.name,
                 useFactory: CommisisonSchemaFactory,
             },
+            {
+                name: Wallet.name,
+                useFactory: WalletSchemaFactory,
+            },
         ]),
         HttpModule,
         CurencyModule,
@@ -43,6 +50,8 @@ import { AppUserModule } from '../users/user.module';
         TourServiceModule,
         TourPriceModule,
         AppUserModule,
+        forwardRef(() => AppWalletModule),
+        forwardRef(() => AppTransactionModule),
     ],
     controllers: [AppOrderController],
     providers: [

@@ -1,11 +1,12 @@
 import { HttpModule } from '@nestjs/axios';
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AppUserController } from './user.controller';
 import { AppUserService } from './user.service';
 import { User, UserSchemaFactory } from '@modules/shared/entities/user.entity';
 import { UsersRepository } from './repositories/users.repository';
+import { AppWalletModule } from '../wallets/wallet.module';
 
 @Module({
     imports: [
@@ -17,6 +18,7 @@ import { UsersRepository } from './repositories/users.repository';
             },
         ]),
         HttpModule,
+        forwardRef(() => AppWalletModule),
     ],
     controllers: [AppUserController],
     providers: [

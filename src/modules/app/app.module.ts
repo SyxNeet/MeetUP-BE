@@ -33,6 +33,8 @@ import { AppUserModule } from './modules/users/user.module';
 import { AppNoticationModule } from './modules/notications/notication.module';
 import { Order, OrderSchemaFactory } from '@modules/shared/entities/order.entity';
 import { AppOrderModule } from './modules/orders/order.module';
+import { AppWalletModule } from './modules/wallets/wallet.module';
+import { AppTransactionModule } from './modules/transactions/transaction.module';
 
 @Module({
     imports: [
@@ -61,6 +63,8 @@ import { AppOrderModule } from './modules/orders/order.module';
         AppUserModule,
         AppNoticationModule,
         AppOrderModule,
+        AppWalletModule,
+        AppTransactionModule,
     ],
     controllers: [AppController],
     providers: [

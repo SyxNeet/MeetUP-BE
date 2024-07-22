@@ -26,6 +26,9 @@ const commission_entity_1 = require("../../../commission/entities/commission.ent
 const tour_service_module_1 = require("../../../tour-service/tour-service.module");
 const tour_price_module_1 = require("../../../tour-prices/tour-price.module");
 const user_module_1 = require("../users/user.module");
+const wallet_entity_1 = require("../../../shared/entities/wallet.entity");
+const wallet_module_1 = require("../wallets/wallet.module");
+const transaction_module_1 = require("../transactions/transaction.module");
 let AppOrderModule = class AppOrderModule {
 };
 exports.AppOrderModule = AppOrderModule;
@@ -46,6 +49,10 @@ exports.AppOrderModule = AppOrderModule = __decorate([
                     name: commission_entity_1.Commission.name,
                     useFactory: commission_entity_1.CommisisonSchemaFactory,
                 },
+                {
+                    name: wallet_entity_1.Wallet.name,
+                    useFactory: wallet_entity_1.WalletSchemaFactory,
+                },
             ]),
             axios_1.HttpModule,
             curency_module_1.CurencyModule,
@@ -55,6 +62,8 @@ exports.AppOrderModule = AppOrderModule = __decorate([
             tour_service_module_1.TourServiceModule,
             tour_price_module_1.TourPriceModule,
             user_module_1.AppUserModule,
+            (0, common_1.forwardRef)(() => wallet_module_1.AppWalletModule),
+            (0, common_1.forwardRef)(() => transaction_module_1.AppTransactionModule),
         ],
         controllers: [order_controller_1.AppOrderController],
         providers: [

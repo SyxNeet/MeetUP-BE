@@ -64,7 +64,7 @@ export class AppOrderController {
         @Query() update: any,
     ): Promise<any> {
         console.log('ipn', update);
-        return this.order_service.updateIPNOrder(update);
+        return this.mainService.updateIPNOrder(update);
     }
 
     @Get('order/:id')

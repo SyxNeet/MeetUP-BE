@@ -27,6 +27,10 @@ let AppUserController = class AppUserController {
         const { user } = req;
         return this.mainService.deleteAccount(user);
     }
+    async getOrderPay(req) {
+        const { user } = req;
+        return this.mainService.getPay(user);
+    }
 };
 exports.AppUserController = AppUserController;
 __decorate([
@@ -39,6 +43,16 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], AppUserController.prototype, "getTourReviewByIdOverview", null);
+__decorate([
+    (0, common_1.Get)('user/pay'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], AppUserController.prototype, "getOrderPay", null);
 exports.AppUserController = AppUserController = __decorate([
     (0, swagger_1.ApiTags)(className),
     (0, common_1.Controller)(className),

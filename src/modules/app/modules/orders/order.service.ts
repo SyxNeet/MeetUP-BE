@@ -1,7 +1,7 @@
 import { CurencyService } from '@modules/curency/curency.service';
 import { OrderService } from '@modules/orders/order.service';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { forwardRef, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Cache } from 'cache-manager';
 import { OrderRepositoryInterface } from './interfaces/order.interface';
@@ -17,6 +17,9 @@ import { AppUserService } from '../users/user.service';
 import { AppCreateOrderDto } from './dto/app-create-order.dto';
 import { ReqUpdateOrderDto } from './dto/req.order.dto';
 import { EStatusOrder } from '@modules/shared/enums/status.enum';
+import { AppWalletService } from '../wallets/wallet.service';
+import { AppTransactionService } from '../transactions/transaction.service';
+import { createHmac } from 'crypto';
 
 @Injectable()
 export class AppOrderService {
@@ -28,13 +31,17 @@ export class AppOrderService {
         @Inject('GiftRepositoryInterface')
         private readonly gift_repository: GiftRepositoryInterface,
         private readonly configService: ConfigService,
-        private readonly curency_service: CurencyService,
-        private readonly order_service: OrderService,
+        private readonly curencyService: CurencyService,
+        private readonly orderService: OrderService,
         private readonly tourService: ToursService,
         private readonly commissionService: CommissionService,
-        private readonly price_service: TourPriceService,
-        private readonly service_service: TourServiceService,
-        private readonly user_service: AppUserService,
+        private readonly priceService: TourPriceService,
+        private readonly serviceService: TourServiceService,
+        private readonly userService: AppUserService,
+        @Inject(forwardRef(() => AppWalletService))
+        private readonly walletService: AppWalletService,
+        @Inject(forwardRef(() => AppTransactionService))
+        private readonly transactionService: AppTransactionService,
 
     ) {
     }
@@ -108,7 +115,7 @@ export class AppOrderService {
                     extension.push(item);
                 }
 
-                const curency_setting = await this.curency_service.serviceGetOne('vnd');
+                const curency_setting = await this.curencyService.serviceGetOne('vnd');
                 orderDetail.line_item = line_item;
                 orderDetail.extension = extension;
                 orderDetail.price = {
@@ -117,14 +124,14 @@ export class AppOrderService {
                     total_cost: total_cost,
                     total_convert_vn: total * curency_setting.transfer,
                 };
-                const infoCreate = await this.order_service.serviceCreate(
+                const infoCreate = await this.orderService.serviceCreate(
                     orderDetail,
                     user,
                 );
 
                 // Update user neu user la firstOrder
                 // isFirstOrder
-                const serviceInfo = await this.order_service.serviceGetInfo(
+                const serviceInfo = await this.orderService.serviceGetInfo(
                     { ...orderDetail, _id: infoCreate?._id },
                     {
                         lang: lang,
@@ -144,9 +151,9 @@ export class AppOrderService {
                         commission: checkProductId.commisison,
                         commissionFirstDeal: checkProductId.commisison_first_deal,
                     }),
-                    this.user_service.updateFirstDeal(user)
+                    this.userService.updateFirstDeal(user)
                 ])
-                return this.order_service.serviceGetPayData(serviceInfo, lang);
+                return this.orderService.serviceGetPayData(serviceInfo, lang);
             } else {
                 throw new NotFoundException();
             }
@@ -206,7 +213,7 @@ export class AppOrderService {
                 extension.push(item);
             }
 
-            const curency_setting = await this.curency_service.serviceGetOne('vnd');
+            const curency_setting = await this.curencyService.serviceGetOne('vnd');
             orderDetail.line_item = line_item;
             orderDetail.extension = extension;
             orderDetail.price = {
@@ -222,7 +229,7 @@ export class AppOrderService {
 
             // Update user neu user la firstOrder
             // isFirstOrder
-            const serviceInfo = await this.order_service.serviceGetInfo(
+            const serviceInfo = await this.orderService.serviceGetInfo(
                 { ...orderDetail, _id: infoCreate?._id },
                 {
                     lang: lang,
@@ -242,9 +249,9 @@ export class AppOrderService {
             //         commission: checkProductId.commisison,
             //         commissionFirstDeal: checkProductId.commisison_first_deal,
             //     }),
-            //     this.user_service.updateFirstDeal(user)
+            //     this.userService.updateFirstDeal(user)
             // ])
-            return this.order_service.serviceGetPayData(serviceInfo, lang);
+            return this.orderService.serviceGetPayData(serviceInfo, lang);
         } else {
             throw new NotFoundException();
         }
@@ -254,9 +261,9 @@ export class AppOrderService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
 
-        const orderDetail: any = await this.order_service.serviceGetOne(id, user);
+        const orderDetail: any = await this.orderService.serviceGetOne(id, user);
         if (orderDetail) {
-            const serviceInfo = await this.order_service.serviceGetInfo(
+            const serviceInfo = await this.orderService.serviceGetInfo(
                 orderDetail.toJSON(),
                 {
                     ...other,
@@ -265,7 +272,7 @@ export class AppOrderService {
                 },
             );
 
-            return this.order_service.serviceGetPayData(serviceInfo, lang);
+            return this.orderService.serviceGetPayData(serviceInfo, lang);
         } else {
             throw new NotFoundException();
         }
@@ -289,7 +296,7 @@ export class AppOrderService {
             let dataItems = [];
             for (let index = 0; index < orderList.items.length; index++) {
                 const item: any = orderList.items[index];
-                const itemContent = await this.order_service.serviceGetInfo(item.toJSON(), {
+                const itemContent = await this.orderService.serviceGetInfo(item.toJSON(), {
                     ...other,
                     lang: lang,
                     default_lang: default_lang,
@@ -311,7 +318,7 @@ export class AppOrderService {
         let discount = 0;
         let total_cost = 0;
 
-        const priceInfoItem = await this.price_service.findOneById(id);
+        const priceInfoItem = await this.priceService.findOneById(id);
         const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
         price = priceProduct;
         total_cost = quality * cost_location_go;
@@ -344,7 +351,7 @@ export class AppOrderService {
             let total = 0;
             let price = 0;
             let discount = 0;
-            const priceInfoItem = await this.service_service.findOneById(id);
+            const priceInfoItem = await this.serviceService.findOneById(id);
             const priceProduct = priceInfoItem?.price ? priceInfoItem?.price : 0;
             price = priceProduct;
             total = priceProduct * quality;
@@ -394,6 +401,64 @@ export class AppOrderService {
             return false;
         } else {
             return true;
+        }
+    }
+
+    async updateIPNOrder(pay_data) {
+        const code = pay_data.vpc_OrderInfo;
+        const [orderId, addTransaction] = await Promise.all([
+            this.main_repository.findOneByCondition({
+                code,
+            }),
+            this.transactionService.addTransaction({
+                vpc_OrderInfo: pay_data?.vpc_OrderInfo,
+                data: pay_data,
+                type: "onepay"
+            })
+        ])
+        if (orderId && orderId?.status != 'success') {
+            const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+            const lang = I18nContext.current().lang;
+            const Kiss = Object.keys(pay_data).sort();
+
+            let stringHashData: any = '';
+            let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+            let pay_dataAZ: any = {};
+            for await (const item of Kiss) {
+                pay_dataAZ[item] = pay_data[item];
+                if (
+                    pay_data[item] != null &&
+                    item != 'vpc_SecureHash' &&
+                    (item.substring(0, 4) == 'vpc_' || item.substring(0, 5) == 'user_')
+                ) {
+                    stringHashData += item + '=' + pay_data[item] + '&';
+                }
+            }
+            stringHashData = stringHashData.slice(0, -1);
+            const secureSecret = this.configService.get('PAY_SECURE_SECRET');
+            const secretBinary = Buffer.from(secureSecret, 'hex');
+            const vpc_SecureHash = createHmac('sha256', secretBinary)
+                .update(stringHashData)
+                .digest('hex');
+            if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
+                if (pay_data?.vpc_TxnResponseCode == 0) {
+                    this.main_repository.update(orderId._id, {
+                        status: 'success',
+                        data_pay: pay_data,
+                    });
+                    return 'responsecode=1&desc=confirm-success';
+                } else {
+                    this.main_repository.update(orderId._id, {
+                        status: 'payfail',
+                        data_pay: pay_data,
+                    });
+                    return 'responsecode=1&desc=confirm-success';
+                }
+            } else {
+                return 'responsecode=0&desc=confirm-fail';
+            }
+        } else {
+            return 'responsecode=0&desc=confirm-fail';
         }
     }
 }

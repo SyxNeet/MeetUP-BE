@@ -15,6 +15,7 @@ const user_controller_1 = require("./user.controller");
 const user_service_1 = require("./user.service");
 const user_entity_1 = require("../../../shared/entities/user.entity");
 const users_repository_1 = require("./repositories/users.repository");
+const wallet_module_1 = require("../wallets/wallet.module");
 let AppUserModule = class AppUserModule {
 };
 exports.AppUserModule = AppUserModule;
@@ -29,6 +30,7 @@ exports.AppUserModule = AppUserModule = __decorate([
                 },
             ]),
             axios_1.HttpModule,
+            (0, common_1.forwardRef)(() => wallet_module_1.AppWalletModule),
         ],
         controllers: [user_controller_1.AppUserController],
         providers: [

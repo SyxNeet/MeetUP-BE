@@ -17,11 +17,13 @@ const cache_manager_1 = require("@nestjs/cache-manager");
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const status_enum_1 = require("../../../shared/enums/status.enum");
+const wallet_service_1 = require("../wallets/wallet.service");
 let AppUserService = class AppUserService {
-    constructor(configService, cacheService, users_repository) {
+    constructor(configService, cacheService, users_repository, walletService) {
         this.configService = configService;
         this.cacheService = cacheService;
         this.users_repository = users_repository;
+        this.walletService = walletService;
     }
     async updateFirstDeal(user) {
         try {
@@ -49,12 +51,42 @@ let AppUserService = class AppUserService {
             throw error;
         }
     }
+    async getPay(user) {
+        const listPay = await this.walletService.getAllWallet(user);
+        if (listPay) {
+            const listPayJson = listPay.map(item => item);
+            return [
+                ...listPayJson,
+                {
+                    id: "onepay",
+                    title: "Visa Card"
+                },
+                {
+                    id: "apple-pay",
+                    title: "Apple Pay"
+                }
+            ];
+        }
+        else {
+            return [
+                {
+                    id: "onepay",
+                    title: "Visa Card"
+                },
+                {
+                    id: "apple-pay",
+                    title: "Apple Pay"
+                }
+            ];
+        }
+    }
 };
 exports.AppUserService = AppUserService;
 exports.AppUserService = AppUserService = __decorate([
     (0, common_1.Injectable)(),
     __param(1, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
     __param(2, (0, common_1.Inject)('UsersRepositoryInterface')),
-    __metadata("design:paramtypes", [config_1.ConfigService, Object, Object])
+    __param(3, (0, common_1.Inject)((0, common_1.forwardRef)(() => wallet_service_1.AppWalletService))),
+    __metadata("design:paramtypes", [config_1.ConfigService, Object, Object, wallet_service_1.AppWalletService])
 ], AppUserService);
 //# sourceMappingURL=user.service.js.map

@@ -24,6 +24,8 @@ const wifi_module_1 = require("./modules/wifis/wifi.module");
 const user_module_1 = require("./modules/users/user.module");
 const notication_module_1 = require("./modules/notications/notication.module");
 const order_module_1 = require("./modules/orders/order.module");
+const wallet_module_1 = require("./modules/wallets/wallet.module");
+const transaction_module_1 = require("./modules/transactions/transaction.module");
 let AppClientModule = class AppClientModule {
 };
 exports.AppClientModule = AppClientModule;
@@ -44,6 +46,8 @@ exports.AppClientModule = AppClientModule = __decorate([
             user_module_1.AppUserModule,
             notication_module_1.AppNoticationModule,
             order_module_1.AppOrderModule,
+            wallet_module_1.AppWalletModule,
+            transaction_module_1.AppTransactionModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [

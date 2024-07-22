@@ -1,9 +1,11 @@
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
-import { Inject, Injectable } from '@nestjs/common';
+import { forwardRef, Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Cache } from 'cache-manager';
 import { UsersRepositoryInterface } from './interfaces/users.interface';
 import { EStatus } from '@modules/shared/enums/status.enum';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { AppWalletService } from '../wallets/wallet.service';
 
 @Injectable()
 export class AppUserService {
@@ -13,6 +15,8 @@ export class AppUserService {
         private cacheService: Cache,
         @Inject('UsersRepositoryInterface')
         private readonly users_repository: UsersRepositoryInterface,
+        @Inject(forwardRef(() => AppWalletService))
+        private readonly walletService: AppWalletService,
 
     ) {
     }
@@ -44,6 +48,36 @@ export class AppUserService {
             }
         } catch (error) {
             throw error;
+        }
+    }
+
+    async getPay(user) {
+        // get phuong thuc thanh toan
+        const listPay = await this.walletService.getAllWallet(user);
+        if (listPay) {
+            const listPayJson = listPay.map(item => item);
+            return [
+                ...listPayJson,
+                {
+                    id: "onepay",
+                    title: "Visa Card"
+                },
+                {
+                    id: "apple-pay",
+                    title: "Apple Pay"
+                }
+            ]
+        } else {
+            return [
+                {
+                    id: "onepay",
+                    title: "Visa Card"
+                },
+                {
+                    id: "apple-pay",
+                    title: "Apple Pay"
+                }
+            ]
         }
     }
 }

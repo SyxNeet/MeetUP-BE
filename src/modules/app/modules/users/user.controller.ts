@@ -1,6 +1,7 @@
 import {
     Controller,
     Delete,
+    Get,
     Post,
     Request,
     UseGuards
@@ -25,5 +26,15 @@ export class AppUserController {
     ): Promise<any> {
         const { user } = req
         return this.mainService.deleteAccount(user);
+    }
+
+    @Get('user/pay')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async getOrderPay(
+        @Request() req,
+    ): Promise<any> {
+        const { user } = req
+        return this.mainService.getPay(user);
     }
 }

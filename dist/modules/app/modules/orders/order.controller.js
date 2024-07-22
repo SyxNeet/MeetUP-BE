@@ -46,7 +46,7 @@ let AppOrderController = class AppOrderController {
     }
     async getOrderIPN(update) {
         console.log('ipn', update);
-        return this.order_service.updateIPNOrder(update);
+        return this.mainService.updateIPNOrder(update);
     }
     async getOrder(id, headers, req) {
         const { user } = req;
