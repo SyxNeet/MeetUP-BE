@@ -13,7 +13,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TransactionRepository = void 0;
-const Transaction_entity_1 = require("../../../../shared/entities/Transaction.entity");
+const transaction_entity_1 = require("../../../../shared/entities/transaction.entity");
 const base_abstract_repository_1 = require("../../../../shared/repositories/base.abstract.repository");
 const common_1 = require("@nestjs/common");
 const mongoose_1 = require("@nestjs/mongoose");
@@ -27,7 +27,7 @@ let TransactionRepository = class TransactionRepository extends base_abstract_re
 exports.TransactionRepository = TransactionRepository;
 exports.TransactionRepository = TransactionRepository = __decorate([
     (0, common_1.Injectable)(),
-    __param(0, (0, mongoose_1.InjectModel)(Transaction_entity_1.Transaction.name)),
+    __param(0, (0, mongoose_1.InjectModel)(transaction_entity_1.Transaction.name)),
     __metadata("design:paramtypes", [mongoose_2.Model])
 ], TransactionRepository);
 //# sourceMappingURL=transaction.repository.js.map

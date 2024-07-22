@@ -1,4 +1,4 @@
-import { Transaction, TransactionDocument } from '@modules/shared/entities/Transaction.entity';
+import { Transaction, TransactionDocument } from '@modules/shared/entities/transaction.entity';
 import { BaseRepositoryAbstract } from '@modules/shared/repositories/base.abstract.repository';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
