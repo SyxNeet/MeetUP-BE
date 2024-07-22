@@ -34,13 +34,19 @@ export class UsersService extends BaseServiceAbstract<User> {
   }
 
   async findAll(
-    filter?: object,
+    filter: any,
     projection?: string,
+    options?: object,
   ): Promise<FindAllResponse<User>> {
+    let queryFilter: any = {};
+    if (filter?.name) {
+      queryFilter.name = { $regex: new RegExp(filter?.name, 'i') }
+    }
     return await this.users_repository.findAllWithSubFields(
-      filter,
+      queryFilter,
       projection,
-      ['role'],
+      options,
+      ['role', 'provider_code'],
     );
   }
 

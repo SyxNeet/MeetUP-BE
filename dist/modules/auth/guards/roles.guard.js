@@ -27,8 +27,8 @@ let RolesGuard = class RolesGuard {
         }
         console.log('roles', roles);
         const { user } = context.switchToHttp().getRequest();
-        console.log('roles', user.role.permissions.map(item => item.guard_name));
-        return roles.includes(user.role.permissions.map(item => item.guard_name));
+        console.log('roles', user?.role?.permissions.map(item => item.guard_name));
+        return roles.includes(user?.role?.permissions.map(item => item.guard_name));
     }
 };
 exports.RolesGuard = RolesGuard;

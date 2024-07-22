@@ -23,11 +23,11 @@ let UsersRepository = class UsersRepository extends base_abstract_repository_1.B
         super(user_model);
         this.user_model = user_model;
     }
-    async findAllWithSubFields(condition, projection, populate) {
+    async findAllWithSubFields(condition, projection, options, populate) {
         const [count, items] = await Promise.all([
             this.user_model.countDocuments({ ...condition, deleted_at: null }),
             this.user_model
-                .find({ ...condition, deleted_at: null }, projection)
+                .find({ ...condition, deleted_at: null }, projection, options)
                 .populate(populate),
         ]);
         return {

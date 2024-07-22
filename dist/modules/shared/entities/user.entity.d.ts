@@ -32,6 +32,7 @@ import { LANGUAGES } from '@modules/shared/types/common.type';
 import { Lang } from '@modules/langs/entities/lang.entity';
 import { Curency } from '@modules/curency/entities/curency.entity';
 import { EStatus } from '@modules/shared/enums/status.enum';
+import { Vendor } from '@modules/vendor/entities/vendor.entity';
 import { Address } from './address.entity';
 export declare enum GENDER {
     MALE = "Male",
@@ -66,7 +67,7 @@ export declare class User extends BaseEntity {
     first_login: boolean;
     curency: Curency;
     lang: Lang;
-    provider_code: string;
+    provider_code: Vendor;
     whatsapp_contact: string;
     notication: boolean;
     localtion: boolean;

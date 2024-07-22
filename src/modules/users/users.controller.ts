@@ -2,17 +2,19 @@ import { JwtAccessTokenGuard } from '@modules/auth/guards/jwt-access-token.guard
 import { RolesGuard } from '@modules/auth/guards/roles.guard';
 import { USER_ROLE } from '@modules/user-roles/entities/user-role.entity';
 import {
-	Body,
-	Controller,
-	Delete,
-	Get,
-	Param,
-	Patch,
-	Post,
-	SerializeOptions,
-	UploadedFiles,
-	UseGuards,
-	UseInterceptors,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+  Request,
+  SerializeOptions,
+  UploadedFiles,
+  UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { AnyFilesInterceptor } from '@nestjs/platform-express';
 import { ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
@@ -22,12 +24,13 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UsersService } from './users.service';
 import { User } from '@modules/shared/entities/user.entity';
+import { ReqUserDto } from './dto/req.user.dto';
 
 @Controller('users')
 @ApiTags('users')
-@UseInterceptors(MongooseClassSerializerInterceptor(User))
+// @UseInterceptors(MongooseClassSerializerInterceptor(User))
 export class UsersController {
-  constructor(private readonly users_service: UsersService) {}
+  constructor(private readonly users_service: UsersService) { }
 
   @Post()
   @ApiOperation({
@@ -41,15 +44,18 @@ export class UsersController {
     return this.users_service.create(create_user_dto);
   }
 
-  @SerializeOptions({
-    excludePrefixes: ['first', 'last'],
-  })
   @Get()
-  @Roles(USER_ROLE.USER)
+  // @Roles(USER_ROLE.USER)
   @UseGuards(RolesGuard)
   @UseGuards(JwtAccessTokenGuard)
-  findAll() {
-    return this.users_service.findAll();
+  findAll(
+    @Query() query: ReqUserDto, @Request() req
+  ) {
+    const { page, limit, ...filter } = query;
+    return this.users_service.findAll(filter, null, {
+      skip: page > 0 ? (page - 1) * limit : 0,
+      limit: limit,
+    });
   }
 
   @Get(':id')

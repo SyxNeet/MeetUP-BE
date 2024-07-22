@@ -209,7 +209,7 @@ export class User extends BaseEntity {
       (value) => value.obj.id,
       { toClassOnly: true },
   )
-  provider_code: string;
+  provider_code: Vendor;
 
   @Prop({
     type: String,

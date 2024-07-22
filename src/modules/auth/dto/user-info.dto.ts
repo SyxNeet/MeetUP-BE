@@ -26,7 +26,7 @@ export class UserInfoDto {
     first_login: boolean
     curency: Curency
     lang: Lang
-    provider_code: string
+    provider_code: Record<string, any>
     whatsapp_contact: string
     notication: boolean
     localtion: boolean

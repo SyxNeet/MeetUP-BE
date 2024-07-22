@@ -38,8 +38,12 @@ let UsersService = class UsersService extends base_abstract_service_1.BaseServic
         });
         return user;
     }
-    async findAll(filter, projection) {
-        return await this.users_repository.findAllWithSubFields(filter, projection, ['role']);
+    async findAll(filter, projection, options) {
+        let queryFilter = {};
+        if (filter?.name) {
+            queryFilter.name = { $regex: new RegExp(filter?.name, 'i') };
+        }
+        return await this.users_repository.findAllWithSubFields(queryFilter, projection, options, ['role', 'provider_code']);
     }
     async getUserByEmail(email) {
         try {

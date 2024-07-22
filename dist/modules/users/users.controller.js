@@ -21,11 +21,10 @@ const common_1 = require("@nestjs/common");
 const platform_express_1 = require("@nestjs/platform-express");
 const swagger_1 = require("@nestjs/swagger");
 const roles_decorator_1 = require("../../decorators/roles.decorator");
-const mongoose_class_serializer_interceptor_1 = require("../../interceptors/mongoose-class-serializer.interceptor");
 const create_user_dto_1 = require("./dto/create-user.dto");
 const update_user_dto_1 = require("./dto/update-user.dto");
 const users_service_1 = require("./users.service");
-const user_entity_1 = require("../shared/entities/user.entity");
+const req_user_dto_1 = require("./dto/req.user.dto");
 let UsersController = class UsersController {
     constructor(users_service) {
         this.users_service = users_service;
@@ -33,8 +32,12 @@ let UsersController = class UsersController {
     create(create_user_dto) {
         return this.users_service.create(create_user_dto);
     }
-    findAll() {
-        return this.users_service.findAll();
+    findAll(query, req) {
+        const { page, limit, ...filter } = query;
+        return this.users_service.findAll(filter, null, {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
+        });
     }
     async findOne(id) {
         return await this.users_service.findOne(id);
@@ -66,16 +69,14 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "create", null);
 __decorate([
-    (0, common_1.SerializeOptions)({
-        excludePrefixes: ['first', 'last'],
-    }),
     (0, common_1.Get)(),
-    (0, roles_decorator_1.Roles)(user_role_entity_1.USER_ROLE.USER),
     (0, common_1.UseGuards)(roles_guard_1.RolesGuard),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Query)()),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [req_user_dto_1.ReqUserDto, Object]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "findAll", null);
 __decorate([
@@ -145,7 +146,6 @@ __decorate([
 exports.UsersController = UsersController = __decorate([
     (0, common_1.Controller)('users'),
     (0, swagger_1.ApiTags)('users'),
-    (0, common_1.UseInterceptors)((0, mongoose_class_serializer_interceptor_1.default)(user_entity_1.User)),
     __metadata("design:paramtypes", [users_service_1.UsersService])
 ], UsersController);
 //# sourceMappingURL=users.controller.js.map

@@ -8,6 +8,7 @@ export interface UsersRepositoryInterface
 	findAllWithSubFields(
 		condition: FilterQuery<UserDocument>,
 		projection?: string,
+		options?: any,
 		populate?: string[] | any,
 	): Promise<FindAllResponse<User>>;
 	getUserWithRole(user_id: string): Promise<User>;

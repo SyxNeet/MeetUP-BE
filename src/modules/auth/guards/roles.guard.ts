@@ -20,7 +20,7 @@ export class RolesGuard implements CanActivate {
 		}
 		console.log('roles',roles);
 		const { user }: RequestWithUser = context.switchToHttp().getRequest();
-		console.log('roles',user.role.permissions.map(item => item.guard_name));
-		return roles.includes(user.role.permissions.map(item => item.guard_name) as unknown as string);
+		console.log('roles',user?.role?.permissions.map(item => item.guard_name));
+		return roles.includes(user?.role?.permissions.map(item => item.guard_name) as unknown as string);
 	}
 }

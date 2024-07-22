@@ -31,6 +31,6 @@ import { User, UserDocument } from '../entities/user.entity';
 export declare class UsersRepository extends BaseRepositoryAbstract<UserDocument> implements UsersRepositoryInterface {
     private readonly user_model;
     constructor(user_model: Model<UserDocument>);
-    findAllWithSubFields(condition: FilterQuery<UserDocument>, projection?: string, populate?: string[] | any): Promise<FindAllResponse<UserDocument>>;
+    findAllWithSubFields(condition: FilterQuery<UserDocument>, projection?: string, options?: any, populate?: string[] | any): Promise<FindAllResponse<UserDocument>>;
     getUserWithRole(user_id: string): Promise<User>;
 }

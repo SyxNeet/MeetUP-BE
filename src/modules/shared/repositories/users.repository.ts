@@ -23,12 +23,13 @@ export class UsersRepository
 	async findAllWithSubFields(
 		condition: FilterQuery<UserDocument>,
 		projection?: string,
+		options?: any,
 		populate?: string[] | any,
 	): Promise<FindAllResponse<UserDocument>> {
 		const [count, items] = await Promise.all([
 			this.user_model.countDocuments({ ...condition, deleted_at: null }),
 			this.user_model
-				.find({ ...condition, deleted_at: null }, projection)
+				.find({ ...condition, deleted_at: null }, projection, options)
 				.populate(populate),
 		]);
 		return {
