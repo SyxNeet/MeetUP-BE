@@ -429,7 +429,7 @@ export class AppOrderService {
             const Kiss = Object.keys(pay_data).sort();
 
             let stringHashData: any = '';
-            let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+            let urlRedirect = this.configService.get('PAY_URL') + '?';
             let pay_dataAZ: any = {};
             for await (const item of Kiss) {
                 pay_dataAZ[item] = pay_data[item];
@@ -504,7 +504,7 @@ export class AppOrderService {
         const Kiss = Object.keys(pay_data).sort();
         let pay_dataAZ: any = {};
         let stringHashData: any = '';
-        let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+        let urlRedirect = this.configService.get('PAY_URL') + '?';
         for await (const item of Kiss) {
             pay_dataAZ[item] = pay_data[item];
             urlRedirect +=
@@ -559,7 +559,7 @@ export class AppOrderService {
             const Kiss = Object.keys(pay_data).sort();
 
             let stringHashData: any = '';
-            let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+            let urlRedirect = this.configService.get('PAY_URL') + '?';
             let pay_dataAZ: any = {};
             for await (const item of Kiss) {
                 pay_dataAZ[item] = pay_data[item];

@@ -365,7 +365,7 @@ let AppOrderService = class AppOrderService {
             const lang = nestjs_i18n_1.I18nContext.current().lang;
             const Kiss = Object.keys(pay_data).sort();
             let stringHashData = '';
-            let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+            let urlRedirect = this.configService.get('PAY_URL') + '?';
             let pay_dataAZ = {};
             for await (const item of Kiss) {
                 pay_dataAZ[item] = pay_data[item];
@@ -440,7 +440,7 @@ let AppOrderService = class AppOrderService {
         const Kiss = Object.keys(pay_data).sort();
         let pay_dataAZ = {};
         let stringHashData = '';
-        let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+        let urlRedirect = this.configService.get('PAY_URL') + '?';
         for await (const item of Kiss) {
             pay_dataAZ[item] = pay_data[item];
             urlRedirect +=
@@ -489,7 +489,7 @@ let AppOrderService = class AppOrderService {
             const lang = nestjs_i18n_1.I18nContext.current().lang;
             const Kiss = Object.keys(pay_data).sort();
             let stringHashData = '';
-            let urlRedirect = 'https://mtf.onepay.vn/paygate/vpcpay.op?';
+            let urlRedirect = this.configService.get('PAY_URL') + '?';
             let pay_dataAZ = {};
             for await (const item of Kiss) {
                 pay_dataAZ[item] = pay_data[item];
