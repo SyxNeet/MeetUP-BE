@@ -1,21 +1,41 @@
-import { Gift, GiftSchema, GiftSchemaFactory } from '@modules/shared/entities/gift.entity';
+import { CurencyModule } from '@modules/curency/curency.module';
+import { TourRepository } from '@modules/shared/repositories/tour.repository';
+import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
+import { Tour, TourSchema, TourSchemaFactory } from '@modules/tours/entities/tour.entity';
+import { TourWeatherModule } from '@modules/weathers/weather.module';
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
-import { MongooseModule } from '@nestjs/mongoose';
+import { MongooseModule, getModelToken } from '@nestjs/mongoose';
+import { GiftController } from './gift.controller';
+import { GiftService } from './gift.service';
+import { Gift, GiftSchema, GiftSchemaFactory } from '../../../shared/entities/gift.entity';
+import { GiftRepository } from './repositories/gift.repository';
+import { ToursModule } from '@modules/tours/tours.module';
 
 @Module({
-    imports: [
-        ConfigModule,
-        MongooseModule.forFeatureAsync([
-            {
-                name: Gift.name,
-                useFactory: GiftSchemaFactory,
-            },
-        ]),
-    ],
-    controllers: [],
-    providers: [
-    ],
-    exports: []
+	imports: [
+		MongooseModule.forFeatureAsync([
+			{
+				name: Gift.name,
+				useFactory: GiftSchemaFactory,
+			},
+			{
+				name: Tour.name,
+				useFactory: TourSchemaFactory,
+			},
+		]),
+		CurencyModule,
+		TourPriceModule,
+		TourWeatherModule,
+	],
+	controllers: [GiftController],
+	providers: [
+		GiftService,
+		{ provide: 'ToursRepositoryInterface', useClass: TourRepository },
+		{
+			provide: 'GiftRepositoryInterface',
+			useClass: GiftRepository,
+		},
+	],
+	exports: [GiftService]
 })
 export class GiftModule { }

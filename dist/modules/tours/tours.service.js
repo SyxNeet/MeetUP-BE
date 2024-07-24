@@ -37,6 +37,26 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
         this.configService = configService;
         this.rabbitMqService = rabbitMqService;
     }
+    async findAll(filter, projection, options) {
+        try {
+            const lang = nestjs_i18n_1.I18nContext.current().lang;
+            const dataList = await this.main_repository.findAll(filter, projection, options);
+            let data = [];
+            if (dataList) {
+                for await (const index of dataList.items) {
+                    const info = await this.genContent(index?._id, lang);
+                    data.push(info);
+                }
+            }
+            return {
+                count: dataList?.count,
+                items: data
+            };
+        }
+        catch (error) {
+            throw error;
+        }
+    }
     async findOne(id) {
         try {
             const lang = nestjs_i18n_1.I18nContext.current().lang;

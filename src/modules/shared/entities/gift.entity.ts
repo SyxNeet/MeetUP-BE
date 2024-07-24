@@ -37,10 +37,11 @@ export class Gift extends BaseEntity {
             {
                 type: mongoose.Schema.Types.ObjectId,
                 ref: Tour.name,
+                autopopulate: true,
             }
         ]
     })
-    tourId: IdMongodb[];
+    tourId: Tour[];
 
     @Prop({
         type: [
@@ -51,7 +52,7 @@ export class Gift extends BaseEntity {
             }
         ]
     })
-    locationId: IdMongodb[];
+    locationId: Location[];
 
     @Prop({
         type: [

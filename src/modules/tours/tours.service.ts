@@ -33,6 +33,30 @@ export class ToursService extends BaseServiceAbstract<Tour> {
         super(main_repository);
     }
 
+    async findAll(
+        filter: any,
+        projection?: string,
+        options?: object
+    ) {
+        try {
+            const lang = I18nContext.current().lang;
+            const dataList: any = await this.main_repository.findAll(filter, projection, options);
+            let data = []
+            if (dataList) {
+                for await (const index of dataList.items) {
+                    const info = await this.genContent(index?._id, lang)
+                    data.push(info);
+                }
+            }
+            return {
+                count: dataList?.count,
+                items: data
+            };
+
+        } catch (error) {
+            throw error;
+        }
+    }
     async findOne(id: IdMongodb) {
         try {
             const lang = I18nContext.current().lang;

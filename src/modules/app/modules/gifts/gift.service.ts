@@ -63,7 +63,7 @@ export class AppGiftService {
         const data = await this.main_repository.findOneById(id)
         let listTour:any = [];
         for await(const item of data?.tourId) {
-            const content = await this.tour_service.genContent(item, {
+            const content = await this.tour_service.genContent(item as any, {
                 curency,
                 user
             });

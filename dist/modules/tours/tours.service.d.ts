@@ -21,6 +21,10 @@ export declare class ToursService extends BaseServiceAbstract<Tour> {
     private readonly configService;
     private readonly rabbitMqService;
     constructor(main_repository: ToursRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, content_service: TourContentService, schedule_service: TourScheduleService, price_service: TourPriceService, service_service: TourServiceService, configService: ConfigService, rabbitMqService: RabbitMqService);
+    findAll(filter: any, projection?: string, options?: object): Promise<{
+        count: any;
+        items: any[];
+    }>;
     findOne(id: IdMongodb): Promise<any>;
     createModify(create_dto: CreateTourDto, user: any): Promise<Tour>;
     update_by(id: IdMongodb, update_dto: UpdateTourDto, user: any): Promise<any>;
