@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { Files } from '@modules/files/entities/files.entity';
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { EStatus } from '@modules/shared/enums/status.enum';
@@ -45,12 +46,12 @@ export declare class Vendor extends BaseEntity {
     author: IdMongodb;
 }
 export declare const VendorSchema: mongoose.Schema<Vendor, mongoose.Model<Vendor, any, any, any, mongoose.Document<unknown, any, Vendor> & Vendor & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Vendor, mongoose.Document<unknown, {}, mongoose.FlatRecord<Vendor>> & mongoose.FlatRecord<Vendor> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;
 export declare const VendorSchemaFactory: () => mongoose.Schema<Vendor, mongoose.Model<Vendor, any, any, any, mongoose.Document<unknown, any, Vendor> & Vendor & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Vendor, mongoose.Document<unknown, {}, mongoose.FlatRecord<Vendor>> & mongoose.FlatRecord<Vendor> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;

@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import mongoose, { HydratedDocument } from 'mongoose';
 import { User } from './user.entity';
 import { BaseEntity } from '../base/base.entity';
@@ -33,12 +34,12 @@ export declare class RecentlViewed extends BaseEntity {
     userId: User;
 }
 export declare const RecentlViewedSchema: mongoose.Schema<RecentlViewed, mongoose.Model<RecentlViewed, any, any, any, mongoose.Document<unknown, any, RecentlViewed> & RecentlViewed & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, RecentlViewed, mongoose.Document<unknown, {}, mongoose.FlatRecord<RecentlViewed>> & mongoose.FlatRecord<RecentlViewed> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>>;
 export declare const RecentlViewedSchemaFactory: () => mongoose.Schema<RecentlViewed, mongoose.Model<RecentlViewed, any, any, any, mongoose.Document<unknown, any, RecentlViewed> & RecentlViewed & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, RecentlViewed, mongoose.Document<unknown, {}, mongoose.FlatRecord<RecentlViewed>> & mongoose.FlatRecord<RecentlViewed> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>>;

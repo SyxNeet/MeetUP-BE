@@ -13,7 +13,6 @@ exports.CurencySchemaFactory = exports.CurencySchema = exports.Curency = exports
 const openapi = require("@nestjs/swagger");
 const base_entity_1 = require("../../shared/base/base.entity");
 const mongoose_1 = require("@nestjs/mongoose");
-const mongoose_2 = require("mongoose");
 var ECurency;
 (function (ECurency) {
     ECurency["usd"] = "usd";
@@ -22,14 +21,13 @@ var ECurency;
 })(ECurency || (exports.ECurency = ECurency = {}));
 let Curency = class Curency extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { slug: { required: true, type: () => String }, name: { required: true, type: () => String }, is_default: { required: true, type: () => Boolean }, transfer: { required: true, type: () => Number }, buy: { required: true, type: () => Number }, sell: { required: true, type: () => Number }, icon: { required: true, type: () => String }, symbol: { required: true, type: () => String }, author: { required: true, type: () => Object } };
+        return { slug: { required: true, type: () => String }, name: { required: true, type: () => String }, is_default: { required: true, type: () => Boolean }, transfer: { required: true, type: () => Number }, buy: { required: true, type: () => Number }, sell: { required: true, type: () => Number }, icon: { required: true, type: () => String }, symbol: { required: true, type: () => String } };
     }
 };
 exports.Curency = Curency;
 __decorate([
     (0, mongoose_1.Prop)({
         required: true,
-        enum: ECurency
     }),
     __metadata("design:type", String)
 ], Curency.prototype, "slug", void 0);
@@ -76,15 +74,17 @@ __decorate([
     }),
     __metadata("design:type", String)
 ], Curency.prototype, "symbol", void 0);
-__decorate([
-    (0, mongoose_1.Prop)({
-        type: mongoose_2.default.Schema.Types.ObjectId,
-        ref: 'User',
-    }),
-    __metadata("design:type", Object)
-], Curency.prototype, "author", void 0);
 exports.Curency = Curency = __decorate([
-    (0, mongoose_1.Schema)({ timestamps: true })
+    (0, mongoose_1.Schema)({
+        timestamps: {
+            createdAt: 'created_at',
+            updatedAt: 'updated_at',
+        },
+        toJSON: {
+            getters: true,
+            virtuals: true,
+        },
+    })
 ], Curency);
 exports.CurencySchema = mongoose_1.SchemaFactory.createForClass(Curency);
 exports.CurencySchema.index({ slug: -1 }, { unique: true });

@@ -20,6 +20,7 @@ import { CurencyService } from './curency.service';
 import { CreateCurencyDto } from './dto/create-curency.dto';
 import { UpdateCurencyDto } from './dto/update-curency.dto';
 import { Curency } from './entities/curency.entity';
+import { ReqCurencyDto } from './dto/req.curency.dto';
 
 const className = 'curency';
 @ApiTags(className)
@@ -28,23 +29,22 @@ export class CurencyController {
     constructor(private readonly mainService: CurencyService) { }
 
     @Get()
-    // @ApiBearerAuth()
-    // @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
     async findAll(
-        @Param('idTour') idTour: IdMongodb,
-        @Query('offset', ParseIntPipe) offset: number,
-        @Query('limit', ParseIntPipe) limit: number,
-        @Query() query: any, @Request() req
+        @Query() query: ReqCurencyDto,
+        @Request() req
     ): Promise<any> {
-        return this.mainService.findAll({}, null, {
-            skip: offset,
-            limit: limit
+        const { page, limit, ...filter } = query;
+        return this.mainService.serviceFilterAll(filter, null, {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
         });
     }
 
     @Get(':id')
-    // @ApiBearerAuth()
-    // @UseGuards(JwtAccessTokenGuard)
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
     async GetById(
         @Param('id') id: IdMongodb
     ): Promise<any> {
@@ -65,7 +65,6 @@ export class CurencyController {
     @Patch(':id')
     @ApiBearerAuth()
     @UseGuards(PoliciesGuard)
-    @CheckPolicies((ability: AppAbility) => ability.can(Action.Update, Curency))
     @UseGuards(JwtAccessTokenGuard)
     async update(@Param('id') id: string, @Body() body: UpdateCurencyDto, @Request() req) {
         return this.mainService.update_by(id, {
@@ -76,7 +75,6 @@ export class CurencyController {
     @Delete(':id')
     @ApiBearerAuth()
     @UseGuards(PoliciesGuard)
-    @CheckPolicies((ability: AppAbility) => ability.can(Action.Delete, Curency))
     @UseGuards(JwtAccessTokenGuard)
     async delete(@Param('id') id: string, @Request() req) {
         return this.mainService.delete(id, req.user);
@@ -85,7 +83,6 @@ export class CurencyController {
     @Delete('permanently/:id')
     @ApiBearerAuth()
     @UseGuards(PoliciesGuard)
-    @CheckPolicies((ability: AppAbility) => ability.can(Action.Delete, Curency))
     @UseGuards(JwtAccessTokenGuard)
     async permanentlyDelete(@Param('id') id: string, @Request() req) {
         return this.mainService.permanentlyDelete(id, req.user);

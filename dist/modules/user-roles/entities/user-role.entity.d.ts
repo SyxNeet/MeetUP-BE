@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import mongoose, { HydratedDocument } from 'mongoose';
 import { Permission } from '@modules/permissions/entities/permission.entity';
@@ -38,7 +39,7 @@ export declare class UserRole extends BaseEntity {
     _description: string;
 }
 export declare const UserRoleSchema: mongoose.Schema<UserRole, mongoose.Model<UserRole, any, any, any, mongoose.Document<unknown, any, UserRole> & UserRole & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../../shared/types/common.type").IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, UserRole, mongoose.Document<unknown, {}, mongoose.FlatRecord<UserRole>> & mongoose.FlatRecord<UserRole> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../../shared/types/common.type").IdMongodb;
 }>>;

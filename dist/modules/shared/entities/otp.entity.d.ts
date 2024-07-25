@@ -22,7 +22,9 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
+import { IdMongodb } from '@modules/shared/types/common.type';
 import * as mongoose from 'mongoose';
 export type OtpDocument = mongoose.HydratedDocument<Otp>;
 export declare class Otp extends BaseEntity {
@@ -32,7 +34,7 @@ export declare class Otp extends BaseEntity {
     status: boolean;
 }
 export declare const OtpSchema: mongoose.Schema<Otp, mongoose.Model<Otp, any, any, any, mongoose.Document<unknown, any, Otp> & Otp & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Otp, mongoose.Document<unknown, {}, mongoose.FlatRecord<Otp>> & mongoose.FlatRecord<Otp> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;

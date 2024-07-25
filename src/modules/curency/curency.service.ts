@@ -8,6 +8,7 @@ import { Curency } from './entities/curency.entity';
 import { CurencyRepositoryInterface } from './interfaces/curency.interface';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { Cache } from 'cache-manager';
+import { ResCurencyItem } from './dto/res.curency.dto';
 
 @Injectable()
 export class CurencyService extends BaseServiceAbstract<Curency> {
@@ -25,16 +26,21 @@ export class CurencyService extends BaseServiceAbstract<Curency> {
         return await this.main_repository.findAllNoCount({});
     }
 
-    // async findAll(
-    //     filter?: object,
-    //     projection?: string
-    // ) {
-    //     return await this.tour_repository.findAllWithSubFields(
-    //         filter,
-    //         projection,
-    //         ['role'],
-    //     );
-    // }
+    async serviceFilterAll(
+        filter?: object,
+        projection?: string,
+        options?: object
+    ) {
+        const data = await this.main_repository.findAll(
+            filter,
+            projection,
+            options
+        );
+        return {
+            count: data.count,
+            items: data.items.map(item => new ResCurencyItem(item))
+        }
+    }
 
     async createBy(idTour: IdMongodb, create_dto: CreateCurencyDto, user): Promise<Curency> {
         // let user_role = await this.user_roles_service.findOneByCondition({

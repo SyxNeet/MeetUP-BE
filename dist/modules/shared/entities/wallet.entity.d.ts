@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import * as mongoose from 'mongoose';
 import { IdMongodb } from '../types/common.type';
@@ -40,12 +41,12 @@ export declare class Wallet extends BaseEntity {
     messager: string;
 }
 export declare const WalletSchema: mongoose.Schema<Wallet, mongoose.Model<Wallet, any, any, any, mongoose.Document<unknown, any, Wallet> & Wallet & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Wallet, mongoose.Document<unknown, {}, mongoose.FlatRecord<Wallet>> & mongoose.FlatRecord<Wallet> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;
 export declare const WalletSchemaFactory: () => mongoose.Schema<Wallet, mongoose.Model<Wallet, any, any, any, mongoose.Document<unknown, any, Wallet> & Wallet & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Wallet, mongoose.Document<unknown, {}, mongoose.FlatRecord<Wallet>> & mongoose.FlatRecord<Wallet> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;

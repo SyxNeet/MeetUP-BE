@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import mongoose, { HydratedDocument } from 'mongoose';
@@ -35,12 +36,12 @@ export declare class TourContent extends BaseEntity {
     tourId: IdMongodb;
 }
 export declare const TourContentSchema: mongoose.Schema<TourContent, mongoose.Model<TourContent, any, any, any, mongoose.Document<unknown, any, TourContent> & TourContent & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, TourContent, mongoose.Document<unknown, {}, mongoose.FlatRecord<TourContent>> & mongoose.FlatRecord<TourContent> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;
 export declare const TourContentSchemaFactory: () => mongoose.Schema<TourContent, mongoose.Model<TourContent, any, any, any, mongoose.Document<unknown, any, TourContent> & TourContent & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, TourContent, mongoose.Document<unknown, {}, mongoose.FlatRecord<TourContent>> & mongoose.FlatRecord<TourContent> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;

@@ -14,18 +14,49 @@ const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class CreateCurencyDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String, maxLength: 50 }, slug: { required: false, type: () => String, minLength: 50 } };
+        return { name: { required: true, type: () => String, maxLength: 50 }, slug: { required: true, type: () => String }, icon: { required: true, type: () => String }, symbol: { required: true, type: () => String }, buy: { required: true, type: () => Number }, sell: { required: true, type: () => Number }, transfer: { required: true, type: () => Number }, is_default: { required: true, type: () => Boolean } };
     }
 }
 exports.CreateCurencyDto = CreateCurencyDto;
 __decorate([
     (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsString)(),
     (0, class_validator_1.MaxLength)(50),
     __metadata("design:type", String)
 ], CreateCurencyDto.prototype, "name", void 0);
 __decorate([
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.MinLength)(50),
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateCurencyDto.prototype, "slug", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateCurencyDto.prototype, "icon", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateCurencyDto.prototype, "symbol", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsNumber)(),
+    __metadata("design:type", Number)
+], CreateCurencyDto.prototype, "buy", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsNumber)(),
+    __metadata("design:type", Number)
+], CreateCurencyDto.prototype, "sell", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsNumber)(),
+    __metadata("design:type", Number)
+], CreateCurencyDto.prototype, "transfer", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsBoolean)(),
+    __metadata("design:type", Boolean)
+], CreateCurencyDto.prototype, "is_default", void 0);
 //# sourceMappingURL=create-curency.dto.js.map

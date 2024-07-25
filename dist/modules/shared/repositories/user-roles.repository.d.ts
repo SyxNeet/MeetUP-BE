@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { Model } from 'mongoose';
 import { UserRoleDocument } from '@modules/user-roles/entities/user-role.entity';
 import { UserRolesRepositoryInterface } from '@modules/user-roles/interfaces/user-roles.interface';

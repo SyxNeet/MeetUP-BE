@@ -11,11 +11,19 @@ export enum ECurency {
   vnd = "vnd",
   cny = "cny"
 }
-@Schema({ timestamps: true })
+@Schema({
+  timestamps: {
+      createdAt: 'created_at',
+      updatedAt: 'updated_at',
+  },
+  toJSON: {
+      getters: true,
+      virtuals: true,
+  },
+})
 export class Curency extends BaseEntity {
   @Prop({
     required: true,
-    enum: ECurency
   })
   slug: string;
 
@@ -54,12 +62,6 @@ export class Curency extends BaseEntity {
     required: true
   })
   symbol: string;
-
-  @Prop({
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
-  })
-  author: IdMongodb;
 }
 
 export const CurencySchema = SchemaFactory.createForClass(Curency);

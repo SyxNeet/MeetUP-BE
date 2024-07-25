@@ -6,7 +6,16 @@ import { NextFunction } from 'express';
 
 export type LangDocument = HydratedDocument<Lang>;
 
-@Schema({ timestamps: true })
+@Schema({
+  timestamps: {
+      createdAt: 'created_at',
+      updatedAt: 'updated_at',
+  },
+  toJSON: {
+      getters: true,
+      virtuals: true,
+  },
+})
 export class Lang extends BaseEntity {
   @Prop()
   slug: string;

@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import mongoose, { HydratedDocument } from 'mongoose';
 import { User } from './user.entity';
@@ -34,7 +35,7 @@ export declare class Image extends BaseEntity {
     author: User;
 }
 export declare const ImageSchema: mongoose.Schema<Image, mongoose.Model<Image, any, any, any, mongoose.Document<unknown, any, Image> & Image & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Image, mongoose.Document<unknown, {}, mongoose.FlatRecord<Image>> & mongoose.FlatRecord<Image> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>>;

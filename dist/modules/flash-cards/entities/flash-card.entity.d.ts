@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { User } from '@modules/shared/entities/user.entity';
 import { Topic } from '@modules/topics/entities/topic.entity';
@@ -39,7 +40,7 @@ export declare class FlashCard extends BaseEntity {
     topics: Topic[];
 }
 export declare const FlashCardSchema: mongoose.Schema<FlashCard, mongoose.Model<FlashCard, any, any, any, mongoose.Document<unknown, any, FlashCard> & FlashCard & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../../shared/types/common.type").IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, FlashCard, mongoose.Document<unknown, {}, mongoose.FlatRecord<FlashCard>> & mongoose.FlatRecord<FlashCard> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../../shared/types/common.type").IdMongodb;
 }>>;

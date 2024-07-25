@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import mongoose, { HydratedDocument } from 'mongoose';
 import { IdMongodb } from '@modules/shared/types/common.type';
@@ -34,12 +35,12 @@ export declare class Lang extends BaseEntity {
     author: IdMongodb;
 }
 export declare const LangSchema: mongoose.Schema<Lang, mongoose.Model<Lang, any, any, any, mongoose.Document<unknown, any, Lang> & Lang & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Lang, mongoose.Document<unknown, {}, mongoose.FlatRecord<Lang>> & mongoose.FlatRecord<Lang> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;
 export declare const LangSchemaFactory: () => mongoose.Schema<Lang, mongoose.Model<Lang, any, any, any, mongoose.Document<unknown, any, Lang> & Lang & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Lang, mongoose.Document<unknown, {}, mongoose.FlatRecord<Lang>> & mongoose.FlatRecord<Lang> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;

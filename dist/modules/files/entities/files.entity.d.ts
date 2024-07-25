@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import * as mongoose from 'mongoose';
@@ -36,12 +37,12 @@ export declare class Files extends BaseEntity {
     alt: string;
 }
 export declare const FilesSchema: mongoose.Schema<Files, mongoose.Model<Files, any, any, any, mongoose.Document<unknown, any, Files> & Files & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Files, mongoose.Document<unknown, {}, mongoose.FlatRecord<Files>> & mongoose.FlatRecord<Files> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;
 export declare const FilesSchemaFactory: () => mongoose.Schema<Files, mongoose.Model<Files, any, any, any, mongoose.Document<unknown, any, Files> & Files & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Files, mongoose.Document<unknown, {}, mongoose.FlatRecord<Files>> & mongoose.FlatRecord<Files> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;

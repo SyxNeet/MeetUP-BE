@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { HydratedDocument } from 'mongoose';
 export type CommisisonDocument = HydratedDocument<Commission>;
@@ -35,12 +36,12 @@ export declare class Commission extends BaseEntity {
     commisison_type: COMMISSION_TYPE;
 }
 export declare const CommissionSchema: import("mongoose").Schema<Commission, import("mongoose").Model<Commission, any, any, any, import("mongoose").Document<unknown, any, Commission> & Commission & Required<{
-    _id: string | import("mongoose").Schema.Types.ObjectId;
+    _id: import("../../shared/types/common.type").IdMongodb;
 }>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Commission, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Commission>> & import("mongoose").FlatRecord<Commission> & Required<{
-    _id: string | import("mongoose").Schema.Types.ObjectId;
+    _id: import("../../shared/types/common.type").IdMongodb;
 }>>;
 export declare const CommisisonSchemaFactory: () => import("mongoose").Schema<Commission, import("mongoose").Model<Commission, any, any, any, import("mongoose").Document<unknown, any, Commission> & Commission & Required<{
-    _id: string | import("mongoose").Schema.Types.ObjectId;
+    _id: import("../../shared/types/common.type").IdMongodb;
 }>, any>, {}, {}, {}, {}, import("mongoose").DefaultSchemaOptions, Commission, import("mongoose").Document<unknown, {}, import("mongoose").FlatRecord<Commission>> & import("mongoose").FlatRecord<Commission> & Required<{
-    _id: string | import("mongoose").Schema.Types.ObjectId;
+    _id: import("../../shared/types/common.type").IdMongodb;
 }>>;

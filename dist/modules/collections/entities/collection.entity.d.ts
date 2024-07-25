@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { User } from '@modules/shared/entities/user.entity';
 import * as mongoose from 'mongoose';
@@ -43,7 +44,7 @@ export declare class Collection extends BaseEntity {
     user: User;
 }
 export declare const CollectionSchema: mongoose.Schema<Collection, mongoose.Model<Collection, any, any, any, mongoose.Document<unknown, any, Collection> & Collection & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../../shared/types/common.type").IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Collection, mongoose.Document<unknown, {}, mongoose.FlatRecord<Collection>> & mongoose.FlatRecord<Collection> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../../shared/types/common.type").IdMongodb;
 }>>;

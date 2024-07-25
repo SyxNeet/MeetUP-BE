@@ -22,8 +22,10 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { Files } from '@modules/files/entities/files.entity';
 import { BaseEntity } from '@modules/shared/base/base.entity';
+import { IdMongodb } from '@modules/shared/types/common.type';
 import * as mongoose from 'mongoose';
 import { Location } from './location.entity';
 import { Tour } from '@modules/tours/entities/tour.entity';
@@ -36,12 +38,12 @@ export declare class Gift extends BaseEntity {
     images: Files[];
 }
 export declare const GiftSchema: mongoose.Schema<Gift, mongoose.Model<Gift, any, any, any, mongoose.Document<unknown, any, Gift> & Gift & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Gift, mongoose.Document<unknown, {}, mongoose.FlatRecord<Gift>> & mongoose.FlatRecord<Gift> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;
 export declare const GiftSchemaFactory: () => mongoose.Schema<Gift, mongoose.Model<Gift, any, any, any, mongoose.Document<unknown, any, Gift> & Gift & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Gift, mongoose.Document<unknown, {}, mongoose.FlatRecord<Gift>> & mongoose.FlatRecord<Gift> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;

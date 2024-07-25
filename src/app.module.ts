@@ -41,6 +41,8 @@ import { CMSModule } from '@modules/cms/cms.module';
 import { TripadvisorModule } from '@modules/tripadvisor/tripadvisor.module';
 import { RabbitMQModule } from '@golevelup/nestjs-rabbitmq';
 import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
+import { NewModule } from '@modules/news/new.module';
+import { CategoryModule } from '@modules/categories/category.module';
 @Module({
   imports: [
     // ThrottlerModule.forRoot({
@@ -150,10 +152,9 @@ import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
     BookmarkModule,
     LocationModule,
     SpecialModule,
+    NewModule,
     CMSModule,
-    // TourScheduleModule,
-    // TourPriceModule,
-    // TourHiglightModule,
+    CategoryModule,
     // Kafka
     // KafkaModule,
     TripadvisorModule,

@@ -17,6 +17,7 @@ const casl_ability_factory_1 = require("../../casl/casl-ability.factory");
 const base_abstract_service_1 = require("../shared/services/base.abstract.service");
 const common_1 = require("@nestjs/common");
 const cache_manager_1 = require("@nestjs/cache-manager");
+const res_curency_dto_1 = require("./dto/res.curency.dto");
 let CurencyService = class CurencyService extends base_abstract_service_1.BaseServiceAbstract {
     constructor(main_repository, caslAbilityFactory, cacheService) {
         super(main_repository);
@@ -26,6 +27,13 @@ let CurencyService = class CurencyService extends base_abstract_service_1.BaseSe
     }
     async getAll() {
         return await this.main_repository.findAllNoCount({});
+    }
+    async serviceFilterAll(filter, projection, options) {
+        const data = await this.main_repository.findAll(filter, projection, options);
+        return {
+            count: data.count,
+            items: data.items.map(item => new res_curency_dto_1.ResCurencyItem(item))
+        };
     }
     async createBy(idTour, create_dto, user) {
         const tour = await this.main_repository.create({

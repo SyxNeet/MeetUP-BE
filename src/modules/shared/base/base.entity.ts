@@ -1,9 +1,10 @@
 import { Prop } from '@nestjs/mongoose';
 import { Expose, Transform } from 'class-transformer';
 import { ObjectId } from 'mongoose';
+import { IdMongodb } from '../types/common.type';
 
 export class BaseEntity {
-	_id?: ObjectId | string;
+	_id?: IdMongodb;
 
 	@Expose()
 	@Transform((value) => value.obj?._id?.toString(), { toClassOnly: true })

@@ -42,6 +42,8 @@ const special_module_1 = require("./modules/specials/special.module");
 const cms_module_1 = require("./modules/cms/cms.module");
 const tripadvisor_module_1 = require("./modules/tripadvisor/tripadvisor.module");
 const rabbitmq_module_1 = require("./modules/rabbitmq/rabbitmq.module");
+const new_module_1 = require("./modules/news/new.module");
+const category_module_1 = require("./modules/categories/category.module");
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(i18n_middleware_1.I18nMiddleware).exclude('app/order/(.*)/thank', 'app/order/ipn').forRoutes('*');
@@ -135,7 +137,9 @@ exports.AppModule = AppModule = __decorate([
             bookmark_module_1.BookmarkModule,
             location_module_1.LocationModule,
             special_module_1.SpecialModule,
+            new_module_1.NewModule,
             cms_module_1.CMSModule,
+            category_module_1.CategoryModule,
             tripadvisor_module_1.TripadvisorModule,
             rabbitmq_module_1.RabbitMqModule,
         ],

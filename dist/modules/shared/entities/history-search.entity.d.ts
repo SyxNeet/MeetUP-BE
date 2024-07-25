@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import * as mongoose from 'mongoose';
@@ -31,12 +32,12 @@ export declare class HistorySearch extends BaseEntity {
     userId: IdMongodb;
 }
 export declare const HistorySearchSchema: mongoose.Schema<HistorySearch, mongoose.Model<HistorySearch, any, any, any, mongoose.Document<unknown, any, HistorySearch> & HistorySearch & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, HistorySearch, mongoose.Document<unknown, {}, mongoose.FlatRecord<HistorySearch>> & mongoose.FlatRecord<HistorySearch> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;
 export declare const HistorySearchSchemaFactory: () => mongoose.Schema<HistorySearch, mongoose.Model<HistorySearch, any, any, any, mongoose.Document<unknown, any, HistorySearch> & HistorySearch & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, HistorySearch, mongoose.Document<unknown, {}, mongoose.FlatRecord<HistorySearch>> & mongoose.FlatRecord<HistorySearch> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;

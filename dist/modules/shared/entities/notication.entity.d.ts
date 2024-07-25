@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import mongoose, { HydratedDocument } from 'mongoose';
 import { EStatus } from '../enums/status.enum';
 import { BaseEntity } from '../base/base.entity';
@@ -36,12 +37,12 @@ export declare class Notication extends BaseEntity {
     userId: string;
 }
 export declare const NoticationSchema: mongoose.Schema<Notication, mongoose.Model<Notication, any, any, any, mongoose.Document<unknown, any, Notication> & Notication & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Notication, mongoose.Document<unknown, {}, mongoose.FlatRecord<Notication>> & mongoose.FlatRecord<Notication> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>>;
 export declare const NoticationSchemaFactory: () => mongoose.Schema<Notication, mongoose.Model<Notication, any, any, any, mongoose.Document<unknown, any, Notication> & Notication & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Notication, mongoose.Document<unknown, {}, mongoose.FlatRecord<Notication>> & mongoose.FlatRecord<Notication> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>>;

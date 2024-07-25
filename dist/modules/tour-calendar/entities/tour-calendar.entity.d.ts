@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import mongoose, { HydratedDocument } from 'mongoose';
@@ -32,12 +33,12 @@ export declare class TourCalendar extends BaseEntity {
     tourId: IdMongodb;
 }
 export declare const TourCalendarSchema: mongoose.Schema<TourCalendar, mongoose.Model<TourCalendar, any, any, any, mongoose.Document<unknown, any, TourCalendar> & TourCalendar & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, TourCalendar, mongoose.Document<unknown, {}, mongoose.FlatRecord<TourCalendar>> & mongoose.FlatRecord<TourCalendar> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;
 export declare const TourCalendarSchemaFactory: () => mongoose.Schema<TourCalendar, mongoose.Model<TourCalendar, any, any, any, mongoose.Document<unknown, any, TourCalendar> & TourCalendar & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, TourCalendar, mongoose.Document<unknown, {}, mongoose.FlatRecord<TourCalendar>> & mongoose.FlatRecord<TourCalendar> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;

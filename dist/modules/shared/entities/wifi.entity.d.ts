@@ -22,7 +22,9 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
+import { IdMongodb } from '@modules/shared/types/common.type';
 import * as mongoose from 'mongoose';
 export type WifiDocument = mongoose.HydratedDocument<Wifi>;
 export declare class Wifi extends BaseEntity {
@@ -30,12 +32,12 @@ export declare class Wifi extends BaseEntity {
     vendorId: string;
 }
 export declare const WifiSchema: mongoose.Schema<Wifi, mongoose.Model<Wifi, any, any, any, mongoose.Document<unknown, any, Wifi> & Wifi & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Wifi, mongoose.Document<unknown, {}, mongoose.FlatRecord<Wifi>> & mongoose.FlatRecord<Wifi> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;
 export declare const WifiSchemaFactory: () => mongoose.Schema<Wifi, mongoose.Model<Wifi, any, any, any, mongoose.Document<unknown, any, Wifi> & Wifi & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Wifi, mongoose.Document<unknown, {}, mongoose.FlatRecord<Wifi>> & mongoose.FlatRecord<Wifi> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;

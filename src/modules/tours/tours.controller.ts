@@ -32,8 +32,8 @@ export class ToursController {
     ) { }
 
     @Get()
-    // @ApiBearerAuth()
-    // @UseGuards(JwtAuthGuard)
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
     async findAll(
         // @Query('page', ParseIntPipe) page: number,
         // @Query('limit', ParseIntPipe) limit: number,
@@ -47,8 +47,8 @@ export class ToursController {
     }
 
     @Get(':id')
-    // @ApiBearerAuth()
-    // @UseGuards(JwtAccessTokenGuard)
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
     async GetById(
         @Param('id') id: IdMongodb
     ): Promise<any> {

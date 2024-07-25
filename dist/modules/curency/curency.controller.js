@@ -15,23 +15,23 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.CurencyController = void 0;
 const openapi = require("@nestjs/swagger");
 const Policies_guard_1 = require("../auth/guards/Policies.guard");
-const common_type_1 = require("../shared/types/common.type");
 const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
 const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard");
 const curency_service_1 = require("./curency.service");
 const create_curency_dto_1 = require("./dto/create-curency.dto");
 const update_curency_dto_1 = require("./dto/update-curency.dto");
-const curency_entity_1 = require("./entities/curency.entity");
+const req_curency_dto_1 = require("./dto/req.curency.dto");
 const className = 'curency';
 let CurencyController = class CurencyController {
     constructor(mainService) {
         this.mainService = mainService;
     }
-    async findAll(idTour, offset, limit, query, req) {
-        return this.mainService.findAll({}, null, {
-            skip: offset,
-            limit: limit
+    async findAll(query, req) {
+        const { page, limit, ...filter } = query;
+        return this.mainService.serviceFilterAll(filter, null, {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
         });
     }
     async GetById(id) {
@@ -55,18 +55,19 @@ let CurencyController = class CurencyController {
 exports.CurencyController = CurencyController;
 __decorate([
     (0, common_1.Get)(),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Param)('idTour')),
-    __param(1, (0, common_1.Query)('offset', common_1.ParseIntPipe)),
-    __param(2, (0, common_1.Query)('limit', common_1.ParseIntPipe)),
-    __param(3, (0, common_1.Query)()),
-    __param(4, (0, common_1.Request)()),
+    __param(0, (0, common_1.Query)()),
+    __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Number, Number, Object, Object]),
+    __metadata("design:paramtypes", [req_curency_dto_1.ReqCurencyDto, Object]),
     __metadata("design:returntype", Promise)
 ], CurencyController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)(':id'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __metadata("design:type", Function),
@@ -89,7 +90,6 @@ __decorate([
     (0, common_1.Patch)(':id'),
     (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(Policies_guard_1.PoliciesGuard),
-    (0, Policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Update, curency_entity_1.Curency)),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: require("./entities/curency.entity").Curency }),
     __param(0, (0, common_1.Param)('id')),
@@ -103,7 +103,6 @@ __decorate([
     (0, common_1.Delete)(':id'),
     (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(Policies_guard_1.PoliciesGuard),
-    (0, Policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Delete, curency_entity_1.Curency)),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Boolean }),
     __param(0, (0, common_1.Param)('id')),
@@ -116,7 +115,6 @@ __decorate([
     (0, common_1.Delete)('permanently/:id'),
     (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(Policies_guard_1.PoliciesGuard),
-    (0, Policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Delete, curency_entity_1.Curency)),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Boolean }),
     __param(0, (0, common_1.Param)('id')),

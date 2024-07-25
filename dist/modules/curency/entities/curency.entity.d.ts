@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import mongoose, { HydratedDocument } from 'mongoose';
 import { IdMongodb } from '@modules/shared/types/common.type';
@@ -40,15 +41,14 @@ export declare class Curency extends BaseEntity {
     sell: number;
     icon: string;
     symbol: string;
-    author: IdMongodb;
 }
 export declare const CurencySchema: mongoose.Schema<Curency, mongoose.Model<Curency, any, any, any, mongoose.Document<unknown, any, Curency> & Curency & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Curency, mongoose.Document<unknown, {}, mongoose.FlatRecord<Curency>> & mongoose.FlatRecord<Curency> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;
 export declare const CurencySchemaFactory: () => mongoose.Schema<Curency, mongoose.Model<Curency, any, any, any, mongoose.Document<unknown, any, Curency> & Curency & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Curency, mongoose.Document<unknown, {}, mongoose.FlatRecord<Curency>> & mongoose.FlatRecord<Curency> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;

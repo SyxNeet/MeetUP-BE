@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import * as mongoose from 'mongoose';
 export type TransactionDocument = mongoose.HydratedDocument<Transaction>;
@@ -31,12 +32,12 @@ export declare class Transaction extends BaseEntity {
     data: Record<string, any>;
 }
 export declare const TransactionSchema: mongoose.Schema<Transaction, mongoose.Model<Transaction, any, any, any, mongoose.Document<unknown, any, Transaction> & Transaction & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Transaction, mongoose.Document<unknown, {}, mongoose.FlatRecord<Transaction>> & mongoose.FlatRecord<Transaction> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>>;
 export declare const TransactionSchemaFactory: () => mongoose.Schema<Transaction, mongoose.Model<Transaction, any, any, any, mongoose.Document<unknown, any, Transaction> & Transaction & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Transaction, mongoose.Document<unknown, {}, mongoose.FlatRecord<Transaction>> & mongoose.FlatRecord<Transaction> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: import("../types/common.type").IdMongodb;
 }>>;

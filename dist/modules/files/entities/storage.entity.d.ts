@@ -22,7 +22,9 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseEntity } from '@modules/shared/base/base.entity';
+import { IdMongodb } from '@modules/shared/types/common.type';
 import * as mongoose from 'mongoose';
 export type StorageDocument = mongoose.HydratedDocument<Storage>;
 export declare class Storage extends BaseEntity {
@@ -31,7 +33,7 @@ export declare class Storage extends BaseEntity {
     config: any;
 }
 export declare const StorageSchema: mongoose.Schema<Storage, mongoose.Model<Storage, any, any, any, mongoose.Document<unknown, any, Storage> & Storage & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, Storage, mongoose.Document<unknown, {}, mongoose.FlatRecord<Storage>> & mongoose.FlatRecord<Storage> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;

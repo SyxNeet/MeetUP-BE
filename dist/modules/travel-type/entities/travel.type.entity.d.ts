@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import mongoose, { HydratedDocument } from 'mongoose';
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
@@ -37,12 +38,12 @@ export declare class TravelType extends BaseEntity {
     author: IdMongodb;
 }
 export declare const TravelTypeSchema: mongoose.Schema<TravelType, mongoose.Model<TravelType, any, any, any, mongoose.Document<unknown, any, TravelType> & TravelType & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, TravelType, mongoose.Document<unknown, {}, mongoose.FlatRecord<TravelType>> & mongoose.FlatRecord<TravelType> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;
 export declare const TravelTypeSchemaFactory: () => mongoose.Schema<TravelType, mongoose.Model<TravelType, any, any, any, mongoose.Document<unknown, any, TravelType> & TravelType & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, TravelType, mongoose.Document<unknown, {}, mongoose.FlatRecord<TravelType>> & mongoose.FlatRecord<TravelType> & Required<{
-    _id: string | mongoose.Schema.Types.ObjectId;
+    _id: IdMongodb;
 }>>;

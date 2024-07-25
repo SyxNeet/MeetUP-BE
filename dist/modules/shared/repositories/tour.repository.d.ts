@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { FilterQuery, Model, QueryOptions } from 'mongoose';
 import { FindAllResponse, IdMongodb } from '@modules/shared/types/common.type';
 import { BaseRepositoryAbstract } from './base.abstract.repository';
@@ -33,9 +34,9 @@ export declare class TourRepository extends BaseRepositoryAbstract<TourDocument>
     findAllWithSubFields(condition: FilterQuery<TourDocument>, projection?: string, populate?: string[] | any): Promise<FindAllResponse<TourDocument>>;
     getUserWithRole(user_id: string): Promise<Tour>;
     updateMo(id: IdMongodb, dto: any): Promise<import("mongoose").Document<unknown, {}, import("mongoose").Document<unknown, {}, Tour> & Tour & Required<{
-        _id: string | import("mongoose").Schema.Types.ObjectId;
+        _id: IdMongodb;
     }>> & import("mongoose").Document<unknown, {}, Tour> & Tour & Required<{
-        _id: string | import("mongoose").Schema.Types.ObjectId;
+        _id: IdMongodb;
     }>>;
     findAllApp(condition: FilterQuery<TourDocument>, projection?: string | object, options?: QueryOptions<TourDocument>): Promise<FindAllResponse<Tour>>;
 }

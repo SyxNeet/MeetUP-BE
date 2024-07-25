@@ -46,7 +46,16 @@ __decorate([
     __metadata("design:type", Object)
 ], Lang.prototype, "author", void 0);
 exports.Lang = Lang = __decorate([
-    (0, mongoose_1.Schema)({ timestamps: true })
+    (0, mongoose_1.Schema)({
+        timestamps: {
+            createdAt: 'created_at',
+            updatedAt: 'updated_at',
+        },
+        toJSON: {
+            getters: true,
+            virtuals: true,
+        },
+    })
 ], Lang);
 exports.LangSchema = mongoose_1.SchemaFactory.createForClass(Lang);
 const LangSchemaFactory = () => {
