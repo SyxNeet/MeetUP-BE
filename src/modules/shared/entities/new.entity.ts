@@ -14,62 +14,6 @@ import { Location } from './location.entity';
 
 export type NewDocument = HydratedDocument<New>;
 
-class TotalPrice {
-    @Prop({
-        required: true,
-        default: 0,
-        type: Number
-    })
-    total: number;
-
-    @Prop({
-        default: 0,
-        type: Number
-    })
-    total_cost: number;
-
-    @Prop({
-        default: 0,
-        type: Number
-    })
-    total_convert_vn: number;
-
-    @Prop({
-        required: true,
-        default: 0,
-        type: Number
-    })
-    discount: number;
-}
-
-class LineItem {
-    @Prop({
-        required: true,
-        type: String
-    })
-    type: string;
-
-    @Prop({
-        required: true,
-        type: SchemaTypes.ObjectId
-    })
-    item_id: string;
-}
-
-class ExtensionLineItem {
-    @Prop({
-        required: true,
-        type: String
-    })
-    type: string;
-
-    @Prop({
-        required: true,
-        type: SchemaTypes.ObjectId
-    })
-    item_id: string;
-}
-
 @Schema({
     timestamps: {
         createdAt: 'created_at',

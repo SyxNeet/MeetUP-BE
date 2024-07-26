@@ -43,8 +43,8 @@ export class OrderController {
   }
 
   @Get(':id')
-  // @ApiBearerAuth()
-  // @UseGuards(JwtAccessTokenGuard)
+  @ApiBearerAuth()
+  @UseGuards(JwtAccessTokenGuard)
   async GetById(@Param('id') id: IdMongodb): Promise<any> {
     return this.mainService.findOne(id);
   }

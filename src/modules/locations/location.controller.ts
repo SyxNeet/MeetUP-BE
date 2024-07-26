@@ -30,41 +30,6 @@ const className = 'location';
 // @UseInterceptors(MongooseClassSerializerInterceptor(Location))
 export class LocationController {
 	constructor(private readonly mainService: LocationService) { }
-
-	// @Post()
-	// @ApiOperation({
-	// 	summary: 'Admin create topic',
-	// })
-	// @ApiConsumes('multipart/form-data')
-	// @ApiBody({
-	// 	schema: {
-	// 		type: 'object',
-	// 		properties: {
-	// 			name: {
-	// 				type: 'string',
-	// 				default: 'Learn Kitchen Vocabulary',
-	// 			},
-	// 			description: { type: 'string', default: 'Some description' },
-	// 			images: {
-	// 				type: 'array',
-	// 				items: {
-	// 					type: 'string',
-	// 					format: 'binary',
-	// 				},
-	// 			},
-	// 		},
-	// 		required: ['name', 'images'],
-	// 	},
-	// })
-	// @UseInterceptors(FilesInterceptor('images'))
-	// create(
-	// 	@UploadedFiles() images: Express.Multer.File,
-	// 	@Body() createTopicDto: CreateLocationDto,
-	// ) {
-	// 	console.log(images);
-	// 	return this.mainService.create(createTopicDto);
-	// }
-
 	@Post()
 	@ApiBearerAuth()
 	@UseGuards(JwtAccessTokenGuard)

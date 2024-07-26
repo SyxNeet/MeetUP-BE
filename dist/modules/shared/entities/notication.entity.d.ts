@@ -24,17 +24,17 @@
 /// <reference types="mongoose/types/inferschematype" />
 /// <reference types="mongoose/types/inferrawdoctype" />
 import mongoose, { HydratedDocument } from 'mongoose';
-import { EStatus } from '../enums/status.enum';
+import { User } from './user.entity';
 import { BaseEntity } from '../base/base.entity';
 export type NoticationDocument = HydratedDocument<Notication>;
 export declare class Notication extends BaseEntity {
     data: Record<string, any>;
-    title: String;
-    content: String;
-    type: String;
+    title: string;
+    content: string;
+    type: string;
     is_read: boolean;
-    is_status: EStatus;
-    userId: string;
+    is_status: boolean;
+    userId: User;
 }
 export declare const NoticationSchema: mongoose.Schema<Notication, mongoose.Model<Notication, any, any, any, mongoose.Document<unknown, any, Notication> & Notication & Required<{
     _id: import("../types/common.type").IdMongodb;

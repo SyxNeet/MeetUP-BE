@@ -15,11 +15,10 @@ const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 const user_entity_1 = require("./user.entity");
 const class_transformer_1 = require("class-transformer");
-const status_enum_1 = require("../enums/status.enum");
 const base_entity_1 = require("../base/base.entity");
 let Notication = class Notication extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { data: { required: true, type: () => Object }, title: { required: true, type: () => Object }, content: { required: true, type: () => Object }, type: { required: true, type: () => Object }, is_read: { required: true, type: () => Boolean }, is_status: { required: true, enum: require("../enums/status.enum").EStatus }, userId: { required: true, type: () => String } };
+        return { data: { required: true, type: () => Object }, title: { required: true, type: () => String }, content: { required: true, type: () => String }, type: { required: true, type: () => String }, is_read: { required: true, type: () => Boolean }, is_status: { required: true, type: () => Boolean }, userId: { required: true, type: () => require("./user.entity").User } };
     }
 };
 exports.Notication = Notication;
@@ -56,11 +55,10 @@ __decorate([
 ], Notication.prototype, "is_read", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
-        type: String,
-        enum: status_enum_1.EStatus,
-        default: status_enum_1.EStatus.sendcreate,
+        type: Boolean,
+        default: false,
     }),
-    __metadata("design:type", String)
+    __metadata("design:type", Boolean)
 ], Notication.prototype, "is_status", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
@@ -69,7 +67,7 @@ __decorate([
     }),
     (0, class_transformer_1.Type)(() => user_entity_1.User),
     (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),
-    __metadata("design:type", String)
+    __metadata("design:type", user_entity_1.User)
 ], Notication.prototype, "userId", void 0);
 exports.Notication = Notication = __decorate([
     (0, mongoose_1.Schema)({

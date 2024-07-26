@@ -43,6 +43,7 @@ import { RabbitMQModule } from '@golevelup/nestjs-rabbitmq';
 import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
 import { NewModule } from '@modules/news/new.module';
 import { CategoryModule } from '@modules/categories/category.module';
+import { NoticationTemplateModule } from '@modules/notication-template/notication-template.module';
 @Module({
   imports: [
     // ThrottlerModule.forRoot({
@@ -155,6 +156,7 @@ import { CategoryModule } from '@modules/categories/category.module';
     NewModule,
     CMSModule,
     CategoryModule,
+    NoticationTemplateModule,
     // Kafka
     // KafkaModule,
     TripadvisorModule,

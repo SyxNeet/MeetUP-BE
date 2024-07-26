@@ -26,17 +26,17 @@ export class Notication extends BaseEntity {
     @Prop({
         type: String
     })
-    title: String;
+    title: string;
 
     @Prop({
         type: String
     })
-    content: String;
+    content: string;
 
     @Prop({
         type: String
     })
-    type: String;
+    type: string;
 
     @Prop({
         type: Boolean,
@@ -45,11 +45,10 @@ export class Notication extends BaseEntity {
     is_read: boolean;
 
     @Prop({
-        type: String,
-        enum: EStatus,
-        default: EStatus.sendcreate,
+        type: Boolean,
+        default: false,
     })
-    is_status: EStatus;
+    is_status: boolean;
 
     @Prop({
         type: mongoose.Schema.Types.ObjectId,
@@ -60,7 +59,7 @@ export class Notication extends BaseEntity {
         (value) => value.obj.id,
         { toClassOnly: true },
     )
-    userId: string;
+    userId: User;
 }
 
 export const NoticationSchema = SchemaFactory.createForClass(Notication);
