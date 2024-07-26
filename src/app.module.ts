@@ -44,6 +44,7 @@ import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
 import { NewModule } from '@modules/news/new.module';
 import { CategoryModule } from '@modules/categories/category.module';
 import { NoticationTemplateModule } from '@modules/notication-template/notication-template.module';
+import { NoticationModule } from '@modules/notication/notication.module';
 @Module({
   imports: [
     // ThrottlerModule.forRoot({
@@ -157,6 +158,7 @@ import { NoticationTemplateModule } from '@modules/notication-template/noticatio
     CMSModule,
     CategoryModule,
     NoticationTemplateModule,
+    NoticationModule,
     // Kafka
     // KafkaModule,
     TripadvisorModule,

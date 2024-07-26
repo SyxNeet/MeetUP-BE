@@ -16,9 +16,10 @@ const mongoose_2 = require("mongoose");
 const user_entity_1 = require("./user.entity");
 const class_transformer_1 = require("class-transformer");
 const base_entity_1 = require("../base/base.entity");
+const files_entity_1 = require("../../files/entities/files.entity");
 let Notication = class Notication extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { data: { required: true, type: () => Object }, title: { required: true, type: () => String }, content: { required: true, type: () => String }, type: { required: true, type: () => String }, is_read: { required: true, type: () => Boolean }, is_status: { required: true, type: () => Boolean }, userId: { required: true, type: () => require("./user.entity").User } };
+        return { data: { required: true, type: () => Object }, title: { required: true, type: () => String }, content: { required: true, type: () => String }, type: { required: true, type: () => String }, is_read: { required: true, type: () => Boolean }, is_status: { required: true, type: () => Boolean }, images: { required: true, type: () => require("../../files/entities/files.entity").Files }, userId: { required: true, type: () => require("./user.entity").User } };
     }
 };
 exports.Notication = Notication;
@@ -63,7 +64,16 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
+        ref: files_entity_1.Files.name,
+        autopopulate: true,
+    }),
+    __metadata("design:type", files_entity_1.Files)
+], Notication.prototype, "images", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: mongoose_2.default.Schema.Types.ObjectId,
         ref: user_entity_1.User.name,
+        autopopulate: true,
     }),
     (0, class_transformer_1.Type)(() => user_entity_1.User),
     (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),

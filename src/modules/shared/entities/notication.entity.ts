@@ -4,6 +4,7 @@ import { User } from './user.entity';
 import { Transform, Type } from 'class-transformer';
 import { EStatus } from '../enums/status.enum';
 import { BaseEntity } from '../base/base.entity';
+import { Files } from '@modules/files/entities/files.entity';
 
 export type NoticationDocument = HydratedDocument<Notication>;
 
@@ -50,9 +51,18 @@ export class Notication extends BaseEntity {
     })
     is_status: boolean;
 
+
+    @Prop({
+        type: mongoose.Schema.Types.ObjectId,
+        ref: Files.name,
+        autopopulate: true,
+    })
+    images: Files;
+
     @Prop({
         type: mongoose.Schema.Types.ObjectId,
         ref: User.name,
+        autopopulate: true,
     })
     @Type(() => User)
     @Transform(
