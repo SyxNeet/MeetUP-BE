@@ -1,5 +1,5 @@
 import { IdMongodb } from "@modules/shared/types/common.type";
-import { Tour } from "@modules/tours/entities/tour.entity";
+import { Tour } from "@modules/shared/entities/tour.entity";
 import { Image } from "../entities/images.schema";
 
 export class ImageDtoType {

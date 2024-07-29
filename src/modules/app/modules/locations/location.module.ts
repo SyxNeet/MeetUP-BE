@@ -1,6 +1,6 @@
 import { Location, LocationSchemaFactory } from '@modules/shared/entities/location.entity';
 import { LocationRepository } from '@modules/locations/repositories/location.repository';
-import { Tour, TourSchemaFactory } from '@modules/tours/entities/tour.entity';
+import { Tour, TourSchemaFactory } from '@modules/shared/entities/tour.entity';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';

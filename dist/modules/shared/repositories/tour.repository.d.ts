@@ -27,7 +27,7 @@ import { FilterQuery, Model, QueryOptions } from 'mongoose';
 import { FindAllResponse, IdMongodb } from '@modules/shared/types/common.type';
 import { BaseRepositoryAbstract } from './base.abstract.repository';
 import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
-import { Tour, TourDocument } from '@modules/tours/entities/tour.entity';
+import { Tour, TourDocument } from '@modules/shared/entities/tour.entity';
 export declare class TourRepository extends BaseRepositoryAbstract<TourDocument> implements ToursRepositoryInterface {
     private readonly tour_model;
     constructor(tour_model: Model<TourDocument>);

@@ -26,7 +26,7 @@
 import mongoose, { HydratedDocument } from 'mongoose';
 import { User } from './user.entity';
 import { BaseEntity } from '../base/base.entity';
-import { Tour } from '@modules/tours/entities/tour.entity';
+import { Tour } from '@modules/shared/entities/tour.entity';
 export type RecentlViewedDocument = HydratedDocument<RecentlViewed>;
 export declare class RecentlViewed extends BaseEntity {
     tourId: Tour;

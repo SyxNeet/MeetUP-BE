@@ -13,7 +13,7 @@ const tripadvisor_controller_1 = require("./tripadvisor.controller");
 const tripadvisor_service_1 = require("./tripadvisor.service");
 const tours_module_1 = require("../tours/tours.module");
 const tour_repository_1 = require("../shared/repositories/tour.repository");
-const tour_entity_1 = require("../tours/entities/tour.entity");
+const tour_entity_1 = require("../shared/entities/tour.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 let TripadvisorModule = class TripadvisorModule {
 };

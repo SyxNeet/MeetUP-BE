@@ -52,12 +52,15 @@ export class VendorController {
   @UseGuards(JwtAccessTokenGuard)
   // @UseFilters(new AllExceptionsFilter())
   async create(@Body() body: CreateVendorDto, @Request() req): Promise<Vendor> {
-    return this.mainService.create({
-      ...body,
-      ...{
-        author: req.user.id,
-      },
-    });
+    const { password, ...dataCreateBody } = body
+    let dataCreate: any = {
+      ...dataCreateBody,
+      author: req.user.id,
+    }
+    if (body?.password && body?.password != "") {
+      dataCreate.password = password
+    }
+    return this.mainService.create(dataCreate);
   }
 
   @Patch(':id')
@@ -70,11 +73,16 @@ export class VendorController {
     @Body() body: CreateVendorDto,
     @Request() req,
   ) {
+    const { password, ...dataUpdateBody } = body
+    let dataUpdate: any = {
+      ...dataUpdateBody,
+    }
+    if (body?.password && body?.password != "") {
+      dataUpdate.password = password
+    }
     return this.mainService.update_by(
       id,
-      {
-        ...body,
-      },
+      dataUpdate,
       req.user,
     );
   }

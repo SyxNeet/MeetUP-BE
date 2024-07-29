@@ -3,7 +3,7 @@ import { Injectable } from "@nestjs/common";
 import { Action } from "@modules/shared/types/common.type";
 import { AbilityBuilder, createMongoAbility, AbilityClass, Ability, InferSubjects, ExtractSubjectType } from '@casl/ability';
 import { TourType } from "@modules/tour-type/entities/tour.type.entity";
-import { Tour } from "@modules/tours/entities/tour.entity";
+import { Tour } from "@modules/shared/entities/tour.entity";
 import { TravelType } from "@modules/travel-type/entities/travel.type.entity";
 import { TourSchedule } from "@modules/tour-schedule/entities/tour.schedule.entity";
 import { TourPrice } from "@modules/tour-prices/entities/tour.price.entity";

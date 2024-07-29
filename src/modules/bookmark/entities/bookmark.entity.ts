@@ -1,7 +1,7 @@
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { User } from '@modules/shared/entities/user.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
-import { Tour } from '@modules/tours/entities/tour.entity';
+import { Tour } from '@modules/shared/entities/tour.entity';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Transform, Type } from 'class-transformer';
 import * as mongoose from 'mongoose';

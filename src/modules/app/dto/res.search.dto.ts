@@ -1,6 +1,6 @@
 import { ImageDtoType } from "@modules/shared/dto/image.dto";
 import { IdMongodb } from "@modules/shared/types/common.type";
-import { Tour } from "@modules/tours/entities/tour.entity";
+import { Tour } from "@modules/shared/entities/tour.entity";
 
 export class ResTourStyleList {
     id: IdMongodb;
@@ -57,8 +57,8 @@ export class ResTourStyleList {
             price_convert: (item?.price || 0 ) *  transfer
         }));
         this.destination = {
-            name: tour?.destination.displayName,
-            formatted_address: tour?.destination.formatted_address,
+            name: tour?.destination?.displayName,
+            formatted_address: tour?.destination?.formatted_address,
             lat: tour?.destination?.geometry?.location?.lat,
             lng: tour?.destination?.geometry?.location?.lng,
         };

@@ -16,10 +16,10 @@ const base_entity_1 = require("../base/base.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose = require("mongoose");
 const location_entity_1 = require("./location.entity");
-const tour_entity_1 = require("../../tours/entities/tour.entity");
+const tour_entity_1 = require("./tour.entity");
 let Gift = class Gift extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { content: { required: true, type: () => Object }, price: { required: true, type: () => Number }, tourId: { required: true, type: () => [require("../../tours/entities/tour.entity").Tour] }, locationId: { required: true, type: () => [require("./location.entity").Location] }, images: { required: true, type: () => [require("../../files/entities/files.entity").Files] } };
+        return { content: { required: true, type: () => Object }, price: { required: true, type: () => Number }, tourId: { required: true, type: () => [require("./tour.entity").Tour] }, locationId: { required: true, type: () => [require("./location.entity").Location] }, images: { required: true, type: () => [require("../../files/entities/files.entity").Files] } };
     }
 };
 exports.Gift = Gift;

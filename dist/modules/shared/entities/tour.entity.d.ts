@@ -29,6 +29,7 @@ import { IdMongodb } from '@modules/shared/types/common.type';
 import mongoose, { HydratedDocument } from 'mongoose';
 import { TourType } from '../../tour-type/entities/tour.type.entity';
 import { TravelType } from '../../travel-type/entities/travel.type.entity';
+import { User } from '@modules/shared/entities/user.entity';
 export type TourDocument = HydratedDocument<Tour>;
 export declare class Tour extends BaseEntity {
     slug: string;
@@ -54,8 +55,8 @@ export declare class Tour extends BaseEntity {
     exclusionUtility: string[];
     is_active: boolean;
     content: Record<string, any>;
-    author: IdMongodb;
-    vendorId: IdMongodb;
+    author: User;
+    vendorId: User;
     startDayRelay: string[];
     video_url: string;
     google_map_url: Record<string, any>;

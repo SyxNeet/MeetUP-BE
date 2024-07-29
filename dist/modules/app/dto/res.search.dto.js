@@ -34,8 +34,8 @@ class ResTourStyleList {
             price_convert: (item?.price || 0) * transfer
         }));
         this.destination = {
-            name: tour?.destination.displayName,
-            formatted_address: tour?.destination.formatted_address,
+            name: tour?.destination?.displayName,
+            formatted_address: tour?.destination?.formatted_address,
             lat: tour?.destination?.geometry?.location?.lat,
             lng: tour?.destination?.geometry?.location?.lng,
         };

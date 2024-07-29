@@ -37,6 +37,7 @@ export declare class Vendor extends BaseEntity {
     whatsapp: string | null;
     website: string;
     email: string;
+    password: string;
     representative: string;
     companyName: string;
     avatar: Files;

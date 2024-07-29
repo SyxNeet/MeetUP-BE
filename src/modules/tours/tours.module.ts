@@ -11,7 +11,7 @@ import { MongooseModule, getModelToken } from '@nestjs/mongoose';
 import { TourContent, TourContentSchema } from '../tour-content/entities/tour.content.entity';
 import { TourHighlight, TourHighlightSchema } from '../tour-higlights/entities/tour.highlight.entity';
 import { TourType, TourTypeSchema } from '../tour-type/entities/tour.type.entity';
-import { Tour, TourSchemaFactory } from './entities/tour.entity';
+import { Tour, TourSchemaFactory } from '../shared/entities/tour.entity';
 import { ToursController } from './tours.controller';
 import { ToursService } from './tours.service';
 import { Gift, GiftSchema } from '@modules/shared/entities/gift.entity';

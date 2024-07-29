@@ -4,7 +4,7 @@ import { User } from '@modules/shared/entities/user.entity';
 import { EStatus } from '@modules/shared/enums/status.enum';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Transform, Type } from 'class-transformer';
+import { Exclude, Transform, Type } from 'class-transformer';
 import { NextFunction } from 'express';
 import mongoose, { HydratedDocument, SchemaTypes } from 'mongoose';
 
@@ -72,6 +72,12 @@ export class Vendor extends BaseEntity {
   })
   // @Expose({ name: 'mail', toPlainOnly: true })
   email: string;
+
+  @Prop({
+    required: true,
+  })
+  @Exclude()
+  password: string;
 
   @Prop({})
   representative: string;

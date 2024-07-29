@@ -4,6 +4,8 @@ import {
 	IsObject,
 	IsOptional,
 	IsString,
+	IsStrongPassword,
+	Matches,
 	MaxLength,
 	MinLength
 } from 'class-validator';
@@ -14,6 +16,10 @@ export class CreateVendorDto {
 	@IsNotEmpty()
 	@MaxLength(50)
 	name: string;
+
+	@IsOptional()
+	@IsString()
+	password?: string;
 
 	@IsOptional()
 	@MinLength(50)
@@ -47,4 +53,14 @@ export class CreateVendorDto {
 	@IsOptional()
 	@IsObject()
 	hotline: Record<string, string>;
+
+	@IsOptional()
+    @IsString()
+    @Matches(/^\+[1-9]\d{1,14}$/)
+	phone: string;
+
+	@IsOptional()
+    @IsString()
+    @Matches(/^\+[1-9]\d{1,14}$/)
+	whatsapp: string;
 }

@@ -7,7 +7,7 @@ import { BaseEntity } from '@modules/shared/base/base.entity';
 import { Transform, Type } from 'class-transformer';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { NextFunction } from 'express';
-import { Tour } from '@modules/tours/entities/tour.entity';
+import { Tour } from '@modules/shared/entities/tour.entity';
 import { User } from '@modules/shared/entities/user.entity';
 
 export type TourReviewDocument = HydratedDocument<TourReview>;

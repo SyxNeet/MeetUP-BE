@@ -4,7 +4,7 @@ import { User } from './user.entity';
 import { Transform, Type } from 'class-transformer';
 import { EStatus } from '../enums/status.enum';
 import { BaseEntity } from '../base/base.entity';
-import { Tour } from '@modules/tours/entities/tour.entity';
+import { Tour } from '@modules/shared/entities/tour.entity';
 
 export type RecentlViewedDocument = HydratedDocument<RecentlViewed>;
 

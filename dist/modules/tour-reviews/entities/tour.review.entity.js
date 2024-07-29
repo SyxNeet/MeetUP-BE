@@ -15,7 +15,7 @@ const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 const base_entity_1 = require("../../shared/base/base.entity");
 const class_transformer_1 = require("class-transformer");
-const tour_entity_1 = require("../../tours/entities/tour.entity");
+const tour_entity_1 = require("../../shared/entities/tour.entity");
 const user_entity_1 = require("../../shared/entities/user.entity");
 class ContentEntity {
     static _OPENAPI_METADATA_FACTORY() {

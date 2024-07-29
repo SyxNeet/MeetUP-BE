@@ -1,7 +1,7 @@
 import { CurencyModule } from '@modules/curency/curency.module';
 import { TourRepository } from '@modules/shared/repositories/tour.repository';
 import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
-import { Tour, TourSchema } from '@modules/tours/entities/tour.entity';
+import { Tour, TourSchema } from '@modules/shared/entities/tour.entity';
 import { TourWeatherModule } from '@modules/weathers/weather.module';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';

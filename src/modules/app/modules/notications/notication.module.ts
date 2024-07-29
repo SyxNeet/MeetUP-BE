@@ -5,7 +5,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AppNoticationController } from './notication.controller';
 import { AppNoticationService } from './notication.service';
 import { FirebaseToken, FirebaseTokenSchemaFactory } from '@modules/shared/entities/firebase-token.entity';
-import { TourSchemaFactory } from '@modules/tours/entities/tour.entity';
+import { TourSchemaFactory } from '@modules/shared/entities/tour.entity';
 import { FirebaseTokenRepository } from './repositories/firebase-token.repository';
 import { Notication, NoticationSchema, NoticationSchemaFactory } from '@modules/shared/entities/notication.entity';
 import { NoticationRepository } from './repositories/notication.repository';

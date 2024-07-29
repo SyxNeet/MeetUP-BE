@@ -4,7 +4,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { NextFunction } from 'express';
 import mongoose, { HydratedDocument } from 'mongoose';
 import { Lang } from '../../langs/entities/lang.entity';
-import { Tour } from '../../tours/entities/tour.entity';
+import { Tour } from '../../shared/entities/tour.entity';
 
 export type TourContentDocument = HydratedDocument<TourContent>;
 

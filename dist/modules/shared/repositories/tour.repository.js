@@ -17,7 +17,7 @@ const common_1 = require("@nestjs/common");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 const base_abstract_repository_1 = require("./base.abstract.repository");
-const tour_entity_1 = require("../../tours/entities/tour.entity");
+const tour_entity_1 = require("../entities/tour.entity");
 let TourRepository = class TourRepository extends base_abstract_repository_1.BaseRepositoryAbstract {
     constructor(tour_model) {
         super(tour_model);

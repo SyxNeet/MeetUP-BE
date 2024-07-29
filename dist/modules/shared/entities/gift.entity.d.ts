@@ -28,7 +28,7 @@ import { BaseEntity } from '@modules/shared/base/base.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import * as mongoose from 'mongoose';
 import { Location } from './location.entity';
-import { Tour } from '@modules/tours/entities/tour.entity';
+import { Tour } from '@modules/shared/entities/tour.entity';
 export type GiftDocument = mongoose.HydratedDocument<Gift>;
 export declare class Gift extends BaseEntity {
     content: Record<string, any>;

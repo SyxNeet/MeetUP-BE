@@ -1,6 +1,6 @@
 import { CreateUserDto } from './create-user.dto';
 import { GENDER } from '@modules/shared/entities/user.entity';
-declare const UpdateUserDto_base: import("@nestjs/common").Type<Partial<Omit<CreateUserDto, "email" | "username" | "password">>>;
+declare const UpdateUserDto_base: import("@nestjs/common").Type<Partial<Omit<CreateUserDto, "email" | "password" | "username">>>;
 export declare class UpdateUserDto extends UpdateUserDto_base {
     phone_number?: string;
     date_of_birth?: Date;

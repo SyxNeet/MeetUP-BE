@@ -34,6 +34,7 @@ import { Curency } from '@modules/curency/entities/curency.entity';
 import { EStatus } from '@modules/shared/enums/status.enum';
 import { Vendor } from '@modules/vendor/entities/vendor.entity';
 import { Address } from './address.entity';
+import { Files } from '@modules/files/entities/files.entity';
 export declare enum GENDER {
     MALE = "Male",
     FEMALE = "Female",
@@ -53,7 +54,7 @@ export declare class User extends BaseEntity {
     price: number;
     gender: GENDER;
     role: UserRole;
-    avatar: string;
+    avatar: Files;
     interested_languages: LANGUAGES[];
     stripe_customer_id: string;
     current_refresh_token: string;

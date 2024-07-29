@@ -1,7 +1,7 @@
 import { Location } from "@modules/shared/entities/location.entity";
 import { ImageDtoType } from "@modules/shared/dto/image.dto";
 import { IdMongodb } from "@modules/shared/types/common.type";
-import { Tour } from "@modules/tours/entities/tour.entity";
+import { Tour } from "@modules/shared/entities/tour.entity";
 
 export class ResAppLocation {
     id: IdMongodb;

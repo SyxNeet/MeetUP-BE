@@ -1,7 +1,7 @@
 import { TourRepository } from '@modules/shared/repositories/tour.repository';
 import { TourPriceModule } from '@modules/tour-prices/tour-price.module';
 import { TourScheduleModule } from '@modules/tour-schedule/tour-schedule.module';
-import { Tour, TourSchemaFactory } from '@modules/tours/entities/tour.entity';
+import { Tour, TourSchemaFactory } from '@modules/shared/entities/tour.entity';
 import { ToursModule } from '@modules/tours/tours.module';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';

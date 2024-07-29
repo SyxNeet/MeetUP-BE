@@ -1,5 +1,5 @@
 import { ConfigService } from '@nestjs/config';
-import { Tour } from './entities/tour.entity';
+import { Tour } from '../shared/entities/tour.entity';
 import { ToursRepositoryInterface } from './interfaces/tours.interface';
 import { CreateTourDto } from './dto/create-tour.dto';
 import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.service';

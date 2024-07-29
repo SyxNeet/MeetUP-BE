@@ -12,6 +12,7 @@ import { Curency } from '@modules/curency/entities/curency.entity';
 import { EStatus } from '@modules/shared/enums/status.enum';
 import { Vendor } from '@modules/vendor/entities/vendor.entity';
 import { Address, AddressSchema } from './address.entity';
+import { Files } from '@modules/files/entities/files.entity';
 export enum GENDER {
   MALE = 'Male',
   FEMALE = 'Female',
@@ -130,10 +131,11 @@ export class User extends BaseEntity {
   role: UserRole;
 
   @Prop({
-    default:
-      'https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png',
+    type: mongoose.Schema.Types.ObjectId,
+    ref: Files.name,
+    autopopulate: true,
   })
-  avatar: string;
+  avatar: Files;
 
   @Prop({
     type: [String],
@@ -206,8 +208,8 @@ export class User extends BaseEntity {
   })
   @Type(() => Vendor)
   @Transform(
-      (value) => value.obj.id,
-      { toClassOnly: true },
+    (value) => value.obj.id,
+    { toClassOnly: true },
   )
   provider_code: Vendor;
 

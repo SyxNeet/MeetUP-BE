@@ -17,7 +17,7 @@ import { Cache } from 'cache-manager';
 import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { GoogleMapService } from '@modules/google-map/google-map.service';
 import { SearchFilterDto } from './dto/req.filter.dto';
-import { Tour } from '@modules/tours/entities/tour.entity';
+import { Tour } from '@modules/shared/entities/tour.entity';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { ResGiftByTourId } from '../gifts/dto/res.gift';
 import { GiftRepositoryInterface } from './interfaces/gift.interface';

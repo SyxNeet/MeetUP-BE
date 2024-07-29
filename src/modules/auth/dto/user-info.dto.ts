@@ -10,12 +10,13 @@ import {
     MaxLength,
 } from 'class-validator';
 import { User } from '@modules/shared/entities/user.entity';
+import { Files } from '@modules/files/entities/files.entity';
 export class UserInfoDto {
     name: string
     email: string
     interested_languages: LANGUAGES[]
     username: string
-    avatar: string
+    avatar: Files
     price: number
     role: UserRole
     stripe_customer_id: string

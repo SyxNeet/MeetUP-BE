@@ -35,17 +35,25 @@ let VendorController = class VendorController {
         return this.mainService.findOneById(id);
     }
     async create(body, req) {
-        return this.mainService.create({
-            ...body,
-            ...{
-                author: req.user.id,
-            },
-        });
+        const { password, ...dataCreateBody } = body;
+        let dataCreate = {
+            ...dataCreateBody,
+            author: req.user.id,
+        };
+        if (body?.password && body?.password != "") {
+            dataCreate.password = password;
+        }
+        return this.mainService.create(dataCreate);
     }
     async update(id, body, req) {
-        return this.mainService.update_by(id, {
-            ...body,
-        }, req.user);
+        const { password, ...dataUpdateBody } = body;
+        let dataUpdate = {
+            ...dataUpdateBody,
+        };
+        if (body?.password && body?.password != "") {
+            dataUpdate.password = password;
+        }
+        return this.mainService.update_by(id, dataUpdate, req.user);
     }
     async delete(id, req) {
         return this.mainService.delete(id, req.user);

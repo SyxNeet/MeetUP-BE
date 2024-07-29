@@ -4,7 +4,7 @@ import { FilterQuery, Model, PopulateOptions, QueryOptions } from 'mongoose';
 import { FindAllResponse, IdMongodb } from '@modules/shared/types/common.type';
 import { BaseRepositoryAbstract } from './base.abstract.repository';
 import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
-import { Tour, TourDocument } from '@modules/tours/entities/tour.entity';
+import { Tour, TourDocument } from '@modules/shared/entities/tour.entity';
 
 @Injectable()
 export class TourRepository

@@ -79,7 +79,7 @@ __decorate([
     (0, common_1.Post)(),
     (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
-    openapi.ApiResponse({ status: 201, type: require("./entities/tour.entity").Tour }),
+    openapi.ApiResponse({ status: 201, type: require("../shared/entities/tour.entity").Tour }),
     __param(0, (0, common_1.Body)()),
     __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),

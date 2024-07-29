@@ -15,7 +15,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ToursService = void 0;
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
-const tour_entity_1 = require("./entities/tour.entity");
+const tour_entity_1 = require("../shared/entities/tour.entity");
 const base_abstract_service_1 = require("../shared/services/base.abstract.service");
 const common_type_1 = require("../shared/types/common.type");
 const casl_ability_factory_1 = require("../../casl/casl-ability.factory");

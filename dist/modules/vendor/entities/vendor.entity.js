@@ -20,7 +20,7 @@ const class_transformer_1 = require("class-transformer");
 const mongoose_2 = require("mongoose");
 let Vendor = class Vendor extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { content: { required: true, type: () => Object }, name: { required: true, type: () => String }, code: { required: true, type: () => String }, phone: { required: true, type: () => String, nullable: true }, whatsapp: { required: true, type: () => String, nullable: true }, website: { required: true, type: () => String }, email: { required: true, type: () => String }, representative: { required: true, type: () => String }, companyName: { required: true, type: () => String }, avatar: { required: true, type: () => require("../../files/entities/files.entity").Files }, hotline: { required: true, type: () => Object }, is_verify: { required: true, type: () => String }, is_active: { required: true, enum: require("../../shared/enums/status.enum").EStatus }, author: { required: true, type: () => Object } };
+        return { content: { required: true, type: () => Object }, name: { required: true, type: () => String }, code: { required: true, type: () => String }, phone: { required: true, type: () => String, nullable: true }, whatsapp: { required: true, type: () => String, nullable: true }, website: { required: true, type: () => String }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, representative: { required: true, type: () => String }, companyName: { required: true, type: () => String }, avatar: { required: true, type: () => require("../../files/entities/files.entity").Files }, hotline: { required: true, type: () => Object }, is_verify: { required: true, type: () => String }, is_active: { required: true, enum: require("../../shared/enums/status.enum").EStatus }, author: { required: true, type: () => Object } };
     }
 };
 exports.Vendor = Vendor;
@@ -68,6 +68,13 @@ __decorate([
     }),
     __metadata("design:type", String)
 ], Vendor.prototype, "email", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+    }),
+    (0, class_transformer_1.Exclude)(),
+    __metadata("design:type", String)
+], Vendor.prototype, "password", void 0);
 __decorate([
     (0, mongoose_1.Prop)({}),
     __metadata("design:type", String)

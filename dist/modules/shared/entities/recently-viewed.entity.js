@@ -16,10 +16,10 @@ const mongoose_2 = require("mongoose");
 const user_entity_1 = require("./user.entity");
 const class_transformer_1 = require("class-transformer");
 const base_entity_1 = require("../base/base.entity");
-const tour_entity_1 = require("../../tours/entities/tour.entity");
+const tour_entity_1 = require("./tour.entity");
 let RecentlViewed = class RecentlViewed extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { tourId: { required: true, type: () => require("../../tours/entities/tour.entity").Tour }, timestamp: { required: true, type: () => Number }, userId: { required: true, type: () => require("./user.entity").User } };
+        return { tourId: { required: true, type: () => require("./tour.entity").Tour }, timestamp: { required: true, type: () => Number }, userId: { required: true, type: () => require("./user.entity").User } };
     }
 };
 exports.RecentlViewed = RecentlViewed;

@@ -18,14 +18,12 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAccessTokenGuard } from '../auth/guards/jwt-access-token.guard';
 import { CreateTourDto } from './dto/create-tour.dto';
 import { UpdateTourDto } from './dto/update-tour.dto';
-import { Tour } from './entities/tour.entity';
+import { Tour } from '../shared/entities/tour.entity';
 import { ToursService } from './tours.service';
 import { TripadvisorService } from '@modules/tripadvisor/tripadvisor.service';
 
 @ApiTags('Tours')
 @Controller('tours')
-// @UseInterceptors(MongooseClassSerializerInterceptor(Tour))
-// @UseInterceptors(ClassSerializerInterceptor)
 export class ToursController {
     constructor(
         private readonly mainService: ToursService,
@@ -35,8 +33,6 @@ export class ToursController {
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)
     async findAll(
-        // @Query('page', ParseIntPipe) page: number,
-        // @Query('limit', ParseIntPipe) limit: number,
         @Query() query: any, @Request() req
     ): Promise<any> {
         const { page, limit, ...filter } = query;

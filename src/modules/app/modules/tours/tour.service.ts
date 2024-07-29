@@ -25,7 +25,7 @@ import { APP_TOUR_FILTER_SETTING, SearchAutoCompalteDto } from './dto/req.autoco
 import { GoogleMapService } from '@modules/google-map/google-map.service';
 import { ESort, ESumbol, SearchFilterDto } from './dto/req.filter.dto';
 import { QueryOptions } from 'mongoose';
-import { Tour } from '@modules/tours/entities/tour.entity';
+import { Tour } from '@modules/shared/entities/tour.entity';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { ImageDtoType } from '@modules/shared/dto/image.dto';
 import { ResGiftByTourId } from '../gifts/dto/res.gift';

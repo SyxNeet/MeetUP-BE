@@ -1,7 +1,7 @@
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { CreateTourDto } from './dto/create-tour.dto';
 import { UpdateTourDto } from './dto/update-tour.dto';
-import { Tour } from './entities/tour.entity';
+import { Tour } from '../shared/entities/tour.entity';
 import { ToursService } from './tours.service';
 export declare class ToursController {
     private readonly mainService;

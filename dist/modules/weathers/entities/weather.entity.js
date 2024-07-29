@@ -12,7 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.TourWeatherSchemaFactory = exports.TourWeatherSchema = exports.TourWeather = void 0;
 const openapi = require("@nestjs/swagger");
 const base_entity_1 = require("../../shared/base/base.entity");
-const tour_entity_1 = require("../../tours/entities/tour.entity");
+const tour_entity_1 = require("../../shared/entities/tour.entity");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 let TourWeather = class TourWeather extends base_entity_1.BaseEntity {

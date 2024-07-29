@@ -4,7 +4,7 @@ import { TripadvisorController } from './tripadvisor.controller';
 import { TripadvisorService } from './tripadvisor.service';
 import { ToursModule } from '@modules/tours/tours.module';
 import { TourRepository } from '@modules/shared/repositories/tour.repository';
-import { Tour, TourSchemaFactory } from '@modules/tours/entities/tour.entity';
+import { Tour, TourSchemaFactory } from '@modules/shared/entities/tour.entity';
 import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({

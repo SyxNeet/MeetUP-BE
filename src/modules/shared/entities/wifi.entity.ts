@@ -5,7 +5,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { NextFunction } from 'express';
 import * as mongoose from 'mongoose';
 import { Location } from './location.entity';
-import { Tour } from '@modules/tours/entities/tour.entity';
+import { Tour } from '@modules/shared/entities/tour.entity';
 import { Vendor } from '@modules/vendor/entities/vendor.entity';
 import { Transform, Type } from 'class-transformer';
 
