@@ -240,6 +240,7 @@ let AuthService = class AuthService {
             }
         }
         catch (error) {
+            console.log('error', error);
             throw new common_1.BadRequestException('Wrong credentials!!');
         }
     }

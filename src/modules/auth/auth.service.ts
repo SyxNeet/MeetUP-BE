@@ -266,6 +266,7 @@ export class AuthService {
         // throw new BadRequestException('Wrong credentials!!');
       }
     } catch (error) {
+      console.log('error',error);
       throw new BadRequestException('Wrong credentials!!');
       // throw error;
     }
