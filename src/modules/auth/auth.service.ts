@@ -86,7 +86,7 @@ export class AuthService {
       let first_login = false;
         console.log('sign_up_dto', sign_up_dto);
         if (sign_up_dto?.type === TYPEFONTENDLOGIN.FireBase_Google) {
-        const info = await getAuth()
+        const info: any = await getAuth()
           .verifyIdToken(sign_up_dto.token)
           .then((decodedToken) => {
             return decodedToken;
@@ -99,7 +99,7 @@ export class AuthService {
           });
         console.log('info', info);
         console.log('typeof', typeof info);
-        if (typeof info === 'object') {
+        if (info?.email && info?.name) {
           const { exp, email, name, picture, user_id, uid } = info;
           const existed_user = await this.users_service.findOneByCondition({
             email: email,
