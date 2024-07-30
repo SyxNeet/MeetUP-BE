@@ -131,11 +131,15 @@ export class User extends BaseEntity {
   role: UserRole;
 
   @Prop({
+  })
+  avatar: string;
+
+  @Prop({
     type: mongoose.Schema.Types.ObjectId,
     ref: Files.name,
     autopopulate: true,
   })
-  avatar: Files;
+  photo: Files;
 
   @Prop({
     type: [String],

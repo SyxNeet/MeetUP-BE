@@ -4,13 +4,12 @@ import { LANGUAGES } from '@modules/shared/types/common.type';
 import { UserRole } from '@modules/user-roles/entities/user-role.entity';
 import { Address } from '@modules/shared/entities/address.entity';
 import { User } from '@modules/shared/entities/user.entity';
-import { Files } from '@modules/files/entities/files.entity';
 export declare class UserInfoDto {
     name: string;
     email: string;
     interested_languages: LANGUAGES[];
     username: string;
-    avatar: Files;
+    avatar: string;
     price: number;
     role: UserRole;
     stripe_customer_id: string;

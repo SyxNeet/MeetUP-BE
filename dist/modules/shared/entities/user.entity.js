@@ -31,7 +31,7 @@ var GENDER;
 })(GENDER || (exports.GENDER = GENDER = {}));
 let User = class User extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, birthday: { required: true, type: () => String }, username: { required: true, type: () => String }, phone: { required: true, type: () => String }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, email_verified_at: { required: true, type: () => String, nullable: true }, address: { required: true, type: () => [require("./address.entity").Address] }, is_active: { required: true, enum: require("../enums/status.enum").EStatus }, price: { required: true, type: () => Number }, gender: { required: true, enum: require("./user.entity").GENDER }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, avatar: { required: true, type: () => require("../../files/entities/files.entity").Files }, interested_languages: { required: true, enum: require("../types/common.type").LANGUAGES, isArray: true }, stripe_customer_id: { required: true, type: () => String }, current_refresh_token: { required: true, type: () => String }, google: { required: true, type: () => Object }, facebook: { required: true, type: () => Object }, whatsapp: { required: true, type: () => Object }, apple: { required: true, type: () => Object }, wechat: { required: true, type: () => Object }, last_logout: { required: true, type: () => Date }, last_login: { required: true, type: () => Date }, first_login: { required: true, type: () => Boolean }, curency: { required: true, type: () => require("../../curency/entities/curency.entity").Curency }, lang: { required: true, type: () => require("../../langs/entities/lang.entity").Lang }, provider_code: { required: true, type: () => require("../../vendor/entities/vendor.entity").Vendor }, whatsapp_contact: { required: true, type: () => String }, notication: { required: true, type: () => Boolean }, localtion: { required: true, type: () => Boolean }, isFirstOrder: { required: true, type: () => Boolean } };
+        return { name: { required: true, type: () => String }, birthday: { required: true, type: () => String }, username: { required: true, type: () => String }, phone: { required: true, type: () => String }, email: { required: true, type: () => String }, password: { required: true, type: () => String }, email_verified_at: { required: true, type: () => String, nullable: true }, address: { required: true, type: () => [require("./address.entity").Address] }, is_active: { required: true, enum: require("../enums/status.enum").EStatus }, price: { required: true, type: () => Number }, gender: { required: true, enum: require("./user.entity").GENDER }, role: { required: true, type: () => require("../../user-roles/entities/user-role.entity").UserRole }, avatar: { required: true, type: () => String }, photo: { required: true, type: () => require("../../files/entities/files.entity").Files }, interested_languages: { required: true, enum: require("../types/common.type").LANGUAGES, isArray: true }, stripe_customer_id: { required: true, type: () => String }, current_refresh_token: { required: true, type: () => String }, google: { required: true, type: () => Object }, facebook: { required: true, type: () => Object }, whatsapp: { required: true, type: () => Object }, apple: { required: true, type: () => Object }, wechat: { required: true, type: () => Object }, last_logout: { required: true, type: () => Date }, last_login: { required: true, type: () => Date }, first_login: { required: true, type: () => Boolean }, curency: { required: true, type: () => require("../../curency/entities/curency.entity").Curency }, lang: { required: true, type: () => require("../../langs/entities/lang.entity").Lang }, provider_code: { required: true, type: () => require("../../vendor/entities/vendor.entity").Vendor }, whatsapp_contact: { required: true, type: () => String }, notication: { required: true, type: () => Boolean }, localtion: { required: true, type: () => Boolean }, isFirstOrder: { required: true, type: () => Boolean } };
     }
 };
 exports.User = User;
@@ -114,13 +114,17 @@ __decorate([
     __metadata("design:type", user_role_entity_1.UserRole)
 ], User.prototype, "role", void 0);
 __decorate([
+    (0, mongoose_1.Prop)({}),
+    __metadata("design:type", String)
+], User.prototype, "avatar", void 0);
+__decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.default.Schema.Types.ObjectId,
         ref: files_entity_1.Files.name,
         autopopulate: true,
     }),
     __metadata("design:type", files_entity_1.Files)
-], User.prototype, "avatar", void 0);
+], User.prototype, "photo", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         type: [String],

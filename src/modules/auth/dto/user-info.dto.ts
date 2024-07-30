@@ -16,7 +16,7 @@ export class UserInfoDto {
     email: string
     interested_languages: LANGUAGES[]
     username: string
-    avatar: Files
+    avatar: string
     price: number
     role: UserRole
     stripe_customer_id: string

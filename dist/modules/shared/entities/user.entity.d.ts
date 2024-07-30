@@ -54,7 +54,8 @@ export declare class User extends BaseEntity {
     price: number;
     gender: GENDER;
     role: UserRole;
-    avatar: Files;
+    avatar: string;
+    photo: Files;
     interested_languages: LANGUAGES[];
     stripe_customer_id: string;
     current_refresh_token: string;
