@@ -83,6 +83,7 @@ let AuthService = class AuthService {
                     return false;
                 });
                 console.log('info', info);
+                console.log('typeof', typeof info);
                 if (typeof info === 'object') {
                     const { exp, email, name, picture, user_id, uid } = info;
                     const existed_user = await this.users_service.findOneByCondition({
