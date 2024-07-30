@@ -72,6 +72,7 @@ let AuthService = class AuthService {
         try {
             let user_info = {};
             let first_login = false;
+            console.log('sign_up_dto', sign_up_dto);
             if (sign_up_dto?.type === font_end_sign_up_dto_1.TYPEFONTENDLOGIN.FireBase_Google) {
                 const info = await (0, auth_1.getAuth)()
                     .verifyIdToken(sign_up_dto.token)
@@ -81,6 +82,7 @@ let AuthService = class AuthService {
                     .catch((error) => {
                     return false;
                 });
+                console.log('info', info);
                 if (typeof info === 'object') {
                     const { exp, email, name, picture, user_id, uid } = info;
                     const existed_user = await this.users_service.findOneByCondition({
@@ -118,7 +120,7 @@ let AuthService = class AuthService {
                     }
                 }
                 else {
-                    throw new common_1.BadRequestException('Wrong credentials!!');
+                    throw new common_1.BadRequestException('Tài khoản google đăng nhập không hợp lệ!');
                 }
             }
             else if (sign_up_dto?.type === font_end_sign_up_dto_1.TYPEFONTENDLOGIN.Client_Google) {
