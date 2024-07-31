@@ -215,21 +215,28 @@ export class AppTourService {
         }
         let dataItems = [];
         if (filter?.travel_type == "recently-viewed") {
-            const recentlViewed = await this.recentlViewed_repository.findAll({
-                userId: user?._id,
-            }, null, options)
-            let dataItems = [];
-            for await (const item of recentlViewed.items) {
-                const itemContent = await this.genContentForList(item?.tourId, {
-                    curency_setting,
-                    lang,
-                    user
-                })
-                dataItems.push(itemContent)
-            }
-            return {
-                count: recentlViewed.count,
-                items: dataItems,
+            if (other?.user) {
+                const recentlViewed = await this.recentlViewed_repository.findAll({
+                    userId: user?._id,
+                }, null, options)
+                let dataItems = [];
+                for await (const item of recentlViewed.items) {
+                    const itemContent = await this.genContentForList(item?.tourId, {
+                        curency_setting,
+                        lang,
+                        user
+                    })
+                    dataItems.push(itemContent)
+                }
+                return {
+                    count: recentlViewed.count,
+                    items: dataItems,
+                }
+            } else {
+                return {
+                    count: 0,
+                    items: [],
+                }
             }
         } else {
             if (filter?.travel_type) {
@@ -237,10 +244,12 @@ export class AppTourService {
                     reSearch.travel_type = filter?.travel_type;
                 }
             } else if (query?.keyword) {
-                await this.historySearch_repository.create({
-                    userId: user?._id,
-                    searchText: keyword
-                })
+                if (other?.user) {
+                    await this.historySearch_repository.create({
+                        userId: user?._id,
+                        searchText: keyword
+                    })
+                }
                 reSearch[`content.${lang}.name`] = {
                     $regex: keyword, $options: 'i'
                 }
