@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { CollectionDocument } from '@modules/collections/entities/collection.entity';
 import { CollectionRepositoryInterface } from '@modules/collections/interfaces/collections.interface';
 import { Model } from 'mongoose';

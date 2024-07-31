@@ -102,46 +102,6 @@ let AppService = class AppService {
                 },
             },
             {
-                id: 'menu-travel',
-                title: 'Activities',
-                type: 'menu-travel',
-                style: 'horizontal',
-                children: [
-                    {
-                        id: '66482a90684a48719f0eec46',
-                        title: 'Motorbike',
-                    },
-                    {
-                        id: '66482a94684a48719f0eec47',
-                        title: 'Trekking',
-                    },
-                    {
-                        id: '66482aac684a48719f0eec48',
-                        title: 'Paragliding',
-                    },
-                    {
-                        id: '66482aaf684a48719f0eec49',
-                        title: 'Surf',
-                    },
-                    {
-                        id: '66482a4a684a48719f0eec45',
-                        title: 'Diving',
-                    },
-                    {
-                        id: '66482a42684a48719f0eec43',
-                        title: 'Food',
-                    },
-                    {
-                        id: '66482aca684a48719f0eec4a',
-                        title: 'Nature',
-                    },
-                    {
-                        id: '662f68a40952fc0c15589399',
-                        title: 'Culture',
-                    },
-                ],
-            },
-            {
                 id: '66482a46684a48719f0eec44',
                 title: 'Best choice this month',
                 type: 'travel-tour',
@@ -151,8 +111,8 @@ let AppService = class AppService {
                 },
             },
             {
-                id: '664c5bd3684a48719f0eec4c',
-                title: 'Tour from Hanoi',
+                id: '662f68a40952fc0c15589399',
+                title: 'Culture',
                 type: 'travel-tour',
                 style: 'horizontal',
                 options: {
@@ -160,8 +120,17 @@ let AppService = class AppService {
                 },
             },
             {
-                id: '664c5bd7684a48719f0eec4d',
-                title: 'Explore Hanoi',
+                id: '66482a24684a48719f0eec42',
+                title: 'Advantures',
+                type: 'travel-tour',
+                style: 'horizontal',
+                options: {
+                    limit: 5,
+                },
+            },
+            {
+                id: '66482a42684a48719f0eec43',
+                title: 'Local Food Tours',
                 type: 'travel-tour',
                 style: 'horizontal',
                 options: {
