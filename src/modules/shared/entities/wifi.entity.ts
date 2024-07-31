@@ -38,7 +38,7 @@ export class Wifi extends BaseEntity {
         (value) => value.obj.id,
         { toClassOnly: true },
     )
-    vendorId: string;
+    vendorId: Vendor;
 }
 
 export const WifiSchema = SchemaFactory.createForClass(Wifi);
@@ -46,28 +46,5 @@ WifiSchema.index({ name: -1 }, { unique: true })
 export const WifiSchemaFactory = (
 ) => {
     const main_schema = WifiSchema;
-    main_schema.pre('findOneAndDelete', async function (next: NextFunction) {
-        // OTHER USEFUL METHOD: getOptions, getPopulatedPaths, getQuery = getFilter, getUpdate
-        const user = await this.model.findOne(this.getFilter());
-        // await Promise.all([
-        //   flash_card_model
-        //     .deleteMany({
-        //       user: user._id,
-        //     })
-        //     .exec(),
-        //   collection_model
-        //     .deleteMany({
-        //       user: user._id,
-        //     })
-        //     .exec(),
-        // ]);
-        return next();
-    });
-    // tour_schema.virtual('default_address').get(function (this: TourDocument) {
-    //     if (this.address.length) {
-    //         return `${(this.address[0].street && ' ') || ''}${this.address[0].city} ${this.address[0].state
-    //             } ${this.address[0].country}`;
-    //     }
-    // });
     return main_schema;
 }

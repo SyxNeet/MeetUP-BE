@@ -18,7 +18,7 @@ const vendor_entity_1 = require("../../vendor/entities/vendor.entity");
 const class_transformer_1 = require("class-transformer");
 let Wifi = class Wifi extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, vendorId: { required: true, type: () => String } };
+        return { name: { required: true, type: () => String }, vendorId: { required: true, type: () => require("../../vendor/entities/vendor.entity").Vendor } };
     }
 };
 exports.Wifi = Wifi;
@@ -37,7 +37,7 @@ __decorate([
     }),
     (0, class_transformer_1.Type)(() => vendor_entity_1.Vendor),
     (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),
-    __metadata("design:type", String)
+    __metadata("design:type", vendor_entity_1.Vendor)
 ], Wifi.prototype, "vendorId", void 0);
 exports.Wifi = Wifi = __decorate([
     (0, mongoose_1.Schema)({
@@ -55,10 +55,6 @@ exports.WifiSchema = mongoose_1.SchemaFactory.createForClass(Wifi);
 exports.WifiSchema.index({ name: -1 }, { unique: true });
 const WifiSchemaFactory = () => {
     const main_schema = exports.WifiSchema;
-    main_schema.pre('findOneAndDelete', async function (next) {
-        const user = await this.model.findOne(this.getFilter());
-        return next();
-    });
     return main_schema;
 };
 exports.WifiSchemaFactory = WifiSchemaFactory;

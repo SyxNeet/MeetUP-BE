@@ -239,11 +239,7 @@ export class AppTourService {
                 }
             }
         } else {
-            if (filter?.travel_type) {
-                if (filter?.travel_type != "all" && filter?.travel_type != "All") {
-                    reSearch.travel_type = filter?.travel_type;
-                }
-            } else if (query?.keyword) {
+            if (query?.keyword) {
                 if (other?.user) {
                     await this.historySearch_repository.create({
                         userId: user?._id,
@@ -252,6 +248,10 @@ export class AppTourService {
                 }
                 reSearch[`content.${lang}.name`] = {
                     $regex: keyword, $options: 'i'
+                }
+            } else {
+                if (filter?.travel_type != "all" && filter?.travel_type != "All") {
+                    reSearch.travel_type = filter?.travel_type;
                 }
             }
             const data = await this.main_repository.findAll(reSearch, null, options)
