@@ -580,10 +580,13 @@ export class AppTourService {
             reSearch[`content.${lang}.name`] = {
                 $regex: body.keyword, $options: 'i'
             }
-            await this.historySearch_repository.create({
-                userId: user?._id,
-                searchText: body.keyword
-            })
+            if (other?.user) {
+                await this.historySearch_repository.create({
+                    userId: user?._id,
+                    searchText: body.keyword
+                })
+            }
+
             let options: any = {
                 skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
                 limit: parseInt(limit),
@@ -602,7 +605,7 @@ export class AppTourService {
                 const itemContent = await this.genContentForList(item, {
                     curency_setting,
                     lang,
-                    user
+                    user: other?.user
                 })
                 dataItems.push(itemContent)
             }
@@ -649,6 +652,7 @@ export class AppTourService {
                 })
                 dataItems.push(itemContent)
             }
+
             const dataSearch = await this.historySearch_repository.findAllNoCount({
                 userId: user?._id
             }, null, {

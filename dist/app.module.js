@@ -46,6 +46,7 @@ const new_module_1 = require("./modules/news/new.module");
 const category_module_1 = require("./modules/categories/category.module");
 const notication_template_module_1 = require("./modules/notication-template/notication-template.module");
 const notication_module_1 = require("./modules/notication/notication.module");
+const web_module_1 = require("./modules/website/web.module");
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(i18n_middleware_1.I18nMiddleware).exclude('app/order/(.*)/thank', 'app/order/ipn').forRoutes('*');
@@ -121,6 +122,8 @@ exports.AppModule = AppModule = __decorate([
             auth_module_1.AuthModule,
             users_module_1.UsersModule,
             user_roles_module_1.UserRolesModule,
+            app_module_1.AppClientModule,
+            web_module_1.WebClientModule,
             tours_module_1.ToursModule,
             tours_type_module_1.TourTypeModule,
             tours_review_module_1.TourReviewModule,
@@ -132,7 +135,6 @@ exports.AppModule = AppModule = __decorate([
             lang_module_1.LangModule,
             google_map_module_1.GoogleMapModule,
             files_module_1.FileModule,
-            app_module_1.AppClientModule,
             curency_module_1.CurencyModule,
             firebase_module_1.FirebaseTokenModule,
             order_module_1.OrderModule,

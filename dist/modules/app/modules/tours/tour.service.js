@@ -192,22 +192,30 @@ let AppTourService = class AppTourService {
         }
         let dataItems = [];
         if (filter?.travel_type == "recently-viewed") {
-            const recentlViewed = await this.recentlViewed_repository.findAll({
-                userId: user?._id,
-            }, null, options);
-            let dataItems = [];
-            for await (const item of recentlViewed.items) {
-                const itemContent = await this.genContentForList(item?.tourId, {
-                    curency_setting,
-                    lang,
-                    user
-                });
-                dataItems.push(itemContent);
+            if (other?.user) {
+                const recentlViewed = await this.recentlViewed_repository.findAll({
+                    userId: user?._id,
+                }, null, options);
+                let dataItems = [];
+                for await (const item of recentlViewed.items) {
+                    const itemContent = await this.genContentForList(item?.tourId, {
+                        curency_setting,
+                        lang,
+                        user
+                    });
+                    dataItems.push(itemContent);
+                }
+                return {
+                    count: recentlViewed.count,
+                    items: dataItems,
+                };
             }
-            return {
-                count: recentlViewed.count,
-                items: dataItems,
-            };
+            else {
+                return {
+                    count: 0,
+                    items: [],
+                };
+            }
         }
         else {
             if (filter?.travel_type) {
@@ -216,10 +224,12 @@ let AppTourService = class AppTourService {
                 }
             }
             else if (query?.keyword) {
-                await this.historySearch_repository.create({
-                    userId: user?._id,
-                    searchText: keyword
-                });
+                if (other?.user) {
+                    await this.historySearch_repository.create({
+                        userId: user?._id,
+                        searchText: keyword
+                    });
+                }
                 reSearch[`content.${lang}.name`] = {
                     $regex: keyword, $options: 'i'
                 };
@@ -486,10 +496,12 @@ let AppTourService = class AppTourService {
             reSearch[`content.${lang}.name`] = {
                 $regex: body.keyword, $options: 'i'
             };
-            await this.historySearch_repository.create({
-                userId: user?._id,
-                searchText: body.keyword
-            });
+            if (other?.user) {
+                await this.historySearch_repository.create({
+                    userId: user?._id,
+                    searchText: body.keyword
+                });
+            }
             let options = {
                 skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0,
                 limit: parseInt(limit),
@@ -507,7 +519,7 @@ let AppTourService = class AppTourService {
                 const itemContent = await this.genContentForList(item, {
                     curency_setting,
                     lang,
-                    user
+                    user: other?.user
                 });
                 dataItems.push(itemContent);
             }

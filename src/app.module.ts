@@ -45,6 +45,7 @@ import { NewModule } from '@modules/news/new.module';
 import { CategoryModule } from '@modules/categories/category.module';
 import { NoticationTemplateModule } from '@modules/notication-template/notication-template.module';
 import { NoticationModule } from '@modules/notication/notication.module';
+import { WebClientModule } from '@modules/website/web.module';
 @Module({
   imports: [
     // ThrottlerModule.forRoot({
@@ -134,6 +135,9 @@ import { NoticationModule } from '@modules/notication/notication.module';
     AuthModule,
     UsersModule,
     UserRolesModule,
+
+    AppClientModule,
+    WebClientModule,
     // Tour
     ToursModule,
     TourTypeModule,
@@ -147,7 +151,6 @@ import { NoticationModule } from '@modules/notication/notication.module';
     LangModule,
     GoogleMapModule,
     FileModule,
-    AppClientModule,
     CurencyModule,
     FirebaseTokenModule,
     OrderModule,
