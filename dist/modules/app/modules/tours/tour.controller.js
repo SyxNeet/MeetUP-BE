@@ -33,7 +33,7 @@ let AppTourController = class AppTourController {
         this.weather_service = weather_service;
         this.tripadvisor_service = tripadvisor_service;
     }
-    async getTourSettingsFillter(req) {
+    async getTourSettingsFillter() {
         return this.mainService.getTourSettingsFillter();
     }
     async getTourByAutocomplate(query, req, headers) {
@@ -107,15 +107,12 @@ __decorate([
     (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
-    __param(0, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], AppTourController.prototype, "getTourSettingsFillter", null);
 __decorate([
     (0, common_1.Get)('tours/autocomplate'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Query)()),
     __param(1, (0, common_1.Request)()),
@@ -126,8 +123,6 @@ __decorate([
 ], AppTourController.prototype, "getTourByAutocomplate", null);
 __decorate([
     (0, common_1.Get)('tours/filter'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Query)()),
     __param(1, (0, common_1.Request)()),
@@ -138,8 +133,6 @@ __decorate([
 ], AppTourController.prototype, "getTourFilter", null);
 __decorate([
     (0, common_1.Get)('tours/detail/:id'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Request)()),
@@ -189,8 +182,6 @@ __decorate([
 ], AppTourController.prototype, "getTourWeatherById", null);
 __decorate([
     (0, common_1.Get)('tours/detail/:id/related'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Query)()),
@@ -212,8 +203,6 @@ __decorate([
 ], AppTourController.prototype, "getTourCalendarById", null);
 __decorate([
     (0, common_1.Get)('tours/detail/:id/gift'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Query)()),
@@ -226,8 +215,6 @@ __decorate([
 ], AppTourController.prototype, "getTourGiftById", null);
 __decorate([
     (0, common_1.Get)('tours/:id'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Query)()),

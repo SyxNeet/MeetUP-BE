@@ -34,14 +34,11 @@ export class AppTourController {
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)
     async getTourSettingsFillter(
-        @Request() req,
     ): Promise<any> {
         return this.mainService.getTourSettingsFillter()
     }
 
     @Get('tours/autocomplate')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getTourByAutocomplate(
         @Query() query: SearchAutoCompalteDto,
         @Request() req,
@@ -56,8 +53,6 @@ export class AppTourController {
     }
 
     @Get('tours/filter')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getTourFilter(
         @Query() query: SearchFilterDto,
         @Request() req,
@@ -72,8 +67,6 @@ export class AppTourController {
     }
 
     @Get('tours/detail/:id')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getTourById(
         @Param('id') id: IdMongodb,
         @Request() req,
@@ -88,8 +81,6 @@ export class AppTourController {
     }
 
     @Get('tours/detail/:id/reviews')
-    // @ApiBearerAuth()
-    // @UseGuards(JwtAuthGuard)
     async getTourReviewByIdOverview(
         @Param('id') id: IdMongodb,
         @Query() query: ReviewOverviewDto,
@@ -100,8 +91,6 @@ export class AppTourController {
     }
 
     @Get('tours/detail/:id/reviews-google')
-    // @ApiBearerAuth()
-    // @UseGuards(JwtAuthGuard)
     async getTourReviewByGoogle(
         @Param('id') id: IdMongodb,
         @Query() query: ReviewOverviewDto,
@@ -111,8 +100,6 @@ export class AppTourController {
     }
 
     @Get('tours/detail/:id/reviews-tripadvisor')
-    // @ApiBearerAuth()
-    // @UseGuards(JwtAuthGuard)
     async getTourReviewByTripadvisor(
         @Param('id') id: IdMongodb,
         @Query() query: ReviewOverviewDto,
@@ -122,8 +109,6 @@ export class AppTourController {
     }
 
     @Get('tours/detail/:id/weather')
-    // @ApiBearerAuth()
-    // @UseGuards(JwtAuthGuard)
     async getTourWeatherById(
         @Param('id') id: IdMongodb,
         @Request() req
@@ -132,8 +117,6 @@ export class AppTourController {
     }
 
     @Get('tours/detail/:id/related')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getTourRelatedById(
         @Param('id') id: IdMongodb,
         @Query() query: RelatedDto,
@@ -149,8 +132,6 @@ export class AppTourController {
     }
 
     @Get('tours/detail/:id/calendar')
-    // @ApiBearerAuth()
-    // @UseGuards(JwtAuthGuard)
     async getTourCalendarById(
         @Param('id') id: IdMongodb,
         @Request() req
@@ -159,8 +140,6 @@ export class AppTourController {
     }
 
     @Get('tours/detail/:id/gift')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getTourGiftById(
         @Param('id') id: IdMongodb,
         @Query() query: GetTourGiftDto,
@@ -176,8 +155,6 @@ export class AppTourController {
     }
 
     @Get('tours/:id')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getTourByTravelType(
         @Param('id') id: IdMongodb,
         @Query() query: SearchDto,

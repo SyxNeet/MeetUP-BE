@@ -653,18 +653,25 @@ export class AppTourService {
                 dataItems.push(itemContent)
             }
 
-            const dataSearch = await this.historySearch_repository.findAllNoCount({
-                userId: user?._id
-            }, null, {
-                skip: 0,
-                limit: 5,
-                sort: {
-                    created_at: -1
+            if (other?.user) {
+                const dataSearch = await this.historySearch_repository.findAllNoCount({
+                    userId: user?._id
+                }, null, {
+                    skip: 0,
+                    limit: 5,
+                    sort: {
+                        created_at: -1
+                    }
+                })
+                return {
+                    history: dataSearch.length > 0 ? dataSearch.map(item => item?.searchText) : [],
+                    data_tour: dataItems
                 }
-            })
-            return {
-                history: dataSearch.length > 0 ? dataSearch.map(item => item?.searchText) : [],
-                data_tour: dataItems
+            } else {
+                return {
+                    history: [],
+                    data_tour: dataItems
+                }
             }
         }
     }
@@ -688,9 +695,8 @@ export class AppTourService {
     }) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
 
-        const [weatherData, listPrice, bookmark, listGift] = await Promise.all([
+        const [weatherData, bookmark, listGift] = await Promise.all([
             this.weather_service.getTourWeatherById(item?._id),
-            this.price_service.findByLangAndTourId(item?._id),
             this.bookmark_service.serviceCheckBookmark(item?._id, user),
             this.gift_repository.findAllNoCount({
                 tourId: item?._id

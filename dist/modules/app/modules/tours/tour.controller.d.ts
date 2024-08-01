@@ -12,7 +12,7 @@ export declare class AppTourController {
     private readonly weather_service;
     private readonly tripadvisor_service;
     constructor(mainService: AppTourService, weather_service: ToursWeatherService, tripadvisor_service: TripadvisorService);
-    getTourSettingsFillter(req: any): Promise<any>;
+    getTourSettingsFillter(): Promise<any>;
     getTourByAutocomplate(query: SearchAutoCompalteDto, req: any, headers: CustomeHeaderDTO): Promise<any>;
     getTourFilter(query: SearchFilterDto, req: any, headers: CustomeHeaderDTO): Promise<any>;
     getTourById(id: IdMongodb, req: any, headers: CustomeHeaderDTO): Promise<any>;
