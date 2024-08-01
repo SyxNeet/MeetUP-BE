@@ -28,8 +28,6 @@ export class AppLocationController {
     ) { }
 
     @Get('location')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getLocation(
         @Request() req,
         @Query() query: RelatedDto,
@@ -41,8 +39,6 @@ export class AppLocationController {
 
 
     @Get('location/:id/weather')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getLocationWeather(
         @Param('id') id: IdMongodb,
         @Request() req,
@@ -52,8 +48,6 @@ export class AppLocationController {
     }
 
     @Get('location/:id/another')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getLocationEelated(
         @Param('id') id: IdMongodb,
         @Request() req,
@@ -66,8 +60,6 @@ export class AppLocationController {
     }
 
     @Get('location/:id/gift')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getLocationGiftById(
         @Param('id') id: IdMongodb,
         @Request() req,
@@ -83,8 +75,6 @@ export class AppLocationController {
     }
 
     @Get('location/:id')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getLocationById(
         @Param('id') id: IdMongodb,
         @Request() req,

@@ -14,7 +14,6 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppLocationController = void 0;
 const openapi = require("@nestjs/swagger");
-const jwt_access_token_guard_1 = require("../../../auth/guards/jwt-access-token.guard");
 const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
 const location_service_1 = require("./location.service");
@@ -57,8 +56,6 @@ let AppLocationController = class AppLocationController {
 exports.AppLocationController = AppLocationController;
 __decorate([
     (0, common_1.Get)('location'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Request)()),
     __param(1, (0, common_1.Query)()),
@@ -68,8 +65,6 @@ __decorate([
 ], AppLocationController.prototype, "getLocation", null);
 __decorate([
     (0, common_1.Get)('location/:id/weather'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Request)()),
@@ -79,8 +74,6 @@ __decorate([
 ], AppLocationController.prototype, "getLocationWeather", null);
 __decorate([
     (0, common_1.Get)('location/:id/another'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Request)()),
@@ -91,8 +84,6 @@ __decorate([
 ], AppLocationController.prototype, "getLocationEelated", null);
 __decorate([
     (0, common_1.Get)('location/:id/gift'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Request)()),
@@ -105,8 +96,6 @@ __decorate([
 ], AppLocationController.prototype, "getLocationGiftById", null);
 __decorate([
     (0, common_1.Get)('location/:id'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Request)()),
