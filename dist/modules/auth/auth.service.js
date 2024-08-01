@@ -84,7 +84,7 @@ let AuthService = class AuthService {
                 });
                 console.log('info', info);
                 console.log('typeof', typeof info);
-                if (info?.email && info?.name) {
+                if (typeof info == "object") {
                     const { exp, email, name, picture, user_id, uid } = info;
                     const existed_user = await this.users_service.findOneByCondition({
                         email: email,
@@ -105,7 +105,7 @@ let AuthService = class AuthService {
                     else {
                         const hashed_password = await bcrypt.hash((Math.floor(Math.random() * 1000000)).toString(), this.SALT_ROUND);
                         const user = await this.users_service.create({
-                            name: name,
+                            name: info?.name ? info?.name : info?.email,
                             email: email,
                             google: {
                                 uid: uid,
