@@ -14,7 +14,6 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppGiftController = void 0;
 const openapi = require("@nestjs/swagger");
-const jwt_access_token_guard_1 = require("../../../auth/guards/jwt-access-token.guard");
 const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
 const request_header_decorator_1 = require("../../../shared/decorators/request-header.decorator");
@@ -47,8 +46,6 @@ let AppGiftController = class AppGiftController {
 exports.AppGiftController = AppGiftController;
 __decorate([
     (0, common_1.Get)('gift'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Request)()),
     __param(1, (0, common_1.Query)()),
@@ -60,8 +57,6 @@ __decorate([
 ], AppGiftController.prototype, "getGiftDetail", null);
 __decorate([
     (0, common_1.Get)('gift/:id/tour'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Request)()),

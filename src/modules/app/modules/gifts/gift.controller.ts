@@ -25,8 +25,6 @@ export class AppGiftController {
     ) { }
 
     @Get('gift')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getGiftDetail(
         @Request() req,
         @Query() query: SearchGiftFilterDto,
@@ -41,8 +39,6 @@ export class AppGiftController {
     }
 
     @Get('gift/:id/tour')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getTourByGift(
         @Param('id') id: IdMongodb,
         @Request() req,
