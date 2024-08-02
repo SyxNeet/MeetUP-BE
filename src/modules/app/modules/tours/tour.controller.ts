@@ -31,8 +31,6 @@ export class AppTourController {
 
 
     @Get('tours/tour-setting-filter')
-    @ApiBearerAuth()
-    @UseGuards(JwtAccessTokenGuard)
     async getTourSettingsFillter(
     ): Promise<any> {
         return this.mainService.getTourSettingsFillter()

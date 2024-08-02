@@ -15,7 +15,6 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppTourController = void 0;
 const openapi = require("@nestjs/swagger");
 const search_dto_1 = require("../../dto/search.dto");
-const jwt_access_token_guard_1 = require("../../../auth/guards/jwt-access-token.guard");
 const request_header_decorator_1 = require("../../../shared/decorators/request-header.decorator");
 const header_curency_dto_1 = require("../../../shared/dto/header-curency.dto");
 const weather_service_1 = require("../../../weathers/weather.service");
@@ -104,8 +103,6 @@ let AppTourController = class AppTourController {
 exports.AppTourController = AppTourController;
 __decorate([
     (0, common_1.Get)('tours/tour-setting-filter'),
-    (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
