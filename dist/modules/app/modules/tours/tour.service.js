@@ -272,15 +272,11 @@ let AppTourService = class AppTourService {
                     timestamp: -1
                 }
             });
-            let dataItems = [];
-            for await (const item of recentlViewed.items) {
-                const itemContent = await this.genContentForList(item?.tourId, {
-                    curency_setting,
-                    lang,
-                    user
-                });
-                dataItems.push(itemContent);
-            }
+            let dataItems = recentlViewed.items.map((item) => this.genContentForList(item?.tourId, {
+                curency_setting,
+                lang,
+                user
+            }));
             return {
                 type: type,
                 count: recentlViewed.count,
@@ -297,6 +293,7 @@ let AppTourService = class AppTourService {
                 };
             }
             const data = await this.main_repository.findAll(reSearch, null, options);
+            console.log('key1', new Date());
             let dataItems = [];
             for (let index = 0; index < data.items.length; index++) {
                 const item = data.items[index];
@@ -307,6 +304,7 @@ let AppTourService = class AppTourService {
                 });
                 dataItems.push(itemContent);
             }
+            console.log('key2', new Date());
             return {
                 type: type,
                 count: data.count,
@@ -598,19 +596,20 @@ let AppTourService = class AppTourService {
     }
     async genContentForList(item, { curency_setting, lang, user }) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-        const [weatherData, bookmark, listGift] = await Promise.all([
-            this.weather_service.getTourWeatherById(item?._id),
-            this.bookmark_service.serviceCheckBookmark(item?._id, user),
-            this.gift_repository.findAllNoCount({
-                tourId: item?._id
-            })
+        console.log('for1', new Date());
+        const [weatherData] = await Promise.all([
+            this.weather_service.getTourWeatherByLocation(item?.destination?.location?.latitude, item?.destination?.location?.longitude)
         ]);
-        return new res_search_dto_1.ResTourStyleList(item, lang, default_lang, {
-            weather: weatherData, curency: curency_setting,
+        const bookmark = false;
+        const listGift = [];
+        const data = new res_search_dto_1.ResTourStyleList(item, lang, default_lang, {
+            weather: weatherData,
+            curency: curency_setting,
             price: item?.price,
             bookmark,
             gift: listGift ? listGift.map(item => new res_gift_dto_1.ResGiftInListTour(item, lang, default_lang)) : []
         });
+        return data;
     }
 };
 exports.AppTourService = AppTourService;

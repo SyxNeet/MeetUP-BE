@@ -17,4 +17,5 @@ export declare class ToursWeatherService extends BaseServiceAbstract<TourWeather
     constructor(main_repository: TourWeatherRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, configService: ConfigService, tourService: ToursService, httpService: HttpService, cacheService: Cache);
     findWeatherByTourId(id: IdMongodb, options: any): Promise<import("@modules/shared/types/common.type").FindAllResponse<TourWeather>>;
     getTourWeatherById(id: IdMongodb): Promise<unknown>;
+    getTourWeatherByLocation(lat: number, long: number): Promise<unknown>;
 }
