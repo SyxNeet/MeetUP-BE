@@ -1,11 +1,13 @@
 
 import { Gift } from "@modules/shared/entities/gift.entity";
 import { IdMongodb } from "@modules/shared/types/common.type";
+const { htmlToText } = require('html-to-text');
 
 export class ResGiftByTourId {
     id: IdMongodb;
     name: string;
     description: string;
+    content: string;
     created_at: Date;
     updated_at: Date;
     price: number
@@ -33,6 +35,10 @@ export class ResGiftByTourId {
         this.created_at = tour.created_at;
         this.updated_at = tour.updated_at;
         this.price = tour.price * transfer;
+        this.description = htmlToText(content_detail_lang?.description, {
+            wordwrap: 130
+        });
+        this.content = content_detail_lang?.description;
         this.symbol = curency?.symbol ? curency?.symbol : "$"
     }
 }

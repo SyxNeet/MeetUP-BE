@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ResGiftByTourId = void 0;
+const { htmlToText } = require('html-to-text');
 class ResGiftByTourId {
     constructor(tour, lang, default_lang, other) {
         const { curency } = other;
@@ -24,6 +25,10 @@ class ResGiftByTourId {
         this.created_at = tour.created_at;
         this.updated_at = tour.updated_at;
         this.price = tour.price * transfer;
+        this.description = htmlToText(content_detail_lang?.description, {
+            wordwrap: 130
+        });
+        this.content = content_detail_lang?.description;
         this.symbol = curency?.symbol ? curency?.symbol : "$";
     }
 }

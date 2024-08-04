@@ -4,6 +4,7 @@ export declare class ResGiftByTourId {
     id: IdMongodb;
     name: string;
     description: string;
+    content: string;
     created_at: Date;
     updated_at: Date;
     price: number;
