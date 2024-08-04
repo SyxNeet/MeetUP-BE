@@ -272,11 +272,17 @@ let AppTourService = class AppTourService {
                     timestamp: -1
                 }
             });
-            let dataItems = recentlViewed.items.map((item) => this.genContentForList(item?.tourId, {
-                curency_setting,
-                lang,
-                user
-            }));
+            console.log('recentlViewed.items', recentlViewed.items);
+            let dataItems = [];
+            for (let index = 0; index < recentlViewed.items.length; index++) {
+                const item = recentlViewed.items[index];
+                const itemContent = await this.genContentForList(item?.tourId, {
+                    curency_setting,
+                    lang,
+                    user
+                });
+                dataItems.push(itemContent);
+            }
             return {
                 type: type,
                 count: recentlViewed.count,
@@ -602,14 +608,13 @@ let AppTourService = class AppTourService {
         ]);
         const bookmark = false;
         const listGift = [];
-        const data = new res_search_dto_1.ResTourStyleList(item, lang, default_lang, {
+        return new res_search_dto_1.ResTourStyleList(item, lang, default_lang, {
             weather: weatherData,
             curency: curency_setting,
             price: item?.price,
             bookmark,
             gift: listGift ? listGift.map(item => new res_gift_dto_1.ResGiftInListTour(item, lang, default_lang)) : []
         });
-        return data;
     }
 };
 exports.AppTourService = AppTourService;

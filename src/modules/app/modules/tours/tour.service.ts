@@ -297,13 +297,22 @@ export class AppTourService {
                     timestamp: -1
                 }
             })
-            let dataItems = recentlViewed.items.map((item) => this.genContentForList(item?.tourId, {
-                curency_setting,
-                lang,
-                user
-            }));
-
-
+            console.log('recentlViewed.items',recentlViewed.items);
+            let dataItems = [];
+            for (let index = 0; index < recentlViewed.items.length; index++) {
+                const item = recentlViewed.items[index];
+                const itemContent = await this.genContentForList(item?.tourId, {
+                    curency_setting,
+                    lang,
+                    user
+                })
+                dataItems.push(itemContent)
+            }
+            // recentlViewed.items.map((item) => this.genContentForList(item?.tourId, {
+            //     curency_setting,
+            //     lang,
+            //     user
+            // }))
             return {
                 type: type,
                 count: recentlViewed.count,
@@ -695,7 +704,8 @@ export class AppTourService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
 
         console.log('for1', new Date());
-        const [weatherData
+        const [
+            weatherData
             // , bookmark
         ] = await Promise.all([
             this.weather_service.getTourWeatherByLocation(item?.destination?.location?.latitude, item?.destination?.location?.longitude)
@@ -707,13 +717,12 @@ export class AppTourService {
         // })
         const bookmark = false;
         const listGift = []
-        const data = new ResTourStyleList(item, lang, default_lang, {
+        return new ResTourStyleList(item, lang, default_lang, {
             weather: weatherData,
             curency: curency_setting,
             price: item?.price,
             bookmark,
             gift: listGift ? listGift.map(item => new ResGiftInListTour(item, lang, default_lang)) : []
         })
-        return data;
     }
 }
