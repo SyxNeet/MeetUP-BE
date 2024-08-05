@@ -20,6 +20,8 @@ import { AppUserModule } from '../users/user.module';
 import { Wallet, WalletSchemaFactory } from '@modules/shared/entities/wallet.entity';
 import { AppWalletModule } from '../wallets/wallet.module';
 import { AppTransactionModule } from '../transactions/transaction.module';
+import { Tour, TourSchemaFactory } from '@modules/shared/entities/tour.entity';
+import { TourRepository } from '@modules/shared/repositories/tour.repository';
 
 @Module({
     imports: [
@@ -28,6 +30,10 @@ import { AppTransactionModule } from '../transactions/transaction.module';
             {
                 name: Order.name,
                 useFactory: OrderSchemaFactory,
+            },
+            {
+                name: Tour.name,
+                useFactory: TourSchemaFactory,
             },
             {
                 name: Gift.name,
@@ -58,6 +64,7 @@ import { AppTransactionModule } from '../transactions/transaction.module';
         AppOrderService,
         CommissionService,
         { provide: 'OrderRepositoryInterface', useClass: OrderRepository },
+        { provide: 'TourRepositoryInterface', useClass: TourRepository },
         { provide: 'GiftRepositoryInterface', useClass: GiftRepository },
     ],
     exports: [AppOrderService]

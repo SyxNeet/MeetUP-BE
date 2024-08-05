@@ -51,7 +51,7 @@ export declare class Order extends BaseEntity {
     whatsapp: string;
     messager: string;
     type: string;
-    product_id: string;
+    product_id: IdMongodb;
     line_item: LineItem[];
     extension: ExtensionLineItem[];
     type_pay: string;
@@ -59,6 +59,9 @@ export declare class Order extends BaseEntity {
     status: string;
     code: string;
     data_pay: any;
+    total: any;
+    pax: number;
+    commission: number;
 }
 export declare const OrderSchema: mongoose.Schema<Order, mongoose.Model<Order, any, any, any, mongoose.Document<unknown, any, Order> & Order & Required<{
     _id: IdMongodb;

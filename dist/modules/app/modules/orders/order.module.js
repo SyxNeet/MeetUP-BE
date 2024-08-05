@@ -29,6 +29,8 @@ const user_module_1 = require("../users/user.module");
 const wallet_entity_1 = require("../../../shared/entities/wallet.entity");
 const wallet_module_1 = require("../wallets/wallet.module");
 const transaction_module_1 = require("../transactions/transaction.module");
+const tour_entity_1 = require("../../../shared/entities/tour.entity");
+const tour_repository_1 = require("../../../shared/repositories/tour.repository");
 let AppOrderModule = class AppOrderModule {
 };
 exports.AppOrderModule = AppOrderModule;
@@ -40,6 +42,10 @@ exports.AppOrderModule = AppOrderModule = __decorate([
                 {
                     name: order_entity_1.Order.name,
                     useFactory: order_entity_1.OrderSchemaFactory,
+                },
+                {
+                    name: tour_entity_1.Tour.name,
+                    useFactory: tour_entity_1.TourSchemaFactory,
                 },
                 {
                     name: gift_entity_1.Gift.name,
@@ -70,6 +76,7 @@ exports.AppOrderModule = AppOrderModule = __decorate([
             order_service_1.AppOrderService,
             commission_service_1.CommissionService,
             { provide: 'OrderRepositoryInterface', useClass: order_repository_1.OrderRepository },
+            { provide: 'TourRepositoryInterface', useClass: tour_repository_1.TourRepository },
             { provide: 'GiftRepositoryInterface', useClass: gift_repository_1.GiftRepository },
         ],
         exports: [order_service_1.AppOrderService]

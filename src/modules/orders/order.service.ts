@@ -126,6 +126,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
           updated_at: 1,
           vendors: 1,
           tours: 1,
+          commission: 1,
         },
       },
     ];

@@ -196,6 +196,7 @@ export class AppOrderService {
             for await (const item_location_go of checkProductId?.location_go) {
                 if (item_location_go?.displayName === body?.pick_up) {
                     cost_location_go = item_location_go?.price || 0;
+                    break;
                 }
             }
 

@@ -8,6 +8,7 @@ import { Transform, Type } from 'class-transformer';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { NextFunction } from 'express';
 import { User } from '@modules/shared/entities/user.entity';
+import { Tour } from './tour.entity';
 
 export type OrderDocument = HydratedDocument<Order>;
 
@@ -30,7 +31,7 @@ class TotalPrice {
         type: Number
     })
     total_convert_vn: number;
-    
+
     @Prop({
         required: true,
         default: 0,
@@ -132,9 +133,15 @@ export class Order extends BaseEntity {
 
     @Prop({
         required: true,
-        type: SchemaTypes.ObjectId
+        type: SchemaTypes.ObjectId,
+        ref: Tour.name
     })
-    product_id: string;
+    @Type(() => Tour)
+    @Transform(
+        (value) => value.obj.id,
+        { toClassOnly: true },
+    )
+    product_id: IdMongodb;
 
     @Prop({
         type: [{
@@ -160,7 +167,7 @@ export class Order extends BaseEntity {
 
     @Prop({
         required: true,
-        type: mongoose.Schema.Types.ObjectId,
+        type: SchemaTypes.ObjectId,
         ref: User.name,
     })
     @Type(() => User)
@@ -187,6 +194,24 @@ export class Order extends BaseEntity {
         type: SchemaTypes.Mixed
     })
     data_pay: any;
+
+    @Prop({
+        type: Number,
+        default: 0
+    })
+    total: any;
+
+    @Prop({
+        type: Number,
+        default: 0
+    })
+    pax: number;
+
+    @Prop({
+        type: Number,
+        default: 0
+    })
+    commission: number;
 }
 
 export const OrderSchema = SchemaFactory.createForClass(Order);

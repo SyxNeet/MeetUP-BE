@@ -15,10 +15,12 @@ import { ReqUpdateOrderDto } from './dto/req.order.dto';
 import { AppWalletService } from '../wallets/wallet.service';
 import { AppTransactionService } from '../transactions/transaction.service';
 import { Order } from '@modules/shared/entities/order.entity';
+import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
 export declare class AppOrderService {
     private cacheService;
     private readonly main_repository;
     private readonly gift_repository;
+    private readonly tour_repository;
     private readonly configService;
     private readonly curencyService;
     private readonly orderService;
@@ -29,7 +31,7 @@ export declare class AppOrderService {
     private readonly userService;
     private readonly walletService;
     private readonly transactionService;
-    constructor(cacheService: Cache, main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, configService: ConfigService, curencyService: CurencyService, orderService: OrderService, tourService: ToursService, commissionService: CommissionService, priceService: TourPriceService, serviceService: TourServiceService, userService: AppUserService, walletService: AppWalletService, transactionService: AppTransactionService);
+    constructor(cacheService: Cache, main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, tour_repository: ToursRepositoryInterface, configService: ConfigService, curencyService: CurencyService, orderService: OrderService, tourService: ToursService, commissionService: CommissionService, priceService: TourPriceService, serviceService: TourServiceService, userService: AppUserService, walletService: AppWalletService, transactionService: AppTransactionService);
     createOrder(body: AppCreateOrderDto, user: any, other: any): Promise<Order>;
     updateOrder(id: any, body: ReqUpdateOrderDto, other: any): Promise<Order>;
     getOrder(id: IdMongodb, user: any, other: any): Promise<Order>;

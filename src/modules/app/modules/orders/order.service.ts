@@ -21,6 +21,7 @@ import { AppWalletService } from '../wallets/wallet.service';
 import { AppTransactionService } from '../transactions/transaction.service';
 import { createHmac } from 'crypto';
 import { Order } from '@modules/shared/entities/order.entity';
+import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
 
 @Injectable()
 export class AppOrderService {
@@ -31,6 +32,8 @@ export class AppOrderService {
         private readonly main_repository: OrderRepositoryInterface,
         @Inject('GiftRepositoryInterface')
         private readonly gift_repository: GiftRepositoryInterface,
+        @Inject('TourRepositoryInterface')
+        private readonly tour_repository: ToursRepositoryInterface,
         private readonly configService: ConfigService,
         private readonly curencyService: CurencyService,
         private readonly orderService: OrderService,
@@ -97,6 +100,7 @@ export class AppOrderService {
                 for await (const item_location_go of checkProductId?.location_go) {
                     if (item_location_go?.displayName === body?.pick_up) {
                         cost_location_go = item_location_go?.price || 0;
+                        break;
                     }
                 }
 
@@ -125,11 +129,15 @@ export class AppOrderService {
                     total_cost: total_cost,
                     total_convert_vn: total * curency_setting.transfer,
                 };
+                const paxQuantity = body.line_item.reduce(
+                    (sum, item) => sum + item.quality,
+                    0,
+                );
+                orderDetail.pax = paxQuantity
                 const infoCreate = await this.orderService.serviceCreate(
                     orderDetail,
                     user,
                 );
-
                 // Update user neu user la firstOrder
                 // isFirstOrder
                 const serviceInfo = await this.orderService.serviceGetInfo(
@@ -142,17 +150,13 @@ export class AppOrderService {
                     },
                 );
 
-                const paxQuantity = body.line_item.reduce(
-                    (sum, item) => sum + item.quality,
-                    0,
-                );
                 await Promise.all([
-                    this.commissionService.createCommission({
-                        orderId: infoCreate?._id,
-                        paxQuantity,
-                        commission: checkProductId.commisison,
-                        commissionFirstDeal: checkProductId.commisison_first_deal,
-                    }),
+                    // this.commissionService.createCommission({
+                    //     orderId: infoCreate?._id,
+                    //     paxQuantity,
+                    //     commission: checkProductId.commisison,
+                    //     commissionFirstDeal: checkProductId.commisison_first_deal,
+                    // }),
                     this.userService.updateFirstDeal(user)
                 ])
                 return this.serviceGetPayData(body?.type_pay, serviceInfo, lang);
@@ -224,8 +228,13 @@ export class AppOrderService {
                 total_cost: total_cost,
                 total_convert_vn: total * curency_setting.transfer,
             };
+            const paxQuantity = body.line_item.reduce(
+                (sum, item) => sum + item.quality,
+                0,
+            );
             const infoCreate = await this.main_repository.update(id, {
                 ...orderDetail,
+                pax: paxQuantity,
                 customer_id: user._id,
             });
 
@@ -241,10 +250,6 @@ export class AppOrderService {
                 },
             );
 
-            const paxQuantity = body.line_item.reduce(
-                (sum, item) => sum + item.quality,
-                0,
-            );
             // await Promise.all([
             //     this.commissionService.createCommission({
             //         orderId: infoCreate?._id,
@@ -449,8 +454,14 @@ export class AppOrderService {
                 .digest('hex');
             if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
                 if (pay_data?.vpc_TxnResponseCode == 0) {
+                    // orderId?.pax *
+                    const infoTour = await this.tour_repository.findOneById(orderId.product_id)
+                    const comission = infoTour?.commission || 0;
+                    const paxOrder = orderId?.pax || 0;
+                    const comissionDeal = paxOrder * comission;
                     this.main_repository.update(orderId._id, {
                         status: 'success',
+                        commission: comissionDeal,
                         data_pay: pay_data,
                     });
                     return 'responsecode=1&desc=confirm-success';

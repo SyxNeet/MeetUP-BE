@@ -16,6 +16,7 @@ const mongoose_2 = require("mongoose");
 const base_entity_1 = require("../base/base.entity");
 const class_transformer_1 = require("class-transformer");
 const user_entity_1 = require("./user.entity");
+const tour_entity_1 = require("./tour.entity");
 class TotalPrice {
     static _OPENAPI_METADATA_FACTORY() {
         return { total: { required: true, type: () => Number }, total_cost: { required: true, type: () => Number }, total_convert_vn: { required: true, type: () => Number }, discount: { required: true, type: () => Number } };
@@ -91,7 +92,7 @@ __decorate([
 ], ExtensionLineItem.prototype, "item_id", void 0);
 let Order = class Order extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { date: { required: true, type: () => String }, price: { required: true, type: () => TotalPrice }, pick_up: { required: true, type: () => String }, address: { required: true, type: () => String }, name: { required: true, type: () => String }, email: { required: true, type: () => String }, whatsapp: { required: true, type: () => String }, messager: { required: true, type: () => String }, type: { required: true, type: () => String }, product_id: { required: true, type: () => String }, line_item: { required: true, type: () => [LineItem] }, extension: { required: true, type: () => [ExtensionLineItem] }, type_pay: { required: true, type: () => String }, customer_id: { required: true, type: () => Object }, status: { required: true, type: () => String }, code: { required: true, type: () => String }, data_pay: { required: true, type: () => Object } };
+        return { date: { required: true, type: () => String }, price: { required: true, type: () => TotalPrice }, pick_up: { required: true, type: () => String }, address: { required: true, type: () => String }, name: { required: true, type: () => String }, email: { required: true, type: () => String }, whatsapp: { required: true, type: () => String }, messager: { required: true, type: () => String }, type: { required: true, type: () => String }, product_id: { required: true, type: () => Object }, line_item: { required: true, type: () => [LineItem] }, extension: { required: true, type: () => [ExtensionLineItem] }, type_pay: { required: true, type: () => String }, customer_id: { required: true, type: () => Object }, status: { required: true, type: () => String }, code: { required: true, type: () => String }, data_pay: { required: true, type: () => Object }, total: { required: true, type: () => Object }, pax: { required: true, type: () => Number }, commission: { required: true, type: () => Number } };
     }
 };
 exports.Order = Order;
@@ -159,9 +160,12 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         required: true,
-        type: mongoose_2.SchemaTypes.ObjectId
+        type: mongoose_2.SchemaTypes.ObjectId,
+        ref: tour_entity_1.Tour.name
     }),
-    __metadata("design:type", String)
+    (0, class_transformer_1.Type)(() => tour_entity_1.Tour),
+    (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),
+    __metadata("design:type", Object)
 ], Order.prototype, "product_id", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
@@ -191,7 +195,7 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         required: true,
-        type: mongoose_2.default.Schema.Types.ObjectId,
+        type: mongoose_2.SchemaTypes.ObjectId,
         ref: user_entity_1.User.name,
     }),
     (0, class_transformer_1.Type)(() => user_entity_1.User),
@@ -219,6 +223,27 @@ __decorate([
     }),
     __metadata("design:type", Object)
 ], Order.prototype, "data_pay", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: Number,
+        default: 0
+    }),
+    __metadata("design:type", Object)
+], Order.prototype, "total", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: Number,
+        default: 0
+    }),
+    __metadata("design:type", Number)
+], Order.prototype, "pax", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: Number,
+        default: 0
+    }),
+    __metadata("design:type", Number)
+], Order.prototype, "commission", void 0);
 exports.Order = Order = __decorate([
     (0, mongoose_1.Schema)({
         timestamps: {

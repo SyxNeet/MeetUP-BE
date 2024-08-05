@@ -113,6 +113,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
                     updated_at: 1,
                     vendors: 1,
                     tours: 1,
+                    commission: 1,
                 },
             },
         ];
