@@ -45,15 +45,11 @@ __decorate([
     __metadata("design:type", String)
 ], Vendor.prototype, "code", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({
-        match: /^([+]\d{2})?\d{10}$/,
-    }),
+    (0, mongoose_1.Prop)({}),
     __metadata("design:type", String)
 ], Vendor.prototype, "phone", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({
-        match: /^([+]\d{2})?\d{10}$/,
-    }),
+    (0, mongoose_1.Prop)({}),
     __metadata("design:type", String)
 ], Vendor.prototype, "whatsapp", void 0);
 __decorate([

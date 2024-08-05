@@ -39,7 +39,6 @@ export class Vendor extends BaseEntity {
   code: string;
 
   @Prop({
-    match: /^([+]\d{2})?\d{10}$/,
     // get: (phone_number: string) => {
     //     if (!phone_number) {
     //         return;
@@ -51,7 +50,6 @@ export class Vendor extends BaseEntity {
   phone: string | null;
 
   @Prop({
-    match: /^([+]\d{2})?\d{10}$/,
     // get: (phone_number: string) => {
     //     if (!phone_number) {
     //         return;

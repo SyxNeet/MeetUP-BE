@@ -6,6 +6,7 @@ const swagger_1 = require("@nestjs/swagger");
 const app_module_1 = require("./app.module");
 const path_1 = require("path");
 const app_routes_1 = require("./configs/app.routes");
+const AllExceptionsFilter_1 = require("./utils/exception/AllExceptionsFilter");
 const nestjs_i18n_1 = require("nestjs-i18n");
 const admin = require("firebase-admin");
 const configuration_config_1 = require("./configs/configuration.config");
@@ -31,7 +32,7 @@ async function bootstrap() {
         whitelist: true,
         transform: true
     }), new nestjs_i18n_1.I18nValidationPipe());
-    app.useGlobalFilters(new nestjs_i18n_1.I18nValidationExceptionFilter({
+    app.useGlobalFilters(new AllExceptionsFilter_1.AllExceptionsFilter(), new nestjs_i18n_1.I18nValidationExceptionFilter({
         detailedErrors: false,
     }));
     const adminConfig = {
