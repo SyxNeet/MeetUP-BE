@@ -9,6 +9,7 @@ import { IdMongodb } from '@modules/shared/types/common.type';
 import { NextFunction } from 'express';
 import { User } from '@modules/shared/entities/user.entity';
 import { Tour } from './tour.entity';
+import { Vendor } from '@modules/vendor/entities/vendor.entity';
 
 export type OrderDocument = HydratedDocument<Order>;
 
@@ -212,6 +213,18 @@ export class Order extends BaseEntity {
         default: 0
     })
     commission: number;
+
+    @Prop({
+        type: mongoose.Schema.Types.ObjectId,
+        ref: Vendor.name,
+        autopopulate: true,
+      })
+      @Type(() => Vendor)
+      @Transform(
+        (value) => value.obj.id,
+        { toClassOnly: true },
+      )
+      provider_code: Vendor;
 }
 
 export const OrderSchema = SchemaFactory.createForClass(Order);

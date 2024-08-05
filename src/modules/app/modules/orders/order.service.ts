@@ -22,6 +22,7 @@ import { AppTransactionService } from '../transactions/transaction.service';
 import { createHmac } from 'crypto';
 import { Order } from '@modules/shared/entities/order.entity';
 import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
+import { UsersRepositoryInterface } from '@modules/users/interfaces/users.interface';
 
 @Injectable()
 export class AppOrderService {
@@ -34,6 +35,8 @@ export class AppOrderService {
         private readonly gift_repository: GiftRepositoryInterface,
         @Inject('TourRepositoryInterface')
         private readonly tour_repository: ToursRepositoryInterface,
+        @Inject('UserRepositoryInterface')
+        private readonly user_repository: UsersRepositoryInterface,
         private readonly configService: ConfigService,
         private readonly curencyService: CurencyService,
         private readonly orderService: OrderService,
@@ -454,14 +457,17 @@ export class AppOrderService {
                 .digest('hex');
             if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
                 if (pay_data?.vpc_TxnResponseCode == 0) {
-                    // orderId?.pax *
-                    const infoTour = await this.tour_repository.findOneById(orderId.product_id)
+                    const [userInfo, infoTour] = await Promise.all([
+                        this.user_repository.findOneById(orderId.customer_id),
+                        this.tour_repository.findOneById(orderId.product_id)
+                    ])
                     const comission = infoTour?.commission || 0;
                     const paxOrder = orderId?.pax || 0;
                     const comissionDeal = paxOrder * comission;
                     this.main_repository.update(orderId._id, {
                         status: 'success',
                         commission: comissionDeal,
+                        provider_code: userInfo?.provider_code ? userInfo?.provider_code : null,
                         data_pay: pay_data,
                     });
                     return 'responsecode=1&desc=confirm-success';

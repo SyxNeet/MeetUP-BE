@@ -30,11 +30,12 @@ const wallet_service_1 = require("../wallets/wallet.service");
 const transaction_service_1 = require("../transactions/transaction.service");
 const crypto_1 = require("crypto");
 let AppOrderService = class AppOrderService {
-    constructor(cacheService, main_repository, gift_repository, tour_repository, configService, curencyService, orderService, tourService, commissionService, priceService, serviceService, userService, walletService, transactionService) {
+    constructor(cacheService, main_repository, gift_repository, tour_repository, user_repository, configService, curencyService, orderService, tourService, commissionService, priceService, serviceService, userService, walletService, transactionService) {
         this.cacheService = cacheService;
         this.main_repository = main_repository;
         this.gift_repository = gift_repository;
         this.tour_repository = tour_repository;
+        this.user_repository = user_repository;
         this.configService = configService;
         this.curencyService = curencyService;
         this.orderService = orderService;
@@ -381,13 +382,17 @@ let AppOrderService = class AppOrderService {
                 .digest('hex');
             if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
                 if (pay_data?.vpc_TxnResponseCode == 0) {
-                    const infoTour = await this.tour_repository.findOneById(orderId.product_id);
+                    const [userInfo, infoTour] = await Promise.all([
+                        this.user_repository.findOneById(orderId.customer_id),
+                        this.tour_repository.findOneById(orderId.product_id)
+                    ]);
                     const comission = infoTour?.commission || 0;
                     const paxOrder = orderId?.pax || 0;
                     const comissionDeal = paxOrder * comission;
                     this.main_repository.update(orderId._id, {
                         status: 'success',
                         commission: comissionDeal,
+                        provider_code: userInfo?.provider_code ? userInfo?.provider_code : null,
                         data_pay: pay_data,
                     });
                     return 'responsecode=1&desc=confirm-success';
@@ -544,9 +549,10 @@ exports.AppOrderService = AppOrderService = __decorate([
     __param(1, (0, common_1.Inject)('OrderRepositoryInterface')),
     __param(2, (0, common_1.Inject)('GiftRepositoryInterface')),
     __param(3, (0, common_1.Inject)('TourRepositoryInterface')),
-    __param(12, (0, common_1.Inject)((0, common_1.forwardRef)(() => wallet_service_1.AppWalletService))),
-    __param(13, (0, common_1.Inject)((0, common_1.forwardRef)(() => transaction_service_1.AppTransactionService))),
-    __metadata("design:paramtypes", [Object, Object, Object, Object, config_1.ConfigService,
+    __param(4, (0, common_1.Inject)('UserRepositoryInterface')),
+    __param(13, (0, common_1.Inject)((0, common_1.forwardRef)(() => wallet_service_1.AppWalletService))),
+    __param(14, (0, common_1.Inject)((0, common_1.forwardRef)(() => transaction_service_1.AppTransactionService))),
+    __metadata("design:paramtypes", [Object, Object, Object, Object, Object, config_1.ConfigService,
         curency_service_1.CurencyService,
         order_service_1.OrderService,
         tours_service_1.ToursService,
