@@ -18,6 +18,7 @@ const common_1 = require("@nestjs/common");
 const AWS = require("aws-sdk");
 const config_1 = require("@nestjs/config");
 const image_dto_1 = require("../shared/dto/image.dto");
+const slugify = require('slugify');
 let FilesService = class FilesService extends base_abstract_service_1.BaseServiceAbstract {
     constructor(main_repository, configService) {
         super(main_repository);
@@ -30,9 +31,10 @@ let FilesService = class FilesService extends base_abstract_service_1.BaseServic
         return await this.s3_upload(file.buffer, AWS_S3_BUCKET, originalname, file.mimetype, file?.size ? file?.size : 0);
     }
     async s3_upload(file, bucket, name, mimetype, size) {
+        const nameSlug = slugify(name, '_');
         const params = {
             Bucket: bucket,
-            Key: Date.now() + String(name),
+            Key: Date.now() + nameSlug,
             Body: file,
             ACL: 'public-read',
             ContentType: mimetype,
@@ -53,7 +55,7 @@ let FilesService = class FilesService extends base_abstract_service_1.BaseServic
                 info: s3Response,
                 type: mimetype,
                 size: size,
-                name: name
+                name: nameSlug
             });
             return new image_dto_1.ImageDtoType(fileUpload);
         }

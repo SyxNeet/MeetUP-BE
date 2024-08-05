@@ -5,6 +5,7 @@ import { Files } from './entities/files.entity';
 import { FileRepositoryInterface } from './interfaces/file.interface';
 import { ConfigService } from '@nestjs/config';
 import { ImageDtoType } from '@modules/shared/dto/image.dto';
+const slugify = require('slugify')
 
 @Injectable()
 export class FilesService extends BaseServiceAbstract<Files> {
@@ -32,9 +33,10 @@ export class FilesService extends BaseServiceAbstract<Files> {
     }
 
     async s3_upload(file, bucket, name, mimetype, size) {
+        const nameSlug = slugify(name, '_')
         const params = {
             Bucket: bucket,
-            Key: Date.now() + String(name),
+            Key: Date.now() + nameSlug,
             Body: file,
             ACL: 'public-read',
             ContentType: mimetype,
@@ -56,7 +58,7 @@ export class FilesService extends BaseServiceAbstract<Files> {
                 info: s3Response,
                 type: mimetype,
                 size: size,
-                name: name
+                name: nameSlug
 
             })
             return new ImageDtoType(fileUpload);
