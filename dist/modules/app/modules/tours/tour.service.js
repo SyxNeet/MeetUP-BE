@@ -606,7 +606,6 @@ let AppTourService = class AppTourService {
         const [weatherData, bookmark, listGift] = await Promise.all([
             this.weather_service.getTourWeatherByLocation(item?.destination?.location?.latitude, item?.destination?.location?.longitude),
             this.bookmark_service.serviceCheckBookmark(item?._id, user),
-            ,
             this.gift_repository.findAllNoCount({
                 tourId: item?._id
             })
