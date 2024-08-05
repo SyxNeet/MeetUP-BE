@@ -603,11 +603,14 @@ let AppTourService = class AppTourService {
     async genContentForList(item, { curency_setting, lang, user }) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         console.log('for1', new Date());
-        const [weatherData] = await Promise.all([
-            this.weather_service.getTourWeatherByLocation(item?.destination?.location?.latitude, item?.destination?.location?.longitude)
+        const [weatherData, bookmark, listGift] = await Promise.all([
+            this.weather_service.getTourWeatherByLocation(item?.destination?.location?.latitude, item?.destination?.location?.longitude),
+            this.bookmark_service.serviceCheckBookmark(item?._id, user),
+            ,
+            this.gift_repository.findAllNoCount({
+                tourId: item?._id
+            })
         ]);
-        const bookmark = false;
-        const listGift = [];
         return new res_search_dto_1.ResTourStyleList(item, lang, default_lang, {
             weather: weatherData,
             curency: curency_setting,

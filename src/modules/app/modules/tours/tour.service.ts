@@ -297,7 +297,7 @@ export class AppTourService {
                     timestamp: -1
                 }
             })
-            console.log('recentlViewed.items',recentlViewed.items);
+            console.log('recentlViewed.items', recentlViewed.items);
             let dataItems = [];
             for (let index = 0; index < recentlViewed.items.length; index++) {
                 const item = recentlViewed.items[index];
@@ -706,17 +706,15 @@ export class AppTourService {
         console.log('for1', new Date());
         const [
             weatherData
-            // , bookmark
+            , bookmark
+            , listGift
         ] = await Promise.all([
             this.weather_service.getTourWeatherByLocation(item?.destination?.location?.latitude, item?.destination?.location?.longitude)
-            // ,this.bookmark_service.serviceCheckBookmark(item?._id, user),
-
+            , this.bookmark_service.serviceCheckBookmark(item?._id, user),
+            , this.gift_repository.findAllNoCount({
+                tourId: item?._id
+            })
         ])
-        // const listGift = await this.gift_repository.findAllNoCount({
-        //     tourId: item?._id
-        // })
-        const bookmark = false;
-        const listGift = []
         return new ResTourStyleList(item, lang, default_lang, {
             weather: weatherData,
             curency: curency_setting,
