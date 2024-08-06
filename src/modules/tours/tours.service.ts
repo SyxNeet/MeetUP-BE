@@ -40,7 +40,11 @@ export class ToursService extends BaseServiceAbstract<Tour> {
     ) {
         try {
             const lang = I18nContext.current().lang;
-            const dataList: any = await this.main_repository.findAll(filter, projection, options);
+            let queryFilter: any = {};
+            if (filter?.name) {
+                queryFilter[`content.${lang}.name`] = { $regex: new RegExp(filter?.name, 'i') }
+            }
+            const dataList: any = await this.main_repository.findAll(queryFilter, projection, options);
             let data = []
             if (dataList) {
                 for await (const index of dataList.items) {

@@ -200,7 +200,7 @@ export class Order extends BaseEntity {
         type: Number,
         default: 0
     })
-    total: any;
+    total: number;
 
     @Prop({
         type: Number,

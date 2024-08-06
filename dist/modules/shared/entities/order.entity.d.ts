@@ -60,7 +60,7 @@ export declare class Order extends BaseEntity {
     status: string;
     code: string;
     data_pay: any;
-    total: any;
+    total: number;
     pax: number;
     commission: number;
     provider_code: Vendor;

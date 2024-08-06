@@ -116,6 +116,7 @@ let AppOrderService = class AppOrderService {
                 };
                 const paxQuantity = body.line_item.reduce((sum, item) => sum + item.quality, 0);
                 orderDetail.pax = paxQuantity;
+                orderDetail.total = total;
                 const infoCreate = await this.orderService.serviceCreate(orderDetail, user);
                 const serviceInfo = await this.orderService.serviceGetInfo({ ...orderDetail, _id: infoCreate?._id }, {
                     lang: lang,
@@ -186,9 +187,10 @@ let AppOrderService = class AppOrderService {
                 total_convert_vn: total * curency_setting.transfer,
             };
             const paxQuantity = body.line_item.reduce((sum, item) => sum + item.quality, 0);
+            orderDetail.total = total;
+            orderDetail.pax = paxQuantity;
             const infoCreate = await this.main_repository.update(id, {
                 ...orderDetail,
-                pax: paxQuantity,
                 customer_id: user._id,
             });
             const serviceInfo = await this.orderService.serviceGetInfo({ ...orderDetail, _id: infoCreate?._id }, {

@@ -137,6 +137,7 @@ export class AppOrderService {
                     0,
                 );
                 orderDetail.pax = paxQuantity
+                orderDetail.total = total
                 const infoCreate = await this.orderService.serviceCreate(
                     orderDetail,
                     user,
@@ -235,9 +236,10 @@ export class AppOrderService {
                 (sum, item) => sum + item.quality,
                 0,
             );
+            orderDetail.total = total
+            orderDetail.pax = paxQuantity
             const infoCreate = await this.main_repository.update(id, {
                 ...orderDetail,
-                pax: paxQuantity,
                 customer_id: user._id,
             });
 

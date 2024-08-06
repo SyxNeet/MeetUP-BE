@@ -40,7 +40,11 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
     async findAll(filter, projection, options) {
         try {
             const lang = nestjs_i18n_1.I18nContext.current().lang;
-            const dataList = await this.main_repository.findAll(filter, projection, options);
+            let queryFilter = {};
+            if (filter?.name) {
+                queryFilter[`content.${lang}.name`] = { $regex: new RegExp(filter?.name, 'i') };
+            }
+            const dataList = await this.main_repository.findAll(queryFilter, projection, options);
             let data = [];
             if (dataList) {
                 for await (const index of dataList.items) {
