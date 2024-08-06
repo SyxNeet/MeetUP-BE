@@ -45,7 +45,6 @@ export class FilesService extends BaseServiceAbstract<Files> {
                 LocationConstraint: this.configService.get('AWS_S3_REGION'),
             },
         };
-
         try {
             const s3 = new AWS.S3({
                 accessKeyId: this.configService.get('AWS_S3_ACCESS_KEY_ID'),

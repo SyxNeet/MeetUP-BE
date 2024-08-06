@@ -11,6 +11,7 @@ const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const gift_module_1 = require("./modules/gift/gift.module");
 const wifi_module_1 = require("./modules/wifi/wifi.module");
+const email_template_module_1 = require("./modules/email-template/email-template.module");
 let CMSModule = class CMSModule {
 };
 exports.CMSModule = CMSModule;
@@ -20,6 +21,7 @@ exports.CMSModule = CMSModule = __decorate([
             config_1.ConfigModule,
             gift_module_1.GiftModule,
             wifi_module_1.WifiModule,
+            email_template_module_1.EmailTemplateModule,
         ],
         controllers: [],
         providers: [],

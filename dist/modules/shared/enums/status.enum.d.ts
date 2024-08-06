@@ -4,13 +4,13 @@ export declare enum EStatus {
     approved = "approved",
     disbursed = "disbursed",
     finish = "finish",
-    stop = "stop",
-    delete = "delete",
-    draft = "draft",
     sendcreate = "sendcreate",
     sending = "sending",
     sended = "sended",
-    senderor = "senderor"
+    senderor = "senderor",
+    stop = "stop",
+    delete = "delete",
+    draft = "draft"
 }
 export declare enum EStatusOrder {
     draft = "draft",

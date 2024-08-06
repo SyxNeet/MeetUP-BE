@@ -8,13 +8,13 @@ var EStatus;
     EStatus["approved"] = "approved";
     EStatus["disbursed"] = "disbursed";
     EStatus["finish"] = "finish";
-    EStatus["stop"] = "stop";
-    EStatus["delete"] = "delete";
-    EStatus["draft"] = "draft";
     EStatus["sendcreate"] = "sendcreate";
     EStatus["sending"] = "sending";
     EStatus["sended"] = "sended";
     EStatus["senderor"] = "senderor";
+    EStatus["stop"] = "stop";
+    EStatus["delete"] = "delete";
+    EStatus["draft"] = "draft";
 })(EStatus || (exports.EStatus = EStatus = {}));
 var EStatusOrder;
 (function (EStatusOrder) {
