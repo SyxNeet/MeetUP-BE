@@ -14,4 +14,5 @@ export declare class CreateVendorDto {
     hotline: Record<string, string>;
     phone: string;
     whatsapp: string;
+    code: string;
 }

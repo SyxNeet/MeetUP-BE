@@ -15,7 +15,7 @@ const class_validator_1 = require("class-validator");
 const files_entity_1 = require("../../files/entities/files.entity");
 class CreateVendorDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String, maxLength: 50 }, password: { required: false, type: () => String }, slug: { required: false, type: () => String, minLength: 50 }, content: { required: false, type: () => String }, description: { required: false, type: () => String }, author: { required: false, type: () => Object }, avatar: { required: false, type: () => require("../../files/entities/files.entity").Files }, email: { required: true, type: () => String }, representative: { required: true, type: () => String }, companyName: { required: true, type: () => String }, hotline: { required: true, type: () => Object }, phone: { required: true, type: () => String, pattern: "/^\\+[1-9]\\d{1,14}$/" }, whatsapp: { required: true, type: () => String, pattern: "/^\\+[1-9]\\d{1,14}$/" } };
+        return { name: { required: true, type: () => String, maxLength: 50 }, password: { required: false, type: () => String }, slug: { required: false, type: () => String, minLength: 50 }, content: { required: false, type: () => String }, description: { required: false, type: () => String }, author: { required: false, type: () => Object }, avatar: { required: false, type: () => require("../../files/entities/files.entity").Files }, email: { required: true, type: () => String }, representative: { required: true, type: () => String }, companyName: { required: true, type: () => String }, hotline: { required: true, type: () => Object }, phone: { required: true, type: () => String, pattern: "/^\\+[1-9]\\d{1,14}$/" }, whatsapp: { required: true, type: () => String, pattern: "/^\\+[1-9]\\d{1,14}$/" }, code: { required: true, type: () => String } };
     }
 }
 exports.CreateVendorDto = CreateVendorDto;
@@ -83,4 +83,9 @@ __decorate([
     (0, class_validator_1.Matches)(/^\+[1-9]\d{1,14}$/),
     __metadata("design:type", String)
 ], CreateVendorDto.prototype, "whatsapp", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateVendorDto.prototype, "code", void 0);
 //# sourceMappingURL=create-tour-type.dto.js.map
