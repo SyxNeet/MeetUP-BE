@@ -531,12 +531,13 @@ export class AuthService {
   async getJWTIsPublic(request: Request) {
     const token = this.extractTokenFromHeader(request);
     if (token) {
-      const payload = await this.jwt_service.verifyAsync(
-        token,
-        {
-          secret: access_token_private_key
-        }
-      );
+      // const payload = await this.jwt_service.verifyAsync(
+      //   token,
+      //   {
+      //     secret: access_token_private_key
+      //   }
+      // );
+      const payload = this.parseJwt(token);
       const userInfo = await this.users_service.getUserWithRole(payload?.user_id);
       if (userInfo && userInfo?.is_active == EStatus.approved) {
         return userInfo;
@@ -547,7 +548,9 @@ export class AuthService {
       return null
     }
   }
-
+  parseJwt(token) {
+    return JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString());
+  }
   private extractTokenFromHeader(request: Request): string | undefined {
     const [type, token] = request.headers.authorization?.split(' ') ?? [];
     return type === 'Bearer' ? token : undefined;

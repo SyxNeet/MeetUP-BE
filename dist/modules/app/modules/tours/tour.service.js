@@ -273,7 +273,6 @@ let AppTourService = class AppTourService {
                     timestamp: -1
                 }
             });
-            console.log('recentlViewed.items', recentlViewed.items);
             let dataItems = [];
             for (let index = 0; index < recentlViewed.items.length; index++) {
                 const item = recentlViewed.items[index];
@@ -292,6 +291,9 @@ let AppTourService = class AppTourService {
         }
         else {
             if (type === "travel-tour") {
+                reSearch.travel_type = id;
+            }
+            else if (type === "travel-tour") {
                 reSearch.travel_type = id;
             }
             else {

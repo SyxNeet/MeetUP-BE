@@ -49,5 +49,6 @@ export declare class AuthService {
     storeRefreshToken(user_id: string, token: string): Promise<void>;
     parseName(input: string): any;
     getJWTIsPublic(request: Request): Promise<User>;
+    parseJwt(token: any): any;
     private extractTokenFromHeader;
 }
