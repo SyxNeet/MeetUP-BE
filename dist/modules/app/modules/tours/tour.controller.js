@@ -38,7 +38,7 @@ let AppTourController = class AppTourController {
         return this.mainService.getTourSettingsFillter();
     }
     async getTourByAutocomplate(query, req, headers) {
-        const { user } = req;
+        const user = await this.authService.getJWTIsPublic(req);
         const { curency } = headers;
         return this.mainService.getTourAutoComplate(query, {
             curency,
@@ -48,14 +48,13 @@ let AppTourController = class AppTourController {
     async getTourFilter(query, req, headers) {
         const user = await this.authService.getJWTIsPublic(req);
         const { curency } = headers;
-        console.log('user', user);
         return this.mainService.getTourFilter(query, {
             curency,
             user
         });
     }
     async getTourById(id, req, headers) {
-        const { user } = req;
+        const user = await this.authService.getJWTIsPublic(req);
         const { curency } = headers;
         return this.mainService.getTourById(id, {
             curency,
@@ -76,7 +75,7 @@ let AppTourController = class AppTourController {
         return this.weather_service.getTourWeatherById(id);
     }
     async getTourRelatedById(id, query, headers, req) {
-        const { user } = req;
+        const user = await this.authService.getJWTIsPublic(req);
         const { curency } = headers;
         return this.mainService.getTourRelatedById(id, query, {
             curency,
@@ -87,7 +86,7 @@ let AppTourController = class AppTourController {
         return this.mainService.getTourCalendarById(id, {});
     }
     async getTourGiftById(id, query, headers, req) {
-        const { user } = req;
+        const user = await this.authService.getJWTIsPublic(req);
         const { curency } = headers;
         return this.mainService.getTourGiftById(id, query, {
             curency,
@@ -95,7 +94,7 @@ let AppTourController = class AppTourController {
         });
     }
     async getTourByTravelType(id, query, req, headers) {
-        const { user } = req;
+        const user = await this.authService.getJWTIsPublic(req);
         const { curency } = headers;
         return this.mainService.getTourByTravelTour(id, query, {
             curency,

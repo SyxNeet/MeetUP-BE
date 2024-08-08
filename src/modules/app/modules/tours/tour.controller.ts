@@ -45,7 +45,7 @@ export class AppTourController {
         @Request() req,
         @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
     ): Promise<any> {
-        const { user } = req
+        const user = await this.authService.getJWTIsPublic(req)
         const { curency } = headers
         return this.mainService.getTourAutoComplate(query, {
             curency,
@@ -60,9 +60,7 @@ export class AppTourController {
         @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
     ): Promise<any> {
         const user = await this.authService.getJWTIsPublic(req)
-        // const { user } = req
         const { curency } = headers
-        console.log('user', user);
         return this.mainService.getTourFilter(query, {
             curency,
             user
@@ -75,7 +73,7 @@ export class AppTourController {
         @Request() req,
         @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
     ): Promise<any> {
-        const { user } = req
+        const user = await this.authService.getJWTIsPublic(req)
         const { curency } = headers
         return this.mainService.getTourById(id, {
             curency,
@@ -126,7 +124,7 @@ export class AppTourController {
         @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
         @Request() req
     ): Promise<any> {
-        const { user } = req
+        const user = await this.authService.getJWTIsPublic(req)
         const { curency } = headers
         return this.mainService.getTourRelatedById(id, query, {
             curency,
@@ -149,7 +147,7 @@ export class AppTourController {
         @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
         @Request() req
     ): Promise<any> {
-        const { user } = req
+        const user = await this.authService.getJWTIsPublic(req)
         const { curency } = headers
         return this.mainService.getTourGiftById(id, query, {
             curency,
@@ -164,7 +162,7 @@ export class AppTourController {
         @Request() req,
         @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
     ): Promise<any> {
-        const { user } = req
+        const user = await this.authService.getJWTIsPublic(req)
         const { curency } = headers
         return this.mainService.getTourByTravelTour(id, query, {
             curency,

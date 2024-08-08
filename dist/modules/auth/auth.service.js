@@ -480,7 +480,21 @@ let AuthService = class AuthService {
     }
     async getJWTIsPublic(request) {
         const token = this.extractTokenFromHeader(request);
-        console.log('token', token);
+        if (token) {
+            const payload = await this.jwt_service.verifyAsync(token, {
+                secret: jwt_constraint_1.access_token_private_key
+            });
+            const userInfo = await this.users_service.getUserWithRole(payload?.user_id);
+            if (userInfo && userInfo?.is_active == status_enum_1.EStatus.approved) {
+                return userInfo;
+            }
+            else {
+                return null;
+            }
+        }
+        else {
+            return null;
+        }
     }
     extractTokenFromHeader(request) {
         const [type, token] = request.headers.authorization?.split(' ') ?? [];

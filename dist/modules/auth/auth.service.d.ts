@@ -48,6 +48,6 @@ export declare class AuthService {
     generateRefreshToken(payload: TokenPayload): string;
     storeRefreshToken(user_id: string, token: string): Promise<void>;
     parseName(input: string): any;
-    getJWTIsPublic(request: Request): Promise<void>;
+    getJWTIsPublic(request: Request): Promise<User>;
     private extractTokenFromHeader;
 }
