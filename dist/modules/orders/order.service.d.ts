@@ -38,6 +38,7 @@ import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interfa
 import { Model } from 'mongoose';
 import { ListOrderDto } from './dto/list-order.dto';
 import { Order } from '@modules/shared/entities/order.entity';
+import { EmailService } from '@modules/email/email.service';
 export declare class OrderService extends BaseServiceAbstract<Order> {
     private readonly main_repository;
     private readonly gift_repository;
@@ -46,9 +47,10 @@ export declare class OrderService extends BaseServiceAbstract<Order> {
     private tourPrice_service;
     private tourService_service;
     private tour_service;
-    private config_service;
+    private configService;
     protected orderModel: Model<Order>;
-    constructor(main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, curency_service: CurencyService, tourPrice_service: TourPriceService, tourService_service: TourServiceService, tour_service: ToursService, config_service: ConfigService, orderModel: Model<Order>);
+    private readonly emailService;
+    constructor(main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, curency_service: CurencyService, tourPrice_service: TourPriceService, tourService_service: TourServiceService, tour_service: ToursService, configService: ConfigService, orderModel: Model<Order>, emailService: EmailService);
     findAllOrder(query: ListOrderDto): Promise<{
         count: any;
         items: any[];
@@ -62,4 +64,5 @@ export declare class OrderService extends BaseServiceAbstract<Order> {
     serviceGetOne(id: IdMongodb, user: any): Promise<Order>;
     serviceGetAll(user: any): Promise<Order[]>;
     serviceGetInfo(orderContent: any, other: any): Promise<Order>;
+    handleEmailNewOrder(msg: any): Promise<void>;
 }

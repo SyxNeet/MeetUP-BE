@@ -12,15 +12,15 @@ import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { RabbitMqService } from '@modules/rabbitmq/rabbitmq.service';
 export declare class ToursService extends BaseServiceAbstract<Tour> {
+    private readonly configService;
     private readonly main_repository;
     private caslAbilityFactory;
     private readonly content_service;
     private readonly schedule_service;
     private readonly price_service;
     private readonly service_service;
-    private readonly configService;
     private readonly rabbitMqService;
-    constructor(main_repository: ToursRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, content_service: TourContentService, schedule_service: TourScheduleService, price_service: TourPriceService, service_service: TourServiceService, configService: ConfigService, rabbitMqService: RabbitMqService);
+    constructor(configService: ConfigService, main_repository: ToursRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, content_service: TourContentService, schedule_service: TourScheduleService, price_service: TourPriceService, service_service: TourServiceService, rabbitMqService: RabbitMqService);
     findAll(filter: any, projection?: string, options?: object): Promise<{
         count: any;
         items: any[];

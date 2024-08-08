@@ -25,6 +25,8 @@ import { Model } from 'mongoose';
 import { ListOrderDto } from './dto/list-order.dto';
 import * as dayjs from 'dayjs';
 import { Order } from '@modules/shared/entities/order.entity';
+import { RabbitSubscribe } from '@golevelup/nestjs-rabbitmq';
+import { EmailService } from '@modules/email/email.service';
 
 @Injectable()
 export class OrderService extends BaseServiceAbstract<Order> {
@@ -38,9 +40,11 @@ export class OrderService extends BaseServiceAbstract<Order> {
     private tourPrice_service: TourPriceService,
     private tourService_service: TourServiceService,
     private tour_service: ToursService,
-    private config_service: ConfigService,
+    private configService: ConfigService,
     @InjectModel(Order.name)
     protected orderModel: Model<Order>,
+    private readonly emailService: EmailService,
+
   ) {
     super(main_repository);
   }
@@ -454,4 +458,52 @@ export class OrderService extends BaseServiceAbstract<Order> {
   //     return 'responsecode=0&desc=confirm-fail';
   //   }
   // }
+
+  @RabbitSubscribe({
+    exchange: 'order',
+    routingKey: 'order-email',
+    queue: 'order-email',
+  })
+  async handleEmailNewOrder(msg) {
+    try {
+      const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+      console.log(msg);
+      const orderInfo = await this.orderModel.findById(msg)
+        .populate([
+          "product_id",
+          "provider_code",
+          "vendorId"
+        ]);
+
+      let contentTable = `<table style="border-collapse: collapse; width: 100%; height: 20px; border-width: 1px;" border="1"><thead><tr><th scope="col" colspan='2'>`;
+      contentTable += orderInfo?.product_id?.content[default_lang].name + `</th></tr></thead><tbody>`;
+      contentTable += `<tr>
+  <td style="width:100px">Name</td>
+  <td>${orderInfo?.name}</td>
+</tr>`;
+      contentTable += `<tr>
+  <td >Contact info</td>
+  <td>${orderInfo?.email} - ${orderInfo?.whatsapp}</td>
+</tr>`;
+      contentTable += `<tr>
+  <td >Pickup</td>
+  <td>${orderInfo?.date} from ${orderInfo?.pick_up} to ${typeof orderInfo?.product_id?.destination == 'string' ? orderInfo?.product_id?.destination : (orderInfo?.product_id?.destination?.formattedAddress ? orderInfo?.product_id?.destination?.formattedAddress : "")}</td>
+</tr>`;
+      contentTable += `<tr>
+<td >Tour duration</td>
+<td>${orderInfo?.product_id?.numberOfDays > 1 ? `${orderInfo?.product_id?.numberOfDays} days` : `${orderInfo?.product_id?.numberOfDays} day`} ${orderInfo?.product_id?.numberOfNights > 0 ? (orderInfo?.product_id?.numberOfNights > 1 ? ` - ${orderInfo?.product_id?.numberOfNights} nights` : ` - ${orderInfo?.product_id?.numberOfNights} night`) : ""}</td>
+</tr>`;
+      // <tr style="height: 101.453px;">
+      // <td>'
+      // if () {
+
+      // }
+
+      contentTable += '</tbody></table>'
+      console.log('contentTable', contentTable);
+      // return new Nack(true);
+    } catch (error) {
+      console.log('error', error);
+    }
+  }
 }

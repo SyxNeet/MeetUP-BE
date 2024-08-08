@@ -14,10 +14,13 @@ import { TourScheduleService } from '@modules/tour-schedule/tour-schedule.servic
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { RabbitMqService } from '@modules/rabbitmq/rabbitmq.service';
+import { RabbitSubscribe } from '@golevelup/nestjs-rabbitmq';
+import { EmailService } from '@modules/email/email.service';
 
 @Injectable()
 export class ToursService extends BaseServiceAbstract<Tour> {
     constructor(
+        private readonly configService: ConfigService,
         @Inject('ToursRepositoryInterface')
         private readonly main_repository: ToursRepositoryInterface,
         // @Inject('TourContentRepositoryInterface')
@@ -27,7 +30,6 @@ export class ToursService extends BaseServiceAbstract<Tour> {
         private readonly schedule_service: TourScheduleService,
         private readonly price_service: TourPriceService,
         private readonly service_service: TourServiceService,
-        private readonly configService: ConfigService,
         private readonly rabbitMqService: RabbitMqService
     ) {
         super(main_repository);
@@ -542,6 +544,4 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             throw error;
         }
     }
-
-
 }

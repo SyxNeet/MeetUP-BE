@@ -25,10 +25,11 @@ export class EmailService {
         message,
         cc
     }: IPropSendMail) {
-
+        
         this.mailService.sendMail({
             from: from,
             to: to,
+            cc: cc,
             subject: subject,
             text: message,
         });

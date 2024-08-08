@@ -20,6 +20,7 @@ let EmailService = class EmailService {
         this.mailService.sendMail({
             from: from,
             to: to,
+            cc: cc,
             subject: subject,
             text: message,
         });

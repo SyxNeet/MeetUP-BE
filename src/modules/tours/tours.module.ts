@@ -17,6 +17,7 @@ import { ToursService } from './tours.service';
 import { Gift, GiftSchema } from '@modules/shared/entities/gift.entity';
 import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
 import { TripadvisorModule } from '@modules/tripadvisor/tripadvisor.module';
+import { EmailModule } from '@modules/email/email.module';
 
 @Module({
     imports: [

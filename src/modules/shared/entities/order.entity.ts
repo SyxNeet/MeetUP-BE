@@ -142,7 +142,7 @@ export class Order extends BaseEntity {
         (value) => value.obj.id,
         { toClassOnly: true },
     )
-    product_id: IdMongodb;
+    product_id: Tour;
 
     @Prop({
         type: [{
@@ -218,13 +218,25 @@ export class Order extends BaseEntity {
         type: mongoose.Schema.Types.ObjectId,
         ref: Vendor.name,
         autopopulate: true,
-      })
-      @Type(() => Vendor)
-      @Transform(
+    })
+    @Type(() => Vendor)
+    @Transform(
         (value) => value.obj.id,
         { toClassOnly: true },
-      )
-      provider_code: Vendor;
+    )
+    provider_code: Vendor;
+
+
+    @Prop({
+        type: mongoose.Schema.Types.ObjectId,
+        ref: Vendor.name,
+    })
+    @Type(() => Vendor)
+    @Transform(
+        (value) => value.obj.id,
+        { toClassOnly: true },
+    )
+    vendorId: Vendor;
 }
 
 export const OrderSchema = SchemaFactory.createForClass(Order);

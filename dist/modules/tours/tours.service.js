@@ -26,15 +26,15 @@ const tour_price_service_1 = require("../tour-prices/tour-price.service");
 const tour_service_service_1 = require("../tour-service/tour-service.service");
 const rabbitmq_service_1 = require("../rabbitmq/rabbitmq.service");
 let ToursService = class ToursService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(main_repository, caslAbilityFactory, content_service, schedule_service, price_service, service_service, configService, rabbitMqService) {
+    constructor(configService, main_repository, caslAbilityFactory, content_service, schedule_service, price_service, service_service, rabbitMqService) {
         super(main_repository);
+        this.configService = configService;
         this.main_repository = main_repository;
         this.caslAbilityFactory = caslAbilityFactory;
         this.content_service = content_service;
         this.schedule_service = schedule_service;
         this.price_service = price_service;
         this.service_service = service_service;
-        this.configService = configService;
         this.rabbitMqService = rabbitMqService;
     }
     async findAll(filter, projection, options) {
@@ -527,13 +527,12 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
 exports.ToursService = ToursService;
 exports.ToursService = ToursService = __decorate([
     (0, common_1.Injectable)(),
-    __param(0, (0, common_1.Inject)('ToursRepositoryInterface')),
-    __metadata("design:paramtypes", [Object, casl_ability_factory_1.CaslAbilityFactory,
+    __param(1, (0, common_1.Inject)('ToursRepositoryInterface')),
+    __metadata("design:paramtypes", [config_1.ConfigService, Object, casl_ability_factory_1.CaslAbilityFactory,
         tour_content_service_1.TourContentService,
         tour_schedule_service_1.TourScheduleService,
         tour_price_service_1.TourPriceService,
         tour_service_service_1.TourServiceService,
-        config_1.ConfigService,
         rabbitmq_service_1.RabbitMqService])
 ], ToursService);
 //# sourceMappingURL=tours.service.js.map

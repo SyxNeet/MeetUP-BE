@@ -26,6 +26,7 @@
 import mongoose, { HydratedDocument } from 'mongoose';
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
+import { Tour } from './tour.entity';
 import { Vendor } from '@modules/vendor/entities/vendor.entity';
 export type OrderDocument = HydratedDocument<Order>;
 declare class TotalPrice {
@@ -52,7 +53,7 @@ export declare class Order extends BaseEntity {
     whatsapp: string;
     messager: string;
     type: string;
-    product_id: IdMongodb;
+    product_id: Tour;
     line_item: LineItem[];
     extension: ExtensionLineItem[];
     type_pay: string;
@@ -64,6 +65,7 @@ export declare class Order extends BaseEntity {
     pax: number;
     commission: number;
     provider_code: Vendor;
+    vendorId: Vendor;
 }
 export declare const OrderSchema: mongoose.Schema<Order, mongoose.Model<Order, any, any, any, mongoose.Document<unknown, any, Order> & Order & Required<{
     _id: IdMongodb;

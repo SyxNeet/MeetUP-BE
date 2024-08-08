@@ -26,6 +26,7 @@
 import { Files } from '@modules/files/entities/files.entity';
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
+import { Vendor } from '@modules/vendor/entities/vendor.entity';
 import mongoose, { HydratedDocument } from 'mongoose';
 import { TourType } from '../../tour-type/entities/tour.type.entity';
 import { TravelType } from '../../travel-type/entities/travel.type.entity';
@@ -56,7 +57,7 @@ export declare class Tour extends BaseEntity {
     is_active: boolean;
     content: Record<string, any>;
     author: User;
-    vendorId: User;
+    vendorId: Vendor;
     startDayRelay: string[];
     video_url: string;
     google_map_url: Record<string, any>;

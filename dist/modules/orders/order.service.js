@@ -26,8 +26,10 @@ const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 const dayjs = require("dayjs");
 const order_entity_1 = require("../shared/entities/order.entity");
+const nestjs_rabbitmq_1 = require("@golevelup/nestjs-rabbitmq");
+const email_service_1 = require("../email/email.service");
 let OrderService = class OrderService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(main_repository, gift_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service, config_service, orderModel) {
+    constructor(main_repository, gift_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service, configService, orderModel, emailService) {
         super(main_repository);
         this.main_repository = main_repository;
         this.gift_repository = gift_repository;
@@ -36,8 +38,9 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         this.tourPrice_service = tourPrice_service;
         this.tourService_service = tourService_service;
         this.tour_service = tour_service;
-        this.config_service = config_service;
+        this.configService = configService;
         this.orderModel = orderModel;
+        this.emailService = emailService;
     }
     async findAllOrder(query) {
         const { page, limit, search, dateFrom, dateTo } = query;
@@ -352,8 +355,53 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         orderDetail.extension = extension;
         return orderDetail;
     }
+    async handleEmailNewOrder(msg) {
+        try {
+            const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+            console.log(msg);
+            const orderInfo = await this.orderModel.findById(msg)
+                .populate([
+                "product_id",
+                "provider_code",
+                "vendorId"
+            ]);
+            let contentTable = `<table style="border-collapse: collapse; width: 100%; height: 20px; border-width: 1px;" border="1"><thead><tr><th scope="col" colspan='2'>`;
+            contentTable += orderInfo?.product_id?.content[default_lang].name + `</th></tr></thead><tbody>`;
+            contentTable += `<tr>
+  <td style="width:100px">Name</td>
+  <td>${orderInfo?.name}</td>
+</tr>`;
+            contentTable += `<tr>
+  <td >Contact info</td>
+  <td>${orderInfo?.email} - ${orderInfo?.whatsapp}</td>
+</tr>`;
+            contentTable += `<tr>
+  <td >Pickup</td>
+  <td>${orderInfo?.date} from ${orderInfo?.pick_up} to ${typeof orderInfo?.product_id?.destination == 'string' ? orderInfo?.product_id?.destination : (orderInfo?.product_id?.destination?.formattedAddress ? orderInfo?.product_id?.destination?.formattedAddress : "")}</td>
+</tr>`;
+            contentTable += `<tr>
+<td >Tour duration</td>
+<td>${orderInfo?.product_id?.numberOfDays > 1 ? `${orderInfo?.product_id?.numberOfDays} days` : `${orderInfo?.product_id?.numberOfDays} day`} ${orderInfo?.product_id?.numberOfNights > 0 ? (orderInfo?.product_id?.numberOfNights > 1 ? ` - ${orderInfo?.product_id?.numberOfNights} nights` : ` - ${orderInfo?.product_id?.numberOfNights} night`) : ""}</td>
+</tr>`;
+            contentTable += '</tbody></table>';
+            console.log('contentTable', contentTable);
+        }
+        catch (error) {
+            console.log('error', error);
+        }
+    }
 };
 exports.OrderService = OrderService;
+__decorate([
+    (0, nestjs_rabbitmq_1.RabbitSubscribe)({
+        exchange: 'order',
+        routingKey: 'order-email',
+        queue: 'order-email',
+    }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], OrderService.prototype, "handleEmailNewOrder", null);
 exports.OrderService = OrderService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('OrderRepositoryInterface')),
@@ -365,6 +413,7 @@ exports.OrderService = OrderService = __decorate([
         tour_service_service_1.TourServiceService,
         tours_service_1.ToursService,
         config_1.ConfigService,
-        mongoose_2.Model])
+        mongoose_2.Model,
+        email_service_1.EmailService])
 ], OrderService);
 //# sourceMappingURL=order.service.js.map

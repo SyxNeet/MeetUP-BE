@@ -16,6 +16,7 @@ import {
 import { GiftModule } from '@modules/cms/modules/gift/gift.module';
 import { GiftRepository } from '@modules/shared/repositories/gift.repository';
 import { Order, OrderSchema } from '@modules/shared/entities/order.entity';
+import { EmailModule } from '@modules/email/email.module';
 
 @Module({
   imports: [
@@ -41,6 +42,7 @@ import { Order, OrderSchema } from '@modules/shared/entities/order.entity';
     TourPriceModule,
     TourServiceModule,
     GiftModule,
+    EmailModule,
   ],
   controllers: [OrderController],
   providers: [

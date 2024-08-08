@@ -231,15 +231,15 @@ export class Tour extends BaseEntity {
     @Prop({
         required: true,
         type: mongoose.Schema.Types.ObjectId,
-        ref: User.name,
+        ref: Vendor.name,
         autopopulate: true,
     })
-    @Type(() => User)
+    @Type(() => Vendor)
     @Transform(
         (value) => value.obj.id,
         { toClassOnly: true },
     )
-    vendorId: User;
+    vendorId: Vendor;
 
     @Prop()
     startDayRelay: string[]

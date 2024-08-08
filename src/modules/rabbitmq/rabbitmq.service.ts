@@ -1,8 +1,5 @@
 import { AmqpConnection } from "@golevelup/nestjs-rabbitmq";
-import { BadRequestException, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
-import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.service';
-import { CaslAbilityFactory } from '@Acl/casl-ability.factory';
-import { Action, IdMongodb } from '@modules/shared/types/common.type';
+import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class RabbitMqService {

@@ -12,6 +12,7 @@ const config_1 = require("@nestjs/config");
 const mailer_1 = require("@nestjs-modules/mailer");
 const email_service_1 = require("./email.service");
 const email_controller_1 = require("./email.controller");
+const rabbitmq_module_1 = require("../rabbitmq/rabbitmq.module");
 let EmailModule = class EmailModule {
 };
 exports.EmailModule = EmailModule;
@@ -30,12 +31,13 @@ exports.EmailModule = EmailModule = __decorate([
                 }),
                 inject: [config_1.ConfigService],
             }),
+            rabbitmq_module_1.RabbitMqModule,
         ],
         controllers: [email_controller_1.EmailController],
         providers: [
             email_service_1.EmailService
         ],
-        exports: []
+        exports: [email_service_1.EmailService]
     })
 ], EmailModule);
 //# sourceMappingURL=email.module.js.map

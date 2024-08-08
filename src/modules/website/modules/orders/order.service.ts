@@ -168,7 +168,7 @@ export class AppOrderService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         const orderDetailJson = await this.main_repository.findOneById(id);
-        const checkProductId = await this.tourService.findOne(orderDetailJson?.product_id);
+        const checkProductId = await this.tourService.findOne(orderDetailJson?.product_id as any);
 
         if (checkProductId) {
             let orderDetail: any = {

@@ -117,6 +117,11 @@ let AppOrderService = class AppOrderService {
                 const paxQuantity = body.line_item.reduce((sum, item) => sum + item.quality, 0);
                 orderDetail.pax = paxQuantity;
                 orderDetail.total = total;
+                const comission = checkProductId?.commission || 0;
+                const comissionDeal = paxQuantity * comission;
+                orderDetail.commission = comissionDeal;
+                orderDetail.provider_code = user?.provider_code;
+                orderDetail.vendorId = checkProductId?.vendorId;
                 const infoCreate = await this.orderService.serviceCreate(orderDetail, user);
                 const serviceInfo = await this.orderService.serviceGetInfo({ ...orderDetail, _id: infoCreate?._id }, {
                     lang: lang,
@@ -124,9 +129,11 @@ let AppOrderService = class AppOrderService {
                     curency,
                     user
                 });
-                await Promise.all([
-                    this.userService.updateFirstDeal(user)
-                ]);
+                if (user?.isFirstOrder) {
+                    await Promise.all([
+                        this.userService.updateFirstDeal(user)
+                    ]);
+                }
                 return this.serviceGetPayData(body?.type_pay, serviceInfo, lang);
             }
             else {
@@ -189,6 +196,11 @@ let AppOrderService = class AppOrderService {
             const paxQuantity = body.line_item.reduce((sum, item) => sum + item.quality, 0);
             orderDetail.total = total;
             orderDetail.pax = paxQuantity;
+            const comission = checkProductId?.commission || 0;
+            const comissionDeal = paxQuantity * comission;
+            orderDetail.commission = comissionDeal;
+            orderDetail.provider_code = user?.provider_code;
+            orderDetail.vendorId = checkProductId?.vendorId;
             const infoCreate = await this.main_repository.update(id, {
                 ...orderDetail,
                 customer_id: user._id,
@@ -384,17 +396,8 @@ let AppOrderService = class AppOrderService {
                 .digest('hex');
             if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
                 if (pay_data?.vpc_TxnResponseCode == 0) {
-                    const [userInfo, infoTour] = await Promise.all([
-                        this.user_repository.findOneById(orderId.customer_id),
-                        this.tour_repository.findOneById(orderId.product_id)
-                    ]);
-                    const comission = infoTour?.commission || 0;
-                    const paxOrder = orderId?.pax || 0;
-                    const comissionDeal = paxOrder * comission;
                     this.main_repository.update(orderId._id, {
                         status: 'success',
-                        commission: comissionDeal,
-                        provider_code: userInfo?.provider_code ? userInfo?.provider_code : null,
                         data_pay: pay_data,
                     });
                     return 'responsecode=1&desc=confirm-success';

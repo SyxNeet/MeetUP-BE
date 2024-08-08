@@ -1,12 +1,19 @@
-import { Controller, Get, Res } from '@nestjs/common';
+import { Controller, Get, Param, Post, Res } from '@nestjs/common';
 import { EmailService } from './email.service';
 import { ApiTags } from '@nestjs/swagger';
+import { RabbitMqService } from '@modules/rabbitmq/rabbitmq.service';
+import { IdMongodb } from '@modules/shared/types/common.type';
 
 const className = 'email';
 @Controller(className)
 @ApiTags(className)
 export class EmailController {
-    constructor(private readonly appService: EmailService) { }
+    constructor(
+        private readonly appService: EmailService,
+        private readonly rabbitMqService: RabbitMqService
+    ) {
+
+    }
 
     @Get()
     sendMailer(@Res() response: any) {
@@ -23,5 +30,12 @@ export class EmailController {
             message: 'success',
             mail,
         });
+    }
+
+    @Get(':id')
+    async sendMailerOrder(
+        @Param('id') id: IdMongodb
+    ) {
+        await this.rabbitMqService.addQueueExchanges("order", "order-mail", id)
     }
 }

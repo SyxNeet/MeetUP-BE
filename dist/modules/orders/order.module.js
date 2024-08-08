@@ -21,6 +21,7 @@ const gift_entity_1 = require("../shared/entities/gift.entity");
 const gift_module_1 = require("../cms/modules/gift/gift.module");
 const gift_repository_1 = require("../shared/repositories/gift.repository");
 const order_entity_1 = require("../shared/entities/order.entity");
+const email_module_1 = require("../email/email.module");
 let OrderModule = class OrderModule {
 };
 exports.OrderModule = OrderModule;
@@ -43,6 +44,7 @@ exports.OrderModule = OrderModule = __decorate([
             tour_price_module_1.TourPriceModule,
             tour_service_module_1.TourServiceModule,
             gift_module_1.GiftModule,
+            email_module_1.EmailModule,
         ],
         controllers: [order_controller_1.OrderController],
         providers: [

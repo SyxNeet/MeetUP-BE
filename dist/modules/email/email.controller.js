@@ -17,10 +17,12 @@ const openapi = require("@nestjs/swagger");
 const common_1 = require("@nestjs/common");
 const email_service_1 = require("./email.service");
 const swagger_1 = require("@nestjs/swagger");
+const rabbitmq_service_1 = require("../rabbitmq/rabbitmq.service");
 const className = 'email';
 let EmailController = class EmailController {
-    constructor(appService) {
+    constructor(appService, rabbitMqService) {
         this.appService = appService;
+        this.rabbitMqService = rabbitMqService;
     }
     sendMailer(response) {
         const message = `Forgot your password? If you didn't forget your password, please ignore this email!`;
@@ -35,6 +37,9 @@ let EmailController = class EmailController {
             mail,
         });
     }
+    async sendMailerOrder(id) {
+        await this.rabbitMqService.addQueueExchanges("order", "order-mail", id);
+    }
 };
 exports.EmailController = EmailController;
 __decorate([
@@ -45,9 +50,18 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
 ], EmailController.prototype, "sendMailer", null);
+__decorate([
+    (0, common_1.Get)(':id'),
+    openapi.ApiResponse({ status: 200 }),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], EmailController.prototype, "sendMailerOrder", null);
 exports.EmailController = EmailController = __decorate([
     (0, common_1.Controller)(className),
     (0, swagger_1.ApiTags)(className),
-    __metadata("design:paramtypes", [email_service_1.EmailService])
+    __metadata("design:paramtypes", [email_service_1.EmailService,
+        rabbitmq_service_1.RabbitMqService])
 ], EmailController);
 //# sourceMappingURL=email.controller.js.map

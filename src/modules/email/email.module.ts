@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { MailerModule } from '@nestjs-modules/mailer';
 import { EmailService } from './email.service';
 import { EmailController } from './email.controller';
+import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
 
 @Module({
     imports: [
@@ -18,11 +19,12 @@ import { EmailController } from './email.controller';
             }),
             inject: [ConfigService],
         }),
+        RabbitMqModule,
     ],
     controllers: [EmailController],
     providers: [
         EmailService
     ],
-    exports: []
+    exports: [EmailService]
 })
 export class EmailModule { }

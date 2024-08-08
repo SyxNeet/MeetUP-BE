@@ -23,6 +23,7 @@ import { createHmac } from 'crypto';
 import { Order } from '@modules/shared/entities/order.entity';
 import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
 import { UsersRepositoryInterface } from '@modules/users/interfaces/users.interface';
+import { User } from '@modules/shared/entities/user.entity';
 
 @Injectable()
 export class AppOrderService {
@@ -52,7 +53,7 @@ export class AppOrderService {
 
     ) {
     }
-    async createOrder(body: AppCreateOrderDto, user, other) {
+    async createOrder(body: AppCreateOrderDto, user: User, other) {
         const { curency } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
@@ -138,6 +139,12 @@ export class AppOrderService {
                 );
                 orderDetail.pax = paxQuantity
                 orderDetail.total = total
+
+                const comission = checkProductId?.commission || 0;
+                const comissionDeal = paxQuantity * comission;
+                orderDetail.commission = comissionDeal
+                orderDetail.provider_code = user?.provider_code
+                orderDetail.vendorId = checkProductId?.vendorId
                 const infoCreate = await this.orderService.serviceCreate(
                     orderDetail,
                     user,
@@ -154,15 +161,17 @@ export class AppOrderService {
                     },
                 );
 
-                await Promise.all([
-                    // this.commissionService.createCommission({
-                    //     orderId: infoCreate?._id,
-                    //     paxQuantity,
-                    //     commission: checkProductId.commisison,
-                    //     commissionFirstDeal: checkProductId.commisison_first_deal,
-                    // }),
-                    this.userService.updateFirstDeal(user)
-                ])
+                if (user?.isFirstOrder) {
+                    await Promise.all([
+                        // this.commissionService.createCommission({
+                        //     orderId: infoCreate?._id,
+                        //     paxQuantity,
+                        //     commission: checkProductId.commisison,
+                        //     commissionFirstDeal: checkProductId.commisison_first_deal,
+                        // }),
+                        this.userService.updateFirstDeal(user)
+                    ])
+                }
                 return this.serviceGetPayData(body?.type_pay, serviceInfo, lang);
             } else {
                 throw new NotFoundException();
@@ -176,7 +185,7 @@ export class AppOrderService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         const orderDetailJson = await this.main_repository.findOneById(id);
-        const checkProductId = await this.tourService.findOne(orderDetailJson?.product_id);
+        const checkProductId = await this.tourService.findOne(orderDetailJson?.product_id as any);
 
         if (checkProductId) {
             let orderDetail: any = {
@@ -238,6 +247,12 @@ export class AppOrderService {
             );
             orderDetail.total = total
             orderDetail.pax = paxQuantity
+
+            const comission = checkProductId?.commission || 0;
+            const comissionDeal = paxQuantity * comission;
+            orderDetail.commission = comissionDeal
+            orderDetail.provider_code = user?.provider_code
+            orderDetail.vendorId = checkProductId?.vendorId
             const infoCreate = await this.main_repository.update(id, {
                 ...orderDetail,
                 customer_id: user._id,
@@ -459,17 +474,17 @@ export class AppOrderService {
                 .digest('hex');
             if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
                 if (pay_data?.vpc_TxnResponseCode == 0) {
-                    const [userInfo, infoTour] = await Promise.all([
-                        this.user_repository.findOneById(orderId.customer_id),
-                        this.tour_repository.findOneById(orderId.product_id)
-                    ])
-                    const comission = infoTour?.commission || 0;
-                    const paxOrder = orderId?.pax || 0;
-                    const comissionDeal = paxOrder * comission;
+                    // const [userInfo, infoTour] = await Promise.all([
+                    //     this.user_repository.findOneById(orderId.customer_id),
+                    //     this.tour_repository.findOneById(orderId.product_id)
+                    // ])
+                    // const comission = infoTour?.commission || 0;
+                    // const paxOrder = orderId?.pax || 0;
+                    // const comissionDeal = paxOrder * comission;
                     this.main_repository.update(orderId._id, {
                         status: 'success',
-                        commission: comissionDeal,
-                        provider_code: userInfo?.provider_code ? userInfo?.provider_code : null,
+                        // commission: comissionDeal,
+                        // provider_code: userInfo?.provider_code ? userInfo?.provider_code : null,
                         data_pay: pay_data,
                     });
                     return 'responsecode=1&desc=confirm-success';
