@@ -7,46 +7,21 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
-const casl_module_1 = require("./casl/casl.module");
 const configuration_config_1 = require("./configs/configuration.config");
-const travel_type_module_1 = require("./modules/travel-type/travel-type.module");
+const app_module_1 = require("./modules/app/app.module");
+const cms_module_1 = require("./modules/cms/cms.module");
+const rabbitmq_module_1 = require("./modules/rabbitmq/rabbitmq.module");
+const web_module_1 = require("./modules/website/web.module");
+const cache_manager_1 = require("@nestjs/cache-manager");
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const mongoose_1 = require("@nestjs/mongoose");
+const cache_manager_redis_yet_1 = require("cache-manager-redis-yet");
 const Joi = require("joi");
 const nestjs_i18n_1 = require("nestjs-i18n");
 const path = require("path");
-const auth_module_1 = require("./modules/auth/auth.module");
-const tours_type_module_1 = require("./modules/tour-type/tours-type.module");
-const tours_module_1 = require("./modules/tours/tours.module");
-const user_roles_module_1 = require("./modules/user-roles/user-roles.module");
-const users_module_1 = require("./modules/users/users.module");
 const i18n_middleware_1 = require("./middlewares/i18n.middleware");
-const vendor_module_1 = require("./modules/vendor/vendor.module");
-const lang_module_1 = require("./modules/langs/lang.module");
-const google_map_module_1 = require("./modules/google-map/google-map.module");
-const files_module_1 = require("./modules/files/files.module");
-const app_module_1 = require("./modules/app/app.module");
-const tours_review_module_1 = require("./modules/tour-reviews/tours-review.module");
-const weather_module_1 = require("./modules/weathers/weather.module");
-const cache_manager_1 = require("@nestjs/cache-manager");
-const cache_manager_redis_yet_1 = require("cache-manager-redis-yet");
-const tour_calendar_module_1 = require("./modules/tour-calendar/tour-calendar.module");
-const curency_module_1 = require("./modules/curency/curency.module");
-const firebase_module_1 = require("./modules/firebase/firebase.module");
-const order_module_1 = require("./modules/orders/order.module");
-const tour_service_module_1 = require("./modules/tour-service/tour-service.module");
-const bookmark_module_1 = require("./modules/bookmark/bookmark.module");
-const location_module_1 = require("./modules/locations/location.module");
-const special_module_1 = require("./modules/specials/special.module");
-const cms_module_1 = require("./modules/cms/cms.module");
-const tripadvisor_module_1 = require("./modules/tripadvisor/tripadvisor.module");
-const rabbitmq_module_1 = require("./modules/rabbitmq/rabbitmq.module");
-const new_module_1 = require("./modules/news/new.module");
-const category_module_1 = require("./modules/categories/category.module");
-const notication_template_module_1 = require("./modules/notication-template/notication-template.module");
-const notication_module_1 = require("./modules/notication/notication.module");
-const web_module_1 = require("./modules/website/web.module");
+const email_module_1 = require("./modules/email/email.module");
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(i18n_middleware_1.I18nMiddleware).exclude('app/order/(.*)/thank', 'app/order/ipn').forRoutes('*');
@@ -118,36 +93,11 @@ exports.AppModule = AppModule = __decorate([
                 ],
                 inject: [config_1.ConfigService],
             }),
-            casl_module_1.CaslModule,
-            auth_module_1.AuthModule,
-            users_module_1.UsersModule,
-            user_roles_module_1.UserRolesModule,
             app_module_1.AppClientModule,
             web_module_1.WebClientModule,
-            tours_module_1.ToursModule,
-            tours_type_module_1.TourTypeModule,
-            tours_review_module_1.TourReviewModule,
-            weather_module_1.TourWeatherModule,
-            tour_service_module_1.TourServiceModule,
-            tour_calendar_module_1.TourCalendarModule,
-            travel_type_module_1.TravelTypeModule,
-            vendor_module_1.VendorModule,
-            lang_module_1.LangModule,
-            google_map_module_1.GoogleMapModule,
-            files_module_1.FileModule,
-            curency_module_1.CurencyModule,
-            firebase_module_1.FirebaseTokenModule,
-            order_module_1.OrderModule,
-            bookmark_module_1.BookmarkModule,
-            location_module_1.LocationModule,
-            special_module_1.SpecialModule,
-            new_module_1.NewModule,
             cms_module_1.CMSModule,
-            category_module_1.CategoryModule,
-            notication_template_module_1.NoticationTemplateModule,
-            notication_module_1.NoticationModule,
-            tripadvisor_module_1.TripadvisorModule,
             rabbitmq_module_1.RabbitMqModule,
+            email_module_1.EmailModule,
         ],
         controllers: [],
         providers: [],

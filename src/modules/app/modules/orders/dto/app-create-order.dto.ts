@@ -36,7 +36,7 @@ export class AppCreateOrderDto {
     @IsString()
     pick_up: string;
 
-    @IsNotEmpty()
+    @IsOptional()
     @IsString()
     address: string;
 

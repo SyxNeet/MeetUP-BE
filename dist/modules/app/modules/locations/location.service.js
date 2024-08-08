@@ -87,15 +87,17 @@ let AppLocationService = class AppLocationService {
                     limit: 4
                 }
             },
-        ].concat(info?.travelTypeList.map(item => ({
-            id: item._id,
-            title: item?.name,
-            "type": "travel-tour",
-            "style": "slide",
-            options: {
-                limit: 6
-            }
-        })), [{
+            {
+                id: id,
+                title: "Tours",
+                "type": "tour-by-location",
+                "style": "slide",
+                options: {
+                    limit: 6,
+                    view_all: false
+                }
+            },
+        ].concat([{
                 id: id,
                 title: "Another location",
                 "type": "location-another",

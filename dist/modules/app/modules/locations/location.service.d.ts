@@ -19,15 +19,25 @@ export declare class AppLocationService {
         count: number;
         items: any[];
     }>;
-    getLocationById(id: any, user: any): Promise<{
+    getLocationById(id: any, user: any): Promise<({
         id: any;
         title: string;
         type: string;
         style: string;
         options: {
             limit: number;
+            view_all?: undefined;
         };
-    }[]>;
+    } | {
+        id: any;
+        title: string;
+        type: string;
+        style: string;
+        options: {
+            limit: number;
+            view_all: boolean;
+        };
+    })[]>;
     getLocationGiftById(id: IdMongodb, body: GetTourGiftDto, other: any): Promise<{
         count: number;
         items: ResGiftByTourId[];
