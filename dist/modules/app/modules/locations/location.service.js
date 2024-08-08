@@ -185,6 +185,9 @@ let AppLocationService = class AppLocationService {
         }
         return null;
     }
+    async getLocationInfoById(id) {
+        return this.main_repository.findOneById(id);
+    }
 };
 exports.AppLocationService = AppLocationService;
 exports.AppLocationService = AppLocationService = __decorate([

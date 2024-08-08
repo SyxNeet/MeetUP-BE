@@ -215,7 +215,7 @@ export class AppTourService {
         }
         let dataItems = [];
         if (filter?.travel_type == "recently-viewed") {
-            console.log('other?.user',other?.user);
+            console.log('other?.user', other?.user);
             if (other?.user) {
                 const recentlViewed = await this.recentlViewed_repository.findAll({
                     userId: user?._id,
@@ -321,8 +321,14 @@ export class AppTourService {
         } else {
             if (type === "travel-tour") {
                 reSearch.travel_type = id;
-            } else if (type === "travel-tour") {
-                reSearch.travel_type = id;
+            } else if (type === "tour-by-location") {
+                const locationInfo = await this.location_service.getLocationInfoById(id)
+                if (locationInfo?.location?.coordinates) {
+                    reSearch["destination.location"] = {
+                        "latitude": locationInfo?.location?.coordinates[1],
+                        "longitude": locationInfo?.location?.coordinates[0]
+                    }
+                }
             } else {
                 options.sort = {
                     updated_at: -1
@@ -330,7 +336,6 @@ export class AppTourService {
             }
 
             const data = await this.main_repository.findAll(reSearch, null, options)
-            console.log('key1', new Date());
             let dataItems = [];
             for (let index = 0; index < data.items.length; index++) {
                 const item = data.items[index];
@@ -341,8 +346,6 @@ export class AppTourService {
                 })
                 dataItems.push(itemContent)
             }
-            console.log('key2', new Date());
-
             return {
                 type: type,
                 count: data.count,
@@ -705,14 +708,13 @@ export class AppTourService {
     }) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
 
-        console.log('for1', new Date());
         const [
             weatherData
             , bookmark
             , listGift
         ] = await Promise.all([
             this.weather_service.getTourWeatherByLocation(item?.destination?.location?.latitude, item?.destination?.location?.longitude)
-            , this.bookmark_service.serviceCheckBookmark(item?._id, user)
+            , user ? this.bookmark_service.serviceCheckBookmark(item?._id, user) : false
             , this.gift_repository.findAllNoCount({
                 tourId: item?._id
             })

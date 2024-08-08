@@ -219,4 +219,8 @@ export class AppLocationService {
         }
         return null
     }
+
+    async getLocationInfoById(id) {
+        return this.main_repository.findOneById(id)
+    }
 }
