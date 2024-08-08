@@ -24,6 +24,7 @@ import { Tour, TourSchemaFactory } from '@modules/shared/entities/tour.entity';
 import { TourRepository } from '@modules/shared/repositories/tour.repository';
 import { User, UserSchemaFactory } from '@modules/shared/entities/user.entity';
 import { UsersRepository } from '@modules/shared/repositories/users.repository';
+import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
 
 @Module({
     imports: [
@@ -62,6 +63,7 @@ import { UsersRepository } from '@modules/shared/repositories/users.repository';
         TourServiceModule,
         TourPriceModule,
         AppUserModule,
+        RabbitMqModule,
         forwardRef(() => AppWalletModule),
         forwardRef(() => AppTransactionModule),
     ],

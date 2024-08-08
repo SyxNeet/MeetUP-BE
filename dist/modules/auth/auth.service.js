@@ -478,6 +478,14 @@ let AuthService = class AuthService {
         }
         return result;
     }
+    async getJWTIsPublic(request) {
+        const token = this.extractTokenFromHeader(request);
+        console.log('token', token);
+    }
+    extractTokenFromHeader(request) {
+        const [type, token] = request.headers.authorization?.split(' ') ?? [];
+        return type === 'Bearer' ? token : undefined;
+    }
 };
 exports.AuthService = AuthService;
 exports.AuthService = AuthService = __decorate([

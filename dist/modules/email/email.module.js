@@ -13,6 +13,9 @@ const mailer_1 = require("@nestjs-modules/mailer");
 const email_service_1 = require("./email.service");
 const email_controller_1 = require("./email.controller");
 const rabbitmq_module_1 = require("../rabbitmq/rabbitmq.module");
+const mongoose_1 = require("@nestjs/mongoose");
+const email_template_entity_1 = require("../shared/entities/email-template.entity");
+const email_template_repository_1 = require("./repositories/email-template.repository");
 let EmailModule = class EmailModule {
 };
 exports.EmailModule = EmailModule;
@@ -31,11 +34,18 @@ exports.EmailModule = EmailModule = __decorate([
                 }),
                 inject: [config_1.ConfigService],
             }),
+            mongoose_1.MongooseModule.forFeature([
+                {
+                    name: email_template_entity_1.EmailTemplate.name,
+                    schema: email_template_entity_1.EmailTemplateSchema,
+                },
+            ]),
             rabbitmq_module_1.RabbitMqModule,
         ],
         controllers: [email_controller_1.EmailController],
         providers: [
-            email_service_1.EmailService
+            email_service_1.EmailService,
+            { provide: 'EmailTemplateRepositoryInterface', useClass: email_template_repository_1.EmailTemplateRepository },
         ],
         exports: [email_service_1.EmailService]
     })

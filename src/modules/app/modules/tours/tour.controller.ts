@@ -18,6 +18,7 @@ import { SearchFilterDto } from './dto/req.filter.dto';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { AppTourService } from './tour.service';
 import { TripadvisorService } from '@modules/tripadvisor/tripadvisor.service';
+import { AuthService } from '@modules/auth/auth.service';
 
 const className = 'app';
 @ApiTags(className)
@@ -27,6 +28,8 @@ export class AppTourController {
         private readonly mainService: AppTourService,
         private readonly weather_service: ToursWeatherService,
         private readonly tripadvisor_service: TripadvisorService,
+        private readonly authService: AuthService,
+        
     ) { }
 
 
@@ -56,8 +59,10 @@ export class AppTourController {
         @Request() req,
         @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
     ): Promise<any> {
-        const { user } = req
+        const user = await this.authService.getJWTIsPublic(req)
+        // const { user } = req
         const { curency } = headers
+        console.log('user', user);
         return this.mainService.getTourFilter(query, {
             curency,
             user

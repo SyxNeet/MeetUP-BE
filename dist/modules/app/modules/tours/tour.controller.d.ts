@@ -7,11 +7,13 @@ import { SearchFilterDto } from './dto/req.filter.dto';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { AppTourService } from './tour.service';
 import { TripadvisorService } from '@modules/tripadvisor/tripadvisor.service';
+import { AuthService } from '@modules/auth/auth.service';
 export declare class AppTourController {
     private readonly mainService;
     private readonly weather_service;
     private readonly tripadvisor_service;
-    constructor(mainService: AppTourService, weather_service: ToursWeatherService, tripadvisor_service: TripadvisorService);
+    private readonly authService;
+    constructor(mainService: AppTourService, weather_service: ToursWeatherService, tripadvisor_service: TripadvisorService, authService: AuthService);
     getTourSettingsFillter(): Promise<any>;
     getTourByAutocomplate(query: SearchAutoCompalteDto, req: any, headers: CustomeHeaderDTO): Promise<any>;
     getTourFilter(query: SearchFilterDto, req: any, headers: CustomeHeaderDTO): Promise<any>;

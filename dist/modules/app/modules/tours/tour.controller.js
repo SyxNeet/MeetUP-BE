@@ -25,12 +25,14 @@ const req_filter_dto_1 = require("./dto/req.filter.dto");
 const req_tourgift_dto_1 = require("./dto/req.tourgift.dto");
 const tour_service_1 = require("./tour.service");
 const tripadvisor_service_1 = require("../../../tripadvisor/tripadvisor.service");
+const auth_service_1 = require("../../../auth/auth.service");
 const className = 'app';
 let AppTourController = class AppTourController {
-    constructor(mainService, weather_service, tripadvisor_service) {
+    constructor(mainService, weather_service, tripadvisor_service, authService) {
         this.mainService = mainService;
         this.weather_service = weather_service;
         this.tripadvisor_service = tripadvisor_service;
+        this.authService = authService;
     }
     async getTourSettingsFillter() {
         return this.mainService.getTourSettingsFillter();
@@ -44,8 +46,9 @@ let AppTourController = class AppTourController {
         });
     }
     async getTourFilter(query, req, headers) {
-        const { user } = req;
+        const user = await this.authService.getJWTIsPublic(req);
         const { curency } = headers;
+        console.log('user', user);
         return this.mainService.getTourFilter(query, {
             curency,
             user
@@ -226,6 +229,7 @@ exports.AppTourController = AppTourController = __decorate([
     (0, common_1.Controller)(className),
     __metadata("design:paramtypes", [tour_service_1.AppTourService,
         weather_service_1.ToursWeatherService,
-        tripadvisor_service_1.TripadvisorService])
+        tripadvisor_service_1.TripadvisorService,
+        auth_service_1.AuthService])
 ], AppTourController);
 //# sourceMappingURL=tour.controller.js.map

@@ -4,6 +4,9 @@ import { MailerModule } from '@nestjs-modules/mailer';
 import { EmailService } from './email.service';
 import { EmailController } from './email.controller';
 import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
+import { MongooseModule } from '@nestjs/mongoose';
+import { EmailTemplate, EmailTemplateSchema } from '@modules/shared/entities/email-template.entity';
+import { EmailTemplateRepository } from './repositories/email-template.repository';
 
 @Module({
     imports: [
@@ -19,11 +22,18 @@ import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
             }),
             inject: [ConfigService],
         }),
+        MongooseModule.forFeature([
+            {
+              name: EmailTemplate.name,
+              schema: EmailTemplateSchema,
+            },
+          ]),
         RabbitMqModule,
     ],
     controllers: [EmailController],
     providers: [
-        EmailService
+        EmailService,
+		{ provide: 'EmailTemplateRepositoryInterface', useClass: EmailTemplateRepository },
     ],
     exports: [EmailService]
 })

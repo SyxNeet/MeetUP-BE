@@ -29,8 +29,9 @@ const status_enum_1 = require("../../../shared/enums/status.enum");
 const wallet_service_1 = require("../wallets/wallet.service");
 const transaction_service_1 = require("../transactions/transaction.service");
 const crypto_1 = require("crypto");
+const rabbitmq_service_1 = require("../../../rabbitmq/rabbitmq.service");
 let AppOrderService = class AppOrderService {
-    constructor(cacheService, main_repository, gift_repository, tour_repository, user_repository, configService, curencyService, orderService, tourService, commissionService, priceService, serviceService, userService, walletService, transactionService) {
+    constructor(cacheService, main_repository, gift_repository, tour_repository, user_repository, configService, curencyService, orderService, tourService, commissionService, priceService, serviceService, userService, walletService, transactionService, rabbitMqService) {
         this.cacheService = cacheService;
         this.main_repository = main_repository;
         this.gift_repository = gift_repository;
@@ -46,6 +47,7 @@ let AppOrderService = class AppOrderService {
         this.userService = userService;
         this.walletService = walletService;
         this.transactionService = transactionService;
+        this.rabbitMqService = rabbitMqService;
     }
     async createOrder(body, user, other) {
         const { curency } = other;
@@ -396,17 +398,19 @@ let AppOrderService = class AppOrderService {
                 .digest('hex');
             if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
                 if (pay_data?.vpc_TxnResponseCode == 0) {
-                    this.main_repository.update(orderId._id, {
+                    await this.main_repository.update(orderId._id, {
                         status: 'success',
                         data_pay: pay_data,
                     });
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id);
                     return 'responsecode=1&desc=confirm-success';
                 }
                 else {
-                    this.main_repository.update(orderId._id, {
+                    await this.main_repository.update(orderId._id, {
                         status: 'payfail',
                         data_pay: pay_data,
                     });
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id);
                     return 'responsecode=1&desc=confirm-success';
                 }
             }
@@ -520,19 +524,21 @@ let AppOrderService = class AppOrderService {
                 .digest('hex');
             if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
                 if (pay_data?.vpc_TxnResponseCode == 0) {
-                    this.main_repository.update(orderId._id, {
+                    await this.main_repository.update(orderId._id, {
                         status: 'success',
                         data_pay: pay_data,
                     });
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id);
                     return {
                         message: 'success',
                     };
                 }
                 else {
-                    this.main_repository.update(orderId._id, {
+                    await this.main_repository.update(orderId._id, {
                         status: 'payfail',
                         data_pay: pay_data,
                     });
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id);
                     return {
                         message: 'payfail',
                     };
@@ -566,6 +572,7 @@ exports.AppOrderService = AppOrderService = __decorate([
         tour_service_service_1.TourServiceService,
         user_service_1.AppUserService,
         wallet_service_1.AppWalletService,
-        transaction_service_1.AppTransactionService])
+        transaction_service_1.AppTransactionService,
+        rabbitmq_service_1.RabbitMqService])
 ], AppOrderService);
 //# sourceMappingURL=order.service.js.map

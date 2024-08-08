@@ -22,15 +22,14 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import { HydratedDocument } from 'mongoose';
 import { BaseEntity } from '../base/base.entity';
 import { EStatus } from '../enums/status.enum';
 export type EmailTemplateDocument = HydratedDocument<EmailTemplate>;
 export declare class EmailTemplate extends BaseEntity {
-    name: String;
-    key: String;
-    content: String;
+    name: string;
+    key: string;
+    content: string;
     is_status: EStatus;
 }
 export declare const EmailTemplateSchema: import("mongoose").Schema<EmailTemplate, import("mongoose").Model<EmailTemplate, any, any, any, import("mongoose").Document<unknown, any, EmailTemplate> & EmailTemplate & Required<{

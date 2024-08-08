@@ -36,6 +36,7 @@ const history_search_repository_1 = require("./repositories/history-search.repos
 const order_module_1 = require("../orders/order.module");
 const tripadvisor_module_1 = require("../../../tripadvisor/tripadvisor.module");
 const location_module_1 = require("../locations/location.module");
+const auth_module_1 = require("../../../auth/auth.module");
 let AppTourModule = class AppTourModule {
 };
 exports.AppTourModule = AppTourModule;
@@ -79,6 +80,7 @@ exports.AppTourModule = AppTourModule = __decorate([
             order_module_1.AppOrderModule,
             tripadvisor_module_1.TripadvisorModule,
             location_module_1.AppLocationModule,
+            auth_module_1.AuthModule,
         ],
         controllers: [tour_controller_1.AppTourController],
         providers: [

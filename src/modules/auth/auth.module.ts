@@ -38,5 +38,8 @@ import { AppOrderModule } from '@modules/app/modules/orders/order.module';
     { provide: 'OtpRepositoryInterface', useClass: OtpRepository },
     { provide: 'VendorRepositoryInterface', useClass: VendorRepository },
   ],
+  exports: [
+    AuthService
+  ]
 })
 export class AuthModule { }

@@ -20,19 +20,19 @@ export class EmailTemplate extends BaseEntity {
         type: String,
         required: true
     })
-    name: String;
+    name: string;
 
     @Prop({
         type: String,
         required: true
     })
-    key: String;
+    key: string;
 
     @Prop({
         type: String,
         required: true
     })
-    content: String;
+    content: string;
 
     @Prop({
         type: String,

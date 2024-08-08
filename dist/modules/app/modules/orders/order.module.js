@@ -33,6 +33,7 @@ const tour_entity_1 = require("../../../shared/entities/tour.entity");
 const tour_repository_1 = require("../../../shared/repositories/tour.repository");
 const user_entity_1 = require("../../../shared/entities/user.entity");
 const users_repository_1 = require("../../../shared/repositories/users.repository");
+const rabbitmq_module_1 = require("../../../rabbitmq/rabbitmq.module");
 let AppOrderModule = class AppOrderModule {
 };
 exports.AppOrderModule = AppOrderModule;
@@ -74,6 +75,7 @@ exports.AppOrderModule = AppOrderModule = __decorate([
             tour_service_module_1.TourServiceModule,
             tour_price_module_1.TourPriceModule,
             user_module_1.AppUserModule,
+            rabbitmq_module_1.RabbitMqModule,
             (0, common_1.forwardRef)(() => wallet_module_1.AppWalletModule),
             (0, common_1.forwardRef)(() => transaction_module_1.AppTransactionModule),
         ],

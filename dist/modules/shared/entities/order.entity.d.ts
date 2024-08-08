@@ -22,7 +22,6 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import mongoose, { HydratedDocument } from 'mongoose';
 import { BaseEntity } from '@modules/shared/base/base.entity';
 import { IdMongodb } from '@modules/shared/types/common.type';
@@ -36,12 +35,20 @@ declare class TotalPrice {
     discount: number;
 }
 declare class LineItem {
-    type: string;
-    item_id: string;
+    id: IdMongodb;
+    quality: number;
+    price: number;
+    total: number;
+    total_cost: number;
+    discount: number;
 }
 declare class ExtensionLineItem {
     type: string;
-    item_id: string;
+    id: IdMongodb;
+    quality: number;
+    price: number;
+    total: number;
+    discount: number;
 }
 export declare class Order extends BaseEntity {
     date: string;

@@ -10,6 +10,7 @@ import { UserInfoDto } from './dto/user-info.dto';
 import { OtpRepositoryInterface } from './interfaces/otp.interface';
 import { User } from '@modules/shared/entities/user.entity';
 import { AppOrderService } from '@modules/app/modules/orders/order.service';
+import { Request } from 'express';
 export declare class AuthService {
     private config_service;
     private readonly users_service;
@@ -47,4 +48,6 @@ export declare class AuthService {
     generateRefreshToken(payload: TokenPayload): string;
     storeRefreshToken(user_id: string, token: string): Promise<void>;
     parseName(input: string): any;
+    getJWTIsPublic(request: Request): Promise<void>;
+    private extractTokenFromHeader;
 }

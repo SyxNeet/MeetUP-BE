@@ -16,7 +16,7 @@ const base_entity_1 = require("../base/base.entity");
 const status_enum_1 = require("../enums/status.enum");
 let EmailTemplate = class EmailTemplate extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => Object }, key: { required: true, type: () => Object }, content: { required: true, type: () => Object }, is_status: { required: true, enum: require("../enums/status.enum").EStatus } };
+        return { name: { required: true, type: () => String }, key: { required: true, type: () => String }, content: { required: true, type: () => String }, is_status: { required: true, enum: require("../enums/status.enum").EStatus } };
     }
 };
 exports.EmailTemplate = EmailTemplate;

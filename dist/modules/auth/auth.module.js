@@ -49,6 +49,9 @@ exports.AuthModule = AuthModule = __decorate([
             { provide: 'OtpRepositoryInterface', useClass: otp_repository_1.OtpRepository },
             { provide: 'VendorRepositoryInterface', useClass: vendor_repository_1.VendorRepository },
         ],
+        exports: [
+            auth_service_1.AuthService
+        ]
     })
 ], AuthModule);
 //# sourceMappingURL=auth.module.js.map

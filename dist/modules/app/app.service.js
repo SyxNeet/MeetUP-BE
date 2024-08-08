@@ -103,7 +103,7 @@ let AppService = class AppService {
             },
             {
                 id: '66482a46684a48719f0eec44',
-                title: 'Best choice this month',
+                title: 'Best choices this month',
                 type: 'travel-tour',
                 style: 'slide',
                 options: {

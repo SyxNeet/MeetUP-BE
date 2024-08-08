@@ -44,17 +44,52 @@ class TotalPrice {
 class LineItem {
     @Prop({
         required: true,
-        type: String
+        type: SchemaTypes.ObjectId
     })
-    type: string;
+    id: IdMongodb;
 
     @Prop({
         required: true,
-        type: SchemaTypes.ObjectId
+        type: Number,
+        default: 0
     })
-    item_id: string;
+    quality: number;
+    
+    @Prop({
+        required: true,
+        type: Number,
+        default: 0
+    })
+    price: number;
+
+    @Prop({
+        required: true,
+        type: Number,
+        default: 0
+    })
+    total: number;
+
+    @Prop({
+        required: true,
+        type: Number,
+        default: 0
+    })
+    total_cost: number;
+
+    @Prop({
+        required: true,
+        type: Number,
+        default: 0
+    })
+    discount: number;
 }
 
+// "id": "6665fbcf2a7e6bc7958dd973",
+//             "type": "service",
+//             "quality": NumberInt("1"),
+//             "price": NumberInt("1"),
+//             "total": NumberInt("1"),
+//             "discount": NumberInt("0")
 class ExtensionLineItem {
     @Prop({
         required: true,
@@ -66,7 +101,31 @@ class ExtensionLineItem {
         required: true,
         type: SchemaTypes.ObjectId
     })
-    item_id: string;
+    id: IdMongodb;
+
+    @Prop({
+        required: true,
+        type: Number
+    })
+    quality: number;
+
+    @Prop({
+        required: true,
+        type: Number
+    })
+    price: number;
+
+    @Prop({
+        required: true,
+        type: Number
+    })
+    total: number;
+
+    @Prop({
+        required: true,
+        type: Number
+    })
+    discount: number;
 }
 
 @Schema({
@@ -99,7 +158,6 @@ export class Order extends BaseEntity {
 
     @Prop({
         type: String,
-        required: true
     })
     address: string
 

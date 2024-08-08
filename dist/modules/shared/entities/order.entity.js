@@ -55,26 +55,59 @@ __decorate([
 ], TotalPrice.prototype, "discount", void 0);
 class LineItem {
     static _OPENAPI_METADATA_FACTORY() {
-        return { type: { required: true, type: () => String }, item_id: { required: true, type: () => String } };
+        return { id: { required: true, type: () => Object }, quality: { required: true, type: () => Number }, price: { required: true, type: () => Number }, total: { required: true, type: () => Number }, total_cost: { required: true, type: () => Number }, discount: { required: true, type: () => Number } };
     }
 }
 __decorate([
     (0, mongoose_1.Prop)({
         required: true,
-        type: String
+        type: mongoose_2.SchemaTypes.ObjectId
     }),
-    __metadata("design:type", String)
-], LineItem.prototype, "type", void 0);
+    __metadata("design:type", Object)
+], LineItem.prototype, "id", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         required: true,
-        type: mongoose_2.SchemaTypes.ObjectId
+        type: Number,
+        default: 0
     }),
-    __metadata("design:type", String)
-], LineItem.prototype, "item_id", void 0);
+    __metadata("design:type", Number)
+], LineItem.prototype, "quality", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: Number,
+        default: 0
+    }),
+    __metadata("design:type", Number)
+], LineItem.prototype, "price", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: Number,
+        default: 0
+    }),
+    __metadata("design:type", Number)
+], LineItem.prototype, "total", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: Number,
+        default: 0
+    }),
+    __metadata("design:type", Number)
+], LineItem.prototype, "total_cost", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: Number,
+        default: 0
+    }),
+    __metadata("design:type", Number)
+], LineItem.prototype, "discount", void 0);
 class ExtensionLineItem {
     static _OPENAPI_METADATA_FACTORY() {
-        return { type: { required: true, type: () => String }, item_id: { required: true, type: () => String } };
+        return { type: { required: true, type: () => String }, id: { required: true, type: () => Object }, quality: { required: true, type: () => Number }, price: { required: true, type: () => Number }, total: { required: true, type: () => Number }, discount: { required: true, type: () => Number } };
     }
 }
 __decorate([
@@ -89,8 +122,36 @@ __decorate([
         required: true,
         type: mongoose_2.SchemaTypes.ObjectId
     }),
-    __metadata("design:type", String)
-], ExtensionLineItem.prototype, "item_id", void 0);
+    __metadata("design:type", Object)
+], ExtensionLineItem.prototype, "id", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: Number
+    }),
+    __metadata("design:type", Number)
+], ExtensionLineItem.prototype, "quality", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: Number
+    }),
+    __metadata("design:type", Number)
+], ExtensionLineItem.prototype, "price", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: Number
+    }),
+    __metadata("design:type", Number)
+], ExtensionLineItem.prototype, "total", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        required: true,
+        type: Number
+    }),
+    __metadata("design:type", Number)
+], ExtensionLineItem.prototype, "discount", void 0);
 let Order = class Order extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
         return { date: { required: true, type: () => String }, price: { required: true, type: () => TotalPrice }, pick_up: { required: true, type: () => String }, address: { required: true, type: () => String }, name: { required: true, type: () => String }, email: { required: true, type: () => String }, whatsapp: { required: true, type: () => String }, messager: { required: true, type: () => String }, type: { required: true, type: () => String }, product_id: { required: true, type: () => require("./tour.entity").Tour }, line_item: { required: true, type: () => [LineItem] }, extension: { required: true, type: () => [ExtensionLineItem] }, type_pay: { required: true, type: () => String }, customer_id: { required: true, type: () => Object }, status: { required: true, type: () => String }, code: { required: true, type: () => String }, data_pay: { required: true, type: () => Object }, total: { required: true, type: () => Number }, pax: { required: true, type: () => Number }, commission: { required: true, type: () => Number }, provider_code: { required: true, type: () => require("../../vendor/entities/vendor.entity").Vendor }, vendorId: { required: true, type: () => require("../../vendor/entities/vendor.entity").Vendor } };
@@ -120,7 +181,6 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         type: String,
-        required: true
     }),
     __metadata("design:type", String)
 ], Order.prototype, "address", void 0);

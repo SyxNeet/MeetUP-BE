@@ -24,6 +24,7 @@ import { Order } from '@modules/shared/entities/order.entity';
 import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
 import { UsersRepositoryInterface } from '@modules/users/interfaces/users.interface';
 import { User } from '@modules/shared/entities/user.entity';
+import { RabbitMqService } from '@modules/rabbitmq/rabbitmq.service';
 
 @Injectable()
 export class AppOrderService {
@@ -50,6 +51,7 @@ export class AppOrderService {
         private readonly walletService: AppWalletService,
         @Inject(forwardRef(() => AppTransactionService))
         private readonly transactionService: AppTransactionService,
+        private readonly rabbitMqService: RabbitMqService
 
     ) {
     }
@@ -481,20 +483,23 @@ export class AppOrderService {
                     // const comission = infoTour?.commission || 0;
                     // const paxOrder = orderId?.pax || 0;
                     // const comissionDeal = paxOrder * comission;
-                    this.main_repository.update(orderId._id, {
+                    await this.main_repository.update(orderId._id, {
                         status: 'success',
                         // commission: comissionDeal,
                         // provider_code: userInfo?.provider_code ? userInfo?.provider_code : null,
                         data_pay: pay_data,
                     });
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
                     return 'responsecode=1&desc=confirm-success';
                 } else {
-                    this.main_repository.update(orderId._id, {
+                    await this.main_repository.update(orderId._id, {
                         status: 'payfail',
                         data_pay: pay_data,
                     });
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
                     return 'responsecode=1&desc=confirm-success';
                 }
+
             } else {
                 return 'responsecode=0&desc=confirm-fail';
             }
@@ -613,18 +618,22 @@ export class AppOrderService {
                 .digest('hex');
             if (vpc_SecureHash.toUpperCase() == pay_data?.vpc_SecureHash) {
                 if (pay_data?.vpc_TxnResponseCode == 0) {
-                    this.main_repository.update(orderId._id, {
+                    await this.main_repository.update(orderId._id, {
                         status: 'success',
                         data_pay: pay_data,
                     });
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
+
                     return {
                         message: 'success',
                     };
                 } else {
-                    this.main_repository.update(orderId._id, {
+                    await this.main_repository.update(orderId._id, {
                         status: 'payfail',
                         data_pay: pay_data,
                     });
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
+
                     return {
                         message: 'payfail',
                     };

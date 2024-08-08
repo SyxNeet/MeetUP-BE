@@ -27,6 +27,7 @@ import * as dayjs from 'dayjs';
 import { Order } from '@modules/shared/entities/order.entity';
 import { RabbitSubscribe } from '@golevelup/nestjs-rabbitmq';
 import { EmailService } from '@modules/email/email.service';
+import { utilsFormatNumber } from 'src/utils/number';
 
 @Injectable()
 export class OrderService extends BaseServiceAbstract<Order> {
@@ -459,6 +460,8 @@ export class OrderService extends BaseServiceAbstract<Order> {
   //   }
   // }
 
+
+
   @RabbitSubscribe({
     exchange: 'order',
     routingKey: 'order-email',
@@ -467,7 +470,6 @@ export class OrderService extends BaseServiceAbstract<Order> {
   async handleEmailNewOrder(msg) {
     try {
       const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-      console.log(msg);
       const orderInfo = await this.orderModel.findById(msg)
         .populate([
           "product_id",
@@ -475,11 +477,20 @@ export class OrderService extends BaseServiceAbstract<Order> {
           "vendorId"
         ]);
 
-      let contentTable = `<table style="border-collapse: collapse; width: 100%; height: 20px; border-width: 1px;" border="1"><thead><tr><th scope="col" colspan='2'>`;
-      contentTable += orderInfo?.product_id?.content[default_lang].name + `</th></tr></thead><tbody>`;
+      let contentTable = `<table style="border-collapse: collapse; border-width: 1px;" border="1">
+      <colgroup> <col style="width:25%"> <col style="width:75%"> </colgroup>
+      <thead><tr><th scope="col" colspan='2'
+      style="background-color:rgb(15,81,93);text-align: left;"
+      ><span style="color:rgb(255,255,255);font-family: Poppins,sans-serif;">`;
+      contentTable += orderInfo?.product_id?.content[default_lang]?.name + `</span></th></tr></thead><tbody>`;
+
       contentTable += `<tr>
-  <td style="width:100px">Name</td>
-  <td>${orderInfo?.name}</td>
+<td >Tour name</td>
+<td><strong>${orderInfo?.product_id?.content[default_lang]?.name || ""}</strong></td>
+</tr>`;
+      contentTable += `<tr>
+  <td >Name</td>
+  <td><strong>${orderInfo?.name}</strong></td>
 </tr>`;
       contentTable += `<tr>
   <td >Contact info</td>
@@ -491,19 +502,177 @@ export class OrderService extends BaseServiceAbstract<Order> {
 </tr>`;
       contentTable += `<tr>
 <td >Tour duration</td>
-<td>${orderInfo?.product_id?.numberOfDays > 1 ? `${orderInfo?.product_id?.numberOfDays} days` : `${orderInfo?.product_id?.numberOfDays} day`} ${orderInfo?.product_id?.numberOfNights > 0 ? (orderInfo?.product_id?.numberOfNights > 1 ? ` - ${orderInfo?.product_id?.numberOfNights} nights` : ` - ${orderInfo?.product_id?.numberOfNights} night`) : ""}</td>
+<td><strong>${orderInfo?.product_id?.numberOfDays > 1 ? `${orderInfo?.product_id?.numberOfDays} days` : `${orderInfo?.product_id?.numberOfDays} day`} ${orderInfo?.product_id?.numberOfNights > 0 ? (orderInfo?.product_id?.numberOfNights > 1 ? ` - ${orderInfo?.product_id?.numberOfNights} nights` : ` - ${orderInfo?.product_id?.numberOfNights} night`) : ""}</strong></td>
 </tr>`;
-      // <tr style="height: 101.453px;">
-      // <td>'
-      // if () {
 
-      // }
+      for await (const item of orderInfo?.line_item) {
+        const priceInfo = await this.tourPrice_service.findOneById(item.id);
+        contentTable += `<tr>
+        <td>${priceInfo?.content[default_lang]?.name ? priceInfo?.content[default_lang]?.name : ""}</td>
+          <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.price ? item?.price : 0, "USD", "USD")}</td>
+        </tr>`;
+      }
+      contentTable += `<tr>
+      <td >Message</td>
+      <td><strong>${orderInfo?.messager ? orderInfo?.messager : ""}</strong></td>
+      </tr>`;
 
+      let contentService = ``;
+      let contentGift = "";
+
+      for await (const item of orderInfo?.extension) {
+        if (item?.type == "service") {
+          const serviceInfo = await this.tourService_service.findOneById(item.id);
+          contentService += `<tr>
+          <td >${serviceInfo?.content[default_lang]?.name || ""}</td>
+          <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.price ? item?.price : 0, "USD", "USD")}</td>
+          </tr>`;
+        } else if (item?.type == "gift") {
+          const giftInfo = await this.gift_repository.findOneById(item.id);
+          contentGift += `<tr>
+          <td >${giftInfo?.content[default_lang]?.name || ""}</td>
+          <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.total ? item?.total : 0, "USD", "USD")}(${utilsFormatNumber(item?.price ? item?.price : 0, "USD", "USD")})</td>
+          </tr>`;
+        }
+      }
+      contentTable += `<tr>
+      <td colspan='2' 
+      style="background-color:rgb(15,81,93);text-align: left;"
+      ><span style="color:rgb(255,255,255);font-family: Poppins,sans-serif;">Service</span></td>
+      </tr>`;
+      contentTable += contentService;
+      contentTable += `<tr>
+      <td colspan='2'
+      style="background-color:rgb(15,81,93);text-align: left;"
+      ><span style="color:rgb(255,255,255);font-family: Poppins,sans-serif;">Gift</span></td>
+      </tr>`;
+      contentTable += contentGift;
+
+      contentTable += `<tr>
+      <td >Provisional</td>
+      <td>${utilsFormatNumber(orderInfo?.total ? orderInfo?.total : 0, "USD", "USD")} (${orderInfo?.price?.total_convert_vn ? utilsFormatNumber(orderInfo?.price?.total_convert_vn, "VND", "VND") : 0})</td>
+      </tr>`;
+      contentTable += `<tr>
+      <td >Service charge</td>
+      <td>0</td>
+      </tr>`;
+      contentTable += `<tr>
+      <td >Total Amount</td>
+      <td><strong>${utilsFormatNumber(orderInfo?.total ? orderInfo?.total : 0, "USD", "USD")} (${orderInfo?.price?.total_convert_vn ? utilsFormatNumber(orderInfo?.price?.total_convert_vn, "VND", "VND") : 0})</strong></td>
+      </tr>`;
       contentTable += '</tbody></table>'
-      console.log('contentTable', contentTable);
+
+      let actioSendMail: any = []
+      // Send User
+      let dataActionMail: any = {
+        tour_name: orderInfo?.product_id?.content[default_lang]?.name,
+        user_name: orderInfo?.name,
+        user_address: orderInfo?.address,
+        user_email: orderInfo?.email,
+        user_whatsapp: orderInfo?.whatsapp,
+        order_detail: contentTable,
+        order_code: orderInfo?.code,
+        order_pick_up: orderInfo?.pick_up,
+        order_date: orderInfo?.date,
+        order_created_at: orderInfo?.created_at,
+        order_total: orderInfo?.total,
+        order_pax: orderInfo?.pax,
+        order_discount: orderInfo?.price.discount,
+        order_total_convert_vn: orderInfo?.price.total_convert_vn,
+        order_status: orderInfo?.status,
+      };
+
+      if (orderInfo?.provider_code) {
+        dataActionMail = {
+          ...dataActionMail,
+          aff_name: orderInfo?.provider_code?.name,
+          aff_company: orderInfo?.provider_code?.companyName,
+          aff_email: orderInfo?.provider_code?.email,
+          aff_hotline1: orderInfo?.provider_code?.hotline?.hotline1,
+          aff_hotline2: orderInfo?.provider_code?.hotline?.hotline2,
+          aff_hotline3: orderInfo?.provider_code?.hotline?.hotline3,
+        }
+      }
+      if (orderInfo?.vendorId) {
+        dataActionMail = {
+          ...dataActionMail,
+          vendor_name: orderInfo?.vendorId?.name,
+          vendor_company: orderInfo?.vendorId?.companyName,
+          vendor_email: orderInfo?.vendorId?.email,
+          vendor_hotline1: orderInfo?.vendorId?.hotline?.hotline1,
+          vendor_hotline2: orderInfo?.vendorId?.hotline?.hotline2,
+          vendor_hotline3: orderInfo?.vendorId?.hotline?.hotline3,
+        }
+      }
+
+      if (orderInfo?.email) {
+        actioSendMail.push(this.emailService.sendMailOrder({
+          to: orderInfo?.email,
+          data: dataActionMail,
+          code: "Email_New_Order_User"
+        }))
+      }
+
+      // Send Vendor
+      if (orderInfo?.vendorId?.email) {
+        actioSendMail.push(this.emailService.sendMailOrder({
+          to: orderInfo?.vendorId?.email,
+          data: dataActionMail,
+          code: "Email_New_Order_Vendor"
+        }))
+      }
+
+      // Send Aff
+      if (orderInfo?.provider_code?.email) {
+        actioSendMail.push(this.emailService.sendMailOrder({
+          to: orderInfo?.provider_code?.email,
+          data: dataActionMail,
+          code: "Email_New_Order_Aff"
+        }))
+      }
+
+      // Send Admin
+      actioSendMail.push(this.emailService.sendMailOrder({
+        to: "meetupltdmarketing@gmail.com",
+        data: dataActionMail,
+        code: "Email_New_Order_Admin"
+      }))
+
+      Promise.all(actioSendMail);
       // return new Nack(true);
+      return true;
     } catch (error) {
       console.log('error', error);
+      return false;
     }
   }
 }
+
+
+// tour_name
+// user_name
+// user_address
+// user_email
+// user_whatsapp
+// order_detail
+// order_code
+// order_pick_up
+// order_date
+// order_created_at
+// order_total
+// order_pax
+// order_discount
+// order_total_convert_vn
+// order_status
+//   aff_name
+//   aff_company
+//   aff_email
+//   aff_hotline1
+//   aff_hotline2
+//   aff_hotline3
+//   vendor_name
+//   vendor_company
+//   vendor_email
+//   vendor_hotline1
+//   vendor_hotline2
+//   vendor_hotline3

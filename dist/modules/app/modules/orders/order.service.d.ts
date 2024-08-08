@@ -18,6 +18,7 @@ import { Order } from '@modules/shared/entities/order.entity';
 import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
 import { UsersRepositoryInterface } from '@modules/users/interfaces/users.interface';
 import { User } from '@modules/shared/entities/user.entity';
+import { RabbitMqService } from '@modules/rabbitmq/rabbitmq.service';
 export declare class AppOrderService {
     private cacheService;
     private readonly main_repository;
@@ -34,7 +35,8 @@ export declare class AppOrderService {
     private readonly userService;
     private readonly walletService;
     private readonly transactionService;
-    constructor(cacheService: Cache, main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, tour_repository: ToursRepositoryInterface, user_repository: UsersRepositoryInterface, configService: ConfigService, curencyService: CurencyService, orderService: OrderService, tourService: ToursService, commissionService: CommissionService, priceService: TourPriceService, serviceService: TourServiceService, userService: AppUserService, walletService: AppWalletService, transactionService: AppTransactionService);
+    private readonly rabbitMqService;
+    constructor(cacheService: Cache, main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, tour_repository: ToursRepositoryInterface, user_repository: UsersRepositoryInterface, configService: ConfigService, curencyService: CurencyService, orderService: OrderService, tourService: ToursService, commissionService: CommissionService, priceService: TourPriceService, serviceService: TourServiceService, userService: AppUserService, walletService: AppWalletService, transactionService: AppTransactionService, rabbitMqService: RabbitMqService);
     createOrder(body: AppCreateOrderDto, user: User, other: any): Promise<Order>;
     updateOrder(id: any, body: ReqUpdateOrderDto, other: any): Promise<Order>;
     getOrder(id: IdMongodb, user: any, other: any): Promise<Order>;

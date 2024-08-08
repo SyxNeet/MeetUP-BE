@@ -22,7 +22,6 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import { FlashCardDocument } from '@modules/flash-cards/entities/flash-card.entity';
 import { FlashCardsRepositoryInterface } from '@modules/flash-cards/interfaces/flash-cards.interface';
 import { Model } from 'mongoose';

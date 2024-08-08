@@ -30,6 +30,7 @@ import { UserInfoDto } from './dto/user-info.dto';
 import { OtpRepositoryInterface } from './interfaces/otp.interface';
 import { User } from '@modules/shared/entities/user.entity';
 import { AppOrderService } from '@modules/app/modules/orders/order.service';
+import { Request } from 'express';
 
 @Injectable()
 export class AuthService {
@@ -84,8 +85,8 @@ export class AuthService {
     try {
       let user_info: any = {};
       let first_login = false;
-        console.log('sign_up_dto', sign_up_dto);
-        if (sign_up_dto?.type === TYPEFONTENDLOGIN.FireBase_Google) {
+      console.log('sign_up_dto', sign_up_dto);
+      if (sign_up_dto?.type === TYPEFONTENDLOGIN.FireBase_Google) {
         const info: any = await getAuth()
           .verifyIdToken(sign_up_dto.token)
           .then((decodedToken) => {
@@ -266,7 +267,7 @@ export class AuthService {
         // throw new BadRequestException('Wrong credentials!!');
       }
     } catch (error) {
-      console.log('error',error);
+      console.log('error', error);
       throw new BadRequestException('Wrong credentials!!');
       // throw error;
     }
@@ -525,5 +526,15 @@ export class AuthService {
     }
 
     return result;
+  }
+
+  async getJWTIsPublic(request: Request) {
+    const token = this.extractTokenFromHeader(request);
+    console.log('token', token);
+  }
+
+  private extractTokenFromHeader(request: Request): string | undefined {
+    const [type, token] = request.headers.authorization?.split(' ') ?? [];
+    return type === 'Bearer' ? token : undefined;
   }
 }

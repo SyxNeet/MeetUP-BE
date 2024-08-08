@@ -33,6 +33,7 @@ import { HistorySearchRepository } from './repositories/history-search.repositor
 import { AppOrderModule } from '../orders/order.module';
 import { TripadvisorModule } from '@modules/tripadvisor/tripadvisor.module';
 import { AppLocationModule } from '../locations/location.module';
+import { AuthModule } from '@modules/auth/auth.module';
 
 @Module({
     imports: [
@@ -73,6 +74,7 @@ import { AppLocationModule } from '../locations/location.module';
         AppOrderModule,
         TripadvisorModule,
         AppLocationModule,
+        AuthModule,
     ],
     controllers: [AppTourController],
     providers: [
