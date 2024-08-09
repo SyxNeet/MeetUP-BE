@@ -287,6 +287,16 @@ export class Tour extends BaseEntity {
         type: SchemaTypes.Mixed,
     })
     trip_advisor_data: Record<string, any>;
+
+    @Prop({
+        type: Boolean,
+    })
+    status: boolean
+
+    @Prop({
+        type: Boolean,
+    })
+    is_hot: boolean
 }
 
 export const TourSchema = SchemaFactory.createForClass(Tour);

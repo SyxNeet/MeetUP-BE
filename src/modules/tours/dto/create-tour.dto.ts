@@ -178,4 +178,8 @@ export class CreateTourDto {
 	@IsOptional()
 	@IsNumber()
 	countReview: number
+
+	@IsOptional()
+	@IsBoolean()
+	is_hot: boolean
 }
