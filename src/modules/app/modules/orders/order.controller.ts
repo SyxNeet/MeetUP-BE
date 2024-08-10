@@ -7,6 +7,7 @@ import {
     Post,
     Query,
     Request,
+    Res,
     UseGuards
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
@@ -17,7 +18,7 @@ import { ReqOrderDto, ReqUpdateOrderDto } from './dto/req.order.dto';
 import { CustomeHeaderDTO } from '@modules/shared/dto/header-curency.dto';
 import { RequestHeader } from '@modules/shared/decorators/request-header.decorator';
 import { OrderService } from '@modules/orders/order.service';
-import { AppCreateOrderDto } from './dto/app-create-order.dto';
+import { AppCreateOrderDto, AppCreateOrderWebDto } from './dto/app-create-order.dto';
 
 const className = 'app';
 @ApiTags(className)
@@ -38,6 +39,17 @@ export class AppOrderController {
         const { user } = req
         const { curency } = headers
         return this.mainService.createOrder(body, user, {
+            curency
+        });
+    }
+
+    @Post('order/web')
+    async createOrderWeb(
+        @Body() body: AppCreateOrderWebDto,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
+        @Request() req): Promise<any> {
+        const { curency } = headers
+        return this.mainService.createOrderWeb(body, {
             curency
         });
     }
@@ -87,10 +99,11 @@ export class AppOrderController {
         @Param('code') code: string,
         @Request() req,
         @Query() update: any,
+        @Res() res,
     ): Promise<any> {
-        console.log('update', update);
         const { user } = req
         return this.mainService.updateThankOrder(code, update, user, {
+            res
         });
     }
 

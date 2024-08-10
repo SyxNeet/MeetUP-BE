@@ -268,14 +268,8 @@ export class OrderService extends BaseServiceAbstract<Order> {
     });
   }
 
-  async serviceCreate(create_dto: any, user): Promise<Order> {
-    const tour = await this.main_repository.create({
-      ...create_dto,
-      ...{
-        customer_id: user._id,
-      },
-      //   role: user_role,
-    });
+  async serviceCreate(create_dto: any): Promise<Order> {
+    const tour = await this.main_repository.create(create_dto);
     return tour;
   }
 
@@ -292,8 +286,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
   async serviceGetInfo(orderContent, other): Promise<Order> {
     const { curency, user, lang, default_lang } = other;
     let orderDetail: any = {
-      ...orderContent,
-      userId: user?._id
+      ...orderContent
     };
     const curency_setting = await this.curency_service.serviceGetOne(curency);
     const tourInfo = await this.tour_service.findOne(orderDetail?.product_id);

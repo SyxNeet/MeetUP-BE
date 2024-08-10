@@ -219,13 +219,8 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
             tourId: idTour,
         });
     }
-    async serviceCreate(create_dto, user) {
-        const tour = await this.main_repository.create({
-            ...create_dto,
-            ...{
-                customer_id: user._id,
-            },
-        });
+    async serviceCreate(create_dto) {
+        const tour = await this.main_repository.create(create_dto);
         return tour;
     }
     async serviceGetOne(id, user) {
@@ -239,8 +234,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
     async serviceGetInfo(orderContent, other) {
         const { curency, user, lang, default_lang } = other;
         let orderDetail = {
-            ...orderContent,
-            userId: user?._id
+            ...orderContent
         };
         const curency_setting = await this.curency_service.serviceGetOne(curency);
         const tourInfo = await this.tour_service.findOne(orderDetail?.product_id);

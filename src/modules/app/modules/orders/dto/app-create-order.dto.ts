@@ -56,3 +56,58 @@ export class AppCreateOrderDto {
     @IsString()
     messager: string;
 }
+
+export class AppCreateOrderWebDto {
+    @IsNotEmpty()
+    @IsString()
+    @Length(10)
+    date: string;
+
+    @IsNotEmpty()
+    @IsString()
+    type_pay: string;
+
+    @IsNotEmpty()
+    @IsString()
+    type: string;
+
+    @IsNotEmpty()
+    @IsString()
+    product_id: string;
+
+    @IsNotEmpty()
+    @IsArray()
+    line_item: any[];
+
+    @IsNotEmpty()
+    @IsArray()
+    extension: any[];
+
+    @IsNotEmpty()
+    @IsString()
+    pick_up: string;
+
+    @IsNotEmpty()
+    @IsString()
+    address: string;
+
+    @IsNotEmpty()
+    @IsString()
+    name: string;
+
+    @IsNotEmpty()
+    @IsString()
+    email: string;
+
+    @IsNotEmpty()
+    @IsString()
+    whatsapp: string;
+
+    @IsOptional()
+    @IsString()
+    messager: string;
+
+    @IsNotEmpty()
+    @IsString()
+    callback: string;
+}

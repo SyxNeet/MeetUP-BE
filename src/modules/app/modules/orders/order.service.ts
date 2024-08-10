@@ -14,7 +14,7 @@ import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interfa
 import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { TourPriceService } from '@modules/tour-prices/tour-price.service';
 import { AppUserService } from '../users/user.service';
-import { AppCreateOrderDto } from './dto/app-create-order.dto';
+import { AppCreateOrderDto, AppCreateOrderWebDto } from './dto/app-create-order.dto';
 import { ReqUpdateOrderDto } from './dto/req.order.dto';
 import { EStatusOrder } from '@modules/shared/enums/status.enum';
 import { AppWalletService } from '../wallets/wallet.service';
@@ -147,10 +147,8 @@ export class AppOrderService {
                 orderDetail.commission = comissionDeal
                 orderDetail.provider_code = user?.provider_code
                 orderDetail.vendorId = checkProductId?.vendorId
-                const infoCreate = await this.orderService.serviceCreate(
-                    orderDetail,
-                    user,
-                );
+                orderDetail.customer_id = user._id
+                const infoCreate = await this.orderService.serviceCreate(orderDetail);
                 // Update user neu user la firstOrder
                 // isFirstOrder
                 const serviceInfo = await this.orderService.serviceGetInfo(
@@ -180,6 +178,100 @@ export class AppOrderService {
             }
         }
 
+    }
+
+
+    async createOrderWeb(body: AppCreateOrderWebDto, other) {
+        const { curency } = other;
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = I18nContext.current().lang;
+
+        let orderDetail: any = {
+            date: body?.date,
+            name: body?.name,
+            pick_up: body?.pick_up,
+            address: body?.address,
+            email: body?.email,
+            whatsapp: body?.whatsapp,
+            messager: body?.messager,
+            type: body?.type,
+            type_pay: body?.type_pay,
+            product_id: body?.product_id,
+            callback: body?.callback,
+            status: EStatusOrder.processing,
+            code: uid(10),
+        };
+
+        const checkProductId = await this.tourService.findOne(body?.product_id);
+
+        if (checkProductId) {
+            let total = 0;
+            let total_cost = 0;
+            let discount = 0;
+            let line_item = [];
+            let extension = [];
+
+            // Pick location_go
+            let cost_location_go = 0;
+            for await (const item_location_go of checkProductId?.location_go) {
+                if (item_location_go?.displayName === body?.pick_up) {
+                    cost_location_go = item_location_go?.price || 0;
+                    break;
+                }
+            }
+
+            const line_item_getPrice = body?.line_item.map((item) =>
+                this.getPrice(item?.id, item?.quality, cost_location_go),
+            );
+            const line_item_getPriceService = body?.extension.map((item) =>
+                this.getPriceService(item?.id, item?.quality, item?.type),
+            );
+            for await (const item of line_item_getPrice) {
+                total += item.total;
+                total_cost += item.total_cost;
+                line_item.push(item);
+            }
+            for await (const item of line_item_getPriceService) {
+                total += item.total;
+                extension.push(item);
+            }
+
+            const curency_setting = await this.curencyService.serviceGetOne('vnd');
+            orderDetail.line_item = line_item;
+            orderDetail.extension = extension;
+            orderDetail.price = {
+                total: total,
+                discount: discount,
+                total_cost: total_cost,
+                total_convert_vn: total * curency_setting.transfer,
+            };
+            const paxQuantity = body.line_item.reduce(
+                (sum, item) => sum + item.quality,
+                0,
+            );
+            orderDetail.pax = paxQuantity
+            orderDetail.total = total
+
+            const comission = checkProductId?.commission || 0;
+            const comissionDeal = paxQuantity * comission;
+            orderDetail.commission = comissionDeal
+            orderDetail.vendorId = checkProductId?.vendorId
+            const infoCreate = await this.orderService.serviceCreate(orderDetail);
+            // Update user neu user la firstOrder
+            // isFirstOrder
+            const serviceInfo = await this.orderService.serviceGetInfo(
+                { ...orderDetail, _id: infoCreate?._id },
+                {
+                    lang: lang,
+                    default_lang: default_lang,
+                    curency
+                },
+            );
+
+            return this.serviceGetPayData(body?.type_pay, serviceInfo, lang);
+        } else {
+            throw new NotFoundException();
+        }
     }
 
     async updateOrder(id, body: ReqUpdateOrderDto, other) {
@@ -577,6 +669,7 @@ export class AppOrderService {
     }
 
     async updateThankOrder(code, pay_data, user, other) {
+        const { res } = other
         const [orderId, addTransaction] = await Promise.all([
             this.main_repository.findOneByCondition({
                 code,
@@ -623,7 +716,10 @@ export class AppOrderService {
                         data_pay: pay_data,
                     });
                     await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
-
+                    if (orderId?.callback) {
+                        const urlCallback = orderId?.callback.replace("{orderId}", orderId.code)
+                        return res.redirect(urlCallback);
+                    }
                     return {
                         message: 'success',
                     };
@@ -633,7 +729,10 @@ export class AppOrderService {
                         data_pay: pay_data,
                     });
                     await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
-
+                    if (orderId?.callback) {
+                        const urlCallback = orderId?.callback.replace("{orderId}", orderId.code)
+                        return res.redirect(urlCallback);
+                    }
                     return {
                         message: 'payfail',
                     };

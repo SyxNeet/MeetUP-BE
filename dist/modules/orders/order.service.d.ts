@@ -60,7 +60,7 @@ export declare class OrderService extends BaseServiceAbstract<Order> {
     delete(id: IdMongodb, user: any): Promise<boolean>;
     permanentlyDelete(id: IdMongodb, user: any): Promise<boolean>;
     findByLangAndTourId(idTour: IdMongodb): Promise<Order[]>;
-    serviceCreate(create_dto: any, user: any): Promise<Order>;
+    serviceCreate(create_dto: any): Promise<Order>;
     serviceGetOne(id: IdMongodb, user: any): Promise<Order>;
     serviceGetAll(user: any): Promise<Order[]>;
     serviceGetInfo(orderContent: any, other: any): Promise<Order>;

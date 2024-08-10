@@ -154,7 +154,7 @@ __decorate([
 ], ExtensionLineItem.prototype, "discount", void 0);
 let Order = class Order extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { date: { required: true, type: () => String }, price: { required: true, type: () => TotalPrice }, pick_up: { required: true, type: () => String }, address: { required: true, type: () => String }, name: { required: true, type: () => String }, email: { required: true, type: () => String }, whatsapp: { required: true, type: () => String }, messager: { required: true, type: () => String }, type: { required: true, type: () => String }, product_id: { required: true, type: () => require("./tour.entity").Tour }, line_item: { required: true, type: () => [LineItem] }, extension: { required: true, type: () => [ExtensionLineItem] }, type_pay: { required: true, type: () => String }, customer_id: { required: true, type: () => Object }, status: { required: true, type: () => String }, code: { required: true, type: () => String }, data_pay: { required: true, type: () => Object }, total: { required: true, type: () => Number }, pax: { required: true, type: () => Number }, commission: { required: true, type: () => Number }, provider_code: { required: true, type: () => require("../../vendor/entities/vendor.entity").Vendor }, vendorId: { required: true, type: () => require("../../vendor/entities/vendor.entity").Vendor } };
+        return { date: { required: true, type: () => String }, price: { required: true, type: () => TotalPrice }, pick_up: { required: true, type: () => String }, address: { required: true, type: () => String }, name: { required: true, type: () => String }, email: { required: true, type: () => String }, whatsapp: { required: true, type: () => String }, messager: { required: true, type: () => String }, type: { required: true, type: () => String }, product_id: { required: true, type: () => require("./tour.entity").Tour }, line_item: { required: true, type: () => [LineItem] }, extension: { required: true, type: () => [ExtensionLineItem] }, type_pay: { required: true, type: () => String }, customer_id: { required: true, type: () => Object }, status: { required: true, type: () => String }, channel: { required: true, type: () => String }, callback: { required: true, type: () => String }, code: { required: true, type: () => String }, data_pay: { required: true, type: () => Object }, total: { required: true, type: () => Number }, pax: { required: true, type: () => Number }, commission: { required: true, type: () => Number }, provider_code: { required: true, type: () => require("../../vendor/entities/vendor.entity").Vendor }, vendorId: { required: true, type: () => require("../../vendor/entities/vendor.entity").Vendor } };
     }
 };
 exports.Order = Order;
@@ -255,7 +255,6 @@ __decorate([
 ], Order.prototype, "type_pay", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
-        required: true,
         type: mongoose_2.SchemaTypes.ObjectId,
         ref: user_entity_1.User.name,
     }),
@@ -271,6 +270,19 @@ __decorate([
     }),
     __metadata("design:type", String)
 ], Order.prototype, "status", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String,
+        default: "app"
+    }),
+    __metadata("design:type", String)
+], Order.prototype, "channel", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String,
+    }),
+    __metadata("design:type", String)
+], Order.prototype, "callback", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         type: String,

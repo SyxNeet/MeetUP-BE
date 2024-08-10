@@ -54,7 +54,7 @@ class LineItem {
         default: 0
     })
     quality: number;
-    
+
     @Prop({
         required: true,
         type: Number,
@@ -225,7 +225,6 @@ export class Order extends BaseEntity {
     type_pay: string
 
     @Prop({
-        required: true,
         type: SchemaTypes.ObjectId,
         ref: User.name,
     })
@@ -242,6 +241,17 @@ export class Order extends BaseEntity {
         required: true
     })
     status: string
+
+    @Prop({
+        type: String,
+        default: "app"
+    })
+    channel: string
+
+    @Prop({
+        type: String,
+    })
+    callback: string
 
     @Prop({
         type: String,

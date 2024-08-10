@@ -1,14 +1,13 @@
+import * as Joi from 'joi';
 import { database_config } from '@configs/configuration.config';
 import { AppClientModule } from '@modules/app/app.module';
 import { CMSModule } from '@modules/cms/cms.module';
 import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
-import { WebClientModule } from '@modules/website/web.module';
 import { CacheModule } from '@nestjs/cache-manager';
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { redisStore } from 'cache-manager-redis-yet';
-import * as Joi from 'joi';
 import { AcceptLanguageResolver, HeaderResolver, I18nModule, QueryResolver } from 'nestjs-i18n';
 import * as path from 'path';
 import { I18nMiddleware } from './middlewares/i18n.middleware';
@@ -98,7 +97,6 @@ import { EmailModule } from '@modules/email/email.module';
       inject: [ConfigService],
     }),
     AppClientModule,
-    WebClientModule,
     CMSModule,
     // Kafka
     // KafkaModule,

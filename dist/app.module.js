@@ -7,17 +7,16 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
+const Joi = require("joi");
 const configuration_config_1 = require("./configs/configuration.config");
 const app_module_1 = require("./modules/app/app.module");
 const cms_module_1 = require("./modules/cms/cms.module");
 const rabbitmq_module_1 = require("./modules/rabbitmq/rabbitmq.module");
-const web_module_1 = require("./modules/website/web.module");
 const cache_manager_1 = require("@nestjs/cache-manager");
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const mongoose_1 = require("@nestjs/mongoose");
 const cache_manager_redis_yet_1 = require("cache-manager-redis-yet");
-const Joi = require("joi");
 const nestjs_i18n_1 = require("nestjs-i18n");
 const path = require("path");
 const i18n_middleware_1 = require("./middlewares/i18n.middleware");
@@ -94,7 +93,6 @@ exports.AppModule = AppModule = __decorate([
                 inject: [config_1.ConfigService],
             }),
             app_module_1.AppClientModule,
-            web_module_1.WebClientModule,
             cms_module_1.CMSModule,
             rabbitmq_module_1.RabbitMqModule,
             email_module_1.EmailModule,

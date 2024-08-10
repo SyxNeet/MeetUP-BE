@@ -36,6 +36,12 @@ let AppOrderController = class AppOrderController {
             curency
         });
     }
+    async createOrderWeb(body, headers, req) {
+        const { curency } = headers;
+        return this.mainService.createOrderWeb(body, {
+            curency
+        });
+    }
     async updateOrder(id, body, headers, req) {
         const { user } = req;
         const { curency } = headers;
@@ -55,10 +61,11 @@ let AppOrderController = class AppOrderController {
             curency: curency
         });
     }
-    async getOrderThanks(code, req, update) {
-        console.log('update', update);
+    async getOrderThanks(code, req, update, res) {
         const { user } = req;
-        return this.mainService.updateThankOrder(code, update, user, {});
+        return this.mainService.updateThankOrder(code, update, user, {
+            res
+        });
     }
     async getAllOrder(id, query, headers, req) {
         const { user } = req;
@@ -82,6 +89,17 @@ __decorate([
         header_curency_dto_1.CustomeHeaderDTO, Object]),
     __metadata("design:returntype", Promise)
 ], AppOrderController.prototype, "createOrder", null);
+__decorate([
+    (0, common_1.Post)('order/web'),
+    openapi.ApiResponse({ status: 201, type: Object }),
+    __param(0, (0, common_1.Body)()),
+    __param(1, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
+    __param(2, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [app_create_order_dto_1.AppCreateOrderWebDto,
+        header_curency_dto_1.CustomeHeaderDTO, Object]),
+    __metadata("design:returntype", Promise)
+], AppOrderController.prototype, "createOrderWeb", null);
 __decorate([
     (0, common_1.Patch)('order/:id'),
     (0, swagger_1.ApiBearerAuth)(),
@@ -122,8 +140,9 @@ __decorate([
     __param(0, (0, common_1.Param)('code')),
     __param(1, (0, common_1.Request)()),
     __param(2, (0, common_1.Query)()),
+    __param(3, (0, common_1.Res)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Object, Object]),
+    __metadata("design:paramtypes", [String, Object, Object, Object]),
     __metadata("design:returntype", Promise)
 ], AppOrderController.prototype, "getOrderThanks", null);
 __decorate([

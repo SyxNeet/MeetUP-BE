@@ -67,6 +67,8 @@ export declare class Order extends BaseEntity {
     type_pay: string;
     customer_id: IdMongodb;
     status: string;
+    channel: string;
+    callback: string;
     code: string;
     data_pay: any;
     total: number;
