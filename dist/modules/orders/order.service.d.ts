@@ -40,6 +40,7 @@ import { ListOrderDto } from './dto/list-order.dto';
 import { Order } from '@modules/shared/entities/order.entity';
 import { EmailService } from '@modules/email/email.service';
 export declare class OrderService extends BaseServiceAbstract<Order> {
+    protected orderModel: Model<Order>;
     private readonly main_repository;
     private readonly gift_repository;
     private caslAbilityFactory;
@@ -48,9 +49,8 @@ export declare class OrderService extends BaseServiceAbstract<Order> {
     private tourService_service;
     private tour_service;
     private configService;
-    protected orderModel: Model<Order>;
     private readonly emailService;
-    constructor(main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, curency_service: CurencyService, tourPrice_service: TourPriceService, tourService_service: TourServiceService, tour_service: ToursService, configService: ConfigService, orderModel: Model<Order>, emailService: EmailService);
+    constructor(orderModel: Model<Order>, main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, curency_service: CurencyService, tourPrice_service: TourPriceService, tourService_service: TourServiceService, tour_service: ToursService, configService: ConfigService, emailService: EmailService);
     findAllOrder(query: ListOrderDto): Promise<{
         count: any;
         items: any[];

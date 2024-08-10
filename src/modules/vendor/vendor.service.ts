@@ -12,7 +12,8 @@ import { Model, QueryOptions } from 'mongoose';
 import { I18nContext } from 'nestjs-i18n';
 import { ConfigService } from '@nestjs/config';
 import { uid } from 'uid';
-import { ResVendorDto } from './dto/res.vendor.dto';
+import { ResVendorDto, ResVendorListDto } from './dto/res.vendor.dto';
+import * as dayjs from 'dayjs';
 
 @Injectable()
 export class VendorService extends BaseServiceAbstract<Vendor> {
@@ -25,6 +26,180 @@ export class VendorService extends BaseServiceAbstract<Vendor> {
     protected vendorModel: Model<Vendor>,
   ) {
     super(main_repository);
+  }
+
+  async findAll(
+    filter: any,
+    projection?: string,
+    options?: object
+  ) {
+    try {
+      const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+      const lang = I18nContext.current().lang;
+
+      const { page, limit, startDate, endDate } = filter;
+      let to, from;
+
+      if (!endDate && !!startDate) {
+        to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
+        from = dayjs(endDate).startOf('month').subtract(1, 'day').hour(7).minute(0).second(0).toDate();
+      } if (!!startDate && !endDate) {
+        from = dayjs(startDate).subtract(1, 'day').hour(7).minute(0).second(0).toDate();
+        to = dayjs(startDate).endOf('month').add(1, 'day').hour(17).minute(0).second(0).toDate();
+      } if (!!startDate && !!endDate) {
+        if (dayjs(startDate).diff(endDate, 'days') > 31) {
+          throw new BadRequestException('The time period you selected exceeds the limit of 1 month', 'limit-day');
+        }
+        to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
+        from = dayjs(startDate).subtract(1, 'day').hour(16).minute(0).second(0).toDate();
+      }
+      const pipeline: any = [
+        {
+          $lookup: {
+            from: 'vendors',
+            localField: 'vendorId',
+            foreignField: '_id',
+            as: 'vendorId',
+          },
+        },
+        {
+          $unwind: {
+            path: '$vendorId',
+            preserveNullAndEmptyArrays: true,
+          },
+        },
+        {
+          $lookup: {
+            from: 'files',
+            localField: 'avatar',
+            foreignField: '_id',
+            pipeline: [
+              {
+                $lookup: {
+                  from: 'storages',
+                  localField: 'storage',
+                  foreignField: '_id',
+                  as: 'storage',
+                },
+              },
+              {
+                $unwind: {
+                  path: '$storage',
+                  preserveNullAndEmptyArrays: true,
+                },
+              },
+            ],
+            as: 'avatar',
+          },
+        },
+        {
+          $unwind: {
+            path: '$avatar',
+            preserveNullAndEmptyArrays: true,
+          },
+        },
+        {
+          $lookup: {
+            from: 'orders',
+            let: { vendorId: "$_id" },
+            pipeline: [
+              {
+                $match: {
+                  $expr: {
+                    $and: [
+                      { $eq: ["$status", "success"] },
+                      { $eq: ["$vendorId", "$$vendorId"] },
+                      { $gte: ["$updated_at", from] },
+                      { $lte: ["$updated_at", to] },
+                    ]
+                  }
+                },
+              },
+              {
+                $group:
+                {
+                  _id: "$vendorId",
+                  "total": { $sum: 1 },
+                  "price": { $sum: "$total" },
+                  "price_vn": { $sum: "$price.total_convert_vn" },
+                  "commission": { $sum: "$commission" },
+                  "pax": { $sum: "$pax" }
+                }
+              }
+              // { $project: { stock_item: 0, _id: 0 } }
+            ],
+            as: 'revenue',
+          },
+        },
+        {
+          $unwind: {
+            path: '$revenue',
+            preserveNullAndEmptyArrays: true,
+          },
+        },
+        {
+          $project: {
+            created_at: 1,
+            updated_at: 1,
+            revenue: 1,
+            avatar: 1,
+            is_active: 1,
+            is_verify: 1,
+            whatsapp: 1,
+            code: 1,
+            email: 1,
+            name: 1
+          },
+        },
+      ];
+      let pipelineData: any = [];
+      let pipelineCount: any = [];
+
+      if (filter?.name) {
+        pipeline.push({
+          $match: {
+            $or: [
+              { [`content.${lang}.name`]: { $regex: new RegExp(filter?.name, 'i') } },
+            ],
+          },
+        });
+      }
+
+      // const dataList: any = await this.main_repository.findAll(queryFilter, projection, options);
+
+
+      pipelineData = [
+        ...pipeline,
+        {
+          $sort: {
+            updated_at: -1
+          }
+        },
+        {
+          $skip: Number(page > 0 ? (page - 1) * limit : 0),
+        },
+        {
+          $limit: Number(limit),
+        },
+      ];
+
+      pipelineCount = [
+        ...pipeline,
+        {
+          $count: 'total',
+        },
+      ];
+      const [dataList, count] = await Promise.all([
+        this.vendorModel.aggregate(pipelineData),
+        this.vendorModel.aggregate(pipelineCount),
+      ]);
+      return {
+        count: count[0].total || 0,
+        items: dataList.map(item => new ResVendorListDto(item)) as any
+      };
+    } catch (error) {
+      throw error;
+    }
   }
 
   async findAllVendor(query: VendorListDto) {

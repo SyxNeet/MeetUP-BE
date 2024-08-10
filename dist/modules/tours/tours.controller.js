@@ -23,13 +23,14 @@ const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard"
 const create_tour_dto_1 = require("./dto/create-tour.dto");
 const update_tour_dto_1 = require("./dto/update-tour.dto");
 const tours_service_1 = require("./tours.service");
+const req_tour_filter_dto_1 = require("./dto/req.tour-filter.dto");
 let ToursController = class ToursController {
     constructor(mainService) {
         this.mainService = mainService;
     }
     async findAll(query, req) {
-        const { page, limit, ...filter } = query;
-        return this.mainService.findAll(filter, null, {
+        const { page, limit } = query;
+        return this.mainService.findAll(query, null, {
             skip: page > 0 ? (page - 1) * limit : 0,
             limit: limit,
         });
@@ -62,7 +63,7 @@ __decorate([
     __param(0, (0, common_1.Query)()),
     __param(1, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [req_tour_filter_dto_1.ReqTourFilterDto, Object]),
     __metadata("design:returntype", Promise)
 ], ToursController.prototype, "findAll", null);
 __decorate([

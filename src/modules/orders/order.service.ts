@@ -32,6 +32,8 @@ import { utilsFormatNumber } from 'src/utils/number';
 @Injectable()
 export class OrderService extends BaseServiceAbstract<Order> {
   constructor(
+    @InjectModel(Order.name)
+    protected orderModel: Model<Order>,
     @Inject('OrderRepositoryInterface')
     private readonly main_repository: OrderRepositoryInterface,
     @Inject('GiftRepositoryInterface')
@@ -42,8 +44,6 @@ export class OrderService extends BaseServiceAbstract<Order> {
     private tourService_service: TourServiceService,
     private tour_service: ToursService,
     private configService: ConfigService,
-    @InjectModel(Order.name)
-    protected orderModel: Model<Order>,
     private readonly emailService: EmailService,
 
   ) {

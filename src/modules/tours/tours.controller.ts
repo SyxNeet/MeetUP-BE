@@ -21,11 +21,15 @@ import { UpdateTourDto } from './dto/update-tour.dto';
 import { Tour } from '../shared/entities/tour.entity';
 import { ToursService } from './tours.service';
 import { TripadvisorService } from '@modules/tripadvisor/tripadvisor.service';
+import { Model } from 'mongoose';
+import { InjectModel } from '@nestjs/mongoose';
+import { ReqTourFilterDto } from './dto/req.tour-filter.dto';
 
 @ApiTags('Tours')
 @Controller('tours')
 export class ToursController {
     constructor(
+        
         private readonly mainService: ToursService,
     ) { }
 
@@ -33,10 +37,11 @@ export class ToursController {
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)
     async findAll(
-        @Query() query: any, @Request() req
+        @Query() query: ReqTourFilterDto, 
+        @Request() req
     ): Promise<any> {
-        const { page, limit, ...filter } = query;
-        return this.mainService.findAll(filter, null, {
+        const { page, limit } = query;
+        return this.mainService.findAll(query, null, {
             skip: page > 0 ? (page - 1) * limit : 0,
             limit: limit,
         });

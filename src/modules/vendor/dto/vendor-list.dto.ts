@@ -1,4 +1,5 @@
 import {
+  IsDate,
   IsNotEmpty,
   IsNumber,
   IsNumberString,
@@ -6,13 +7,13 @@ import {
   IsString,
 } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { Transform } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 
 export class VendorListDto {
   @IsNotEmpty()
   @IsNumber()
   @Transform(({ value }) => {
-      return Number(value);
+    return Number(value);
   })
   @ApiProperty({ name: 'limit', required: true, type: Number, example: 10 })
   limit: number;
@@ -20,7 +21,7 @@ export class VendorListDto {
   @IsNotEmpty()
   @IsNumber()
   @Transform(({ value }) => {
-      return Number(value);
+    return Number(value);
   })
   @ApiProperty({ name: 'page', required: true, type: Number, example: 10 })
   page: number;
@@ -29,4 +30,14 @@ export class VendorListDto {
   @IsString()
   @ApiProperty({ name: 'search', required: false, type: String })
   search: string;
+
+  @IsNotEmpty()
+  @Type(() => Date)
+  @IsDate()
+  readonly startDate: Date;
+
+  @IsNotEmpty()
+  @Type(() => Date)
+  @IsDate()
+  readonly endDate: Date;
 }

@@ -16,7 +16,7 @@ const swagger_1 = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 class VendorListDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { limit: { required: true, type: () => Number }, page: { required: true, type: () => Number }, search: { required: true, type: () => String } };
+        return { limit: { required: true, type: () => Number }, page: { required: true, type: () => Number }, search: { required: true, type: () => String }, startDate: { required: true, type: () => Date }, endDate: { required: true, type: () => Date } };
     }
 }
 exports.VendorListDto = VendorListDto;
@@ -44,4 +44,16 @@ __decorate([
     (0, swagger_1.ApiProperty)({ name: 'search', required: false, type: String }),
     __metadata("design:type", String)
 ], VendorListDto.prototype, "search", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_transformer_1.Type)(() => Date),
+    (0, class_validator_1.IsDate)(),
+    __metadata("design:type", Date)
+], VendorListDto.prototype, "startDate", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_transformer_1.Type)(() => Date),
+    (0, class_validator_1.IsDate)(),
+    __metadata("design:type", Date)
+], VendorListDto.prototype, "endDate", void 0);
 //# sourceMappingURL=vendor-list.dto.js.map

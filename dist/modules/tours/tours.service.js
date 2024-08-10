@@ -25,9 +25,13 @@ const tour_schedule_service_1 = require("../tour-schedule/tour-schedule.service"
 const tour_price_service_1 = require("../tour-prices/tour-price.service");
 const tour_service_service_1 = require("../tour-service/tour-service.service");
 const rabbitmq_service_1 = require("../rabbitmq/rabbitmq.service");
+const dayjs = require("dayjs");
+const mongoose_1 = require("@nestjs/mongoose");
+const mongoose_2 = require("mongoose");
 let ToursService = class ToursService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(configService, main_repository, caslAbilityFactory, content_service, schedule_service, price_service, service_service, rabbitMqService) {
+    constructor(tourModel, configService, main_repository, caslAbilityFactory, content_service, schedule_service, price_service, service_service, rabbitMqService) {
         super(main_repository);
+        this.tourModel = tourModel;
         this.configService = configService;
         this.main_repository = main_repository;
         this.caslAbilityFactory = caslAbilityFactory;
@@ -39,21 +43,157 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
     }
     async findAll(filter, projection, options) {
         try {
-            const lang = nestjs_i18n_1.I18nContext.current().lang;
-            let queryFilter = {};
-            if (filter?.name) {
-                queryFilter[`content.${lang}.name`] = { $regex: new RegExp(filter?.name, 'i') };
+            const { page, limit, startDate, endDate } = filter;
+            let to, from;
+            if (!endDate && !!startDate) {
+                to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
+                from = dayjs(endDate).startOf('month').subtract(1, 'day').hour(7).minute(0).second(0).toDate();
             }
-            const dataList = await this.main_repository.findAll(queryFilter, projection, options);
-            let data = [];
-            if (dataList) {
-                for await (const index of dataList.items) {
-                    const info = await this.genContent(index?._id, lang);
-                    data.push(info);
+            if (!!startDate && !endDate) {
+                from = dayjs(startDate).subtract(1, 'day').hour(7).minute(0).second(0).toDate();
+                to = dayjs(startDate).endOf('month').add(1, 'day').hour(17).minute(0).second(0).toDate();
+            }
+            if (!!startDate && !!endDate) {
+                if (dayjs(startDate).diff(endDate, 'days') > 31) {
+                    throw new common_1.BadRequestException('The time period you selected exceeds the limit of 1 month', 'limit-day');
                 }
+                to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
+                from = dayjs(startDate).subtract(1, 'day').hour(16).minute(0).second(0).toDate();
+            }
+            const pipeline = [
+                {
+                    $lookup: {
+                        from: 'vendors',
+                        localField: 'vendorId',
+                        foreignField: '_id',
+                        as: 'vendorId',
+                    },
+                },
+                {
+                    $unwind: {
+                        path: '$vendorId',
+                        preserveNullAndEmptyArrays: true,
+                    },
+                },
+                {
+                    $lookup: {
+                        from: 'files',
+                        localField: 'images',
+                        foreignField: '_id',
+                        pipeline: [
+                            {
+                                $lookup: {
+                                    from: 'storages',
+                                    localField: 'storage',
+                                    foreignField: '_id',
+                                    as: 'storage',
+                                },
+                            },
+                            {
+                                $unwind: {
+                                    path: '$storage',
+                                    preserveNullAndEmptyArrays: true,
+                                },
+                            },
+                        ],
+                        as: 'images',
+                    },
+                },
+                {
+                    $lookup: {
+                        from: 'orders',
+                        let: { tourId: "$_id" },
+                        pipeline: [
+                            {
+                                $match: {
+                                    $expr: {
+                                        $and: [
+                                            { $eq: ["$status", "success"] },
+                                            { $eq: ["$product_id", "$$tourId"] },
+                                            { $gte: ["$updated_at", from] },
+                                            { $lte: ["$updated_at", to] },
+                                        ]
+                                    }
+                                },
+                            },
+                            {
+                                $group: {
+                                    _id: "$product_id",
+                                    "total": { $sum: 1 },
+                                    "price": { $sum: "$total" },
+                                    "price_vn": { $sum: "$price.total_convert_vn" },
+                                    "commission": { $sum: "$commission" },
+                                    "pax": { $sum: "$pax" }
+                                }
+                            }
+                        ],
+                        as: 'revenue',
+                    },
+                },
+                {
+                    $unwind: {
+                        path: '$revenue',
+                        preserveNullAndEmptyArrays: true,
+                    },
+                },
+                {
+                    $project: {
+                        vendorId: 1,
+                        price: 1,
+                        commission: 1,
+                        status: true,
+                        created_at: 1,
+                        updated_at: 1,
+                        revenue: 1,
+                        content: 1,
+                        images: 1,
+                        is_active: 1
+                    },
+                },
+            ];
+            let pipelineData = [];
+            let pipelineCount = [];
+            const lang = nestjs_i18n_1.I18nContext.current().lang;
+            if (filter?.name) {
+                pipeline.push({
+                    $match: {
+                        $or: [
+                            { [`content.${lang}.name`]: { $regex: new RegExp(filter?.name, 'i') } },
+                        ],
+                    },
+                });
+            }
+            pipelineData = [
+                ...pipeline,
+                {
+                    $sort: {
+                        updated_at: -1
+                    }
+                },
+                {
+                    $skip: Number(page > 0 ? (page - 1) * limit : 0),
+                },
+                {
+                    $limit: Number(limit),
+                },
+            ];
+            pipelineCount = [
+                ...pipeline,
+                {
+                    $count: 'total',
+                },
+            ];
+            const [dataList, count] = await Promise.all([
+                this.tourModel.aggregate(pipelineData),
+                this.tourModel.aggregate(pipelineCount),
+            ]);
+            let data = [];
+            for await (const index of dataList) {
+                const info = await this.genContentList(index, lang);
+                data.push(info);
             }
             return {
-                count: dataList?.count,
+                count: count[0].total || 0,
                 items: data
             };
         }
@@ -423,13 +563,36 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             throw error;
         }
     }
+    async genContentList(tour_before, lang) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        let content_detail_lang = {};
+        if (lang == default_lang) {
+            content_detail_lang = tour_before?.content.hasOwnProperty(`${lang}`) ? tour_before?.content[`${lang}`] : {};
+        }
+        else {
+            content_detail_lang = tour_before?.content.hasOwnProperty(`${lang}`) ? tour_before?.content[`${lang}`] : tour_before?.content[`${default_lang}`];
+        }
+        return {
+            _id: tour_before?._id,
+            id: tour_before?._id,
+            name: content_detail_lang?.name,
+            price: tour_before?.price,
+            commission: tour_before?.commission,
+            revenue: tour_before?.revenue,
+            vendorId: tour_before?.vendorId,
+            created_at: tour_before?.created_at,
+            updated_at: tour_before?.updated_at,
+            status: tour_before?.status,
+            is_active: tour_before?.is_active,
+            images: tour_before?.images
+        };
+    }
     async genContent(id, lang) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const tour_before = await this.main_repository.findOneById(id);
         const [schedule_beforce, price_before, service_before] = await Promise.all([
             this.schedule_service.findByLangAndTourId(tour_before._id),
             this.price_service.findByLangAndTourId(tour_before._id),
-            this.service_service.findByLangAndTourId(tour_before._id),
             this.service_service.findByLangAndTourId(tour_before._id),
         ]);
         const content_detail = tour_before.toJSON();
@@ -527,8 +690,10 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
 exports.ToursService = ToursService;
 exports.ToursService = ToursService = __decorate([
     (0, common_1.Injectable)(),
-    __param(1, (0, common_1.Inject)('ToursRepositoryInterface')),
-    __metadata("design:paramtypes", [config_1.ConfigService, Object, casl_ability_factory_1.CaslAbilityFactory,
+    __param(0, (0, mongoose_1.InjectModel)(tour_entity_1.Tour.name)),
+    __param(2, (0, common_1.Inject)('ToursRepositoryInterface')),
+    __metadata("design:paramtypes", [mongoose_2.Model,
+        config_1.ConfigService, Object, casl_ability_factory_1.CaslAbilityFactory,
         tour_content_service_1.TourContentService,
         tour_schedule_service_1.TourScheduleService,
         tour_price_service_1.TourPriceService,

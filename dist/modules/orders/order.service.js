@@ -30,8 +30,9 @@ const nestjs_rabbitmq_1 = require("@golevelup/nestjs-rabbitmq");
 const email_service_1 = require("../email/email.service");
 const number_1 = require("../../utils/number");
 let OrderService = class OrderService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(main_repository, gift_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service, configService, orderModel, emailService) {
+    constructor(orderModel, main_repository, gift_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service, configService, emailService) {
         super(main_repository);
+        this.orderModel = orderModel;
         this.main_repository = main_repository;
         this.gift_repository = gift_repository;
         this.caslAbilityFactory = caslAbilityFactory;
@@ -40,7 +41,6 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         this.tourService_service = tourService_service;
         this.tour_service = tour_service;
         this.configService = configService;
-        this.orderModel = orderModel;
         this.emailService = emailService;
     }
     async findAllOrder(query) {
@@ -527,16 +527,15 @@ __decorate([
 ], OrderService.prototype, "handleEmailNewOrder", null);
 exports.OrderService = OrderService = __decorate([
     (0, common_1.Injectable)(),
-    __param(0, (0, common_1.Inject)('OrderRepositoryInterface')),
-    __param(1, (0, common_1.Inject)('GiftRepositoryInterface')),
-    __param(8, (0, mongoose_1.InjectModel)(order_entity_1.Order.name)),
-    __metadata("design:paramtypes", [Object, Object, casl_ability_factory_1.CaslAbilityFactory,
+    __param(0, (0, mongoose_1.InjectModel)(order_entity_1.Order.name)),
+    __param(1, (0, common_1.Inject)('OrderRepositoryInterface')),
+    __param(2, (0, common_1.Inject)('GiftRepositoryInterface')),
+    __metadata("design:paramtypes", [mongoose_2.Model, Object, Object, casl_ability_factory_1.CaslAbilityFactory,
         curency_service_1.CurencyService,
         tour_price_service_1.TourPriceService,
         tour_service_service_1.TourServiceService,
         tours_service_1.ToursService,
         config_1.ConfigService,
-        mongoose_2.Model,
         email_service_1.EmailService])
 ], OrderService);
 //# sourceMappingURL=order.service.js.map

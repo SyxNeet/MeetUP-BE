@@ -29,7 +29,11 @@ let VendorController = class VendorController {
         this.mainService = mainService;
     }
     async findAll(query, req) {
-        return this.mainService.findAllVendor(query);
+        const { page, limit } = query;
+        return this.mainService.findAll(query, null, {
+            skip: page > 0 ? (page - 1) * limit : 0,
+            limit: limit,
+        });
     }
     async GetById(id) {
         return this.mainService.findOneById(id);

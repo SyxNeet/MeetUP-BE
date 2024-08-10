@@ -40,6 +40,10 @@ export declare class VendorService extends BaseServiceAbstract<Vendor> {
     private readonly configService;
     protected vendorModel: Model<Vendor>;
     constructor(main_repository: VendorRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, configService: ConfigService, vendorModel: Model<Vendor>);
+    findAll(filter: any, projection?: string, options?: object): Promise<{
+        count: any;
+        items: any;
+    }>;
     findAllVendor(query: VendorListDto): Promise<{
         count: number;
         items: any[];

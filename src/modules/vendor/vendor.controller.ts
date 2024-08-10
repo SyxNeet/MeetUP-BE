@@ -33,7 +33,12 @@ export class VendorController {
   @ApiBearerAuth()
   @UseGuards(JwtAccessTokenGuard)
   async findAll(@Query() query: VendorListDto, @Request() req): Promise<any> {
-    return this.mainService.findAllVendor(query);
+    // return this.mainService.findAllVendor(query);
+    const { page, limit } = query;
+    return this.mainService.findAll(query, null, {
+      skip: page > 0 ? (page - 1) * limit : 0,
+      limit: limit,
+    });
   }
 
   @Get(':id')
