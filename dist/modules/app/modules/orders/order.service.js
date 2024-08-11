@@ -137,7 +137,10 @@ let AppOrderService = class AppOrderService {
                         this.userService.updateFirstDeal(user)
                     ]);
                 }
-                return this.serviceGetPayData(body?.type_pay, serviceInfo, lang);
+                return this.serviceGetPayData(body?.type_pay, {
+                    ...serviceInfo,
+                    userId: user?._id
+                }, lang);
             }
             else {
                 throw new common_1.NotFoundException();
@@ -210,7 +213,9 @@ let AppOrderService = class AppOrderService {
                 default_lang: default_lang,
                 curency
             });
-            return this.serviceGetPayData(body?.type_pay, serviceInfo, lang);
+            return this.serviceGetPayData(body?.type_pay, {
+                ...serviceInfo
+            }, lang);
         }
         else {
             throw new common_1.NotFoundException();
@@ -286,7 +291,10 @@ let AppOrderService = class AppOrderService {
                 curency,
                 user
             });
-            return this.serviceGetPayData(body?.type_pay, serviceInfo, lang);
+            return this.serviceGetPayData(body?.type_pay, {
+                ...serviceInfo,
+                userId: user?._id
+            }, lang);
         }
         else {
             throw new common_1.NotFoundException();
@@ -511,13 +519,13 @@ let AppOrderService = class AppOrderService {
             vpc_Command: 'pay',
             Title: 'One PAY',
             AgainLink: 'onepay.vn',
-            vpc_Customer_Id: orderContent?.userId
+            vpc_Customer_Id: orderContent?.userId ? orderContent?.userId : 0
         };
         if (type_pay == "onepay") {
-            pay_data.vpc_CreateToken = true;
+            pay_data.vpc_CreateToken = orderContent?.userId ? true : false;
         }
         else if (type_pay == "APPLEPAY") {
-            pay_data.vpc_CreateToken = true;
+            pay_data.vpc_CreateToken = orderContent?.userId ? true : false;
             pay_data.vpc_CardList = type_pay;
         }
         else {

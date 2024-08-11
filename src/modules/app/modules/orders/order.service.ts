@@ -172,7 +172,10 @@ export class AppOrderService {
                         this.userService.updateFirstDeal(user)
                     ])
                 }
-                return this.serviceGetPayData(body?.type_pay, serviceInfo, lang);
+                return this.serviceGetPayData(body?.type_pay, {
+                    ...serviceInfo,
+                    userId: user?._id
+                }, lang);
             } else {
                 throw new NotFoundException();
             }
@@ -268,7 +271,9 @@ export class AppOrderService {
                 },
             );
 
-            return this.serviceGetPayData(body?.type_pay, serviceInfo, lang);
+            return this.serviceGetPayData(body?.type_pay, {
+                ...serviceInfo
+            }, lang);
         } else {
             throw new NotFoundException();
         }
@@ -373,7 +378,10 @@ export class AppOrderService {
             //     }),
             //     this.userService.updateFirstDeal(user)
             // ])
-            return this.serviceGetPayData(body?.type_pay, serviceInfo, lang);
+            return this.serviceGetPayData(body?.type_pay, {
+                ...serviceInfo,
+                userId: user?._id
+            }, lang);
         } else {
             throw new NotFoundException();
         }
@@ -617,13 +625,13 @@ export class AppOrderService {
             vpc_Command: 'pay',
             Title: 'One PAY',
             AgainLink: 'onepay.vn',
-            vpc_Customer_Id: orderContent?.userId
+            vpc_Customer_Id: orderContent?.userId ? orderContent?.userId : 0
         };
 
         if (type_pay == "onepay") {
-            pay_data.vpc_CreateToken = true
+            pay_data.vpc_CreateToken = orderContent?.userId ? true : false
         } else if (type_pay == "APPLEPAY") {
-            pay_data.vpc_CreateToken = true
+            pay_data.vpc_CreateToken = orderContent?.userId ? true : false
             pay_data.vpc_CardList = type_pay
         } else {
             const checkWallet = await this.walletService.getOneWallet(type_pay);
