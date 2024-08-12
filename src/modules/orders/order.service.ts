@@ -277,6 +277,12 @@ export class OrderService extends BaseServiceAbstract<Order> {
     return this.main_repository.findOneById(id);
   }
 
+  async serviceGetOneByCode(code: string): Promise<Order> {
+    return this.main_repository.findOneByCondition({
+      code: code.toLowerCase()
+    });
+  }
+
   async serviceGetAll(user) {
     return this.main_repository.findAllNoCount({
       customer_id: user?._id,
@@ -284,7 +290,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
   }
 
   async serviceGetInfo(orderContent, other): Promise<Order> {
-    const { curency, user, lang, default_lang } = other;
+    const { curency, lang, default_lang } = other;
     let orderDetail: any = {
       ...orderContent
     };

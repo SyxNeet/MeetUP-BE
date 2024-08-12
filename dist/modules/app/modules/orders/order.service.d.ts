@@ -41,6 +41,7 @@ export declare class AppOrderService {
     createOrderWeb(body: AppCreateOrderWebDto, other: any): Promise<Order>;
     updateOrder(id: any, body: ReqUpdateOrderDto, other: any): Promise<Order>;
     getOrder(id: IdMongodb, user: any, other: any): Promise<Order>;
+    getOrderWeb(code: string, other: any): Promise<Order>;
     getAllOrder(query: any, user: any, other: any): Promise<{
         count: number;
         items: any[];

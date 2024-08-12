@@ -10,6 +10,7 @@ export declare class AppOrderController {
     constructor(mainService: AppOrderService, order_service: OrderService);
     createOrder(body: AppCreateOrderDto, headers: CustomeHeaderDTO, req: any): Promise<any>;
     createOrderWeb(body: AppCreateOrderWebDto, headers: CustomeHeaderDTO, req: any): Promise<any>;
+    getOrderWeb(code: string, headers: CustomeHeaderDTO): Promise<any>;
     updateOrder(id: IdMongodb, body: ReqUpdateOrderDto, headers: CustomeHeaderDTO, req: any): Promise<any>;
     getOrderIPN(update: any): Promise<any>;
     getOrder(id: IdMongodb, headers: CustomeHeaderDTO, req: any): Promise<any>;

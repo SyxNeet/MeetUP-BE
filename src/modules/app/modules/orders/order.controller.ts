@@ -54,6 +54,17 @@ export class AppOrderController {
         });
     }
 
+    @Get('order/web/:code')
+    async getOrderWeb(
+        @Param('code') code: string,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
+    ): Promise<any> {
+        const { curency } = headers
+        return this.mainService.getOrderWeb(code, {
+            curency: curency
+        });
+    }
+
     @Patch('order/:id')
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)

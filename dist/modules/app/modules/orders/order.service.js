@@ -317,6 +317,22 @@ let AppOrderService = class AppOrderService {
             throw new common_1.NotFoundException();
         }
     }
+    async getOrderWeb(code, other) {
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const orderDetail = await this.orderService.serviceGetOneByCode(code);
+        if (orderDetail) {
+            const serviceInfo = await this.orderService.serviceGetInfo(orderDetail.toJSON(), {
+                ...other,
+                lang: lang,
+                default_lang: default_lang
+            });
+            return this.serviceGetPayData(orderDetail?.type_pay, serviceInfo, lang);
+        }
+        else {
+            throw new common_1.NotFoundException();
+        }
+    }
     async getAllOrder(query, user, other) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;

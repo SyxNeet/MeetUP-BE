@@ -42,6 +42,12 @@ let AppOrderController = class AppOrderController {
             curency
         });
     }
+    async getOrderWeb(code, headers) {
+        const { curency } = headers;
+        return this.mainService.getOrderWeb(code, {
+            curency: curency
+        });
+    }
     async updateOrder(id, body, headers, req) {
         const { user } = req;
         const { curency } = headers;
@@ -100,6 +106,15 @@ __decorate([
         header_curency_dto_1.CustomeHeaderDTO, Object]),
     __metadata("design:returntype", Promise)
 ], AppOrderController.prototype, "createOrderWeb", null);
+__decorate([
+    (0, common_1.Get)('order/web/:code'),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('code')),
+    __param(1, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, header_curency_dto_1.CustomeHeaderDTO]),
+    __metadata("design:returntype", Promise)
+], AppOrderController.prototype, "getOrderWeb", null);
 __decorate([
     (0, common_1.Patch)('order/:id'),
     (0, swagger_1.ApiBearerAuth)(),

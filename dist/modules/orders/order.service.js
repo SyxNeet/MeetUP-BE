@@ -226,13 +226,18 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
     async serviceGetOne(id, user) {
         return this.main_repository.findOneById(id);
     }
+    async serviceGetOneByCode(code) {
+        return this.main_repository.findOneByCondition({
+            code: code.toLowerCase()
+        });
+    }
     async serviceGetAll(user) {
         return this.main_repository.findAllNoCount({
             customer_id: user?._id,
         });
     }
     async serviceGetInfo(orderContent, other) {
-        const { curency, user, lang, default_lang } = other;
+        const { curency, lang, default_lang } = other;
         let orderDetail = {
             ...orderContent
         };

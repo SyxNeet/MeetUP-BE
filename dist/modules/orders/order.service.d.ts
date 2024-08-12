@@ -62,6 +62,7 @@ export declare class OrderService extends BaseServiceAbstract<Order> {
     findByLangAndTourId(idTour: IdMongodb): Promise<Order[]>;
     serviceCreate(create_dto: any): Promise<Order>;
     serviceGetOne(id: IdMongodb, user: any): Promise<Order>;
+    serviceGetOneByCode(code: string): Promise<Order>;
     serviceGetAll(user: any): Promise<Order[]>;
     serviceGetInfo(orderContent: any, other: any): Promise<Order>;
     handleEmailNewOrder(msg: any): Promise<boolean>;
