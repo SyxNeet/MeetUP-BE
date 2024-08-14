@@ -56,6 +56,11 @@ let VendorService = class VendorService extends base_abstract_service_1.BaseServ
             }
             const pipeline = [
                 {
+                    $match: {
+                        'deleted_at': null
+                    },
+                },
+                {
                     $lookup: {
                         from: 'vendors',
                         localField: 'vendorId',

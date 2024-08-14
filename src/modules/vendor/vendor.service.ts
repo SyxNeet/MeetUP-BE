@@ -55,6 +55,11 @@ export class VendorService extends BaseServiceAbstract<Vendor> {
       }
       const pipeline: any = [
         {
+          $match: {
+            'deleted_at': null
+          },
+        },
+        {
           $lookup: {
             from: 'vendors',
             localField: 'vendorId',

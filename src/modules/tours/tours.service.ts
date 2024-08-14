@@ -52,18 +52,24 @@ export class ToursService extends BaseServiceAbstract<Tour> {
 
             if (!endDate && !!startDate) {
                 to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
-                from = dayjs(endDate).startOf('month').subtract(1 , 'day').hour(7).minute(0).second(0).toDate();
+                from = dayjs(endDate).startOf('month').subtract(1, 'day').hour(7).minute(0).second(0).toDate();
             } if (!!startDate && !endDate) {
-                from = dayjs(startDate).subtract(1 , 'day').hour(7).minute(0).second(0).toDate();
+                from = dayjs(startDate).subtract(1, 'day').hour(7).minute(0).second(0).toDate();
                 to = dayjs(startDate).endOf('month').add(1, 'day').hour(17).minute(0).second(0).toDate();
             } if (!!startDate && !!endDate) {
                 if (dayjs(startDate).diff(endDate, 'days') > 31) {
                     throw new BadRequestException('The time period you selected exceeds the limit of 1 month', 'limit-day');
                 }
                 to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
-                from = dayjs(startDate).subtract(1 , 'day').hour(16).minute(0).second(0).toDate();
+                from = dayjs(startDate).subtract(1, 'day').hour(16).minute(0).second(0).toDate();
             }
+
             const pipeline: any = [
+                {
+                    $match: {
+                        'deleted_at': null
+                    },
+                },
                 {
                     $lookup: {
                         from: 'vendors',

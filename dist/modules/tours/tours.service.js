@@ -62,6 +62,11 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             }
             const pipeline = [
                 {
+                    $match: {
+                        'deleted_at': null
+                    },
+                },
+                {
                     $lookup: {
                         from: 'vendors',
                         localField: 'vendorId',
