@@ -11,6 +11,7 @@ export declare class NoticationTemplateController {
         count: number;
         items: any[];
     }>;
+    sendNoti(id: string): Promise<boolean>;
     findOne(id: string): Promise<any>;
     update(id: string, updateTopicDto: UpdateNoticationTemplateDto): Promise<any>;
     remove(id: string): Promise<boolean>;

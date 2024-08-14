@@ -27,6 +27,7 @@ import mongoose, { HydratedDocument } from 'mongoose';
 import { User } from './user.entity';
 import { BaseEntity } from '../base/base.entity';
 import { Files } from '@modules/files/entities/files.entity';
+import { NoticationTemplate } from './notication-template.entity';
 export type NoticationDocument = HydratedDocument<Notication>;
 export declare class Notication extends BaseEntity {
     data: Record<string, any>;
@@ -37,6 +38,7 @@ export declare class Notication extends BaseEntity {
     is_status: boolean;
     images: Files;
     userId: User;
+    templateId: NoticationTemplate;
 }
 export declare const NoticationSchema: mongoose.Schema<Notication, mongoose.Model<Notication, any, any, any, mongoose.Document<unknown, any, Notication> & Notication & Required<{
     _id: import("../types/common.type").IdMongodb;

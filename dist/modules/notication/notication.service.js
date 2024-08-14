@@ -19,10 +19,14 @@ const cache_manager_1 = require("@nestjs/cache-manager");
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const nestjs_i18n_1 = require("nestjs-i18n");
+const nestjs_rabbitmq_1 = require("@golevelup/nestjs-rabbitmq");
+const status_enum_1 = require("../shared/enums/status.enum");
 let NoticationService = class NoticationService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(main_repository, configService, cacheService) {
+    constructor(main_repository, templateRepository, usersRepository, configService, cacheService) {
         super(main_repository);
         this.main_repository = main_repository;
+        this.templateRepository = templateRepository;
+        this.usersRepository = usersRepository;
         this.configService = configService;
         this.cacheService = cacheService;
     }
@@ -135,13 +139,60 @@ let NoticationService = class NoticationService extends base_abstract_service_1.
             images: content_detail?.images ? new image_dto_1.ImageDtoType(content_detail?.images) : content_detail?.images,
         };
     }
+    async handleEmailNewOrder(msg) {
+        try {
+            const orderInfo = await this.templateRepository.findOneById(msg);
+            let datainsert = [];
+            if (orderInfo?._id) {
+                await this.templateRepository.update(orderInfo?._id, {
+                    is_status: status_enum_1.EStatus.sending
+                });
+                const listUser = await this.usersRepository.findAllNoCount({
+                    'deleted_at': null
+                });
+                for await (const item of listUser) {
+                    await this.main_repository.create({
+                        userId: item._id,
+                        is_status: true,
+                        is_read: false,
+                        content: orderInfo?.description,
+                        type: 'all',
+                        title: orderInfo.name,
+                        images: orderInfo.images,
+                        templateId: orderInfo?._id
+                    });
+                }
+                await this.templateRepository.update(orderInfo?._id, {
+                    is_status: status_enum_1.EStatus.sended
+                });
+            }
+            console.log('Done Notication: ', msg);
+            return true;
+        }
+        catch (error) {
+            console.log('error', error);
+            return false;
+        }
+    }
 };
 exports.NoticationService = NoticationService;
+__decorate([
+    (0, nestjs_rabbitmq_1.RabbitSubscribe)({
+        exchange: 'notication',
+        routingKey: 'send-notication',
+        queue: 'send-notication',
+    }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], NoticationService.prototype, "handleEmailNewOrder", null);
 exports.NoticationService = NoticationService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('NoticationRepositoryInterface')),
-    __param(2, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
-    __metadata("design:paramtypes", [Object, config_1.ConfigService,
+    __param(1, (0, common_1.Inject)('NoticationTemplateRepositoryInterface')),
+    __param(2, (0, common_1.Inject)('UsersRepositoryInterface')),
+    __param(4, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __metadata("design:paramtypes", [Object, Object, Object, config_1.ConfigService,
         cache_manager_1.Cache])
 ], NoticationService);
 //# sourceMappingURL=notication.service.js.map

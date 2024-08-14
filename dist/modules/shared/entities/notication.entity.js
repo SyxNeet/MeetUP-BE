@@ -17,9 +17,10 @@ const user_entity_1 = require("./user.entity");
 const class_transformer_1 = require("class-transformer");
 const base_entity_1 = require("../base/base.entity");
 const files_entity_1 = require("../../files/entities/files.entity");
+const notication_template_entity_1 = require("./notication-template.entity");
 let Notication = class Notication extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { data: { required: true, type: () => Object }, title: { required: true, type: () => String }, content: { required: true, type: () => String }, type: { required: true, type: () => String }, is_read: { required: true, type: () => Boolean }, is_status: { required: true, type: () => Boolean }, images: { required: true, type: () => require("../../files/entities/files.entity").Files }, userId: { required: true, type: () => require("./user.entity").User } };
+        return { data: { required: true, type: () => Object }, title: { required: true, type: () => String }, content: { required: true, type: () => String }, type: { required: true, type: () => String }, is_read: { required: true, type: () => Boolean }, is_status: { required: true, type: () => Boolean }, images: { required: true, type: () => require("../../files/entities/files.entity").Files }, userId: { required: true, type: () => require("./user.entity").User }, templateId: { required: true, type: () => require("./notication-template.entity").NoticationTemplate } };
     }
 };
 exports.Notication = Notication;
@@ -79,6 +80,16 @@ __decorate([
     (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),
     __metadata("design:type", user_entity_1.User)
 ], Notication.prototype, "userId", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: mongoose_2.default.Schema.Types.ObjectId,
+        ref: notication_template_entity_1.NoticationTemplate.name,
+        autopopulate: true,
+    }),
+    (0, class_transformer_1.Type)(() => notication_template_entity_1.NoticationTemplate),
+    (0, class_transformer_1.Transform)((value) => value.obj.id, { toClassOnly: true }),
+    __metadata("design:type", notication_template_entity_1.NoticationTemplate)
+], Notication.prototype, "templateId", void 0);
 exports.Notication = Notication = __decorate([
     (0, mongoose_1.Schema)({
         timestamps: {

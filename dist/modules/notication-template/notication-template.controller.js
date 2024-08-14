@@ -35,6 +35,9 @@ let NoticationTemplateController = class NoticationTemplateController {
         const { user } = req;
         return this.mainService.getAll(query, user);
     }
+    sendNoti(id) {
+        return this.mainService.sendNoti(id);
+    }
     findOne(id) {
         return this.mainService.findOne(id);
     }
@@ -67,6 +70,14 @@ __decorate([
     __metadata("design:paramtypes", [req_notication_template_dto_1.CMSGetNoticationTemplateDto, Object]),
     __metadata("design:returntype", void 0)
 ], NoticationTemplateController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.Get)('send/:id'),
+    openapi.ApiResponse({ status: 200, type: Boolean }),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], NoticationTemplateController.prototype, "sendNoti", null);
 __decorate([
     (0, common_1.Get)(':id'),
     openapi.ApiResponse({ status: 200, type: Object }),

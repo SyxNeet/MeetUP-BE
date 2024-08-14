@@ -5,6 +5,7 @@ import { Transform, Type } from 'class-transformer';
 import { EStatus } from '../enums/status.enum';
 import { BaseEntity } from '../base/base.entity';
 import { Files } from '@modules/files/entities/files.entity';
+import { NoticationTemplate } from './notication-template.entity';
 
 export type NoticationDocument = HydratedDocument<Notication>;
 
@@ -70,6 +71,18 @@ export class Notication extends BaseEntity {
         { toClassOnly: true },
     )
     userId: User;
+
+    @Prop({
+        type: mongoose.Schema.Types.ObjectId,
+        ref: NoticationTemplate.name,
+        autopopulate: true,
+    })
+    @Type(() => NoticationTemplate)
+    @Transform(
+        (value) => value.obj.id,
+        { toClassOnly: true },
+    )
+    templateId: NoticationTemplate;
 }
 
 export const NoticationSchema = SchemaFactory.createForClass(Notication);

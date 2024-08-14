@@ -19,11 +19,13 @@ const cache_manager_1 = require("@nestjs/cache-manager");
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const nestjs_i18n_1 = require("nestjs-i18n");
+const rabbitmq_service_1 = require("../rabbitmq/rabbitmq.service");
 let NoticationTemplateService = class NoticationTemplateService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(main_repository, configService, cacheService) {
+    constructor(main_repository, configService, rabbitMqService, cacheService) {
         super(main_repository);
         this.main_repository = main_repository;
         this.configService = configService;
+        this.rabbitMqService = rabbitMqService;
         this.cacheService = cacheService;
     }
     async getAll(query, user) {
@@ -62,6 +64,9 @@ let NoticationTemplateService = class NoticationTemplateService extends base_abs
             const tour = await this.main_repository.create({
                 ...createDto,
             });
+            if (tour?._id) {
+                await this.rabbitMqService.addQueueExchanges("notication", "send-notication", tour._id);
+            }
             return await this.genContent(tour._id, lang);
         }
         catch (error) {
@@ -81,6 +86,18 @@ let NoticationTemplateService = class NoticationTemplateService extends base_abs
                 ...dataUpdate,
             });
             return await this.genContent(tour._id, lang);
+        }
+        catch (error) {
+            throw error;
+        }
+    }
+    async sendNoti(id) {
+        try {
+            const notiInfo = await this.main_repository.findOneById(id);
+            if (notiInfo?._id) {
+                await this.rabbitMqService.addQueueExchanges("notication", "send-notication", notiInfo._id);
+            }
+            return true;
         }
         catch (error) {
             throw error;
@@ -140,8 +157,9 @@ exports.NoticationTemplateService = NoticationTemplateService;
 exports.NoticationTemplateService = NoticationTemplateService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, common_1.Inject)('NoticationTemplateRepositoryInterface')),
-    __param(2, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __param(3, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
     __metadata("design:paramtypes", [Object, config_1.ConfigService,
+        rabbitmq_service_1.RabbitMqService,
         cache_manager_1.Cache])
 ], NoticationTemplateService);
 //# sourceMappingURL=notication-template.service.js.map

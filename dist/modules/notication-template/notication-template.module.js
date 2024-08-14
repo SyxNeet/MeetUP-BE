@@ -13,6 +13,7 @@ const mongoose_1 = require("@nestjs/mongoose");
 const notication_template_controller_1 = require("./notication-template.controller");
 const notication_template_service_1 = require("./notication-template.service");
 const notication_template_repository_1 = require("./repositories/notication-template.repository");
+const rabbitmq_module_1 = require("../rabbitmq/rabbitmq.module");
 let NoticationTemplateModule = class NoticationTemplateModule {
 };
 exports.NoticationTemplateModule = NoticationTemplateModule;
@@ -25,6 +26,7 @@ exports.NoticationTemplateModule = NoticationTemplateModule = __decorate([
                     useFactory: notication_template_entity_1.NoticationTemplateSchemaFactory,
                 },
             ]),
+            rabbitmq_module_1.RabbitMqModule
         ],
         controllers: [notication_template_controller_1.NoticationTemplateController],
         providers: [

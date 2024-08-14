@@ -4,6 +4,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { NoticationTemplateController } from './notication-template.controller';
 import { NoticationTemplateService } from './notication-template.service';
 import { NoticationTemplateRepository } from './repositories/notication-template.repository';
+import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
 
 @Module({
 	imports: [
@@ -13,6 +14,7 @@ import { NoticationTemplateRepository } from './repositories/notication-template
 				useFactory: NoticationTemplateSchemaFactory,
 			},
 		]),
+		RabbitMqModule
 	],
 	controllers: [NoticationTemplateController],
 	providers: [

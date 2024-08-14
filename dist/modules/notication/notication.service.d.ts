@@ -6,11 +6,15 @@ import { Notication } from '../shared/entities/notication.entity';
 import { CreateNoticationDto } from './dto/create-notication.dto';
 import { CMSGetNoticationDto } from './dto/req.notication.dto';
 import { NoticationRepositoryInterface } from './interfaces/notication.interface';
+import { NoticationTemplateRepositoryInterface } from '@modules/notication-template/interfaces/notication-template.interface';
+import { UsersRepositoryInterface } from '@modules/users/interfaces/users.interface';
 export declare class NoticationService extends BaseServiceAbstract<Notication> {
     private readonly main_repository;
+    private readonly templateRepository;
+    private readonly usersRepository;
     private readonly configService;
     private cacheService;
-    constructor(main_repository: NoticationRepositoryInterface, configService: ConfigService, cacheService: Cache);
+    constructor(main_repository: NoticationRepositoryInterface, templateRepository: NoticationTemplateRepositoryInterface, usersRepository: UsersRepositoryInterface, configService: ConfigService, cacheService: Cache);
     getAll(query: CMSGetNoticationDto, user: any): Promise<{
         count: number;
         items: any[];
@@ -24,4 +28,5 @@ export declare class NoticationService extends BaseServiceAbstract<Notication> {
     }>;
     serviceCheckNotication(id: IdMongodb, user: any): Promise<boolean>;
     genContent(id: IdMongodb, lang: string): Promise<any>;
+    handleEmailNewOrder(msg: any): Promise<boolean>;
 }

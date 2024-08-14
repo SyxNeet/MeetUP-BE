@@ -10,12 +10,15 @@ import { NoticationTemplate } from '../shared/entities/notication-template.entit
 import { CreateNoticationTemplateDto } from './dto/create-notication-template.dto';
 import { CMSGetNoticationTemplateDto } from './dto/req.notication-template.dto';
 import { NoticationTemplateRepositoryInterface } from './interfaces/notication-template.interface';
+import { RabbitMqService } from '@modules/rabbitmq/rabbitmq.service';
+
 @Injectable()
 export class NoticationTemplateService extends BaseServiceAbstract<NoticationTemplate> {
 	constructor(
 		@Inject('NoticationTemplateRepositoryInterface')
 		private readonly main_repository: NoticationTemplateRepositoryInterface,
 		private readonly configService: ConfigService,
+		private readonly rabbitMqService: RabbitMqService,
 		@Inject(CACHE_MANAGER)
 		private cacheService: Cache,
 	) {
@@ -28,7 +31,7 @@ export class NoticationTemplateService extends BaseServiceAbstract<NoticationTem
 		let filterData: any = {
 			...filter
 		}
-		if (query?.name ) {
+		if (query?.name) {
 			filterData.name = { $regex: new RegExp(query?.name, 'i') }
 		}
 
@@ -68,8 +71,11 @@ export class NoticationTemplateService extends BaseServiceAbstract<NoticationTem
 			const tour = await this.main_repository.create({
 				...createDto,
 			});
-
+			if (tour?._id) {
+				await this.rabbitMqService.addQueueExchanges("notication", "send-notication", tour._id)
+			}
 			return await this.genContent(tour._id, lang);
+
 		} catch (error) {
 			throw error;
 		}
@@ -93,6 +99,19 @@ export class NoticationTemplateService extends BaseServiceAbstract<NoticationTem
 			throw error;
 		}
 	}
+
+	async sendNoti(id: IdMongodb) {
+		try {
+			const notiInfo = await this.main_repository.findOneById(id)
+			if (notiInfo?._id) {
+				await this.rabbitMqService.addQueueExchanges("notication", "send-notication", notiInfo._id)
+			}
+			return true;
+		} catch (error) {
+			throw error;
+		}
+	}
+
 
 	async findOne(id: IdMongodb) {
 		try {

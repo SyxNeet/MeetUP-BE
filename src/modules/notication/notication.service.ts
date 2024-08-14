@@ -10,11 +10,19 @@ import { Notication } from '../shared/entities/notication.entity';
 import { CreateNoticationDto } from './dto/create-notication.dto';
 import { CMSGetNoticationDto } from './dto/req.notication.dto';
 import { NoticationRepositoryInterface } from './interfaces/notication.interface';
+import { NoticationTemplateRepositoryInterface } from '@modules/notication-template/interfaces/notication-template.interface';
+import { UsersRepositoryInterface } from '@modules/users/interfaces/users.interface';
+import { RabbitSubscribe } from '@golevelup/nestjs-rabbitmq';
+import { EStatus } from '@modules/shared/enums/status.enum';
 @Injectable()
 export class NoticationService extends BaseServiceAbstract<Notication> {
 	constructor(
 		@Inject('NoticationRepositoryInterface')
 		private readonly main_repository: NoticationRepositoryInterface,
+		@Inject('NoticationTemplateRepositoryInterface')
+		private readonly templateRepository: NoticationTemplateRepositoryInterface,
+		@Inject('UsersRepositoryInterface')
+		private readonly usersRepository: UsersRepositoryInterface,
 		private readonly configService: ConfigService,
 		@Inject(CACHE_MANAGER)
 		private cacheService: Cache,
@@ -28,7 +36,7 @@ export class NoticationService extends BaseServiceAbstract<Notication> {
 		let filterData: any = {
 			...filter
 		}
-		if (query?.name ) {
+		if (query?.name) {
 			filterData.title = { $regex: new RegExp(query?.name, 'i') }
 		}
 
@@ -146,4 +154,53 @@ export class NoticationService extends BaseServiceAbstract<Notication> {
 		};
 	}
 
+	@RabbitSubscribe({
+		exchange: 'notication',
+		routingKey: 'send-notication',
+		queue: 'send-notication',
+	})
+	async handleEmailNewOrder(msg) {
+		try {
+			const orderInfo = await this.templateRepository.findOneById(msg)
+			let datainsert: any[] = []
+			if (orderInfo?._id) {
+				await this.templateRepository.update(orderInfo?._id, {
+					is_status: EStatus.sending
+				})
+				const listUser = await this.usersRepository.findAllNoCount({
+					'deleted_at': null
+				})
+				for await (const item of listUser) {
+					// datainsert.push({
+					// 	userId: item._id,
+					// 	is_status: true,
+					// 	is_read: false,
+					// 	content: orderInfo?.content,
+					// 	type: 'all',
+					// 	title: orderInfo.name,
+					// 	images: orderInfo.images
+					// })
+					await this.main_repository.create({
+						userId: item._id,
+						is_status: true,
+						is_read: false,
+						content: orderInfo?.description,
+						type: 'all',
+						title: orderInfo.name,
+						images: orderInfo.images,
+						templateId: orderInfo?._id
+					})
+				}
+				await this.templateRepository.update(orderInfo?._id, {
+					is_status: EStatus.sended
+				})
+			}
+			// return new Nack(true);
+			console.log('Done Notication: ',msg);
+			return true;
+		} catch (error) {
+			console.log('error', error);
+			return false;
+		}
+	}
 }

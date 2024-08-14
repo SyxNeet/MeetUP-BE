@@ -26,6 +26,14 @@ exports.RabbitMqModule = RabbitMqModule = __decorate([
                             name: 'tour',
                             type: 'fanout',
                         },
+                        {
+                            name: 'order',
+                            type: 'fanout',
+                        },
+                        {
+                            name: 'notication',
+                            type: 'fanout',
+                        },
                     ],
                     uri: configService.get('RABBIT_MQ'),
                     timeout: 10000,

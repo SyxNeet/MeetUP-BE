@@ -13,6 +13,14 @@ import { RabbitMqService } from './rabbitmq.service';
                         name: 'tour',
                         type: 'fanout',
                     },
+                    {
+                        name: 'order',
+                        type: 'fanout',
+                    },
+                    {
+                        name: 'notication',
+                        type: 'fanout',
+                    },
                 ],
                 uri: configService.get<string>('RABBIT_MQ'),
                 timeout: 10000,

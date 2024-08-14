@@ -43,6 +43,11 @@ export class NoticationTemplateController {
 		return this.mainService.getAll(query, user);
 	}
 
+	@Get('send/:id')
+	sendNoti(@Param('id') id: string) {
+		return this.mainService.sendNoti(id);
+	}
+
 	@Get(':id')
 	findOne(@Param('id') id: string) {
 		return this.mainService.findOne(id);
