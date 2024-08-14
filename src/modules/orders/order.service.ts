@@ -132,6 +132,9 @@ export class OrderService extends BaseServiceAbstract<Order> {
           vendors: 1,
           tours: 1,
           commission: 1,
+          name: 1,
+          email: 1,
+          whatsapp: 1,
         },
       },
     ];
