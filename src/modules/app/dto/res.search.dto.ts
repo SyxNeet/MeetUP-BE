@@ -26,6 +26,7 @@ export class ResTourStyleList {
     symbol: string;
     bookmark: boolean;
     gift: object[];
+    subtitle: object[];
 
     constructor(tour: Tour, lang: string, default_lang: string, extend: any) {
 
@@ -54,7 +55,7 @@ export class ResTourStyleList {
             lat: item?.geometry?.location?.lat,
             lng: item?.geometry?.location?.lng,
             price: item?.price ? item?.price : 0,
-            price_convert: (item?.price || 0 ) *  transfer
+            price_convert: (item?.price || 0) * transfer
         }));
         this.destination = {
             name: tour?.destination?.displayName,
@@ -87,6 +88,20 @@ export class ResTourStyleList {
         this.price = itemPrice * transfer;
         this.symbol = curency?.symbol ? curency?.symbol : "$"
         this.gift = gift
+        this.subtitle = []
+        if (tour?.accept_cancel == true && tour?.cancel_before_day > 0) {
+            this.subtitle.push({
+                title: `Cancel up to ${tour?.cancel_before_day * 24} hours in advance for a full refund`,
+                type: "accept_cancel",
+                color: "#51C293"
+            })
+        }
+        tour.langs.map((item: any) => {
+            this.subtitle.push({
+                title: item.name + " tour guide",
+                type: "extension",
+            })
+        })
         // this.salePrice = 400;
     }
 }

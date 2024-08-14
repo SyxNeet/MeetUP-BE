@@ -215,7 +215,6 @@ export class AppTourService {
         }
         let dataItems = [];
         if (filter?.travel_type == "recently-viewed") {
-            console.log('other?.user', other?.user);
             if (other?.user) {
                 const recentlViewed = await this.recentlViewed_repository.findAll({
                     userId: user?._id,

@@ -64,9 +64,23 @@ class ResTourStyleList {
         this.price = itemPrice * transfer;
         this.symbol = curency?.symbol ? curency?.symbol : "$";
         this.gift = gift;
+        this.subtitle = [];
+        if (tour?.accept_cancel == true && tour?.cancel_before_day > 0) {
+            this.subtitle.push({
+                title: `Cancel up to ${tour?.cancel_before_day * 24} hours in advance for a full refund`,
+                type: "accept_cancel",
+                color: "#51C293"
+            });
+        }
+        tour.langs.map((item) => {
+            this.subtitle.push({
+                title: item.name + " tour guide",
+                type: "extension",
+            });
+        });
     }
     static _OPENAPI_METADATA_FACTORY() {
-        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, lang: { required: true, type: () => [String] }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, countReview: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number }, symbol: { required: true, type: () => String }, bookmark: { required: true, type: () => Boolean }, gift: { required: true, type: () => [Object] } };
+        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, lang: { required: true, type: () => [String] }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, countReview: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number }, symbol: { required: true, type: () => String }, bookmark: { required: true, type: () => Boolean }, gift: { required: true, type: () => [Object] }, subtitle: { required: true, type: () => [Object] } };
     }
 }
 exports.ResTourStyleList = ResTourStyleList;
