@@ -139,10 +139,11 @@ class ResTourById {
                 };
             });
         }
-        this.video = tour.video;
-        this.video_url = tour.video_url;
-        this.google_map_url = tour.google_map_url;
-        this.trip_advisor_url = tour.trip_advisor_url;
+        this.video = tour?.video;
+        this.video_url = tour?.video_url;
+        this.google_map_url = tour?.google_map_url;
+        this.trip_advisor_url = tour?.trip_advisor_url;
+        this.widget_url = tour?.widget_url;
         this.subtitle = [];
         this.overview = {
             pick_up: tour?.location_go.map((item) => item.displayName),
@@ -213,7 +214,7 @@ class ResTourById {
         }
     }
     static _OPENAPI_METADATA_FACTORY() {
-        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, google_map_url: { required: true, type: () => Object }, trip_advisor_url: { required: true, type: () => String }, extra_service: { required: true, type: () => String }, schedules: { required: true, type: () => Object }, video: { required: true, type: () => String }, highlight: { required: true, type: () => [String] }, tags: { required: true, type: () => [String] }, QandA: { required: true, type: () => [Object] }, infoOther: { required: true, type: () => [Object] }, description: { required: true, type: () => [Object] }, subtitle: { required: true, type: () => [Object] }, lang: { required: true, type: () => Object }, overview: { required: true, type: () => Object }, prices: { required: true, type: () => Object }, included: { required: true, type: () => [Object] }, symbol: { required: true, type: () => String }, countReview: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number }, bookmark: { required: true, type: () => Boolean }, video_url: { required: true, type: () => String }, isDiscount: { required: true, type: () => Boolean } };
+        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, google_map_url: { required: true, type: () => Object }, trip_advisor_url: { required: true, type: () => String }, extra_service: { required: true, type: () => String }, schedules: { required: true, type: () => Object }, video: { required: true, type: () => String }, highlight: { required: true, type: () => [String] }, tags: { required: true, type: () => [String] }, QandA: { required: true, type: () => [Object] }, infoOther: { required: true, type: () => [Object] }, description: { required: true, type: () => [Object] }, subtitle: { required: true, type: () => [Object] }, lang: { required: true, type: () => Object }, overview: { required: true, type: () => Object }, prices: { required: true, type: () => Object }, included: { required: true, type: () => [Object] }, symbol: { required: true, type: () => String }, countReview: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number }, bookmark: { required: true, type: () => Boolean }, video_url: { required: true, type: () => String }, isDiscount: { required: true, type: () => Boolean }, widget_url: { required: true, type: () => String } };
     }
 }
 exports.ResTourById = ResTourById;

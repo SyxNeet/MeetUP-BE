@@ -39,5 +39,6 @@ export declare class ResTourById {
     bookmark: boolean;
     video_url: string;
     isDiscount: boolean;
+    widget_url: string;
     constructor(tour: Tour, lang: string, default_lang: string, other: any);
 }

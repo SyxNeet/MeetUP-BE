@@ -152,7 +152,8 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                         revenue: 1,
                         content: 1,
                         images: 1,
-                        is_active: 1
+                        is_active: 1,
+                        is_hot: 1
                     },
                 },
             ];

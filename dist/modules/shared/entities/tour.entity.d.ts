@@ -70,6 +70,7 @@ export declare class Tour extends BaseEntity {
     trip_advisor_data: Record<string, any>;
     status: boolean;
     is_hot: boolean;
+    widget_url: string;
 }
 export declare const TourSchema: mongoose.Schema<Tour, mongoose.Model<Tour, any, any, any, mongoose.Document<unknown, any, Tour> & Tour & Required<{
     _id: IdMongodb;

@@ -295,8 +295,12 @@ export class Tour extends BaseEntity {
 
     @Prop({
         type: Boolean,
+        default: false
     })
     is_hot: boolean
+
+    @Prop()
+    widget_url: string
 }
 
 export const TourSchema = SchemaFactory.createForClass(Tour);

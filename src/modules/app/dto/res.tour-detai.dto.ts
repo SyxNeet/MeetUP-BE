@@ -42,6 +42,7 @@ export class ResTourById {
     bookmark: boolean
     video_url: string
     isDiscount: boolean
+    widget_url: string
 
     constructor(tour: Tour, lang: string, default_lang: string, other: any) {
         const { curency, weather, bookmark, isFirstDeal } = other
@@ -179,12 +180,13 @@ export class ResTourById {
                 }
             })
         }
-        this.video = tour.video
-        this.video_url = tour.video_url
-        this.google_map_url = tour.google_map_url
-        this.trip_advisor_url = tour.trip_advisor_url
+        this.video = tour?.video
+        this.video_url = tour?.video_url
+        this.google_map_url = tour?.google_map_url
+        this.trip_advisor_url = tour?.trip_advisor_url
+        this.widget_url = tour?.widget_url
         this.subtitle = []
-
+        
         // this.subtitle = [
         // {
         //     title: "Discount 10%",

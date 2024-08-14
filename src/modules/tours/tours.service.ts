@@ -158,7 +158,8 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                         revenue: 1,
                         content: 1,
                         images: 1,
-                        is_active: 1
+                        is_active: 1,
+                        is_hot: 1
                     },
                 },
             ];

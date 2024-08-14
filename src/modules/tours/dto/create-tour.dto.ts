@@ -161,6 +161,10 @@ export class CreateTourDto {
 	trip_advisor_url: string
 
 	@IsOptional()
+	@IsString()
+	widget_url: string
+
+	@IsOptional()
 	vendorId: Vendor
 
 	@IsOptional()

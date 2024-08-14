@@ -40,6 +40,7 @@ export declare class CreateTourDto {
     video_url: string;
     google_map_url: Record<string, any>;
     trip_advisor_url: string;
+    widget_url: string;
     vendorId: Vendor;
     commission_firstdeal: number;
     commission: number;
