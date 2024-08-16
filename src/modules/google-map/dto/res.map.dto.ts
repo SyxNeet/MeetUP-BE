@@ -6,7 +6,10 @@ export class ResMapPlaceList {
     id: IdMongodb;
     types: string[];
     formattedAddress: string;
-    displayName: string;
+    displayName: {
+        text: string;
+        languageCode: string;
+    };
     location: {
         latitude: number;
         longitude: number;
@@ -30,7 +33,10 @@ export class ResMapPlaceList {
     constructor(data: any) {
         this.id = data?.id;
         this.formattedAddress = data?.address;
-        this.displayName = data?.name;
+        this.displayName = {
+            text: data?.name,
+            languageCode: "vn"
+        };
         this.location = {
             longitude: data?.location?.lng,
             latitude: data?.location?.lat
