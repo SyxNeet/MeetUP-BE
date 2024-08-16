@@ -14,12 +14,13 @@ const axios_1 = require("@nestjs/axios");
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const rxjs_1 = require("rxjs");
+const res_map_dto_1 = require("./dto/res.map.dto");
 let GoogleMapService = class GoogleMapService {
     constructor(httpService, config_service) {
         this.httpService = httpService;
         this.config_service = config_service;
     }
-    async placesSearchText(textQuery) {
+    async placesSearchGoogleText(textQuery) {
         if (textQuery) {
             const GOOGLE_MAP_API_KEY = this.config_service.get("GOOGLE_MAP_API_KEY");
             const { data } = await (0, rxjs_1.firstValueFrom)(this.httpService.post(`https://places.googleapis.com/v1/places:searchText`, {
@@ -31,6 +32,7 @@ let GoogleMapService = class GoogleMapService {
                     "X-Goog-Api-Key": GOOGLE_MAP_API_KEY,
                 }
             }));
+            console.log('data-places', data);
             if (data?.places) {
                 return data?.places;
             }
@@ -60,6 +62,20 @@ let GoogleMapService = class GoogleMapService {
         }
         else {
             return {};
+        }
+    }
+    async placesSearchText(textQuery) {
+        if (textQuery) {
+            const { data } = await (0, rxjs_1.firstValueFrom)(this.httpService.get(`http://api.map4d.vn/sdk/autosuggest?text=${textQuery}&key=1c8b8ea60fc92113256a95dd0ba9702f`));
+            if (data?.code === "ok") {
+                return data?.result.map(item => new res_map_dto_1.ResMapPlaceList(item));
+            }
+            else {
+                return [];
+            }
+        }
+        else {
+            return [];
         }
     }
 };

@@ -31,12 +31,12 @@ export class VendorListDto {
   @ApiProperty({ name: 'search', required: false, type: String })
   search: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   @Type(() => Date)
   @IsDate()
   readonly startDate: Date;
 
-  @IsNotEmpty()
+  @IsOptional()
   @Type(() => Date)
   @IsDate()
   readonly endDate: Date;

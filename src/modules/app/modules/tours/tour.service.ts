@@ -607,10 +607,12 @@ export class AppTourService {
             options.sort = {
                 updated_at: -1
             }
+            console.log('user', body.type);
             const [google_data, data] = await Promise.all([
                 this.google_map_service.placesSearchText(body.keyword),
                 this.main_repository.findAll(reSearch, null, options)
             ])
+            console.log('data', 1);
             let dataItems = [];
             for (let index = 0; index < data.items.length; index++) {
                 const item = data.items[index];

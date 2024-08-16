@@ -29,7 +29,7 @@ export class AppTourController {
         private readonly weather_service: ToursWeatherService,
         private readonly tripadvisor_service: TripadvisorService,
         private readonly authService: AuthService,
-        
+
     ) { }
 
 

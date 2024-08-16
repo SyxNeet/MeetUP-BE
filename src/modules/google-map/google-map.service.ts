@@ -3,6 +3,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AxiosError } from 'axios';
 import { catchError, firstValueFrom } from 'rxjs';
+import { ResMapPlaceList } from './dto/res.map.dto';
 
 @Injectable()
 export class GoogleMapService {
@@ -23,7 +24,7 @@ export class GoogleMapService {
     //     );
     // }
 
-    async placesSearchText(
+    async placesSearchGoogleText(
         textQuery: string,
     ): Promise<any> {
         if (textQuery) {
@@ -39,6 +40,7 @@ export class GoogleMapService {
                     }
                 })
             );
+            console.log('data-places', data);
             if (data?.places) {
                 return data?.places;
             } else {
@@ -71,4 +73,24 @@ export class GoogleMapService {
             return {}
         }
     }
+
+
+    async placesSearchText(
+        textQuery: string,
+    ): Promise<any> {
+        if (textQuery) {
+            const { data } = await firstValueFrom(
+                this.httpService.get(`http://api.map4d.vn/sdk/autosuggest?text=${textQuery}&key=1c8b8ea60fc92113256a95dd0ba9702f`)
+            );
+            if (data?.code === "ok") {
+                return data?.result.map(item => new ResMapPlaceList(item));
+            } else {
+                return []
+            }
+        } else {
+            return []
+        }
+    }
+
+
 }
