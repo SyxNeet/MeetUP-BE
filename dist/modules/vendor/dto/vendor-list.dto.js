@@ -16,7 +16,7 @@ const swagger_1 = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 class VendorListDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { limit: { required: true, type: () => Number }, page: { required: true, type: () => Number }, search: { required: true, type: () => String }, startDate: { required: true, type: () => Date }, endDate: { required: true, type: () => Date } };
+        return { limit: { required: true, type: () => Number }, page: { required: true, type: () => Number }, search: { required: true, type: () => String }, startDate: { required: false, type: () => Date }, endDate: { required: false, type: () => Date } };
     }
 }
 exports.VendorListDto = VendorListDto;

@@ -12,6 +12,7 @@ import { AcceptLanguageResolver, HeaderResolver, I18nModule, QueryResolver } fro
 import * as path from 'path';
 import { I18nMiddleware } from './middlewares/i18n.middleware';
 import { EmailModule } from '@modules/email/email.module';
+import { SettingModule } from '@modules/setting/setting.module';
 
 @Module({
   imports: [
@@ -102,6 +103,7 @@ import { EmailModule } from '@modules/email/email.module';
     // KafkaModule,
     RabbitMqModule,
     EmailModule,
+    SettingModule,
   ],
   controllers: [],
   providers: [

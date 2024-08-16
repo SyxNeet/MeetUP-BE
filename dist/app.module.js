@@ -21,6 +21,7 @@ const nestjs_i18n_1 = require("nestjs-i18n");
 const path = require("path");
 const i18n_middleware_1 = require("./middlewares/i18n.middleware");
 const email_module_1 = require("./modules/email/email.module");
+const setting_module_1 = require("./modules/setting/setting.module");
 let AppModule = class AppModule {
     configure(consumer) {
         consumer.apply(i18n_middleware_1.I18nMiddleware).exclude('app/order/(.*)/thank', 'app/order/ipn').forRoutes('*');
@@ -96,6 +97,7 @@ exports.AppModule = AppModule = __decorate([
             cms_module_1.CMSModule,
             rabbitmq_module_1.RabbitMqModule,
             email_module_1.EmailModule,
+            setting_module_1.SettingModule,
         ],
         controllers: [],
         providers: [],

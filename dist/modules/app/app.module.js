@@ -26,6 +26,7 @@ const notication_module_1 = require("./modules/notications/notication.module");
 const order_module_1 = require("./modules/orders/order.module");
 const wallet_module_1 = require("./modules/wallets/wallet.module");
 const transaction_module_1 = require("./modules/transactions/transaction.module");
+const setting_module_1 = require("../setting/setting.module");
 let AppClientModule = class AppClientModule {
 };
 exports.AppClientModule = AppClientModule;
@@ -48,6 +49,7 @@ exports.AppClientModule = AppClientModule = __decorate([
             order_module_1.AppOrderModule,
             wallet_module_1.AppWalletModule,
             transaction_module_1.AppTransactionModule,
+            setting_module_1.SettingModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [

@@ -34,10 +34,10 @@ export class VendorListDto {
   @IsOptional()
   @Type(() => Date)
   @IsDate()
-  readonly startDate: Date;
+  readonly startDate?: Date;
 
   @IsOptional()
   @Type(() => Date)
   @IsDate()
-  readonly endDate: Date;
+  readonly endDate?: Date;
 }

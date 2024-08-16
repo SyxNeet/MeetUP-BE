@@ -1,11 +1,13 @@
 import { CurencyService } from '@modules/curency/curency.service';
 import { LangService } from '@modules/langs/lang.service';
+import { SettingService } from '@modules/setting/setting.service';
 import { Cache } from 'cache-manager';
 export declare class AppService {
     private readonly curency_service;
     private readonly lang_service;
+    private readonly settingService;
     private cacheService;
-    constructor(curency_service: CurencyService, lang_service: LangService, cacheService: Cache);
+    constructor(curency_service: CurencyService, lang_service: LangService, settingService: SettingService, cacheService: Cache);
     getAppConfig(): Promise<{
         in_review: boolean;
         curency: {

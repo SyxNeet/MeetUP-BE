@@ -64,7 +64,6 @@ import { UserRolesModule } from '@modules/user-roles/user-roles.module';
         AuthModule,
         UsersModule,
         UserRolesModule,
-
     ],
     controllers: [],
     providers: [
