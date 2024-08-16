@@ -60,7 +60,7 @@ let NoticationTemplateService = class NoticationTemplateService extends base_abs
     async createModify(create_dto, user) {
         try {
             const lang = nestjs_i18n_1.I18nContext.current().lang;
-            const { images, ...createDto } = create_dto;
+            const { ...createDto } = create_dto;
             const tour = await this.main_repository.create({
                 ...createDto,
             });
@@ -149,7 +149,7 @@ let NoticationTemplateService = class NoticationTemplateService extends base_abs
         const content_detail = tour_before.toJSON();
         return {
             ...content_detail,
-            images: content_detail?.images ? new image_dto_1.ImageDtoType(content_detail?.images) : content_detail?.images,
+            images: tour_before?.images ? new image_dto_1.ImageDtoType(tour_before?.images) : tour_before?.images,
         };
     }
 };

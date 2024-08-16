@@ -67,7 +67,7 @@ export class NoticationTemplateService extends BaseServiceAbstract<NoticationTem
 			//   });
 			// }
 			const lang = I18nContext.current().lang;
-			const { images, ...createDto } = create_dto
+			const { ...createDto } = create_dto
 			const tour = await this.main_repository.create({
 				...createDto,
 			});
@@ -161,7 +161,7 @@ export class NoticationTemplateService extends BaseServiceAbstract<NoticationTem
 		const content_detail = tour_before.toJSON();
 		return {
 			...content_detail,
-			images: content_detail?.images ? new ImageDtoType(content_detail?.images) : content_detail?.images,
+			images: tour_before?.images ? new ImageDtoType(tour_before?.images) : tour_before?.images,
 		};
 	}
 

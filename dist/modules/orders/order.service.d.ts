@@ -39,8 +39,10 @@ import { Model } from 'mongoose';
 import { ListOrderDto } from './dto/list-order.dto';
 import { Order } from '@modules/shared/entities/order.entity';
 import { EmailService } from '@modules/email/email.service';
+import { Transaction } from '@modules/shared/entities/transaction.entity';
 export declare class OrderService extends BaseServiceAbstract<Order> {
     protected orderModel: Model<Order>;
+    protected transactionModel: Model<Transaction>;
     private readonly main_repository;
     private readonly gift_repository;
     private caslAbilityFactory;
@@ -50,11 +52,14 @@ export declare class OrderService extends BaseServiceAbstract<Order> {
     private tour_service;
     private configService;
     private readonly emailService;
-    constructor(orderModel: Model<Order>, main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, curency_service: CurencyService, tourPrice_service: TourPriceService, tourService_service: TourServiceService, tour_service: ToursService, configService: ConfigService, emailService: EmailService);
+    constructor(orderModel: Model<Order>, transactionModel: Model<Transaction>, main_repository: OrderRepositoryInterface, gift_repository: GiftRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, curency_service: CurencyService, tourPrice_service: TourPriceService, tourService_service: TourServiceService, tour_service: ToursService, configService: ConfigService, emailService: EmailService);
     findAllOrder(query: ListOrderDto): Promise<{
         count: any;
         items: any[];
     }>;
+    findOne(id: IdMongodb): Promise<Order>;
+    transactionByCode(code: string): Promise<any>;
+    orderInfo(orderContent: any, other: any): Promise<Order>;
     createBy(idTour: IdMongodb, create_dto: CreateOrderDto, user: any): Promise<Order>;
     update_by(id: IdMongodb, update_dto: UpdateOrderDto, user: any): Promise<void>;
     delete(id: IdMongodb, user: any): Promise<boolean>;

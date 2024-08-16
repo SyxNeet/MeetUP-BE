@@ -16,7 +16,7 @@ const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 class CreateNoticationTemplateDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { images: { required: false, type: () => require("../../files/entities/files.entity").Files }, name: { required: true, type: () => String }, description: { required: true, type: () => String }, timeSend: { required: true, type: () => String }, userId: { required: false, type: () => [require("../../shared/entities/user.entity").User] }, is_full: { required: true, type: () => Boolean } };
+        return { images: { required: false, type: () => require("../../files/entities/files.entity").Files }, name: { required: true, type: () => String }, timeSend: { required: true, type: () => String }, description: { required: true, type: () => String }, userId: { required: false, type: () => [require("../../shared/entities/user.entity").User] }, is_full: { required: true, type: () => Boolean }, is_now: { required: true, type: () => Boolean } };
     }
 }
 exports.CreateNoticationTemplateDto = CreateNoticationTemplateDto;
@@ -31,18 +31,19 @@ __decorate([
     __metadata("design:type", String)
 ], CreateNoticationTemplateDto.prototype, "name", void 0);
 __decorate([
+    (0, class_validator_1.ValidateIf)(item => item.is_now == false, { always: true }),
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsDate)(),
+    (0, class_transformer_1.Transform)(({ value }) => {
+        return value ? new Date(value) : null;
+    }),
+    __metadata("design:type", String)
+], CreateNoticationTemplateDto.prototype, "timeSend", void 0);
+__decorate([
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateNoticationTemplateDto.prototype, "description", void 0);
-__decorate([
-    (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.IsDate)(),
-    (0, class_transformer_1.Transform)(({ value }) => {
-        return new Date(value);
-    }),
-    __metadata("design:type", String)
-], CreateNoticationTemplateDto.prototype, "timeSend", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsArray)(),
@@ -53,4 +54,9 @@ __decorate([
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)
 ], CreateNoticationTemplateDto.prototype, "is_full", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsBoolean)(),
+    __metadata("design:type", Boolean)
+], CreateNoticationTemplateDto.prototype, "is_now", void 0);
 //# sourceMappingURL=create-notication-template.dto.js.map

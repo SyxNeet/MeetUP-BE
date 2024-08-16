@@ -22,6 +22,7 @@ const gift_module_1 = require("../cms/modules/gift/gift.module");
 const gift_repository_1 = require("../shared/repositories/gift.repository");
 const order_entity_1 = require("../shared/entities/order.entity");
 const email_module_1 = require("../email/email.module");
+const transaction_entity_1 = require("../shared/entities/transaction.entity");
 let OrderModule = class OrderModule {
 };
 exports.OrderModule = OrderModule;
@@ -38,6 +39,10 @@ exports.OrderModule = OrderModule = __decorate([
                     name: gift_entity_1.Gift.name,
                     schema: gift_entity_1.GiftSchema,
                 },
+                {
+                    name: transaction_entity_1.Transaction.name,
+                    schema: transaction_entity_1.TransactionSchema,
+                }
             ]),
             curency_module_1.CurencyModule,
             tours_module_1.ToursModule,

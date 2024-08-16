@@ -17,6 +17,7 @@ import { GiftModule } from '@modules/cms/modules/gift/gift.module';
 import { GiftRepository } from '@modules/shared/repositories/gift.repository';
 import { Order, OrderSchema } from '@modules/shared/entities/order.entity';
 import { EmailModule } from '@modules/email/email.module';
+import { Transaction, TransactionSchema } from '@modules/shared/entities/transaction.entity';
 
 @Module({
   imports: [
@@ -36,6 +37,10 @@ import { EmailModule } from '@modules/email/email.module';
         name: Gift.name,
         schema: GiftSchema,
       },
+      {
+        name: Transaction.name,
+        schema: TransactionSchema,
+      }
     ]),
     CurencyModule,
     ToursModule,
@@ -52,4 +57,4 @@ import { EmailModule } from '@modules/email/email.module';
   ],
   exports: [OrderService],
 })
-export class OrderModule {}
+export class OrderModule { }

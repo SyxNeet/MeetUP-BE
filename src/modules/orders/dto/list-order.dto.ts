@@ -43,4 +43,14 @@ export class ListOrderDto {
   @IsString()
   @ApiProperty({ name: 'dateTo', required: false, type: String })
   dateTo: string;
+
+  @IsOptional()
+  @IsString()
+  @ApiProperty({ name: 'orderBy', required: false, type: String })
+  orderBy: string;
+
+  @IsOptional()
+  @IsString()
+  @ApiProperty({ name: 'order', required: false, type: String })
+  order: string;
 }

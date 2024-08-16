@@ -21,6 +21,7 @@ const tour_price_service_1 = require("../tour-prices/tour-price.service");
 const tour_service_service_1 = require("../tour-service/tour-service.service");
 const tours_service_1 = require("../tours/tours.service");
 const config_1 = require("@nestjs/config");
+const nestjs_i18n_1 = require("nestjs-i18n");
 const image_dto_1 = require("../shared/dto/image.dto");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
@@ -29,10 +30,12 @@ const order_entity_1 = require("../shared/entities/order.entity");
 const nestjs_rabbitmq_1 = require("@golevelup/nestjs-rabbitmq");
 const email_service_1 = require("../email/email.service");
 const number_1 = require("../../utils/number");
+const transaction_entity_1 = require("../shared/entities/transaction.entity");
 let OrderService = class OrderService extends base_abstract_service_1.BaseServiceAbstract {
-    constructor(orderModel, main_repository, gift_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service, configService, emailService) {
+    constructor(orderModel, transactionModel, main_repository, gift_repository, caslAbilityFactory, curency_service, tourPrice_service, tourService_service, tour_service, configService, emailService) {
         super(main_repository);
         this.orderModel = orderModel;
+        this.transactionModel = transactionModel;
         this.main_repository = main_repository;
         this.gift_repository = gift_repository;
         this.caslAbilityFactory = caslAbilityFactory;
@@ -44,7 +47,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         this.emailService = emailService;
     }
     async findAllOrder(query) {
-        const { page, limit, search, dateFrom, dateTo } = query;
+        const { page, limit, search, dateFrom, dateTo, orderBy, order } = query;
         let to, from;
         if (!dateFrom && !!dateTo) {
             to = dateTo;
@@ -121,6 +124,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
                     name: 1,
                     email: 1,
                     whatsapp: 1,
+                    total: 1,
                 },
             },
         ];
@@ -148,19 +152,27 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
             });
         }
         pipelineData = [
-            ...pipeline,
-            {
+            ...pipeline
+        ];
+        if (orderBy && order) {
+            pipelineData.push({
+                $sort: {
+                    [orderBy]: order === "asc" ? 1 : -1
+                }
+            });
+        }
+        else {
+            pipelineData.push({
                 $sort: {
                     updated_at: -1
                 }
-            },
-            {
-                $skip: Number(page > 0 ? (page - 1) * limit : 0),
-            },
-            {
-                $limit: Number(limit),
-            },
-        ];
+            });
+        }
+        pipelineData.push({
+            $skip: Number(page > 0 ? (page - 1) * limit : 0),
+        }, {
+            $limit: Number(limit),
+        });
         pipelineCount = [
             ...pipeline,
             {
@@ -175,6 +187,143 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
             count: count[0].total || 0,
             items: listOrder,
         };
+    }
+    async findOne(id) {
+        const data = await this.orderModel.findById(id).populate('customer_id').populate('provider_code').populate('vendorId');
+        if (data) {
+            const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+            const lang = nestjs_i18n_1.I18nContext.current().lang;
+            return this.orderInfo(data.toJSON(), {
+                default_lang,
+                lang,
+                curency: "VND"
+            });
+        }
+        else {
+            throw new common_1.NotFoundException();
+        }
+    }
+    async transactionByCode(code) {
+        const data = await this.transactionModel.find({
+            vpc_OrderInfo: code
+        });
+        if (data) {
+            return data.map(item => ({
+                vpc_OrderInfo: item?.vpc_OrderInfo,
+                vpc_Amount: item?.data?.vpc_Amount,
+                vpc_Command: item?.data?.vpc_Command,
+                vpc_Message: item?.data?.vpc_Message,
+                vpc_TxnResponseCode: item?.data?.vpc_TxnResponseCode,
+                created_at: item?.created_at,
+            }));
+        }
+        else {
+            throw new common_1.NotFoundException();
+        }
+    }
+    async orderInfo(orderContent, other) {
+        const { curency, lang, default_lang } = other;
+        let orderDetail = {
+            ...orderContent
+        };
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        const tourInfo = await this.tour_service.findOne(orderDetail?.product_id);
+        if (tourInfo) {
+            orderDetail.info = {
+                ...tourInfo,
+                images: tourInfo?.images ? tourInfo?.images.map((i) => new image_dto_1.ImageDtoType(i)) : [],
+                provider: {
+                    ...tourInfo?.vendorId,
+                    website: tourInfo?.vendorId?.website
+                        ? tourInfo?.vendorId?.website
+                        : '',
+                },
+                vendorId: null,
+            };
+        }
+        orderDetail.symbol = curency_setting.symbol;
+        let line_item = [];
+        if (orderDetail?.line_item && orderDetail?.line_item.length > 0) {
+            for await (const item of orderDetail?.line_item) {
+                const itemInfo = await this.tourPrice_service.findOneById(item?.id);
+                let content_detail_lang = {};
+                if (lang == default_lang) {
+                    content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`)
+                        ? itemInfo?.content[`${lang}`]
+                        : {};
+                }
+                else {
+                    content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`)
+                        ? itemInfo?.content[`${lang}`]
+                        : itemInfo?.content[`${default_lang}`];
+                }
+                line_item.push({
+                    id: item?.id,
+                    price: item?.price,
+                    quality: item?.quality,
+                    total: item?.total,
+                    total_cost: item?.total_cost ? item?.total_cost : 0,
+                    discount: item?.discount ? item?.discount : 0,
+                    name: content_detail_lang?.name,
+                });
+            }
+        }
+        orderDetail.line_item = line_item;
+        let extension = [];
+        if (orderDetail?.extension && orderDetail?.extension.length > 0) {
+            for await (const item of orderDetail?.extension) {
+                if (item?.style == 'gift') {
+                    const itemInfo = await this.tourService_service.findOneById(item?.id);
+                    let content_detail_lang = {};
+                    if (lang == default_lang) {
+                        content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`)
+                            ? itemInfo?.content[`${lang}`]
+                            : {};
+                    }
+                    else {
+                        content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`)
+                            ? itemInfo?.content[`${lang}`]
+                            : itemInfo?.content[`${default_lang}`];
+                    }
+                    extension.push({
+                        id: item?.id,
+                        price: item?.price,
+                        style: item?.type,
+                        quality: item?.quality,
+                        total: item?.total,
+                        discount: item?.discount ? item?.discount : 0,
+                        name: content_detail_lang?.name,
+                        unit: content_detail_lang?.unit,
+                    });
+                }
+                else {
+                    const itemInfo = await this.gift_repository.findOneById(item?.id);
+                    let content_detail_lang = {};
+                    if (lang == default_lang) {
+                        content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`)
+                            ? itemInfo?.content[`${lang}`]
+                            : {};
+                    }
+                    else {
+                        content_detail_lang = itemInfo?.content.hasOwnProperty(`${lang}`)
+                            ? itemInfo?.content[`${lang}`]
+                            : itemInfo?.content[`${default_lang}`];
+                    }
+                    extension.push({
+                        id: item?.id,
+                        style: item?.type,
+                        price: item?.price,
+                        quality: item?.quality,
+                        total: item?.total,
+                        discount: item?.discount ? item?.discount : 0,
+                        name: content_detail_lang?.name,
+                        unit: content_detail_lang?.unit,
+                    });
+                }
+            }
+        }
+        orderDetail.extension = extension;
+        return orderDetail;
     }
     async createBy(idTour, create_dto, user) {
         const tour = await this.main_repository.create({
@@ -536,9 +685,11 @@ __decorate([
 exports.OrderService = OrderService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, mongoose_1.InjectModel)(order_entity_1.Order.name)),
-    __param(1, (0, common_1.Inject)('OrderRepositoryInterface')),
-    __param(2, (0, common_1.Inject)('GiftRepositoryInterface')),
-    __metadata("design:paramtypes", [mongoose_2.Model, Object, Object, casl_ability_factory_1.CaslAbilityFactory,
+    __param(1, (0, mongoose_1.InjectModel)(transaction_entity_1.Transaction.name)),
+    __param(2, (0, common_1.Inject)('OrderRepositoryInterface')),
+    __param(3, (0, common_1.Inject)('GiftRepositoryInterface')),
+    __metadata("design:paramtypes", [mongoose_2.Model,
+        mongoose_2.Model, Object, Object, casl_ability_factory_1.CaslAbilityFactory,
         curency_service_1.CurencyService,
         tour_price_service_1.TourPriceService,
         tour_service_service_1.TourServiceService,

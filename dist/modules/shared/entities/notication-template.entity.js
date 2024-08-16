@@ -18,7 +18,7 @@ const base_entity_1 = require("../base/base.entity");
 const files_entity_1 = require("../../files/entities/files.entity");
 let NoticationTemplate = class NoticationTemplate extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { content: { required: true, type: () => Object }, name: { required: true, type: () => Object }, description: { required: true, type: () => Object }, timeSend: { required: true, type: () => Date }, is_full: { required: true, type: () => Boolean }, images: { required: true, type: () => require("../../files/entities/files.entity").Files }, userId: { required: true, type: () => [require("./user.entity").User] }, is_status: { required: true, enum: require("../enums/status.enum").EStatus } };
+        return { content: { required: true, type: () => Object }, name: { required: true, type: () => Object }, description: { required: true, type: () => Object }, timeSend: { required: true, type: () => Date }, is_full: { required: true, type: () => Boolean }, images: { required: true, type: () => require("../../files/entities/files.entity").Files }, userId: { required: true, type: () => [require("./user.entity").User] }, is_status: { required: true, enum: require("../enums/status.enum").EStatus }, is_now: { required: true, type: () => Boolean } };
     }
 };
 exports.NoticationTemplate = NoticationTemplate;
@@ -85,6 +85,14 @@ __decorate([
     }),
     __metadata("design:type", String)
 ], NoticationTemplate.prototype, "is_status", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: Boolean,
+        default: true,
+        required: true
+    }),
+    __metadata("design:type", Boolean)
+], NoticationTemplate.prototype, "is_now", void 0);
 exports.NoticationTemplate = NoticationTemplate = __decorate([
     (0, mongoose_1.Schema)({
         timestamps: {

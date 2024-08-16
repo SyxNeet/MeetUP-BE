@@ -96,4 +96,11 @@ export class OrderController {
   async permanentlyDelete(@Param('id') id: string, @Request() req) {
     return this.mainService.permanentlyDelete(id, req.user);
   }
+
+  @Get('/transaction/:code')
+  @ApiBearerAuth()
+  @UseGuards(JwtAccessTokenGuard)
+  async GetTransactionByCode(@Param('code') code: string): Promise<any> {
+    return this.mainService.transactionByCode(code);
+  }
 }

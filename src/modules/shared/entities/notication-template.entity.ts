@@ -73,6 +73,13 @@ export class NoticationTemplate extends BaseEntity {
         default: EStatus.sendcreate,
     })
     is_status: EStatus;
+
+    @Prop({
+        type: Boolean,
+        default: true,
+        required: true
+    })
+    is_now: boolean;
 }
 
 export const NoticationTemplateSchema = SchemaFactory.createForClass(NoticationTemplate);

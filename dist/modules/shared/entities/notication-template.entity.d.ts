@@ -38,6 +38,7 @@ export declare class NoticationTemplate extends BaseEntity {
     images: Files;
     userId: User[];
     is_status: EStatus;
+    is_now: boolean;
 }
 export declare const NoticationTemplateSchema: mongoose.Schema<NoticationTemplate, mongoose.Model<NoticationTemplate, any, any, any, mongoose.Document<unknown, any, NoticationTemplate> & NoticationTemplate & Required<{
     _id: import("../types/common.type").IdMongodb;

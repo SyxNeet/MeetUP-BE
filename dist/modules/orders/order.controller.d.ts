@@ -13,4 +13,5 @@ export declare class OrderController {
     update(id: string, body: UpdateOrderDto, req: any): Promise<void>;
     delete(id: string, req: any): Promise<boolean>;
     permanentlyDelete(id: string, req: any): Promise<boolean>;
+    GetTransactionByCode(code: string): Promise<any>;
 }

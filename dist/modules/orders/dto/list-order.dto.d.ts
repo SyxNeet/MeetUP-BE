@@ -5,4 +5,6 @@ export declare class ListOrderDto {
     search: string;
     dateFrom: string;
     dateTo: string;
+    orderBy: string;
+    order: string;
 }
