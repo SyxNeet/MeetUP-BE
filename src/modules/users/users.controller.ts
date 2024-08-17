@@ -24,7 +24,7 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UsersService } from './users.service';
 import { User } from '@modules/shared/entities/user.entity';
-import { ReqUserDto } from './dto/req.user.dto';
+import { ReqUserDto, ReqUserListDto } from './dto/req.user.dto';
 
 @Controller('users')
 @ApiTags('users')
@@ -58,9 +58,18 @@ export class UsersController {
     });
   }
 
+  @Get('list')
+  @UseGuards(RolesGuard)
+  @UseGuards(JwtAccessTokenGuard)
+  findAllList(
+    @Query() query: ReqUserListDto, @Request() req
+  ) {
+    return this.users_service.findAllUser(query);
+  }
+
   @Get(':id')
   async findOne(@Param('id') id: string) {
-    return await this.users_service.findOne(id);
+    return await this.users_service.findOneById(id);
   }
 
   @Post('student-cards')

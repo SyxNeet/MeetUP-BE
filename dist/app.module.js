@@ -73,7 +73,7 @@ exports.AppModule = AppModule = __decorate([
                             host: configService.get('REDIS_HOST'),
                             port: configService.get('REDIS_PORT'),
                         },
-                        password: configService.get('REDIS_PASSWORD')
+                        password: process.env.NODE_ENV === 'development' && configService.get('REDIS_PASSWORD') != "" ? configService.get('REDIS_PASSWORD') : undefined
                     }),
                 }),
                 inject: [config_1.ConfigService],

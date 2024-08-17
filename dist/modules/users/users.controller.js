@@ -39,8 +39,11 @@ let UsersController = class UsersController {
             limit: limit,
         });
     }
+    findAllList(query, req) {
+        return this.users_service.findAllUser(query);
+    }
     async findOne(id) {
-        return await this.users_service.findOne(id);
+        return await this.users_service.findOneById(id);
     }
     updateStudentCard(files) {
         return files.map((file) => file.originalname);
@@ -80,8 +83,19 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "findAll", null);
 __decorate([
+    (0, common_1.Get)('list'),
+    (0, common_1.UseGuards)(roles_guard_1.RolesGuard),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200 }),
+    __param(0, (0, common_1.Query)()),
+    __param(1, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [req_user_dto_1.ReqUserListDto, Object]),
+    __metadata("design:returntype", void 0)
+], UsersController.prototype, "findAllList", null);
+__decorate([
     (0, common_1.Get)(':id'),
-    openapi.ApiResponse({ status: 200, type: require("../shared/entities/user.entity").User }),
+    openapi.ApiResponse({ status: 200, type: require("./dto/res.user.dto").ResuserDto }),
     __param(0, (0, common_1.Param)('id')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),

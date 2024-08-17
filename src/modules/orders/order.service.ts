@@ -70,8 +70,6 @@ export class OrderService extends BaseServiceAbstract<Order> {
       to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
       from = dayjs(startDate).subtract(1, 'day').hour(16).minute(0).second(0).toDate();
     }
-    console.log(to);
-    console.log(from);
     // if (!dateFrom && !dateTo) {
     //   to = dayjs().endOf('month').format('YYYY-MM-DD');
     //   from = dayjs().startOf('month').format('YYYY-MM-DD');

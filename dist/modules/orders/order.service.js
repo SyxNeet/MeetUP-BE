@@ -64,8 +64,6 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
             to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
             from = dayjs(startDate).subtract(1, 'day').hour(16).minute(0).second(0).toDate();
         }
-        console.log(to);
-        console.log(from);
         const pipeline = [
             {
                 $lookup: {

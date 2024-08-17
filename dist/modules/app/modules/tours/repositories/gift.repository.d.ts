@@ -22,7 +22,6 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import { GiftDocument } from '@modules/shared/entities/gift.entity';
 import { GiftRepositoryInterface } from '@modules/shared/interfaces/gift.interface';
 import { BaseRepositoryAbstract } from '@modules/shared/repositories/base.abstract.repository';

@@ -9,8 +9,9 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ReqUserDto = void 0;
+exports.ReqUserListDto = exports.ReqUserDto = void 0;
 const openapi = require("@nestjs/swagger");
+const swagger_1 = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 class ReqUserDto {
@@ -40,4 +41,57 @@ __decorate([
     }),
     __metadata("design:type", Number)
 ], ReqUserDto.prototype, "page", void 0);
+class ReqUserListDto {
+    static _OPENAPI_METADATA_FACTORY() {
+        return { name: { required: true, type: () => String }, limit: { required: true, type: () => Number }, page: { required: true, type: () => Number }, endDate: { required: true, type: () => Date }, startDate: { required: true, type: () => Date }, orderBy: { required: true, type: () => String }, order: { required: true, type: () => String } };
+    }
+}
+exports.ReqUserListDto = ReqUserListDto;
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], ReqUserListDto.prototype, "name", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_transformer_1.Transform)(({ value }) => {
+        return Number(value);
+    }),
+    __metadata("design:type", Number)
+], ReqUserListDto.prototype, "limit", void 0);
+__decorate([
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_transformer_1.Transform)(({ value }) => {
+        return Number(value);
+    }),
+    __metadata("design:type", Number)
+], ReqUserListDto.prototype, "page", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_transformer_1.Type)(() => Date),
+    (0, class_validator_1.IsDate)(),
+    (0, swagger_1.ApiProperty)({ name: 'endDate', required: false, type: String }),
+    __metadata("design:type", Date)
+], ReqUserListDto.prototype, "endDate", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_transformer_1.Type)(() => Date),
+    (0, class_validator_1.IsDate)(),
+    (0, swagger_1.ApiProperty)({ name: 'startDate', required: false, type: String }),
+    __metadata("design:type", Date)
+], ReqUserListDto.prototype, "startDate", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, swagger_1.ApiProperty)({ name: 'orderBy', required: false, type: String }),
+    __metadata("design:type", String)
+], ReqUserListDto.prototype, "orderBy", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, swagger_1.ApiProperty)({ name: 'order', required: false, type: String }),
+    __metadata("design:type", String)
+], ReqUserListDto.prototype, "order", void 0);
 //# sourceMappingURL=req.user.dto.js.map

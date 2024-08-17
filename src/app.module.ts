@@ -77,7 +77,7 @@ import { SettingModule } from '@modules/setting/setting.module';
             // host: process.env.REDIS_HOST,  
             // port: +(process.env.REDIS_PORT),  
           },
-          password: configService.get<string>('REDIS_PASSWORD')
+          password: process.env.NODE_ENV === 'development' && configService.get<string>('REDIS_PASSWORD') != "" ? configService.get<string>('REDIS_PASSWORD') : undefined
         }),
       }),
       inject: [ConfigService],
