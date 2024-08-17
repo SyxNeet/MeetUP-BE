@@ -47,20 +47,25 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         this.emailService = emailService;
     }
     async findAllOrder(query) {
-        const { page, limit, search, dateFrom, dateTo, orderBy, order } = query;
+        const { page, limit, search, startDate, endDate, orderBy, order } = query;
         let to, from;
-        if (!dateFrom && !!dateTo) {
-            to = dateTo;
-            from = dayjs(dateTo).startOf('month').format('YYYY-MM-DD');
+        if (!endDate && !!startDate) {
+            to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
+            from = dayjs(endDate).startOf('month').subtract(1, 'day').hour(7).minute(0).second(0).toDate();
         }
-        if (!!dateFrom && !dateTo) {
-            from = dateFrom;
-            to = dayjs(dateFrom).endOf('month').format('YYYY-MM-DD');
+        if (!!startDate && !endDate) {
+            from = dayjs(startDate).subtract(1, 'day').hour(7).minute(0).second(0).toDate();
+            to = dayjs(startDate).endOf('month').add(1, 'day').hour(17).minute(0).second(0).toDate();
         }
-        if (!!dateFrom && !!dateTo) {
-            to = dateTo;
-            from = dateFrom;
+        if (!!startDate && !!endDate) {
+            if (dayjs(startDate).diff(endDate, 'days') > 31) {
+                throw new common_1.BadRequestException('The time period you selected exceeds the limit of 1 month', 'limit-day');
+            }
+            to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
+            from = dayjs(startDate).subtract(1, 'day').hour(16).minute(0).second(0).toDate();
         }
+        console.log(to);
+        console.log(from);
         const pipeline = [
             {
                 $lookup: {
@@ -144,7 +149,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
         if (from && to) {
             pipeline.push({
                 $match: {
-                    date: {
+                    updated_at: {
                         $gte: from,
                         $lte: to,
                     },

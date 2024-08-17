@@ -16,7 +16,7 @@ const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 class ListOrderDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String }, limit: { required: true, type: () => Number }, page: { required: true, type: () => Number }, search: { required: true, type: () => String }, dateFrom: { required: true, type: () => String }, dateTo: { required: true, type: () => String }, orderBy: { required: true, type: () => String }, order: { required: true, type: () => String } };
+        return { name: { required: true, type: () => String }, limit: { required: true, type: () => Number }, page: { required: true, type: () => Number }, search: { required: true, type: () => String }, endDate: { required: true, type: () => Date }, startDate: { required: true, type: () => Date }, orderBy: { required: true, type: () => String }, order: { required: true, type: () => String } };
     }
 }
 exports.ListOrderDto = ListOrderDto;
@@ -51,16 +51,18 @@ __decorate([
 ], ListOrderDto.prototype, "search", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    (0, swagger_1.ApiProperty)({ name: 'dateFrom', required: false, type: String }),
-    __metadata("design:type", String)
-], ListOrderDto.prototype, "dateFrom", void 0);
+    (0, class_transformer_1.Type)(() => Date),
+    (0, class_validator_1.IsDate)(),
+    (0, swagger_1.ApiProperty)({ name: 'endDate', required: false, type: String }),
+    __metadata("design:type", Date)
+], ListOrderDto.prototype, "endDate", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    (0, swagger_1.ApiProperty)({ name: 'dateTo', required: false, type: String }),
-    __metadata("design:type", String)
-], ListOrderDto.prototype, "dateTo", void 0);
+    (0, class_transformer_1.Type)(() => Date),
+    (0, class_validator_1.IsDate)(),
+    (0, swagger_1.ApiProperty)({ name: 'startDate', required: false, type: String }),
+    __metadata("design:type", Date)
+], ListOrderDto.prototype, "startDate", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),

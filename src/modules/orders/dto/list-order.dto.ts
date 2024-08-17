@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Transform } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
+  IsDate,
   IsNotEmpty,
   IsNumber,
   IsNumberString,
@@ -35,14 +36,16 @@ export class ListOrderDto {
   search: string;
 
   @IsOptional()
-  @IsString()
-  @ApiProperty({ name: 'dateFrom', required: false, type: String })
-  dateFrom: string;
+  @Type(() => Date)
+  @IsDate()
+  @ApiProperty({ name: 'endDate', required: false, type: String })
+  endDate: Date;
 
   @IsOptional()
-  @IsString()
-  @ApiProperty({ name: 'dateTo', required: false, type: String })
-  dateTo: string;
+  @Type(() => Date)
+  @IsDate()
+  @ApiProperty({ name: 'startDate', required: false, type: String })
+  startDate: Date;
 
   @IsOptional()
   @IsString()

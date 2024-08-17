@@ -34,10 +34,12 @@ export class VendorListDto {
   @IsOptional()
   @Type(() => Date)
   @IsDate()
+  @ApiProperty({ name: 'startDate', required: false, type: String })
   readonly startDate?: Date;
 
   @IsOptional()
   @Type(() => Date)
   @IsDate()
+  @ApiProperty({ name: 'endDate', required: false, type: String })
   readonly endDate?: Date;
 }

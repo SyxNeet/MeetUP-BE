@@ -48,12 +48,14 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_transformer_1.Type)(() => Date),
     (0, class_validator_1.IsDate)(),
+    (0, swagger_1.ApiProperty)({ name: 'startDate', required: false, type: String }),
     __metadata("design:type", Date)
 ], VendorListDto.prototype, "startDate", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_transformer_1.Type)(() => Date),
     (0, class_validator_1.IsDate)(),
+    (0, swagger_1.ApiProperty)({ name: 'endDate', required: false, type: String }),
     __metadata("design:type", Date)
 ], VendorListDto.prototype, "endDate", void 0);
 //# sourceMappingURL=vendor-list.dto.js.map

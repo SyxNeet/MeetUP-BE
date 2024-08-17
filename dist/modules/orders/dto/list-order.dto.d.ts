@@ -3,8 +3,8 @@ export declare class ListOrderDto {
     limit: number;
     page: number;
     search: string;
-    dateFrom: string;
-    dateTo: string;
+    endDate: Date;
+    startDate: Date;
     orderBy: string;
     order: string;
 }
