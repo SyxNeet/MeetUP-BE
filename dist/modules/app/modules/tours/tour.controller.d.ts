@@ -18,6 +18,7 @@ export declare class AppTourController {
     getTourByAutocomplate(query: SearchAutoCompalteDto, req: any, headers: CustomeHeaderDTO): Promise<any>;
     getTourFilter(query: SearchFilterDto, req: any, headers: CustomeHeaderDTO): Promise<any>;
     getTourById(id: IdMongodb, req: any, headers: CustomeHeaderDTO): Promise<any>;
+    getTourBySlug(slug: string, req: any, headers: CustomeHeaderDTO): Promise<any>;
     getTourReviewByIdOverview(id: IdMongodb, query: ReviewOverviewDto, req: any): Promise<any>;
     getTourReviewByGoogle(id: IdMongodb, query: ReviewOverviewDto, req: any): Promise<any>;
     getTourReviewByTripadvisor(id: IdMongodb, query: ReviewOverviewDto, req: any): Promise<any>;

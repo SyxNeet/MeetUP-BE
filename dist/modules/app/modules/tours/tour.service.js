@@ -409,6 +409,49 @@ let AppTourService = class AppTourService {
             isFirstDeal: checkIsFirstDeal
         });
     }
+    async getTourBySlug(slug, other) {
+        const { curency, user } = other;
+        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
+        const lang = nestjs_i18n_1.I18nContext.current().lang;
+        const data = await this.main_repository.findOneByCondition({
+            slug: slug
+        });
+        const curency_setting = await this.curency_service.serviceGetOne(curency);
+        const id = data.id;
+        const [schedule_beforce, price_before, service_before, weather, bookmark, checkIsFirstDeal] = await Promise.all([
+            this.schedule_service.findByLangAndTourId(id),
+            this.price_service.findByLangAndTourId(id),
+            this.service_service.findByLangAndTourId(id),
+            this.weather_service.getTourWeatherById(id),
+            this.bookmark_service.serviceCheckBookmark(id, user),
+            this.order_service.getIsFirstDeal(user)
+        ]);
+        const recentlViewedCheck = await this.recentlViewed_repository.findOneByCondition({
+            userId: user?._id,
+            tourId: id
+        });
+        if (recentlViewedCheck) {
+            await this.recentlViewed_repository.update(recentlViewedCheck?._id, {
+                timestamp: Math.floor(Date.now() / 1000) | 0
+            });
+        }
+        else {
+            await this.recentlViewed_repository.create({
+                userId: user?._id,
+                tourId: id,
+                timestamp: Math.floor(Date.now() / 1000) | 0
+            });
+        }
+        return new res_tour_detai_dto_1.ResTourById(data, lang, default_lang, {
+            schedule_beforce,
+            price_before,
+            service_before,
+            curency: curency_setting,
+            weather,
+            bookmark,
+            isFirstDeal: checkIsFirstDeal
+        });
+    }
     async getTourReviewByIdOverview(id, options) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;

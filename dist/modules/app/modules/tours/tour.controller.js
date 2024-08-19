@@ -61,6 +61,14 @@ let AppTourController = class AppTourController {
             user
         });
     }
+    async getTourBySlug(slug, req, headers) {
+        const user = await this.authService.getJWTIsPublic(req);
+        const { curency } = headers;
+        return this.mainService.getTourBySlug(slug, {
+            curency,
+            user
+        });
+    }
     async getTourReviewByIdOverview(id, query, req) {
         const { limit = '5', page = '1' } = query;
         return this.mainService.getTourReviewByIdOverview(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
@@ -141,6 +149,16 @@ __decorate([
     __metadata("design:paramtypes", [Object, Object, header_curency_dto_1.CustomeHeaderDTO]),
     __metadata("design:returntype", Promise)
 ], AppTourController.prototype, "getTourById", null);
+__decorate([
+    (0, common_1.Get)('tours/detail/slug/:slug'),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('slug')),
+    __param(1, (0, common_1.Request)()),
+    __param(2, (0, request_header_decorator_1.RequestHeader)(header_curency_dto_1.CustomeHeaderDTO)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Object, header_curency_dto_1.CustomeHeaderDTO]),
+    __metadata("design:returntype", Promise)
+], AppTourController.prototype, "getTourBySlug", null);
 __decorate([
     (0, common_1.Get)('tours/detail/:id/reviews'),
     openapi.ApiResponse({ status: 200, type: Object }),

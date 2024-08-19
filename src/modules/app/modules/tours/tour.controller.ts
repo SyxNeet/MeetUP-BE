@@ -82,6 +82,20 @@ export class AppTourController {
         });
     }
 
+    @Get('tours/detail/slug/:slug')
+    async getTourBySlug(
+        @Param('slug') slug: string,
+        @Request() req,
+        @RequestHeader(CustomeHeaderDTO) headers: CustomeHeaderDTO,
+    ): Promise<any> {
+        const user = await this.authService.getJWTIsPublic(req)
+        const { curency } = headers
+        return this.mainService.getTourBySlug(slug, {
+            curency,
+            user
+        });
+    }
+
     @Get('tours/detail/:id/reviews')
     async getTourReviewByIdOverview(
         @Param('id') id: IdMongodb,
