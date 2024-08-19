@@ -13,7 +13,7 @@ import {
     UseGuards
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
+import { QuerySettingFilter, SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { SearchFilterDto } from './dto/req.filter.dto';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { AppTourService } from './tour.service';
@@ -35,8 +35,9 @@ export class AppTourController {
 
     @Get('tours/tour-setting-filter')
     async getTourSettingsFillter(
+        @Query() query: QuerySettingFilter,
     ): Promise<any> {
-        return this.mainService.getTourSettingsFillter()
+        return this.mainService.getTourSettingsFillter(query)
     }
 
     @Get('tours/autocomplate')

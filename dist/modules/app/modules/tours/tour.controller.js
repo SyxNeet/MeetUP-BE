@@ -34,8 +34,8 @@ let AppTourController = class AppTourController {
         this.tripadvisor_service = tripadvisor_service;
         this.authService = authService;
     }
-    async getTourSettingsFillter() {
-        return this.mainService.getTourSettingsFillter();
+    async getTourSettingsFillter(query) {
+        return this.mainService.getTourSettingsFillter(query);
     }
     async getTourByAutocomplate(query, req, headers) {
         const user = await this.authService.getJWTIsPublic(req);
@@ -106,8 +106,9 @@ exports.AppTourController = AppTourController;
 __decorate([
     (0, common_1.Get)('tours/tour-setting-filter'),
     openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [req_autocomplate_dto_1.QuerySettingFilter]),
     __metadata("design:returntype", Promise)
 ], AppTourController.prototype, "getTourSettingsFillter", null);
 __decorate([

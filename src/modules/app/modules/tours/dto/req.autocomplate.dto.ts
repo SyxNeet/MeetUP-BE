@@ -44,3 +44,8 @@ export class SearchAutoCompalteDto {
     // @IsString()
     // long: string;
 }
+
+export class QuerySettingFilter {
+    @IsOptional()
+    type: string;
+}

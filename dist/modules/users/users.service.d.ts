@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.service';
 import { UsersRepositoryInterface } from './interfaces/users.interface';
 import { CreateUserDto } from './dto/create-user.dto';

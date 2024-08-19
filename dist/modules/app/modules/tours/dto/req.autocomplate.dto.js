@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.SearchAutoCompalteDto = exports.APP_TOUR_FILTER_SETTING = void 0;
+exports.QuerySettingFilter = exports.SearchAutoCompalteDto = exports.APP_TOUR_FILTER_SETTING = void 0;
 const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 var APP_TOUR_FILTER_SETTING;
@@ -49,4 +49,14 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], SearchAutoCompalteDto.prototype, "keyword", void 0);
+class QuerySettingFilter {
+    static _OPENAPI_METADATA_FACTORY() {
+        return { type: { required: true, type: () => String } };
+    }
+}
+exports.QuerySettingFilter = QuerySettingFilter;
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], QuerySettingFilter.prototype, "type", void 0);
 //# sourceMappingURL=req.autocomplate.dto.js.map

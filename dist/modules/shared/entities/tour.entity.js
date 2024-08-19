@@ -28,7 +28,9 @@ let Tour = class Tour extends base_entity_1.BaseEntity {
 };
 exports.Tour = Tour;
 __decorate([
-    (0, mongoose_1.Prop)(),
+    (0, mongoose_1.Prop)({
+        required: true
+    }),
     __metadata("design:type", String)
 ], Tour.prototype, "slug", void 0);
 __decorate([
@@ -276,10 +278,6 @@ exports.TourSchema.virtual('langs', {
 });
 const TourSchemaFactory = () => {
     const tour_schema = exports.TourSchema;
-    tour_schema.pre('findOneAndDelete', async function (next) {
-        const user = await this.model.findOne(this.getFilter());
-        return next();
-    });
     return tour_schema;
 };
 exports.TourSchemaFactory = TourSchemaFactory;

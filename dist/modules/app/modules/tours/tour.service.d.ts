@@ -14,7 +14,7 @@ import { TravelTypeRepositoryInterface } from '@modules/travel-type/interfaces/t
 import { ToursWeatherService } from '@modules/weathers/weather.service';
 import { ConfigService } from '@nestjs/config';
 import { Cache } from 'cache-manager';
-import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
+import { QuerySettingFilter, SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { GoogleMapService } from '@modules/google-map/google-map.service';
 import { SearchFilterDto } from './dto/req.filter.dto';
 import { Tour } from '@modules/shared/entities/tour.entity';
@@ -45,7 +45,7 @@ export declare class AppTourService {
     private readonly location_service;
     private cacheService;
     constructor(main_repository: ToursRepositoryInterface, travel_tour_repository: TravelTypeRepositoryInterface, gift_repository: GiftRepositoryInterface, recentlViewed_repository: RecentlViewedRepositoryInterface, historySearch_repository: HistorySearchRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, google_map_service: GoogleMapService, order_service: AppOrderService, location_service: AppLocationService, cacheService: Cache);
-    getTourSettingsFillter(): Promise<unknown>;
+    getTourSettingsFillter(query: QuerySettingFilter): Promise<unknown>;
     getTourFilter(query: SearchFilterDto, other: any): Promise<{
         count: number;
         items: any[];

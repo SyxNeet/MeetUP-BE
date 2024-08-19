@@ -24,7 +24,10 @@ export type TourDocument = HydratedDocument<Tour>;
     },
 })
 export class Tour extends BaseEntity {
-    @Prop()
+    @Prop({
+        required: true
+        // unique: true
+    })
     slug: string;
 
     @Prop({
@@ -314,28 +317,5 @@ export const TourSchemaFactory = (
 
 ) => {
     const tour_schema = TourSchema;
-    tour_schema.pre('findOneAndDelete', async function (next: NextFunction) {
-        // OTHER USEFUL METHOD: getOptions, getPopulatedPaths, getQuery = getFilter, getUpdate
-        const user = await this.model.findOne(this.getFilter());
-        // await Promise.all([
-        //   flash_card_model
-        //     .deleteMany({
-        //       user: user._id,
-        //     })
-        //     .exec(),
-        //   collection_model
-        //     .deleteMany({
-        //       user: user._id,
-        //     })
-        //     .exec(),
-        // ]);
-        return next();
-    });
-    // tour_schema.virtual('default_address').get(function (this: TourDocument) {
-    //     if (this.address.length) {
-    //         return `${(this.address[0].street && ' ') || ''}${this.address[0].city} ${this.address[0].state
-    //             } ${this.address[0].country}`;
-    //     }
-    // });
     return tour_schema;
 }

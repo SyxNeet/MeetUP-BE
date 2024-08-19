@@ -28,6 +28,7 @@ const rabbitmq_service_1 = require("../rabbitmq/rabbitmq.service");
 const dayjs = require("dayjs");
 const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
+const slugify_1 = require("slugify");
 let ToursService = class ToursService extends base_abstract_service_1.BaseServiceAbstract {
     constructor(tourModel, configService, main_repository, caslAbilityFactory, content_service, schedule_service, price_service, service_service, rabbitMqService) {
         super(main_repository);
@@ -222,13 +223,34 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             throw error;
         }
     }
+    async findOneBySlug(slug) {
+        try {
+            const lang = nestjs_i18n_1.I18nContext.current().lang;
+            const tour = await this.main_repository.findOneByCondition({
+                slug: slug
+            });
+            if (tour) {
+                return await this.genContent(tour._id, lang);
+            }
+            else {
+                return {};
+            }
+        }
+        catch (error) {
+            throw error;
+        }
+    }
     async createModify(create_dto, user) {
         try {
             const lang = nestjs_i18n_1.I18nContext.current().lang;
             const { name, description, content, highlight, vendorId, schedules, QandA, langs, extra_service, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto;
             const priceFirst = prices.length > 0 ? prices?.[0]?.price : 0;
+            const slug = (0, slugify_1.default)(name.toLowerCase() || "", {
+                remove: /[*+~.()'"!:@]/g
+            });
             const tour = await this.main_repository.create({
                 ...createDto,
+                slug: slug,
                 price: priceFirst,
                 images: images.map(item => (item?.id ? item?.id : item?._id)),
                 shortVideo: shortVideo.map(item => (item?.id ? item?.id : item?._id)),
@@ -314,6 +336,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
     async update_by(id, update_dto, user) {
         try {
             const lang = nestjs_i18n_1.I18nContext.current().lang;
+            const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
             const ability = this.caslAbilityFactory.createForUser(user);
             const tour = await this.main_repository.findOneById(id);
             const tour_check = new tour_entity_1.Tour();
@@ -323,6 +346,12 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                 let dataUpdate = updatedto;
                 if (name) {
                     dataUpdate[`content.${lang}.name`] = name;
+                    if (lang == default_lang) {
+                        const slug = (0, slugify_1.default)(name.toLowerCase() || "", {
+                            remove: /[*+~.()'"!:@]/g
+                        });
+                        dataUpdate[`slug`] = slug;
+                    }
                 }
                 if (description) {
                     dataUpdate[`content.${lang}.description`] = description;
@@ -581,6 +610,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
         return {
             _id: tour_before?._id,
             id: tour_before?._id,
+            slug: tour_before?.slug,
             name: content_detail_lang?.name,
             price: tour_before?.price,
             commission: tour_before?.commission,

@@ -35,6 +35,9 @@ let ToursController = class ToursController {
             limit: limit,
         });
     }
+    async GetBySlug(slug) {
+        return this.mainService.findOneBySlug(slug);
+    }
     async GetById(id) {
         return this.mainService.findOne(id);
     }
@@ -66,6 +69,16 @@ __decorate([
     __metadata("design:paramtypes", [req_tour_filter_dto_1.ReqTourFilterDto, Object]),
     __metadata("design:returntype", Promise)
 ], ToursController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.Get)('slug/:slug'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('slug')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], ToursController.prototype, "GetBySlug", null);
 __decorate([
     (0, common_1.Get)(':id'),
     (0, swagger_1.ApiBearerAuth)(),

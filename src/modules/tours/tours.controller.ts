@@ -29,7 +29,7 @@ import { ReqTourFilterDto } from './dto/req.tour-filter.dto';
 @Controller('tours')
 export class ToursController {
     constructor(
-        
+
         private readonly mainService: ToursService,
     ) { }
 
@@ -37,7 +37,7 @@ export class ToursController {
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)
     async findAll(
-        @Query() query: ReqTourFilterDto, 
+        @Query() query: ReqTourFilterDto,
         @Request() req
     ): Promise<any> {
         const { page, limit } = query;
@@ -45,6 +45,15 @@ export class ToursController {
             skip: page > 0 ? (page - 1) * limit : 0,
             limit: limit,
         });
+    }
+
+    @Get('slug/:slug')
+    @ApiBearerAuth()
+    @UseGuards(JwtAccessTokenGuard)
+    async GetBySlug(
+        @Param('slug') slug: string
+    ): Promise<any> {
+        return this.mainService.findOneBySlug(slug);
     }
 
     @Get(':id')

@@ -2,7 +2,7 @@ import { RelatedDto, ReviewOverviewDto, SearchDto } from '@modules/app/dto/searc
 import { CustomeHeaderDTO } from '@modules/shared/dto/header-curency.dto';
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { ToursWeatherService } from '@modules/weathers/weather.service';
-import { SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
+import { QuerySettingFilter, SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { SearchFilterDto } from './dto/req.filter.dto';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { AppTourService } from './tour.service';
@@ -14,7 +14,7 @@ export declare class AppTourController {
     private readonly tripadvisor_service;
     private readonly authService;
     constructor(mainService: AppTourService, weather_service: ToursWeatherService, tripadvisor_service: TripadvisorService, authService: AuthService);
-    getTourSettingsFillter(): Promise<any>;
+    getTourSettingsFillter(query: QuerySettingFilter): Promise<any>;
     getTourByAutocomplate(query: SearchAutoCompalteDto, req: any, headers: CustomeHeaderDTO): Promise<any>;
     getTourFilter(query: SearchFilterDto, req: any, headers: CustomeHeaderDTO): Promise<any>;
     getTourById(id: IdMongodb, req: any, headers: CustomeHeaderDTO): Promise<any>;

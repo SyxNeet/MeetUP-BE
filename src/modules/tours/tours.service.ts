@@ -20,6 +20,7 @@ import { ReqTourFilterDto } from './dto/req.tour-filter.dto';
 import * as dayjs from 'dayjs';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import slugify from 'slugify';
 
 @Injectable()
 export class ToursService extends BaseServiceAbstract<Tour> {
@@ -40,6 +41,21 @@ export class ToursService extends BaseServiceAbstract<Tour> {
     ) {
         super(main_repository);
     }
+
+    // async onModuleInit() {
+    //     console.log(`The module has been initialized.`);
+    //     const tour: any = await this.main_repository.findAllNoCount({});
+    //     for await (const item of tour) {
+    //         const name = slugify(item?.content['en']?.name.toLowerCase() || "", {
+    //             remove: /[*+~.()'"!:@]/g
+    //         })
+    //         console.log(`Name: `, name);
+    //         await this.main_repository.update(item._id, {
+    //             slug: name
+    //         });
+    //     }
+    //     console.log(`End`);
+    // }
 
     async findAll(
         filter: ReqTourFilterDto,
@@ -218,12 +234,29 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             throw error;
         }
     }
+
     async findOne(id: IdMongodb) {
         try {
             const lang = I18nContext.current().lang;
             const tour: any = await this.main_repository.findOneById(id);
             if (tour) {
                 return await this.genContent(id, lang);
+            } else {
+                return {};
+            }
+        } catch (error) {
+            throw error;
+        }
+    }
+
+    async findOneBySlug(slug: string) {
+        try {
+            const lang = I18nContext.current().lang;
+            const tour: any = await this.main_repository.findOneByCondition({
+                slug: slug
+            });
+            if (tour) {
+                return await this.genContent(tour._id, lang);
             } else {
                 return {};
             }
@@ -245,8 +278,12 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             const lang = I18nContext.current().lang;
             const { name, description, content, highlight, vendorId, schedules, QandA, langs, extra_service, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto
             const priceFirst = prices.length > 0 ? prices?.[0]?.price : 0;
+            const slug = slugify(name.toLowerCase() || "", {
+                remove: /[*+~.()'"!:@]/g
+            })
             const tour = await this.main_repository.create({
                 ...createDto,
+                slug: slug,
                 price: priceFirst,
                 images: images.map(item => (item?.id ? item?.id : item?._id)),
                 shortVideo: shortVideo.map(item => (item?.id ? item?.id : item?._id)),
@@ -337,6 +374,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
     async update_by(id: IdMongodb, update_dto: UpdateTourDto, user) {
         try {
             const lang = I18nContext.current().lang;
+            const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
             const ability = this.caslAbilityFactory.createForUser(user);
             const tour = await this.main_repository.findOneById(id)
             const tour_check = new Tour();
@@ -346,6 +384,12 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                 let dataUpdate: any = updatedto;
                 if (name) {
                     dataUpdate[`content.${lang}.name`] = name;
+                    if (lang == default_lang) {
+                        const slug = slugify(name.toLowerCase() || "", {
+                            remove: /[*+~.()'"!:@]/g
+                        })
+                        dataUpdate[`slug`] = slug;
+                    }
                 }
                 if (description) {
                     dataUpdate[`content.${lang}.description`] = description;
@@ -607,6 +651,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
         return {
             _id: tour_before?._id,
             id: tour_before?._id,
+            slug: tour_before?.slug,
             name: content_detail_lang?.name,
             price: tour_before?.price,
             commission: tour_before?.commission,

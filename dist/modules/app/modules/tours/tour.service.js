@@ -56,24 +56,25 @@ let AppTourService = class AppTourService {
         this.location_service = location_service;
         this.cacheService = cacheService;
     }
-    async getTourSettingsFillter() {
+    async getTourSettingsFillter(query) {
         var today = new Date();
         var dd = String(today.getDate()).padStart(2, '0');
         var mm = String(today.getMonth() + 1).padStart(2, '0');
         var yyyy = today.getFullYear();
-        const dataCache = await this.cacheService.get(`TourSettingsFillter-${dd}${mm}${yyyy}`);
+        const dataCache = await this.cacheService.get(query?.type === "Web" ? `TourSettingsFillter-${dd}${mm}${yyyy}-WEB` : `TourSettingsFillter-${dd}${mm}${yyyy}`);
         if (dataCache) {
             return dataCache;
         }
         else {
             const travelTour = await this.travel_tour_repository.findAll({});
+            let travelType = query?.type !== "Web" ? [{
+                    "id": "recently-viewed",
+                    "name": "Recently Viewed",
+                    "images": null
+                }] : [];
             const data = {
                 travelType: [
-                    {
-                        "id": "recently-viewed",
-                        "name": "Recently Viewed",
-                        "images": null
-                    },
+                    ...travelType,
                     ...travelTour.items.map(item => ({
                         id: item._id,
                         name: item.name,
@@ -135,7 +136,7 @@ let AppTourService = class AppTourService {
                     },
                 ]
             };
-            await this.cacheService.set(`TourSettingsFillter-${dd}${mm}${yyyy}`, data, 24 * 60 * 60 * 1000);
+            await this.cacheService.set(query?.type === "Web" ? `TourSettingsFillter-${dd}${mm}${yyyy}-WEB` : `TourSettingsFillter-${dd}${mm}${yyyy}`, data, 24 * 60 * 60 * 1000);
             return data;
         }
     }

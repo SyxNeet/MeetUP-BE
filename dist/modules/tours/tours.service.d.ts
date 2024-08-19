@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { ConfigService } from '@nestjs/config';
 import { Tour } from '../shared/entities/tour.entity';
 import { ToursRepositoryInterface } from './interfaces/tours.interface';
@@ -53,6 +54,7 @@ export declare class ToursService extends BaseServiceAbstract<Tour> {
         items: any[];
     }>;
     findOne(id: IdMongodb): Promise<any>;
+    findOneBySlug(slug: string): Promise<any>;
     createModify(create_dto: CreateTourDto, user: any): Promise<Tour>;
     update_by(id: IdMongodb, update_dto: UpdateTourDto, user: any): Promise<any>;
     delete(id: IdMongodb, user: any): Promise<boolean>;
@@ -60,6 +62,7 @@ export declare class ToursService extends BaseServiceAbstract<Tour> {
     genContentList(tour_before: any, lang: string): Promise<{
         _id: any;
         id: any;
+        slug: any;
         name: any;
         price: any;
         commission: any;

@@ -8,6 +8,7 @@ export declare class ToursController {
     private readonly mainService;
     constructor(mainService: ToursService);
     findAll(query: ReqTourFilterDto, req: any): Promise<any>;
+    GetBySlug(slug: string): Promise<any>;
     GetById(id: IdMongodb): Promise<any>;
     create(body: CreateTourDto, req: any): Promise<Tour>;
     update(id: string, body: UpdateTourDto, req: any): Promise<any>;

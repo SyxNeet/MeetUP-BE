@@ -7,3 +7,6 @@ export declare class SearchAutoCompalteDto {
     type: APP_TOUR_FILTER_SETTING;
     keyword: string;
 }
+export declare class QuerySettingFilter {
+    type: string;
+}
