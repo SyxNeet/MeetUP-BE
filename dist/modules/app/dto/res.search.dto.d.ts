@@ -25,5 +25,6 @@ export declare class ResTourStyleList {
     bookmark: boolean;
     gift: object[];
     subtitle: object[];
+    slug: string;
     constructor(tour: Tour, lang: string, default_lang: string, extend: any);
 }

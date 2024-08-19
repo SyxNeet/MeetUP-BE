@@ -27,6 +27,7 @@ export class ResTourStyleList {
     bookmark: boolean;
     gift: object[];
     subtitle: object[];
+    slug: string;
 
     constructor(tour: Tour, lang: string, default_lang: string, extend: any) {
 
@@ -42,6 +43,7 @@ export class ResTourStyleList {
             content_detail_lang = tour?.content.hasOwnProperty(`${lang}`) ? tour?.content[`${lang}`] : tour?.content[`${default_lang}`];
         }
         this.name = content_detail_lang?.name;
+        this.slug = tour.slug;
         this.created_at = tour.created_at;
         this.updated_at = tour.updated_at;
         this.max_client = tour.max_client;
