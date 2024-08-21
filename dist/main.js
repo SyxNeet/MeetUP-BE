@@ -20,6 +20,7 @@ async function bootstrap() {
             'https://meetup-backend-7.vercel.app',
             'https://partner.meetuptravel.com',
             'https://admin.meetuptravel.com',
+            'https://meetup.travel',
             'https://xx-gamma.vercel.app'
         ],
         methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
