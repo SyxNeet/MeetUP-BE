@@ -24,7 +24,7 @@ import { uid } from 'uid';
 import { APP_TOUR_FILTER_SETTING, QuerySettingFilter, SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { GoogleMapService } from '@modules/google-map/google-map.service';
 import { ESort, ESumbol, SearchFilterDto } from './dto/req.filter.dto';
-import { QueryOptions } from 'mongoose';
+import { Promise, QueryOptions } from 'mongoose';
 import { Tour } from '@modules/shared/entities/tour.entity';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { ImageDtoType } from '@modules/shared/dto/image.dto';
@@ -225,16 +225,15 @@ export class AppTourService {
                 }, null, options)
                 let dataItems = [];
                 for await (const item of recentlViewed.items) {
-                    const itemContent = await this.genContentForList(item?.tourId, {
+                    dataItems.push(this.genContentForList(item?.tourId, {
                         curency_setting,
                         lang,
                         user
-                    })
-                    dataItems.push(itemContent)
+                    }))
                 }
                 return {
                     count: recentlViewed.count,
-                    items: dataItems,
+                    items: await Promise.all(dataItems),
                 }
             } else {
                 return {
@@ -261,16 +260,15 @@ export class AppTourService {
             const data = await this.main_repository.findAll(reSearch, null, options)
             for (let index = 0; index < data.items.length; index++) {
                 const item = data.items[index];
-                const itemContent = await this.genContentForList(item, {
+                dataItems.push(this.genContentForList(item, {
                     curency_setting,
                     lang,
                     user
-                })
-                dataItems.push(itemContent)
+                }))
             }
             return {
                 count: data.count,
-                items: dataItems,
+                items: await Promise.all(dataItems),
             }
         }
     }
@@ -768,7 +766,12 @@ export class AppTourService {
         user
     }) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-
+        // const dataCache = await this.cacheService.get(
+        //     query?.type === "Web" ? `TourSettingsFillter-${dd}${mm}${yyyy}-WEB` : `TourSettingsFillter-${dd}${mm}${yyyy}`,
+        // );
+        // if (dataCache) {
+        //     return dataCache;
+        // } else {
         const [
             weatherData
             , bookmark

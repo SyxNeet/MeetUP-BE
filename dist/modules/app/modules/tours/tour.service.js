@@ -30,6 +30,7 @@ const nestjs_i18n_1 = require("nestjs-i18n");
 const req_autocomplate_dto_1 = require("./dto/req.autocomplate.dto");
 const google_map_service_1 = require("../../../google-map/google-map.service");
 const req_filter_dto_1 = require("./dto/req.filter.dto");
+const mongoose_1 = require("mongoose");
 const image_dto_1 = require("../../../shared/dto/image.dto");
 const res_gift_1 = require("../gifts/dto/res.gift");
 const res_gift_dto_1 = require("./dto/res.gift.dto");
@@ -199,16 +200,15 @@ let AppTourService = class AppTourService {
                 }, null, options);
                 let dataItems = [];
                 for await (const item of recentlViewed.items) {
-                    const itemContent = await this.genContentForList(item?.tourId, {
+                    dataItems.push(this.genContentForList(item?.tourId, {
                         curency_setting,
                         lang,
                         user
-                    });
-                    dataItems.push(itemContent);
+                    }));
                 }
                 return {
                     count: recentlViewed.count,
-                    items: dataItems,
+                    items: await mongoose_1.Promise.all(dataItems),
                 };
             }
             else {
@@ -238,16 +238,15 @@ let AppTourService = class AppTourService {
             const data = await this.main_repository.findAll(reSearch, null, options);
             for (let index = 0; index < data.items.length; index++) {
                 const item = data.items[index];
-                const itemContent = await this.genContentForList(item, {
+                dataItems.push(this.genContentForList(item, {
                     curency_setting,
                     lang,
                     user
-                });
-                dataItems.push(itemContent);
+                }));
             }
             return {
                 count: data.count,
-                items: dataItems,
+                items: await mongoose_1.Promise.all(dataItems),
             };
         }
     }
@@ -375,7 +374,7 @@ let AppTourService = class AppTourService {
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const data = await this.main_repository.findOneById(id);
         const curency_setting = await this.curency_service.serviceGetOne(curency);
-        const [schedule_beforce, price_before, service_before, weather, bookmark, checkIsFirstDeal] = await Promise.all([
+        const [schedule_beforce, price_before, service_before, weather, bookmark, checkIsFirstDeal] = await mongoose_1.Promise.all([
             this.schedule_service.findByLangAndTourId(id),
             this.price_service.findByLangAndTourId(id),
             this.service_service.findByLangAndTourId(id),
@@ -418,7 +417,7 @@ let AppTourService = class AppTourService {
         });
         const curency_setting = await this.curency_service.serviceGetOne(curency);
         const id = data.id;
-        const [schedule_beforce, price_before, service_before, weather, bookmark, checkIsFirstDeal] = await Promise.all([
+        const [schedule_beforce, price_before, service_before, weather, bookmark, checkIsFirstDeal] = await mongoose_1.Promise.all([
             this.schedule_service.findByLangAndTourId(id),
             this.price_service.findByLangAndTourId(id),
             this.service_service.findByLangAndTourId(id),
@@ -564,7 +563,7 @@ let AppTourService = class AppTourService {
                 updated_at: -1
             };
             console.log('user', body.type);
-            const [google_data, data] = await Promise.all([
+            const [google_data, data] = await mongoose_1.Promise.all([
                 this.google_map_service.placesSearchText(body.keyword),
                 this.main_repository.findAll(reSearch, null, options)
             ]);
@@ -654,7 +653,7 @@ let AppTourService = class AppTourService {
     }
     async genContentForList(item, { curency_setting, lang, user }) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-        const [weatherData, bookmark, listGift] = await Promise.all([
+        const [weatherData, bookmark, listGift] = await mongoose_1.Promise.all([
             this.weather_service.getTourWeatherByLocation(item?.destination?.location?.latitude, item?.destination?.location?.longitude),
             user ? this.bookmark_service.serviceCheckBookmark(item?._id, user) : false,
             this.gift_repository.findAllNoCount({
