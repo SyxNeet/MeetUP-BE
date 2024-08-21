@@ -48,7 +48,7 @@ export declare class AppTourService {
     getTourSettingsFillter(query: QuerySettingFilter): Promise<unknown>;
     getTourFilter(query: SearchFilterDto, other: any): Promise<{
         count: number;
-        items: any;
+        items: any[];
     }>;
     getTourByTravelTour(id: IdMongodb, body: SearchDto, other: any): Promise<{
         type: string;
