@@ -198,17 +198,16 @@ let AppTourService = class AppTourService {
                     userId: user?._id,
                 }, null, options);
                 let dataItems = [];
-                for await (const item of recentlViewed.items) {
-                    const itemContent = await this.genContentForList(item?.tourId, {
+                if (recentlViewed?.items) {
+                    dataItems = recentlViewed.items.map(item => this.genContentForList(item.tourId, {
                         curency_setting,
                         lang,
                         user
-                    });
-                    dataItems.push(itemContent);
+                    }));
                 }
                 return {
                     count: recentlViewed.count,
-                    items: dataItems,
+                    items: await Promise.all(dataItems),
                 };
             }
             else {
@@ -236,18 +235,16 @@ let AppTourService = class AppTourService {
                 }
             }
             const data = await this.main_repository.findAll(reSearch, null, options);
-            for (let index = 0; index < data.items.length; index++) {
-                const item = data.items[index];
-                const itemContent = await this.genContentForList(item, {
+            if (data?.items) {
+                dataItems = data.items.map(item => this.genContentForList(item, {
                     curency_setting,
                     lang,
                     user
-                });
-                dataItems.push(itemContent);
+                }));
             }
             return {
                 count: data.count,
-                items: dataItems,
+                items: await Promise.all(dataItems),
             };
         }
     }
