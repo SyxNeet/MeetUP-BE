@@ -49,14 +49,12 @@ export declare class ToursService extends BaseServiceAbstract<Tour> {
     private readonly service_service;
     private readonly rabbitMqService;
     constructor(tourModel: Model<Tour>, configService: ConfigService, main_repository: ToursRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, content_service: TourContentService, schedule_service: TourScheduleService, price_service: TourPriceService, service_service: TourServiceService, rabbitMqService: RabbitMqService);
-    findAll(filter: ReqTourFilterDto, projection?: string, options?: object): Promise<{
-        count: any;
-        items: any[];
-    }>;
+    findAll(filter: ReqTourFilterDto, projection?: string, options?: object): Promise<any>;
     findOne(id: IdMongodb): Promise<any>;
     findOneBySlug(slug: string): Promise<any>;
     createModify(create_dto: CreateTourDto, user: any): Promise<Tour>;
     update_by(id: IdMongodb, update_dto: UpdateTourDto, user: any): Promise<any>;
+    active(id: IdMongodb, user: any): Promise<Tour>;
     delete(id: IdMongodb, user: any): Promise<boolean>;
     permanentlyDelete(id: IdMongodb, user: any): Promise<boolean>;
     genContentList(tour_before: any, lang: string): Promise<{
@@ -73,6 +71,7 @@ export declare class ToursService extends BaseServiceAbstract<Tour> {
         status: any;
         is_active: any;
         images: any;
+        deleted_at: any;
     }>;
     genContent(id: IdMongodb, lang: string): Promise<any>;
     getTourByTravelType(id: IdMongodb, limit?: number): Promise<any[]>;

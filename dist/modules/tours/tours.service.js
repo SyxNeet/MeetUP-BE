@@ -44,7 +44,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
     }
     async findAll(filter, projection, options) {
         try {
-            const { page, limit, startDate, endDate } = filter;
+            const { page, limit, startDate, endDate, status } = filter;
             let to, from;
             if (!endDate && !!startDate) {
                 to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
@@ -61,103 +61,107 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                 to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
                 from = dayjs(startDate).subtract(1, 'day').hour(16).minute(0).second(0).toDate();
             }
-            const pipeline = [
-                {
+            let pipeline = [];
+            if (status === "all") {
+                pipeline.push({
                     $match: {
                         'deleted_at': null
                     },
-                },
-                {
-                    $lookup: {
-                        from: 'vendors',
-                        localField: 'vendorId',
-                        foreignField: '_id',
-                        as: 'vendorId',
+                });
+            }
+            else if (status === "delete") {
+                pipeline.push({
+                    $match: {
+                        'deleted_at': { $ne: null }
                     },
+                });
+            }
+            pipeline.push({
+                $lookup: {
+                    from: 'vendors',
+                    localField: 'vendorId',
+                    foreignField: '_id',
+                    as: 'vendorId',
                 },
-                {
-                    $unwind: {
-                        path: '$vendorId',
-                        preserveNullAndEmptyArrays: true,
-                    },
+            }, {
+                $unwind: {
+                    path: '$vendorId',
+                    preserveNullAndEmptyArrays: true,
                 },
-                {
-                    $lookup: {
-                        from: 'files',
-                        localField: 'images',
-                        foreignField: '_id',
-                        pipeline: [
-                            {
-                                $lookup: {
-                                    from: 'storages',
-                                    localField: 'storage',
-                                    foreignField: '_id',
-                                    as: 'storage',
-                                },
+            }, {
+                $lookup: {
+                    from: 'files',
+                    localField: 'images',
+                    foreignField: '_id',
+                    pipeline: [
+                        {
+                            $lookup: {
+                                from: 'storages',
+                                localField: 'storage',
+                                foreignField: '_id',
+                                as: 'storage',
                             },
-                            {
-                                $unwind: {
-                                    path: '$storage',
-                                    preserveNullAndEmptyArrays: true,
-                                },
+                        },
+                        {
+                            $unwind: {
+                                path: '$storage',
+                                preserveNullAndEmptyArrays: true,
                             },
-                        ],
-                        as: 'images',
-                    },
+                        },
+                    ],
+                    as: 'images',
                 },
-                {
-                    $lookup: {
-                        from: 'orders',
-                        let: { tourId: "$_id" },
-                        pipeline: [
-                            {
-                                $match: {
-                                    $expr: {
-                                        $and: [
-                                            { $eq: ["$status", "success"] },
-                                            { $eq: ["$product_id", "$$tourId"] },
-                                            { $gte: ["$updated_at", from] },
-                                            { $lte: ["$updated_at", to] },
-                                        ]
-                                    }
-                                },
-                            },
-                            {
-                                $group: {
-                                    _id: "$product_id",
-                                    "total": { $sum: 1 },
-                                    "price": { $sum: "$total" },
-                                    "price_vn": { $sum: "$price.total_convert_vn" },
-                                    "commission": { $sum: "$commission" },
-                                    "pax": { $sum: "$pax" }
+            }, {
+                $lookup: {
+                    from: 'orders',
+                    let: { tourId: "$_id" },
+                    pipeline: [
+                        {
+                            $match: {
+                                $expr: {
+                                    $and: [
+                                        { $eq: ["$status", "success"] },
+                                        { $eq: ["$product_id", "$$tourId"] },
+                                        { $gte: ["$updated_at", from] },
+                                        { $lte: ["$updated_at", to] },
+                                    ]
                                 }
+                            },
+                        },
+                        {
+                            $group: {
+                                _id: "$product_id",
+                                "total": { $sum: 1 },
+                                "price": { $sum: "$total" },
+                                "price_vn": { $sum: "$price.total_convert_vn" },
+                                "commission": { $sum: "$commission" },
+                                "pax": { $sum: "$pax" }
                             }
-                        ],
-                        as: 'revenue',
-                    },
+                        }
+                    ],
+                    as: 'revenue',
                 },
-                {
-                    $unwind: {
-                        path: '$revenue',
-                        preserveNullAndEmptyArrays: true,
-                    },
+            }, {
+                $unwind: {
+                    path: '$revenue',
+                    preserveNullAndEmptyArrays: true,
                 },
-                {
-                    $project: {
-                        vendorId: 1,
-                        price: 1,
-                        commission: 1,
-                        status: true,
-                        created_at: 1,
-                        updated_at: 1,
-                        revenue: 1,
-                        content: 1,
-                        images: 1,
-                        is_active: 1,
-                        is_hot: 1
-                    },
+            }, {
+                $project: {
+                    vendorId: 1,
+                    price: 1,
+                    commission: 1,
+                    status: true,
+                    created_at: 1,
+                    updated_at: 1,
+                    revenue: 1,
+                    content: 1,
+                    images: 1,
+                    is_active: 1,
+                    is_hot: 1,
+                    deleted_at: 1
                 },
-            ];
+            });
             let pipelineData = [];
             let pipelineCount = [];
             const lang = nestjs_i18n_1.I18nContext.current().lang;
@@ -194,14 +198,10 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                 this.tourModel.aggregate(pipelineData),
                 this.tourModel.aggregate(pipelineCount),
             ]);
-            let data = [];
-            for await (const index of dataList) {
-                const info = await this.genContentList(index, lang);
-                data.push(info);
-            }
+            let data = dataList.map(item => this.genContentList(item, lang));
             return {
-                count: count[0].total || 0,
-                items: data
+                count: count[0]?.total || 0,
+                items: await Promise.all(data)
             };
         }
         catch (error) {
@@ -564,6 +564,14 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             throw error;
         }
     }
+    async active(id, user) {
+        try {
+            return this.main_repository.active(id);
+        }
+        catch (error) {
+            throw error;
+        }
+    }
     async delete(id, user) {
         try {
             const ability = this.caslAbilityFactory.createForUser(user);
@@ -620,7 +628,8 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             updated_at: tour_before?.updated_at,
             status: tour_before?.status,
             is_active: tour_before?.is_active,
-            images: tour_before?.images
+            images: tour_before?.images,
+            deleted_at: tour_before?.deleted_at,
         };
     }
     async genContent(id, lang) {

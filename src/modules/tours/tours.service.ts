@@ -63,7 +63,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
         options?: object
     ) {
         try {
-            const { page, limit, startDate, endDate } = filter;
+            const { page, limit, startDate, endDate, status } = filter;
             let to, from;
 
             if (!endDate && !!startDate) {
@@ -79,13 +79,21 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                 to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
                 from = dayjs(startDate).subtract(1, 'day').hour(16).minute(0).second(0).toDate();
             }
-
-            const pipeline: any = [
-                {
+            let pipeline = [];
+            if (status === "all") {
+                pipeline.push({
                     $match: {
                         'deleted_at': null
                     },
-                },
+                })
+            } else if (status === "delete") {
+                pipeline.push({
+                    $match: {
+                        'deleted_at': { $ne: null }
+                    },
+                })
+            }
+            pipeline.push(
                 {
                     $lookup: {
                         from: 'vendors',
@@ -175,10 +183,11 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                         content: 1,
                         images: 1,
                         is_active: 1,
-                        is_hot: 1
+                        is_hot: 1,
+                        deleted_at: 1
                     },
                 },
-            ];
+            );
             let pipelineData: any = [];
             let pipelineCount: any = [];
 
@@ -221,15 +230,15 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                 this.tourModel.aggregate(pipelineData),
                 this.tourModel.aggregate(pipelineCount),
             ]);
-            let data = []
-            for await (const index of dataList) {
-                const info = await this.genContentList(index, lang)
-                data.push(info);
-            }
+            let data = dataList.map(item => this.genContentList(item, lang))
+            // for await (const index of dataList) {
+            //     const info = await this.genContentList(index, lang)
+            //     data.push(info);
+            // }
             return {
-                count: count[0].total || 0,
-                items: data
-            };
+                count: count[0]?.total || 0,
+                items: await Promise.all(data)
+            } as any;
         } catch (error) {
             throw error;
         }
@@ -608,6 +617,14 @@ export class ToursService extends BaseServiceAbstract<Tour> {
         }
     }
 
+    async active(id: IdMongodb, user) {
+        try {
+            return this.main_repository.active(id);
+        } catch (error) {
+            throw error;
+        }
+    }
+
     async delete(id: IdMongodb, user) {
         try {
             const ability = this.caslAbilityFactory.createForUser(user);
@@ -661,7 +678,8 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             updated_at: tour_before?.updated_at,
             status: tour_before?.status,
             is_active: tour_before?.is_active,
-            images: tour_before?.images
+            images: tour_before?.images,
+            deleted_at: tour_before?.deleted_at,
         };
     }
 

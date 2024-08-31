@@ -48,7 +48,7 @@ export class AppCreateOrderDto {
     @IsString()
     email: string;
 
-    @IsNotEmpty()
+    @IsOptional()
     @IsString()
     whatsapp: string;
 
@@ -99,7 +99,7 @@ export class AppCreateOrderWebDto {
     @IsString()
     email: string;
 
-    @IsNotEmpty()
+    @IsOptional()
     @IsString()
     whatsapp: string;
 

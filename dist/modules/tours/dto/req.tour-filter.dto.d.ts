@@ -5,4 +5,5 @@ export declare class ReqTourFilterDto {
     vendorId: string;
     readonly startDate: Date;
     readonly endDate: Date;
+    status: string;
 }

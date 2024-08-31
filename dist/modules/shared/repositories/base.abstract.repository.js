@@ -44,6 +44,12 @@ class BaseRepositoryAbstract {
             .exec();
         return await this.model.findById(id).exec();
     }
+    async active(id) {
+        await this.model
+            .updateOne({ _id: id }, { deleted_at: null }, { new: true })
+            .exec();
+        return await this.model.findById(id).exec();
+    }
     async updateCondition(condition, dto) {
         await this.model
             .updateMany({ ...condition }, dto, { new: true })

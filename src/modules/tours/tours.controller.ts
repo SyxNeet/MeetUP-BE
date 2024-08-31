@@ -10,6 +10,7 @@ import {
     Param,
     Patch,
     Post,
+    Put,
     Query,
     Request,
     UseGuards
@@ -83,6 +84,15 @@ export class ToursController {
         return this.mainService.update_by(id, {
             ...body
         }, req.user);
+    }
+
+    @Put(':id')
+    @ApiBearerAuth()
+    @UseGuards(PoliciesGuard)
+    @CheckPolicies((ability: AppAbility) => ability.can(Action.Update, TourType))
+    @UseGuards(JwtAccessTokenGuard)
+    async activeTour(@Param('id') id: string, @Request() req) {
+        return this.mainService.active(id, req.user);
     }
 
     @Delete(':id')

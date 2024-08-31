@@ -75,6 +75,13 @@ export abstract class BaseRepositoryAbstract<T extends BaseEntity>
     return await this.model.findById(id).exec();
   }
 
+  async active(id: string): Promise<T> {
+    await this.model
+      .updateOne({ _id: id } as any, { deleted_at: null }, { new: true })
+      .exec();
+    return await this.model.findById(id).exec();
+  }
+
   async updateCondition(condition: FilterQuery<T>, dto: Partial<T>): Promise<boolean> {
     await this.model
       .updateMany({ ...condition }, dto, { new: true })

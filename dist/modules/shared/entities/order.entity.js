@@ -200,7 +200,6 @@ __decorate([
 ], Order.prototype, "email", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
-        required: true,
         type: String,
     }),
     __metadata("design:type", String)

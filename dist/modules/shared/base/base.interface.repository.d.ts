@@ -36,4 +36,5 @@ export interface BaseRepositoryInterface<T> {
     updateCondition(condition: FilterQuery<T>, dto: Partial<T>): Promise<boolean>;
     softDelete(id: IdMongodb): Promise<boolean>;
     permanentlyDelete(id: IdMongodb): Promise<boolean>;
+    active(id: IdMongodb): Promise<T>;
 }

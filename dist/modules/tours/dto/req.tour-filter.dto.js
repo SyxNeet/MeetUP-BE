@@ -16,7 +16,7 @@ const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 class ReqTourFilterDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { limit: { required: true, type: () => Number }, page: { required: true, type: () => Number }, name: { required: true, type: () => String }, vendorId: { required: true, type: () => String }, startDate: { required: true, type: () => Date }, endDate: { required: true, type: () => Date } };
+        return { limit: { required: true, type: () => Number }, page: { required: true, type: () => Number }, name: { required: true, type: () => String }, vendorId: { required: true, type: () => String }, startDate: { required: true, type: () => Date }, endDate: { required: true, type: () => Date }, status: { required: true, type: () => String } };
     }
 }
 exports.ReqTourFilterDto = ReqTourFilterDto;
@@ -60,4 +60,9 @@ __decorate([
     (0, class_validator_1.IsDate)(),
     __metadata("design:type", Date)
 ], ReqTourFilterDto.prototype, "endDate", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], ReqTourFilterDto.prototype, "status", void 0);
 //# sourceMappingURL=req.tour-filter.dto.js.map

@@ -50,6 +50,9 @@ let ToursController = class ToursController {
             ...body
         }, req.user);
     }
+    async activeTour(id, req) {
+        return this.mainService.active(id, req.user);
+    }
     async delete(id, req) {
         return this.mainService.delete(id, req.user);
     }
@@ -114,6 +117,19 @@ __decorate([
     __metadata("design:paramtypes", [String, update_tour_dto_1.UpdateTourDto, Object]),
     __metadata("design:returntype", Promise)
 ], ToursController.prototype, "update", null);
+__decorate([
+    (0, common_1.Put)(':id'),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.UseGuards)(Policies_guard_1.PoliciesGuard),
+    (0, Policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Update, tour_type_entity_1.TourType)),
+    (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
+    openapi.ApiResponse({ status: 200, type: require("../shared/entities/tour.entity").Tour }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:returntype", Promise)
+], ToursController.prototype, "activeTour", null);
 __decorate([
     (0, common_1.Delete)(':id'),
     (0, swagger_1.ApiBearerAuth)(),

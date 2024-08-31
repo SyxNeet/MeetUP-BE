@@ -12,6 +12,7 @@ export declare class ToursController {
     GetById(id: IdMongodb): Promise<any>;
     create(body: CreateTourDto, req: any): Promise<Tour>;
     update(id: string, body: UpdateTourDto, req: any): Promise<any>;
+    activeTour(id: string, req: any): Promise<Tour>;
     delete(id: string, req: any): Promise<boolean>;
     permanentlyDelete(id: string, req: any): Promise<boolean>;
 }

@@ -37,4 +37,8 @@ export class ReqTourFilterDto {
     @Type(() => Date)
     @IsDate()
     readonly endDate: Date;
+
+    @IsOptional()
+    @IsString()
+    status: string;
 }

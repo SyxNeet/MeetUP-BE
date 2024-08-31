@@ -33,4 +33,6 @@ export interface BaseRepositoryInterface<T> {
 	softDelete(id: IdMongodb): Promise<boolean>;
 
 	permanentlyDelete(id: IdMongodb): Promise<boolean>;
+
+	active(id: IdMongodb): Promise<T>;
 }

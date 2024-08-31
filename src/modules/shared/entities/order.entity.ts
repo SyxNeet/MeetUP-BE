@@ -174,7 +174,6 @@ export class Order extends BaseEntity {
     email: string
 
     @Prop({
-        required: true,
         type: String,
     })
     whatsapp: string
