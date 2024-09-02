@@ -11,6 +11,7 @@ import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify
 // Import firebase-admin
 import * as admin from 'firebase-admin';
 import { firebase_config } from '@configs/configuration.config';
+import { json as expressJson, urlencoded as expressUrlEncoded } from 'express';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -38,6 +39,8 @@ async function bootstrap() {
   //   prefix: '/public/'
   // });
   app.setGlobalPrefix(`api/${version}`);
+  app.use(expressJson({ limit: '50mb' }));
+  app.use(expressUrlEncoded({ limit: '50mb' }));
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -58,7 +61,7 @@ async function bootstrap() {
     "privateKey": firebase_config.private_key,
     "clientEmail": firebase_config.client_email,
   };
-  
+
   admin.initializeApp({
     credential: admin.credential.cert(firebase_config as any),
     // databaseURL: "https://xxxxx.firebaseio.com",
