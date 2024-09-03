@@ -72,7 +72,7 @@ export class AppOrderService {
                 }
             }
         );
-        if (checkOrderDetail) {
+        if (checkOrderDetail && body?.status !== EStatusOrder.success) {
             return this.updateOrder(checkOrderDetail?._id, body, {
                 curency, user
             });
@@ -88,7 +88,7 @@ export class AppOrderService {
                 type: body?.type,
                 type_pay: body?.type_pay,
                 product_id: body?.product_id,
-                status: EStatusOrder.processing,
+                status: body?.status === EStatusOrder.success ? EStatusOrder.success : EStatusOrder.processing,
                 code: uid(10),
             };
 
@@ -409,7 +409,7 @@ export class AppOrderService {
         }
     }
 
-    async getOrderWeb(code: string,  other) {
+    async getOrderWeb(code: string, other) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
 
@@ -429,7 +429,7 @@ export class AppOrderService {
             throw new NotFoundException();
         }
     }
-    
+
     async getAllOrder(query, user, other) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;

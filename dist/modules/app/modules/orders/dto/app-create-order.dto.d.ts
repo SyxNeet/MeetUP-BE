@@ -11,6 +11,7 @@ export declare class AppCreateOrderDto {
     email: string;
     whatsapp: string;
     messager: string;
+    status: string;
 }
 export declare class AppCreateOrderWebDto {
     date: string;

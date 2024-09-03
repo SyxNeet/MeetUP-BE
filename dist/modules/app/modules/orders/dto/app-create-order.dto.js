@@ -14,7 +14,7 @@ const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class AppCreateOrderDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { date: { required: true, type: () => String, minLength: 10 }, type_pay: { required: true, type: () => String }, type: { required: true, type: () => String }, product_id: { required: true, type: () => String }, line_item: { required: true, type: () => [Object] }, extension: { required: true, type: () => [Object] }, pick_up: { required: true, type: () => String }, address: { required: true, type: () => String }, name: { required: true, type: () => String }, email: { required: true, type: () => String }, whatsapp: { required: true, type: () => String }, messager: { required: true, type: () => String } };
+        return { date: { required: true, type: () => String, minLength: 10 }, type_pay: { required: true, type: () => String }, type: { required: true, type: () => String }, product_id: { required: true, type: () => String }, line_item: { required: true, type: () => [Object] }, extension: { required: true, type: () => [Object] }, pick_up: { required: true, type: () => String }, address: { required: true, type: () => String }, name: { required: true, type: () => String }, email: { required: true, type: () => String }, whatsapp: { required: true, type: () => String }, messager: { required: true, type: () => String }, status: { required: true, type: () => String } };
     }
 }
 exports.AppCreateOrderDto = AppCreateOrderDto;
@@ -79,6 +79,11 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], AppCreateOrderDto.prototype, "messager", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], AppCreateOrderDto.prototype, "status", void 0);
 class AppCreateOrderWebDto {
     static _OPENAPI_METADATA_FACTORY() {
         return { date: { required: true, type: () => String, minLength: 10 }, type_pay: { required: true, type: () => String }, type: { required: true, type: () => String }, product_id: { required: true, type: () => String }, line_item: { required: true, type: () => [Object] }, extension: { required: true, type: () => [Object] }, pick_up: { required: true, type: () => String }, address: { required: true, type: () => String }, name: { required: true, type: () => String }, email: { required: true, type: () => String }, whatsapp: { required: true, type: () => String }, messager: { required: true, type: () => String }, callback: { required: true, type: () => String } };

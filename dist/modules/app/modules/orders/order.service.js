@@ -62,7 +62,7 @@ let AppOrderService = class AppOrderService {
                 updated_at: -1
             }
         });
-        if (checkOrderDetail) {
+        if (checkOrderDetail && body?.status !== status_enum_1.EStatusOrder.success) {
             return this.updateOrder(checkOrderDetail?._id, body, {
                 curency, user
             });
@@ -79,7 +79,7 @@ let AppOrderService = class AppOrderService {
                 type: body?.type,
                 type_pay: body?.type_pay,
                 product_id: body?.product_id,
-                status: status_enum_1.EStatusOrder.processing,
+                status: body?.status === status_enum_1.EStatusOrder.success ? status_enum_1.EStatusOrder.success : status_enum_1.EStatusOrder.processing,
                 code: (0, uid_1.uid)(10),
             };
             const checkProductId = await this.tourService.findOne(body?.product_id);

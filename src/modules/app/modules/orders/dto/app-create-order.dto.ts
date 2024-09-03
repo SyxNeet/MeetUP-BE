@@ -55,6 +55,10 @@ export class AppCreateOrderDto {
     @IsOptional()
     @IsString()
     messager: string;
+
+    @IsOptional()
+    @IsString()
+    status: string;
 }
 
 export class AppCreateOrderWebDto {
