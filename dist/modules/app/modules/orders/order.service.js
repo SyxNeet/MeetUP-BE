@@ -132,6 +132,9 @@ let AppOrderService = class AppOrderService {
                     curency,
                     user
                 });
+                if (body?.status === status_enum_1.EStatusOrder.success) {
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", infoCreate._id);
+                }
                 if (user?.isFirstOrder) {
                     await Promise.all([
                         this.userService.updateFirstDeal(user)
