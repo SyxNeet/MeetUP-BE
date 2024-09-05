@@ -225,9 +225,7 @@ let AppTourService = class AppTourService {
                         searchText: keyword
                     });
                 }
-                reSearch[`content.${lang}.name`] = {
-                    $regex: keyword, $options: 'i'
-                };
+                reSearch["$text"] = { $search: keyword };
             }
             else {
                 if (filter?.travel_type != "all" && filter?.travel_type != "All") {

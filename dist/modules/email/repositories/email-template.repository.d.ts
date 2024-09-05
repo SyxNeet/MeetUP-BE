@@ -22,7 +22,6 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import { Model } from 'mongoose';
 import { EmailTemplateDocument } from '@modules/shared/entities/email-template.entity';
 import { BaseRepositoryAbstract } from '@modules/shared/repositories/base.abstract.repository';

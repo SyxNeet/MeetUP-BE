@@ -22,7 +22,6 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import { CreateVendorDto } from './dto/create-tour-type.dto';
 import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.service';
 import { CaslAbilityFactory } from '@Acl/casl-ability.factory';

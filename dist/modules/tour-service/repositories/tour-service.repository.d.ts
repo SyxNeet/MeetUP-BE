@@ -22,7 +22,6 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import { Model } from 'mongoose';
 import { TourServiceDocument } from '../entities/tour.service.entity';
 import { BaseRepositoryAbstract } from '@modules/shared/repositories/base.abstract.repository';
