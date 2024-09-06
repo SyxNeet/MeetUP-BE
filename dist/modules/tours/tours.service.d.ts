@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { ConfigService } from '@nestjs/config';
 import { Tour } from '../shared/entities/tour.entity';
 import { ToursRepositoryInterface } from './interfaces/tours.interface';
@@ -37,8 +38,12 @@ import { TourServiceService } from '@modules/tour-service/tour-service.service';
 import { RabbitMqService } from '@modules/rabbitmq/rabbitmq.service';
 import { ReqTourFilterDto } from './dto/req.tour-filter.dto';
 import { Model } from 'mongoose';
+import { Lang } from '@modules/langs/entities/lang.entity';
+import { TourContent } from '@modules/shared/entities/tour-content.entity';
 export declare class ToursService extends BaseServiceAbstract<Tour> {
     protected tourModel: Model<Tour>;
+    protected langModel: Model<Lang>;
+    protected tourContentModel: Model<TourContent>;
     private readonly configService;
     private readonly main_repository;
     private caslAbilityFactory;
@@ -47,7 +52,8 @@ export declare class ToursService extends BaseServiceAbstract<Tour> {
     private readonly price_service;
     private readonly service_service;
     private readonly rabbitMqService;
-    constructor(tourModel: Model<Tour>, configService: ConfigService, main_repository: ToursRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, content_service: TourContentService, schedule_service: TourScheduleService, price_service: TourPriceService, service_service: TourServiceService, rabbitMqService: RabbitMqService);
+    private translateClient;
+    constructor(tourModel: Model<Tour>, langModel: Model<Lang>, tourContentModel: Model<TourContent>, configService: ConfigService, main_repository: ToursRepositoryInterface, caslAbilityFactory: CaslAbilityFactory, content_service: TourContentService, schedule_service: TourScheduleService, price_service: TourPriceService, service_service: TourServiceService, rabbitMqService: RabbitMqService);
     findAll(filter: ReqTourFilterDto, projection?: string, options?: object): Promise<any>;
     findOne(id: IdMongodb): Promise<any>;
     findOneBySlug(slug: string): Promise<any>;
@@ -73,5 +79,26 @@ export declare class ToursService extends BaseServiceAbstract<Tour> {
         deleted_at: any;
     }>;
     genContent(id: IdMongodb, lang: string): Promise<any>;
+    genContentParse(data: any, lang: string): Promise<any>;
     getTourByTravelType(id: IdMongodb, limit?: number): Promise<any[]>;
+    createContent({ name, description, content, QandA, tourId, highlight, utilitiesIncluded_input, exclusionUtility_input }: {
+        name: any;
+        description: any;
+        content: any;
+        QandA: any;
+        tourId: any;
+        highlight: any;
+        utilitiesIncluded_input: any;
+        exclusionUtility_input: any;
+    }): Promise<void>;
+    createContentTranslate({ name, description, content, QandA, tourId, highlight, utilitiesIncluded_input, exclusionUtility_input }: {
+        name: any;
+        description: any;
+        content: any;
+        QandA: any;
+        tourId: any;
+        highlight: any;
+        utilitiesIncluded_input: any;
+        exclusionUtility_input: any;
+    }, lang: string, langInsert: string): Promise<void>;
 }

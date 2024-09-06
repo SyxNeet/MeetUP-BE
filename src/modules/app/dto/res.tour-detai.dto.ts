@@ -28,7 +28,7 @@ export class ResTourById {
     highlight: string[]
     tags: string[]
     QandA: any[]
-    infoOther: any[]
+    infoOther: Record<string, any>
     description: any[]
     subtitle: any[]
     lang: any
@@ -45,7 +45,7 @@ export class ResTourById {
     widget_url: string
 
     constructor(tour: Tour, lang: string, default_lang: string, other: any) {
-        const { curency, weather, bookmark, isFirstDeal } = other
+        const { curency, weather, bookmark, isFirstDeal, content } = other
         this.bookmark = bookmark ? bookmark : false
         const transfer = (curency?.transfer ? curency?.transfer : 1)
         this.id = tour._id;
@@ -55,14 +55,12 @@ export class ResTourById {
         } else {
             content_detail_lang = tour?.content.hasOwnProperty(`${lang}`) ? tour?.content[`${lang}`] : tour?.content[`${default_lang}`];
         }
-        this.name = content_detail_lang?.name;
         this.created_at = tour.created_at;
         this.updated_at = tour.updated_at;
         this.max_client = tour.max_client;
         this.min_client = tour.min_client;
         this.numberOfDays = tour.numberOfDays;
         this.numberOfNights = tour.numberOfNights;
-        this.description = content_detail_lang.description
         this.location_go = tour?.location_go.map((item: any) => ({
             name: item.displayName,
             formatted_address: item.formatted_address,
@@ -91,7 +89,7 @@ export class ResTourById {
                 thumnail: tour?.images ? new ImageDtoType(tour?.images[0]) : null,
             }
         });
-       
+
         this.travel_type = tour.travel_type.map((item: any) => {
             return {
                 name: item?.name,
@@ -106,10 +104,11 @@ export class ResTourById {
             }
         }
 
-        this.highlight = content_detail_lang.highlight;
-        this.QandA = content_detail_lang.QandA;
-        this.infoOther = content_detail_lang.infoOther;
-        this.description = content_detail_lang.description;
+        this.name = content?.name ? content?.name : content_detail_lang?.name;
+        this.highlight = content?.highlight ? content?.highlight : content_detail_lang.highlight;
+        this.QandA = content?.QandA ? content?.QandA : content_detail_lang.QandA;
+        this.description = content?.description ? content?.description : content_detail_lang.description;
+        this.infoOther = tour.infoOther;
 
         if (other?.schedule_beforce) {
             this.schedules = other?.schedule_beforce.map((i: any) => {
@@ -144,7 +143,7 @@ export class ResTourById {
                 } else {
                     content_detail_price_lang = content_detail_price?.content.hasOwnProperty(`${lang}`) ? content_detail_price?.content[`${lang}`] : content_detail_price?.content[`${default_lang}`];
                 }
-               
+
                 if (isGroupPrice != true && i?.children) {
                     isGroupPrice = true
                 }
@@ -186,7 +185,7 @@ export class ResTourById {
         this.trip_advisor_url = tour?.trip_advisor_url
         this.widget_url = tour?.widget_url
         this.subtitle = []
-        
+
         // this.subtitle = [
         // {
         //     title: "Discount 10%",
@@ -269,9 +268,9 @@ export class ResTourById {
         this.price = tour?.price * transfer;
         this.symbol = curency?.symbol ? curency?.symbol : "$"
         const checkIsExist = this.travel_type.find((element) => element?.is_discount == false)
-        if(!checkIsExist && other?.isFirstDeal == true){
+        if (!checkIsExist && other?.isFirstDeal == true) {
             this.isDiscount = true
-        }else{
+        } else {
             this.isDiscount = false
         }
 

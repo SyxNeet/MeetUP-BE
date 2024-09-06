@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { Model } from 'mongoose';
 import { OrderRepositoryInterface } from '../interfaces/order.interface';
 import { OrderDocument } from '@modules/shared/entities/order.entity';

@@ -37,6 +37,7 @@ const order_module_1 = require("../orders/order.module");
 const tripadvisor_module_1 = require("../../../tripadvisor/tripadvisor.module");
 const location_module_1 = require("../locations/location.module");
 const auth_module_1 = require("../../../auth/auth.module");
+const tour_content_entity_1 = require("../../../shared/entities/tour-content.entity");
 let AppTourModule = class AppTourModule {
 };
 exports.AppTourModule = AppTourModule;
@@ -65,6 +66,10 @@ exports.AppTourModule = AppTourModule = __decorate([
                     name: history_search_entity_1.HistorySearch.name,
                     useFactory: history_search_entity_1.HistorySearchSchemaFactory,
                 },
+                {
+                    name: tour_content_entity_1.TourContent.name,
+                    useFactory: tour_content_entity_1.TourContentSchemaFactory,
+                }
             ]),
             axios_1.HttpModule,
             tours_module_1.ToursModule,

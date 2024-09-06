@@ -16,7 +16,7 @@ const mongoose_1 = require("@nestjs/mongoose");
 const mongoose_2 = require("mongoose");
 let Lang = class Lang extends base_entity_1.BaseEntity {
     static _OPENAPI_METADATA_FACTORY() {
-        return { slug: { required: true, type: () => String }, name: { required: true, type: () => String }, icon: { required: true, type: () => String }, is_default: { required: true, type: () => Boolean }, author: { required: true, type: () => Object } };
+        return { slug: { required: true, type: () => String }, name: { required: true, type: () => String }, icon: { required: true, type: () => String }, translate: { required: true, type: () => String }, is_default: { required: true, type: () => Boolean }, author: { required: true, type: () => Object } };
     }
 };
 exports.Lang = Lang;
@@ -32,6 +32,10 @@ __decorate([
     (0, mongoose_1.Prop)(),
     __metadata("design:type", String)
 ], Lang.prototype, "icon", void 0);
+__decorate([
+    (0, mongoose_1.Prop)(),
+    __metadata("design:type", String)
+], Lang.prototype, "translate", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         default: false

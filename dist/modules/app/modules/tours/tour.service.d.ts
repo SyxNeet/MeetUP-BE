@@ -1,3 +1,28 @@
+/// <reference types="mongoose/types/aggregate" />
+/// <reference types="mongoose/types/callback" />
+/// <reference types="mongoose/types/collection" />
+/// <reference types="mongoose/types/connection" />
+/// <reference types="mongoose/types/cursor" />
+/// <reference types="mongoose/types/document" />
+/// <reference types="mongoose/types/error" />
+/// <reference types="mongoose/types/expressions" />
+/// <reference types="mongoose/types/helpers" />
+/// <reference types="mongoose/types/middlewares" />
+/// <reference types="mongoose/types/indexes" />
+/// <reference types="mongoose/types/models" />
+/// <reference types="mongoose/types/mongooseoptions" />
+/// <reference types="mongoose/types/pipelinestage" />
+/// <reference types="mongoose/types/populate" />
+/// <reference types="mongoose/types/query" />
+/// <reference types="mongoose/types/schemaoptions" />
+/// <reference types="mongoose/types/schematypes" />
+/// <reference types="mongoose/types/session" />
+/// <reference types="mongoose/types/types" />
+/// <reference types="mongoose/types/utility" />
+/// <reference types="mongoose/types/validation" />
+/// <reference types="mongoose/types/virtuals" />
+/// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { ResTourStyleList } from '@modules/app/dto/res.search.dto';
 import { ResTourById } from '@modules/app/dto/res.tour-detai.dto';
 import { RelatedDto, SearchDto } from '@modules/app/dto/search.dto';
@@ -17,6 +42,7 @@ import { Cache } from 'cache-manager';
 import { QuerySettingFilter, SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { GoogleMapService } from '@modules/google-map/google-map.service';
 import { SearchFilterDto } from './dto/req.filter.dto';
+import { Model } from 'mongoose';
 import { Tour } from '@modules/shared/entities/tour.entity';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { ResGiftByTourId } from '../gifts/dto/res.gift';
@@ -25,7 +51,10 @@ import { RecentlViewedRepositoryInterface } from './interfaces/recentl-viewed.in
 import { HistorySearchRepositoryInterface } from './interfaces/history-search.interface';
 import { AppOrderService } from '../orders/order.service';
 import { AppLocationService } from '../locations/location.service';
+import { TourContent } from '@modules/shared/entities/tour-content.entity';
 export declare class AppTourService {
+    protected tourModel: Model<Tour>;
+    protected tourContentModel: Model<TourContent>;
     private readonly main_repository;
     private readonly travel_tour_repository;
     private readonly gift_repository;
@@ -44,7 +73,7 @@ export declare class AppTourService {
     private readonly order_service;
     private readonly location_service;
     private cacheService;
-    constructor(main_repository: ToursRepositoryInterface, travel_tour_repository: TravelTypeRepositoryInterface, gift_repository: GiftRepositoryInterface, recentlViewed_repository: RecentlViewedRepositoryInterface, historySearch_repository: HistorySearchRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, google_map_service: GoogleMapService, order_service: AppOrderService, location_service: AppLocationService, cacheService: Cache);
+    constructor(tourModel: Model<Tour>, tourContentModel: Model<TourContent>, main_repository: ToursRepositoryInterface, travel_tour_repository: TravelTypeRepositoryInterface, gift_repository: GiftRepositoryInterface, recentlViewed_repository: RecentlViewedRepositoryInterface, historySearch_repository: HistorySearchRepositoryInterface, tourService: ToursService, configService: ConfigService, schedule_service: TourScheduleService, price_service: TourPriceService, review_service: ToursReviewService, service_service: TourServiceService, curency_service: CurencyService, weather_service: ToursWeatherService, bookmark_service: BookmarkService, google_map_service: GoogleMapService, order_service: AppOrderService, location_service: AppLocationService, cacheService: Cache);
     getTourSettingsFillter(query: QuerySettingFilter): Promise<unknown>;
     getTourFilter(query: SearchFilterDto, other: any): Promise<{
         count: number;
@@ -94,9 +123,10 @@ export declare class AppTourService {
         location?: undefined;
     }>;
     genContent(id: IdMongodb, other: any): Promise<ResTourStyleList>;
-    genContentForList(item: Tour, { curency_setting, lang, user }: {
+    genContentForList(item: any, { curency_setting, lang, user, content }: {
         curency_setting: any;
         lang: any;
         user: any;
+        content?: any;
     }): Promise<ResTourStyleList>;
 }

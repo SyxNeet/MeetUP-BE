@@ -3,8 +3,8 @@ import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.serv
 import { IdMongodb } from '@modules/shared/types/common.type';
 import { CreateTourContentDto } from './dto/create-content.dto';
 import { UpdateTourContentDto } from './dto/update-content.dto';
-import { TourContent } from './entities/tour.content.entity';
 import { TourContentRepositoryInterface } from './interfaces/tour.content.interface';
+import { TourContent } from '@modules/shared/entities/tour-content.entity';
 export declare class TourContentService extends BaseServiceAbstract<TourContent> {
     private readonly main_repository;
     private caslAbilityFactory;

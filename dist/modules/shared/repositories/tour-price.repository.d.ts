@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { TourPriceDocument } from '@modules/tour-prices/entities/tour.price.entity';
 import { TourPriceRepositoryInterface } from '@modules/tour-prices/interfaces/tour-price.interface';
 import { Model } from 'mongoose';

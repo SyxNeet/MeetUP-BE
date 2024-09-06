@@ -21,7 +21,6 @@ const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
 const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard");
 const create_tour_dto_1 = require("./dto/create-tour.dto");
-const update_tour_dto_1 = require("./dto/update-tour.dto");
 const tours_service_1 = require("./tours.service");
 const req_tour_filter_dto_1 = require("./dto/req.tour-filter.dto");
 let ToursController = class ToursController {
@@ -114,7 +113,7 @@ __decorate([
     __param(1, (0, common_1.Body)()),
     __param(2, (0, common_1.Request)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, update_tour_dto_1.UpdateTourDto, Object]),
+    __metadata("design:paramtypes", [String, create_tour_dto_1.CreateTourDto, Object]),
     __metadata("design:returntype", Promise)
 ], ToursController.prototype, "update", null);
 __decorate([

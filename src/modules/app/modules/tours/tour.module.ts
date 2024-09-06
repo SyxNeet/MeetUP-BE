@@ -34,6 +34,7 @@ import { AppOrderModule } from '../orders/order.module';
 import { TripadvisorModule } from '@modules/tripadvisor/tripadvisor.module';
 import { AppLocationModule } from '../locations/location.module';
 import { AuthModule } from '@modules/auth/auth.module';
+import { TourContent, TourContentSchemaFactory } from '@modules/shared/entities/tour-content.entity';
 
 @Module({
     imports: [
@@ -59,6 +60,10 @@ import { AuthModule } from '@modules/auth/auth.module';
                 name: HistorySearch.name,
                 useFactory: HistorySearchSchemaFactory,
             },
+            {
+                name: TourContent.name,
+                useFactory: TourContentSchemaFactory,
+            }
         ]),
         HttpModule,
         ToursModule,

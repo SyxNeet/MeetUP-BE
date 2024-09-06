@@ -1,4 +1,4 @@
-import { Lang, LangSchema } from '@modules/langs/entities/lang.entity';
+import { Lang, LangSchema, LangSchemaFactory } from '@modules/langs/entities/lang.entity';
 import { Image, ImageSchema } from '@modules/shared/entities/images.schema';
 import { TourRepository } from '@modules/shared/repositories/tour.repository';
 import { TourContentModule } from '@modules/tour-content/tour.content.module';
@@ -8,7 +8,6 @@ import { TourServiceModule } from '@modules/tour-service/tour-service.module';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule, getModelToken } from '@nestjs/mongoose';
-import { TourContent, TourContentSchema } from '../tour-content/entities/tour.content.entity';
 import { TourHighlight, TourHighlightSchema } from '../tour-higlights/entities/tour.highlight.entity';
 import { TourType, TourTypeSchema } from '../tour-type/entities/tour.type.entity';
 import { Tour, TourSchemaFactory } from '../shared/entities/tour.entity';
@@ -18,6 +17,7 @@ import { Gift, GiftSchema } from '@modules/shared/entities/gift.entity';
 import { RabbitMqModule } from '@modules/rabbitmq/rabbitmq.module';
 import { TripadvisorModule } from '@modules/tripadvisor/tripadvisor.module';
 import { EmailModule } from '@modules/email/email.module';
+import { TourContent, TourContentSchema, TourContentSchemaFactory } from '@modules/shared/entities/tour-content.entity';
 
 @Module({
     imports: [
@@ -43,6 +43,14 @@ import { EmailModule } from '@modules/email/email.module';
                     ]),
                 ],
             },
+            {
+                name: Lang.name,
+                useFactory: LangSchemaFactory,
+            },
+            {
+                name: TourContent.name,
+                useFactory: TourContentSchemaFactory,
+            }
         ]),
         TourContentModule,
         TourScheduleModule,

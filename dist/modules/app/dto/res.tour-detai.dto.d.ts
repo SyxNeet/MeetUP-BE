@@ -25,7 +25,7 @@ export declare class ResTourById {
     highlight: string[];
     tags: string[];
     QandA: any[];
-    infoOther: any[];
+    infoOther: Record<string, any>;
     description: any[];
     subtitle: any[];
     lang: any;

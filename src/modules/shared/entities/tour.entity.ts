@@ -130,6 +130,12 @@ export class Tour extends BaseEntity {
     @Type(() => TravelType)
     travel_type: TravelType[]
 
+    @Prop({
+        type: SchemaTypes.Mixed,
+        required: true
+    })
+    infoOther: Record<string, any>;
+
     @Prop()
     utilitiesIncluded: string[];
 

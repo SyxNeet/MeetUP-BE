@@ -31,7 +31,7 @@ export class ResTourStyleList {
 
     constructor(tour: Tour, lang: string, default_lang: string, extend: any) {
 
-        const { curency, price, bookmark, gift } = extend
+        const { curency, price, bookmark, gift, content } = extend
         const transfer = (curency?.transfer ? curency?.transfer : 1)
         const itemPrice = price ? price : 0
         this.bookmark = bookmark ? bookmark : false
@@ -42,7 +42,7 @@ export class ResTourStyleList {
         } else {
             content_detail_lang = tour?.content.hasOwnProperty(`${lang}`) ? tour?.content[`${lang}`] : tour?.content[`${default_lang}`];
         }
-        this.name = content_detail_lang?.name;
+        this.name = content?.name ? content?.name : content_detail_lang?.name;
         this.slug = tour.slug;
         this.created_at = tour.created_at;
         this.updated_at = tour.updated_at;

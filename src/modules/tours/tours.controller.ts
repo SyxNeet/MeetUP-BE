@@ -80,7 +80,7 @@ export class ToursController {
     @UseGuards(PoliciesGuard)
     @CheckPolicies((ability: AppAbility) => ability.can(Action.Update, TourType))
     @UseGuards(JwtAccessTokenGuard)
-    async update(@Param('id') id: string, @Body() body: UpdateTourDto, @Request() req) {
+    async update(@Param('id') id: string, @Body() body: CreateTourDto, @Request() req) {
         return this.mainService.update_by(id, {
             ...body
         }, req.user);

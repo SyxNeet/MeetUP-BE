@@ -5,7 +5,7 @@ const openapi = require("@nestjs/swagger");
 const image_dto_1 = require("../../shared/dto/image.dto");
 class ResTourById {
     constructor(tour, lang, default_lang, other) {
-        const { curency, weather, bookmark, isFirstDeal } = other;
+        const { curency, weather, bookmark, isFirstDeal, content } = other;
         this.bookmark = bookmark ? bookmark : false;
         const transfer = (curency?.transfer ? curency?.transfer : 1);
         this.id = tour._id;
@@ -16,14 +16,12 @@ class ResTourById {
         else {
             content_detail_lang = tour?.content.hasOwnProperty(`${lang}`) ? tour?.content[`${lang}`] : tour?.content[`${default_lang}`];
         }
-        this.name = content_detail_lang?.name;
         this.created_at = tour.created_at;
         this.updated_at = tour.updated_at;
         this.max_client = tour.max_client;
         this.min_client = tour.min_client;
         this.numberOfDays = tour.numberOfDays;
         this.numberOfNights = tour.numberOfNights;
-        this.description = content_detail_lang.description;
         this.location_go = tour?.location_go.map((item) => ({
             name: item.displayName,
             formatted_address: item.formatted_address,
@@ -65,10 +63,11 @@ class ResTourById {
                 id: tour?.travel_type[0]?.id
             };
         }
-        this.highlight = content_detail_lang.highlight;
-        this.QandA = content_detail_lang.QandA;
-        this.infoOther = content_detail_lang.infoOther;
-        this.description = content_detail_lang.description;
+        this.name = content?.name ? content?.name : content_detail_lang?.name;
+        this.highlight = content?.highlight ? content?.highlight : content_detail_lang.highlight;
+        this.QandA = content?.QandA ? content?.QandA : content_detail_lang.QandA;
+        this.description = content?.description ? content?.description : content_detail_lang.description;
+        this.infoOther = tour.infoOther;
         if (other?.schedule_beforce) {
             this.schedules = other?.schedule_beforce.map((i) => {
                 const content_detail_schedules = i.toJSON();
@@ -214,7 +213,7 @@ class ResTourById {
         }
     }
     static _OPENAPI_METADATA_FACTORY() {
-        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, google_map_url: { required: true, type: () => Object }, trip_advisor_url: { required: true, type: () => String }, extra_service: { required: true, type: () => String }, schedules: { required: true, type: () => Object }, video: { required: true, type: () => String }, highlight: { required: true, type: () => [String] }, tags: { required: true, type: () => [String] }, QandA: { required: true, type: () => [Object] }, infoOther: { required: true, type: () => [Object] }, description: { required: true, type: () => [Object] }, subtitle: { required: true, type: () => [Object] }, lang: { required: true, type: () => Object }, overview: { required: true, type: () => Object }, prices: { required: true, type: () => Object }, included: { required: true, type: () => [Object] }, symbol: { required: true, type: () => String }, countReview: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number }, bookmark: { required: true, type: () => Boolean }, video_url: { required: true, type: () => String }, isDiscount: { required: true, type: () => Boolean }, widget_url: { required: true, type: () => String } };
+        return { id: { required: true, type: () => Object }, name: { required: true, type: () => String }, created_at: { required: true, type: () => Date }, updated_at: { required: true, type: () => Date }, location_go: { required: true, type: () => Object }, destination: { required: true, type: () => Object }, max_client: { required: true, type: () => Number }, min_client: { required: true, type: () => Number }, numberOfDays: { required: true, type: () => Number }, numberOfNights: { required: true, type: () => Number }, images: { required: true, type: () => [Object] }, weather: { required: true, type: () => Object }, shortVideo: { required: true, type: () => [Object] }, travel_type: { required: true, type: () => [Object] }, cat: { required: true, type: () => Object }, rate: { required: true, type: () => Number }, google_map_url: { required: true, type: () => Object }, trip_advisor_url: { required: true, type: () => String }, extra_service: { required: true, type: () => String }, schedules: { required: true, type: () => Object }, video: { required: true, type: () => String }, highlight: { required: true, type: () => [String] }, tags: { required: true, type: () => [String] }, QandA: { required: true, type: () => [Object] }, infoOther: { required: true, type: () => Object }, description: { required: true, type: () => [Object] }, subtitle: { required: true, type: () => [Object] }, lang: { required: true, type: () => Object }, overview: { required: true, type: () => Object }, prices: { required: true, type: () => Object }, included: { required: true, type: () => [Object] }, symbol: { required: true, type: () => String }, countReview: { required: true, type: () => Number }, price: { required: true, type: () => Number }, salePrice: { required: true, type: () => Number }, bookmark: { required: true, type: () => Boolean }, video_url: { required: true, type: () => String }, isDiscount: { required: true, type: () => Boolean }, widget_url: { required: true, type: () => String } };
     }
 }
 exports.ResTourById = ResTourById;

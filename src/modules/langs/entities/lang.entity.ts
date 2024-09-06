@@ -26,6 +26,9 @@ export class Lang extends BaseEntity {
   @Prop()
   icon: string;
 
+  @Prop()
+  translate: string; 
+
   @Prop({
     default: false
   })

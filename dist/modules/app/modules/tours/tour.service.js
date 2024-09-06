@@ -30,13 +30,20 @@ const nestjs_i18n_1 = require("nestjs-i18n");
 const req_autocomplate_dto_1 = require("./dto/req.autocomplate.dto");
 const google_map_service_1 = require("../../../google-map/google-map.service");
 const req_filter_dto_1 = require("./dto/req.filter.dto");
+const mongoose_1 = require("mongoose");
+const tour_entity_1 = require("../../../shared/entities/tour.entity");
 const image_dto_1 = require("../../../shared/dto/image.dto");
 const res_gift_1 = require("../gifts/dto/res.gift");
 const res_gift_dto_1 = require("./dto/res.gift.dto");
 const order_service_1 = require("../orders/order.service");
 const location_service_1 = require("../locations/location.service");
+const mongoose_2 = require("@nestjs/mongoose");
+const tour_content_entity_1 = require("../../../shared/entities/tour-content.entity");
+const slugify_1 = require("slugify");
 let AppTourService = class AppTourService {
-    constructor(main_repository, travel_tour_repository, gift_repository, recentlViewed_repository, historySearch_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, order_service, location_service, cacheService) {
+    constructor(tourModel, tourContentModel, main_repository, travel_tour_repository, gift_repository, recentlViewed_repository, historySearch_repository, tourService, configService, schedule_service, price_service, review_service, service_service, curency_service, weather_service, bookmark_service, google_map_service, order_service, location_service, cacheService) {
+        this.tourModel = tourModel;
+        this.tourContentModel = tourContentModel;
         this.main_repository = main_repository;
         this.travel_tour_repository = travel_tour_repository;
         this.gift_repository = gift_repository;
@@ -225,25 +232,48 @@ let AppTourService = class AppTourService {
                         searchText: keyword
                     });
                 }
-                reSearch["$text"] = { $search: keyword };
+                const searchContext = {
+                    keysearch: { $regex: new RegExp((0, slugify_1.default)(keyword.toLowerCase() || "", ""), 'i') },
+                    lang,
+                    deleted_at: null
+                };
+                const [data, count] = await Promise.all([
+                    this.tourContentModel.find(searchContext, null, options).populate("tourId"),
+                    this.tourContentModel.countDocuments(searchContext)
+                ]);
+                if (data) {
+                    dataItems = data.map(item => this.genContentForList(item.tourId, {
+                        curency_setting,
+                        lang,
+                        user,
+                        content: {
+                            name: item?.name,
+                            content: item?.content
+                        }
+                    }));
+                }
+                return {
+                    count: count,
+                    items: await Promise.all(dataItems),
+                };
             }
             else {
                 if (filter?.travel_type != "all" && filter?.travel_type != "All") {
                     reSearch.travel_type = filter?.travel_type;
                 }
+                const data = await this.main_repository.findAll(reSearch, null, options);
+                if (data?.items) {
+                    dataItems = data.items.map(item => this.genContentForList(item, {
+                        curency_setting,
+                        lang,
+                        user
+                    }));
+                }
+                return {
+                    count: data.count,
+                    items: await Promise.all(dataItems),
+                };
             }
-            const data = await this.main_repository.findAll(reSearch, null, options);
-            if (data?.items) {
-                dataItems = data.items.map(item => this.genContentForList(item, {
-                    curency_setting,
-                    lang,
-                    user
-                }));
-            }
-            return {
-                count: data.count,
-                items: await Promise.all(dataItems),
-            };
         }
     }
     async getTourByTravelTour(id, body, other) {
@@ -370,13 +400,17 @@ let AppTourService = class AppTourService {
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const data = await this.main_repository.findOneById(id);
         const curency_setting = await this.curency_service.serviceGetOne(curency);
-        const [schedule_beforce, price_before, service_before, weather, bookmark, checkIsFirstDeal] = await Promise.all([
+        const [schedule_beforce, price_before, service_before, weather, bookmark, checkIsFirstDeal, content] = await Promise.all([
             this.schedule_service.findByLangAndTourId(id),
             this.price_service.findByLangAndTourId(id),
             this.service_service.findByLangAndTourId(id),
             this.weather_service.getTourWeatherById(id),
             this.bookmark_service.serviceCheckBookmark(id, user),
-            this.order_service.getIsFirstDeal(user)
+            this.order_service.getIsFirstDeal(user),
+            this.tourContentModel.findOne({
+                tourId: data._id,
+                lang: lang
+            })
         ]);
         const recentlViewedCheck = await this.recentlViewed_repository.findOneByCondition({
             userId: user?._id,
@@ -401,6 +435,7 @@ let AppTourService = class AppTourService {
             curency: curency_setting,
             weather,
             bookmark,
+            content,
             isFirstDeal: checkIsFirstDeal
         });
     }
@@ -408,18 +443,25 @@ let AppTourService = class AppTourService {
         const { curency, user } = other;
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
-        const data = await this.main_repository.findOneByCondition({
+        const data = await this.tourModel.findOne({
             slug: slug
         });
         const curency_setting = await this.curency_service.serviceGetOne(curency);
+        if (!data) {
+            throw new common_1.NotFoundException();
+        }
         const id = data.id;
-        const [schedule_beforce, price_before, service_before, weather, bookmark, checkIsFirstDeal] = await Promise.all([
+        const [schedule_beforce, price_before, service_before, weather, bookmark, checkIsFirstDeal, content] = await Promise.all([
             this.schedule_service.findByLangAndTourId(id),
             this.price_service.findByLangAndTourId(id),
             this.service_service.findByLangAndTourId(id),
             this.weather_service.getTourWeatherById(id),
             this.bookmark_service.serviceCheckBookmark(id, user),
-            this.order_service.getIsFirstDeal(user)
+            this.order_service.getIsFirstDeal(user),
+            this.tourContentModel.findOne({
+                tourId: data._id,
+                lang: lang
+            })
         ]);
         const recentlViewedCheck = await this.recentlViewed_repository.findOneByCondition({
             userId: user?._id,
@@ -444,6 +486,7 @@ let AppTourService = class AppTourService {
             curency: curency_setting,
             weather,
             bookmark,
+            content,
             isFirstDeal: checkIsFirstDeal
         });
     }
@@ -647,7 +690,7 @@ let AppTourService = class AppTourService {
             user
         });
     }
-    async genContentForList(item, { curency_setting, lang, user }) {
+    async genContentForList(item, { curency_setting, lang, user, content = null }) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const [weatherData, bookmark, listGift] = await Promise.all([
             this.weather_service.getTourWeatherByLocation(item?.destination?.location?.latitude, item?.destination?.location?.longitude),
@@ -661,6 +704,7 @@ let AppTourService = class AppTourService {
             curency: curency_setting,
             price: item?.price,
             bookmark,
+            content,
             gift: listGift ? listGift.map(item => new res_gift_dto_1.ResGiftInListTour(item, lang, default_lang)) : []
         });
     }
@@ -668,13 +712,16 @@ let AppTourService = class AppTourService {
 exports.AppTourService = AppTourService;
 exports.AppTourService = AppTourService = __decorate([
     (0, common_1.Injectable)(),
-    __param(0, (0, common_1.Inject)('ToursRepositoryInterface')),
-    __param(1, (0, common_1.Inject)('TravelTypeRepositoryInterface')),
-    __param(2, (0, common_1.Inject)('GiftRepositoryInterface')),
-    __param(3, (0, common_1.Inject)('RecentlViewedRepositoryInterface')),
-    __param(4, (0, common_1.Inject)('HistorySearchRepositoryInterface')),
-    __param(17, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
-    __metadata("design:paramtypes", [Object, Object, Object, Object, Object, tours_service_1.ToursService,
+    __param(0, (0, mongoose_2.InjectModel)(tour_entity_1.Tour.name)),
+    __param(1, (0, mongoose_2.InjectModel)(tour_content_entity_1.TourContent.name)),
+    __param(2, (0, common_1.Inject)('ToursRepositoryInterface')),
+    __param(3, (0, common_1.Inject)('TravelTypeRepositoryInterface')),
+    __param(4, (0, common_1.Inject)('GiftRepositoryInterface')),
+    __param(5, (0, common_1.Inject)('RecentlViewedRepositoryInterface')),
+    __param(6, (0, common_1.Inject)('HistorySearchRepositoryInterface')),
+    __param(19, (0, common_1.Inject)(cache_manager_1.CACHE_MANAGER)),
+    __metadata("design:paramtypes", [mongoose_1.Model,
+        mongoose_1.Model, Object, Object, Object, Object, Object, tours_service_1.ToursService,
         config_1.ConfigService,
         tour_schedule_service_1.TourScheduleService,
         tour_price_service_1.TourPriceService,

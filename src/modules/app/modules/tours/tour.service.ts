@@ -24,7 +24,7 @@ import { uid } from 'uid';
 import { APP_TOUR_FILTER_SETTING, QuerySettingFilter, SearchAutoCompalteDto } from './dto/req.autocomplate.dto';
 import { GoogleMapService } from '@modules/google-map/google-map.service';
 import { ESort, ESumbol, SearchFilterDto } from './dto/req.filter.dto';
-import { QueryOptions } from 'mongoose';
+import { Model, QueryOptions } from 'mongoose';
 import { Tour } from '@modules/shared/entities/tour.entity';
 import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { ImageDtoType } from '@modules/shared/dto/image.dto';
@@ -35,10 +35,17 @@ import { RecentlViewedRepositoryInterface } from './interfaces/recentl-viewed.in
 import { HistorySearchRepositoryInterface } from './interfaces/history-search.interface';
 import { AppOrderService } from '../orders/order.service';
 import { AppLocationService } from '../locations/location.service';
+import { InjectModel } from '@nestjs/mongoose';
+import { TourContent } from '@modules/shared/entities/tour-content.entity';
+import slugify from 'slugify';
 
 @Injectable()
 export class AppTourService {
     constructor(
+        @InjectModel(Tour.name)
+        protected tourModel: Model<Tour>,
+        @InjectModel(TourContent.name)
+        protected tourContentModel: Model<TourContent>,
         @Inject('ToursRepositoryInterface')
         private readonly main_repository: ToursRepositoryInterface,
         @Inject('TravelTypeRepositoryInterface')
@@ -249,24 +256,48 @@ export class AppTourService {
                         searchText: keyword
                     })
                 }
-                
-                reSearch["$text"] = { $search: keyword}
+
+                // reSearch["$text"] = { $search: keyword }
+                const searchContext = {
+                    keysearch: { $regex: new RegExp(slugify(keyword.toLowerCase() || "", ""), 'i') },
+                    lang,
+                    deleted_at: null
+                }
+                const [data, count] = await Promise.all([
+                    this.tourContentModel.find(searchContext, null, options).populate("tourId"),
+                    this.tourContentModel.countDocuments(searchContext)
+                ])
+                if (data) {
+                    dataItems = data.map(item => this.genContentForList(item.tourId, {
+                        curency_setting,
+                        lang,
+                        user,
+                        content: {
+                            name: item?.name,
+                            content: item?.content
+                        }
+                    }))
+                }
+                return {
+                    count: count,
+                    items: await Promise.all(dataItems),
+                }
             } else {
                 if (filter?.travel_type != "all" && filter?.travel_type != "All") {
                     reSearch.travel_type = filter?.travel_type;
                 }
-            }
-            const data = await this.main_repository.findAll(reSearch, null, options)
-            if (data?.items) {
-                dataItems = data.items.map(item => this.genContentForList(item, {
-                    curency_setting,
-                    lang,
-                    user
-                }))
-            }
-            return {
-                count: data.count,
-                items: await Promise.all(dataItems),
+                const data = await this.main_repository.findAll(reSearch, null, options)
+                if (data?.items) {
+                    dataItems = data.items.map(item => this.genContentForList(item, {
+                        curency_setting,
+                        lang,
+                        user
+                    }))
+                }
+                return {
+                    count: data.count,
+                    items: await Promise.all(dataItems),
+                }
             }
         }
     }
@@ -429,7 +460,8 @@ export class AppTourService {
             service_before,
             weather,
             bookmark,
-            checkIsFirstDeal
+            checkIsFirstDeal,
+            content
         ] = await Promise.all([
             // this.content_service.findByLangAndTourId(tour_before._id, lang),
             this.schedule_service.findByLangAndTourId(id),
@@ -437,7 +469,11 @@ export class AppTourService {
             this.service_service.findByLangAndTourId(id),
             this.weather_service.getTourWeatherById(id),
             this.bookmark_service.serviceCheckBookmark(id, user),
-            this.order_service.getIsFirstDeal(user)
+            this.order_service.getIsFirstDeal(user),
+            this.tourContentModel.findOne({
+                tourId: data._id,
+                lang: lang
+            })
         ]);
         // kiem tra xem co phai don dau tien ko
         const recentlViewedCheck = await this.recentlViewed_repository.findOneByCondition({
@@ -462,6 +498,7 @@ export class AppTourService {
             curency: curency_setting,
             weather,
             bookmark,
+            content,
             isFirstDeal: checkIsFirstDeal
         })
     }
@@ -473,10 +510,13 @@ export class AppTourService {
         const { curency, user } = other
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
-        const data = await this.main_repository.findOneByCondition({
+        const data = await this.tourModel.findOne({
             slug: slug
         })
         const curency_setting = await this.curency_service.serviceGetOne(curency);
+        if(!data){
+            throw new NotFoundException()
+        }
         const id = data.id
         const [
             // content_before,
@@ -485,7 +525,8 @@ export class AppTourService {
             service_before,
             weather,
             bookmark,
-            checkIsFirstDeal
+            checkIsFirstDeal,
+            content
         ] = await Promise.all([
             // this.content_service.findByLangAndTourId(tour_before._id, lang),
             this.schedule_service.findByLangAndTourId(id),
@@ -493,7 +534,11 @@ export class AppTourService {
             this.service_service.findByLangAndTourId(id),
             this.weather_service.getTourWeatherById(id),
             this.bookmark_service.serviceCheckBookmark(id, user),
-            this.order_service.getIsFirstDeal(user)
+            this.order_service.getIsFirstDeal(user),
+            this.tourContentModel.findOne({
+                tourId: data._id,
+                lang: lang
+            })
         ]);
         // kiem tra xem co phai don dau tien ko
         const recentlViewedCheck = await this.recentlViewed_repository.findOneByCondition({
@@ -518,6 +563,7 @@ export class AppTourService {
             curency: curency_setting,
             weather,
             bookmark,
+            content,
             isFirstDeal: checkIsFirstDeal
         })
     }
@@ -758,13 +804,13 @@ export class AppTourService {
         })
     }
 
-    async genContentForList(item: Tour, {
+    async genContentForList(item, {
         curency_setting,
         lang,
-        user
+        user,
+        content = null
     }) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-
         const [
             weatherData
             , bookmark
@@ -781,6 +827,7 @@ export class AppTourService {
             curency: curency_setting,
             price: item?.price,
             bookmark,
+            content,
             gift: listGift ? listGift.map(item => new ResGiftInListTour(item, lang, default_lang)) : []
         })
     }

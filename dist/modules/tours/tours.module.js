@@ -17,13 +17,13 @@ const tour_service_module_1 = require("../tour-service/tour-service.module");
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const mongoose_1 = require("@nestjs/mongoose");
-const tour_content_entity_1 = require("../tour-content/entities/tour.content.entity");
 const tour_highlight_entity_1 = require("../tour-higlights/entities/tour.highlight.entity");
 const tour_type_entity_1 = require("../tour-type/entities/tour.type.entity");
 const tour_entity_1 = require("../shared/entities/tour.entity");
 const tours_controller_1 = require("./tours.controller");
 const tours_service_1 = require("./tours.service");
 const rabbitmq_module_1 = require("../rabbitmq/rabbitmq.module");
+const tour_content_entity_1 = require("../shared/entities/tour-content.entity");
 let ToursModule = class ToursModule {
 };
 exports.ToursModule = ToursModule;
@@ -52,6 +52,14 @@ exports.ToursModule = ToursModule = __decorate([
                         ]),
                     ],
                 },
+                {
+                    name: lang_entity_1.Lang.name,
+                    useFactory: lang_entity_1.LangSchemaFactory,
+                },
+                {
+                    name: tour_content_entity_1.TourContent.name,
+                    useFactory: tour_content_entity_1.TourContentSchemaFactory,
+                }
             ]),
             tour_content_module_1.TourContentModule,
             tour_schedule_module_1.TourScheduleModule,

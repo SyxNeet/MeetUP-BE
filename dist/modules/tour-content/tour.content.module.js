@@ -10,9 +10,9 @@ exports.TourContentModule = void 0;
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const mongoose_1 = require("@nestjs/mongoose");
-const tour_content_entity_1 = require("./entities/tour.content.entity");
 const tour_content_service_1 = require("./tour.content.service");
 const tour_content_repository_1 = require("../shared/repositories/tour-content.repository");
+const tour_content_entity_1 = require("../shared/entities/tour-content.entity");
 let TourContentModule = class TourContentModule {
 };
 exports.TourContentModule = TourContentModule;

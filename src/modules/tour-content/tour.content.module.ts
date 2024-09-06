@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
-import { TourContent, TourContentSchemaFactory } from './entities/tour.content.entity';
 import { TourContentService } from './tour.content.service';
 import { TourContentRepository } from '@modules/shared/repositories/tour-content.repository';
+import { TourContent, TourContentSchemaFactory } from '@modules/shared/entities/tour-content.entity';
 
 @Module({
     imports: [
