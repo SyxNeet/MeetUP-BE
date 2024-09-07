@@ -221,7 +221,6 @@ export class Tour extends BaseEntity {
 
     @Prop({
         type: SchemaTypes.Mixed,
-        required: true
     })
     content: Record<string, any>;
 

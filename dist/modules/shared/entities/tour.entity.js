@@ -165,7 +165,6 @@ __decorate([
 __decorate([
     (0, mongoose_1.Prop)({
         type: mongoose_2.SchemaTypes.Mixed,
-        required: true
     }),
     __metadata("design:type", Object)
 ], Tour.prototype, "content", void 0);
