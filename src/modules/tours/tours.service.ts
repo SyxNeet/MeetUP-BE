@@ -1268,14 +1268,16 @@ export class ToursService extends BaseServiceAbstract<Tour> {
     }, lang: string, langInsert: string) {
         if (langInsert === "en") {
             const data = {
+                tourId: tourId,
+                lang: langInsert,
                 name,
                 description,
                 content,
-                QandA,
-                highlight,
                 keysearch: slugify(name.toLowerCase() || "", ""),
+                highlight,
                 utilitiesIncluded_input,
-                exclusionUtility_input
+                exclusionUtility_input,
+                QandA,
             }
             const checkCN = await this.tourContentModel.findOne({
                 tourId: tourId,

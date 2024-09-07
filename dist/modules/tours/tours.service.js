@@ -996,14 +996,16 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
     async createContentTranslate({ name, description, content, QandA, tourId, highlight, utilitiesIncluded_input, exclusionUtility_input }, lang, langInsert) {
         if (langInsert === "en") {
             const data = {
+                tourId: tourId,
+                lang: langInsert,
                 name,
                 description,
                 content,
-                QandA,
-                highlight,
                 keysearch: (0, slugify_1.default)(name.toLowerCase() || "", ""),
+                highlight,
                 utilitiesIncluded_input,
-                exclusionUtility_input
+                exclusionUtility_input,
+                QandA,
             };
             const checkCN = await this.tourContentModel.findOne({
                 tourId: tourId,
