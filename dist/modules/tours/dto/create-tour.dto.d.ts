@@ -47,4 +47,5 @@ export declare class CreateTourDto {
     rate: number;
     countReview: number;
     is_hot: boolean;
+    is_active: boolean;
 }

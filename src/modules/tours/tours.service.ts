@@ -293,7 +293,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                                     }
                                 },
                             },
-                            { $project: {  _id: 0, name: 1 } }
+                            { $project: { _id: 0, name: 1 } }
                         ],
                         as: 'contents',
                     },
@@ -557,6 +557,28 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                         as: 'shortVideo',
                     },
                 },
+                {
+                    $lookup: {
+                        from: 'vendors',
+                        localField: 'vendorId',
+                        foreignField: '_id',
+                        as: 'vendorId',
+                    },
+                },
+                {
+                    $unwind: {
+                        path: '$vendorId',
+                        preserveNullAndEmptyArrays: true,
+                    },
+                },
+                {
+                    $lookup: {
+                        from: 'langs',
+                        localField: 'lang',
+                        foreignField: 'slug',
+                        as: 'langs',
+                    },
+                },
                 { $limit: 1 }
             ]);
             if (tour) {
@@ -774,6 +796,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
 
                     })
                 }
+                
                 if (dataUpdate) {
                     await this.main_repository.updateMo(id, dataUpdate as any);
                 }
@@ -1213,18 +1236,10 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             exclusionUtility_input
         }
         await Promise.all([
-            async () => {
-                const checkCN = await this.tourContentModel.findOne({
-                    tourId: tourId,
-                    lang: "en",
-                })
-
-                if (!checkCN) {
-                    await this.tourContentModel.create(data)
-                } else {
-                    await this.tourContentModel.findByIdAndUpdate(checkCN._id, data)
-                }
-            },
+            this.createContentTranslate({
+                ...data,
+                tourId
+            }, "en", "en"),
             this.createContentTranslate({
                 ...data,
                 tourId
@@ -1251,46 +1266,70 @@ export class ToursService extends BaseServiceAbstract<Tour> {
         utilitiesIncluded_input,
         exclusionUtility_input
     }, lang: string, langInsert: string) {
-        const nameT = await this.translateClient.translate(name, lang);
-        const descriptionT = await this.translateClient.translate(description, lang);
-        const contentT = await this.translateClient.translate(content, lang);
-        const keywordSearch = slugify(nameT[0].toLowerCase() || "", "")
-        const _highlight = await Promise.all(highlight.map(i => this.translateClient.translate(i, lang)))
-        const _utilitiesIncluded_input = await Promise.all(utilitiesIncluded_input.map(i => this.translateClient.translate(i, lang)))
-        const _exclusionUtility_input = await Promise.all(exclusionUtility_input.map(i => this.translateClient.translate(i, lang)))
-        let _QandA = [];
-        for await (const index of QandA) {
-            const [translation] = await this.translateClient.translate([
-                index.question,
-                index.answer
-            ], 'vi')
-            _QandA.push({
-                question: translation[0],
-                answer: translation[1]
+        if (langInsert === "en") {
+            const data = {
+                name,
+                description,
+                content,
+                QandA,
+                highlight,
+                keysearch: slugify(name.toLowerCase() || "", ""),
+                utilitiesIncluded_input,
+                exclusionUtility_input
+            }
+            const checkCN = await this.tourContentModel.findOne({
+                tourId: tourId,
+                lang: "en",
             })
-        }
 
-        const dataVN = {
-            tourId: tourId,
-            lang: langInsert,
-            name: nameT[0],
-            description: descriptionT[0],
-            content: contentT[0],
-            keysearch: keywordSearch,
-            highlight: _highlight.map(item => item[0]),
-            exclusionUtility_input: _exclusionUtility_input.map(item => item[0]),
-            utilitiesIncluded_input: _utilitiesIncluded_input.map(item => item[0]),
-            QandA: _QandA
-        }
-        const checkCN = await this.tourContentModel.findOne({
-            tourId: tourId,
-            lang: langInsert,
-        })
-
-        if (!checkCN) {
-            await this.tourContentModel.create(dataVN)
+            if (!checkCN) {
+                await this.tourContentModel.create(data)
+            } else {
+                await this.tourContentModel.findByIdAndUpdate(checkCN._id, data)
+            }
         } else {
-            await this.tourContentModel.findByIdAndUpdate(checkCN._id, dataVN)
+            const nameT = await this.translateClient.translate(name, lang);
+            const descriptionT = await this.translateClient.translate(description, lang);
+            const contentT = await this.translateClient.translate(content, lang);
+            const keywordSearch = slugify(nameT[0].toLowerCase() || "", "")
+            const _highlight = await Promise.all(highlight.map(i => this.translateClient.translate(i, lang)))
+            const _utilitiesIncluded_input = await Promise.all(utilitiesIncluded_input.map(i => this.translateClient.translate(i, lang)))
+            const _exclusionUtility_input = await Promise.all(exclusionUtility_input.map(i => this.translateClient.translate(i, lang)))
+            let _QandA = [];
+            for await (const index of QandA) {
+                const [translation] = await this.translateClient.translate([
+                    index.question,
+                    index.answer
+                ], 'vi')
+                _QandA.push({
+                    question: translation[0],
+                    answer: translation[1]
+                })
+            }
+
+            const dataVN = {
+                tourId: tourId,
+                lang: langInsert,
+                name: nameT[0],
+                description: descriptionT[0],
+                content: contentT[0],
+                keysearch: keywordSearch,
+                highlight: _highlight.map(item => item[0]),
+                exclusionUtility_input: _exclusionUtility_input.map(item => item[0]),
+                utilitiesIncluded_input: _utilitiesIncluded_input.map(item => item[0]),
+                QandA: _QandA
+            }
+            const checkCN = await this.tourContentModel.findOne({
+                tourId: tourId,
+                lang: langInsert,
+            })
+
+            if (!checkCN) {
+                await this.tourContentModel.create(dataVN)
+            } else {
+                await this.tourContentModel.findByIdAndUpdate(checkCN._id, dataVN)
+            }
         }
+
     }
 }

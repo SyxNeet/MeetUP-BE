@@ -66,7 +66,6 @@ export class ToursController {
         return this.mainService.findOne(id);
     }
 
-
     @Post()
     @ApiBearerAuth()
     @UseGuards(JwtAccessTokenGuard)

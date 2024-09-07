@@ -186,4 +186,8 @@ export class CreateTourDto {
 	@IsOptional()
 	@IsBoolean()
 	is_hot: boolean
+
+	@IsOptional()
+	@IsBoolean()
+	is_active: boolean
 }
