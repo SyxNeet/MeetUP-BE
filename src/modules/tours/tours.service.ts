@@ -722,7 +722,8 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             }
 
             await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id)
-            return await this.genContent(tour._id, lang);
+            return true as any;
+            // return await this.genContent(tour._id, lang);
         } catch (error) {
             throw error;
         }
@@ -1047,20 +1048,20 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             // content_before,
             schedule_beforce,
             price_before,
-            service_before
+            service_before,
+            content
         ] = await Promise.all([
             // this.content_service.findByLangAndTourId(tour_before._id, lang),
             this.schedule_service.findByLangAndTourId(tour_before._id),
             this.price_service.findByLangAndTourId(tour_before._id),
             this.service_service.findByLangAndTourId(tour_before._id),
+            this.tourContentModel.findOne({
+                tourId: id,
+                lang: lang
+            })
         ]);
         const content_detail = tour_before.toJSON();
         let content_detail_lang: any = {};
-        if (lang == default_lang) {
-            content_detail_lang = content_detail?.content.hasOwnProperty(`${lang}`) ? content_detail?.content[`${lang}`] : {};
-        } else {
-            content_detail_lang = content_detail?.content.hasOwnProperty(`${lang}`) ? content_detail?.content[`${lang}`] : content_detail?.content[`${default_lang}`];
-        }
         return {
             ...content_detail,
             schedules: schedule_beforce.map((i: any) => {
