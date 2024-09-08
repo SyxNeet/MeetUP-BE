@@ -456,7 +456,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
     async findOne(id: IdMongodb) {
         try {
             const lang = I18nContext.current().lang;
-            
+
             const tour: any = await this.tourModel.aggregate([
                 {
                     $match: {
@@ -622,7 +622,9 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             const { name, description, content, highlight, vendorId, schedules, QandA, langs, extra_service, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto
             const priceFirst = prices.length > 0 ? prices?.[0]?.price : 0;
             const slug = slugify(name.toLowerCase() || "", {
-                remove: /[*+~.()'"!:@,]/g
+                remove: /[*+~.()'"!:@,/]/g,
+                lower: true,
+                trim: true
             })
             const contentS = htmlToText(description, {
                 wordwrap: 220
@@ -748,7 +750,9 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                     dataUpdate[`content.${lang}.name`] = name;
                     if (lang == default_lang) {
                         const slug = slugify(name.toLowerCase() || "", {
-                            remove: /[*+~.()'"!:@,]/g
+                            remove: /[*+~.()'"!:@,/]/g,
+                            lower: true,
+                            trim: true
                         })
                         dataUpdate[`slug`] = slug;
                     }

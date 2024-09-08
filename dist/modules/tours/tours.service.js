@@ -401,7 +401,9 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
             const { name, description, content, highlight, vendorId, schedules, QandA, langs, extra_service, utilitiesIncluded_input, exclusionUtility_input, infoOther, images, shortVideo, prices, ...createDto } = create_dto;
             const priceFirst = prices.length > 0 ? prices?.[0]?.price : 0;
             const slug = (0, slugify_1.default)(name.toLowerCase() || "", {
-                remove: /[*+~.()'"!:@,]/g
+                remove: /[*+~.()'"!:@,/]/g,
+                lower: true,
+                trim: true
             });
             const contentS = htmlToText(description, {
                 wordwrap: 220
@@ -509,7 +511,9 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                     dataUpdate[`content.${lang}.name`] = name;
                     if (lang == default_lang) {
                         const slug = (0, slugify_1.default)(name.toLowerCase() || "", {
-                            remove: /[*+~.()'"!:@,]/g
+                            remove: /[*+~.()'"!:@,/]/g,
+                            lower: true,
+                            trim: true
                         });
                         dataUpdate[`slug`] = slug;
                     }
