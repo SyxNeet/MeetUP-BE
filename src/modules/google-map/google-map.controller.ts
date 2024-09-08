@@ -16,6 +16,7 @@ import { GetMapPlaceDto } from './dto/get-map.dto';
 import { catchError, firstValueFrom } from 'rxjs';
 import { AxiosError } from 'axios';
 import { RabbitMqService } from '@modules/rabbitmq/rabbitmq.service';
+import slugify from 'slugify';
 
 const className = 'google-map';
 @ApiTags(className)
@@ -53,7 +54,12 @@ export class GoogleMapController {
         @Param('id') id: string,
         @Request() req
     ): Promise<any> {
-        
+        // const name = "Hanoi Countryside Motorbike/ Jeep/ Vintage Vespa/ Bicycle Tour Half Day";
+        // const slug = slugify(name.toLowerCase() || "", {
+        //     remove: /[*+~.()'"!:@,/]/g,
+        //     lower: true,
+        //     trim: true
+        // })
         return this.mainService.getReview(id);
     }
 

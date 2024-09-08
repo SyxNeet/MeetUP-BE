@@ -86,7 +86,7 @@ let AppOrderService = class AppOrderService {
             if (checkProductId) {
                 let total = 0;
                 let total_cost = 0;
-                let discount = 0;
+                let discount = body?.discount || 0;
                 let line_item = [];
                 let extension = [];
                 let cost_location_go = 0;
@@ -112,7 +112,7 @@ let AppOrderService = class AppOrderService {
                 orderDetail.extension = extension;
                 orderDetail.price = {
                     total: total,
-                    discount: discount,
+                    discount: discount < total ? discount : 0,
                     total_cost: total_cost,
                     total_convert_vn: total * curency_setting.transfer,
                 };

@@ -1,6 +1,8 @@
+import { Transform } from 'class-transformer';
 import {
     IsArray,
     IsNotEmpty,
+    IsNumber,
     IsOptional,
     IsString,
     Length
@@ -59,6 +61,13 @@ export class AppCreateOrderDto {
     @IsOptional()
     @IsString()
     status: string;
+
+    @IsOptional()
+    @IsNumber()
+    @Transform(({ value }) => {
+        return Number(value);
+    })
+    discount: number;
 }
 
 export class AppCreateOrderWebDto {

@@ -12,6 +12,7 @@ export declare class AppCreateOrderDto {
     whatsapp: string;
     messager: string;
     status: string;
+    discount: number;
 }
 export declare class AppCreateOrderWebDto {
     date: string;
