@@ -685,10 +685,13 @@ let AppTourService = class AppTourService {
     }
     async genContentForList(item, { curency_setting, lang, user, content = null }) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-        const [weatherData, bookmark, listGift] = await Promise.all([
+        const [weatherData, bookmark, listGift, contentGet] = await Promise.all([
             this.weather_service.getTourWeatherByLocation(item?.destination?.location?.latitude, item?.destination?.location?.longitude),
             user ? this.bookmark_service.serviceCheckBookmark(item?._id, user) : false,
             this.gift_repository.findAllNoCount({
+                tourId: item?._id
+            }),
+            this.tourContentModel.findOne({
                 tourId: item?._id
             })
         ]);
@@ -697,7 +700,7 @@ let AppTourService = class AppTourService {
             curency: curency_setting,
             price: item?.price,
             bookmark,
-            content,
+            content: contentGet,
             gift: listGift ? listGift.map(item => new res_gift_dto_1.ResGiftInListTour(item, lang, default_lang)) : []
         });
     }

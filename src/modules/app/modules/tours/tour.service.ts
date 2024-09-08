@@ -810,11 +810,15 @@ export class AppTourService {
         const [
             weatherData
             , bookmark
-            , listGift
+            , listGift,
+            contentGet
         ] = await Promise.all([
             this.weather_service.getTourWeatherByLocation(item?.destination?.location?.latitude, item?.destination?.location?.longitude)
             , user ? this.bookmark_service.serviceCheckBookmark(item?._id, user) : false
             , this.gift_repository.findAllNoCount({
+                tourId: item?._id
+            }),
+            this.tourContentModel.findOne({
                 tourId: item?._id
             })
         ])
@@ -823,7 +827,7 @@ export class AppTourService {
             curency: curency_setting,
             price: item?.price,
             bookmark,
-            content,
+            content: contentGet,
             gift: listGift ? listGift.map(item => new ResGiftInListTour(item, lang, default_lang)) : []
         })
     }
