@@ -263,7 +263,7 @@ export class AppTourService {
                     lang,
                     deleted_at: null
                 }
-                
+
                 const [data, count] = await Promise.all([
                     this.tourContentModel.find(searchContext, null, options).populate("tourId"),
                     this.tourContentModel.countDocuments(searchContext)
@@ -502,6 +502,7 @@ export class AppTourService {
             content,
             isFirstDeal: checkIsFirstDeal
         })
+
     }
 
     async getTourBySlug(
@@ -512,13 +513,15 @@ export class AppTourService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = I18nContext.current().lang;
         const data = await this.tourModel.findOne({
-            slug: slug
+            slug: slug,
+            'deleted_at': null,
         })
         const curency_setting = await this.curency_service.serviceGetOne(curency);
         if (!data) {
             throw new NotFoundException()
         }
-        const id = data.id
+        const id = data._id
+
         const [
             // content_before,
             schedule_beforce,
@@ -537,7 +540,7 @@ export class AppTourService {
             this.bookmark_service.serviceCheckBookmark(id, user),
             this.order_service.getIsFirstDeal(user),
             this.tourContentModel.findOne({
-                tourId: data._id,
+                tourId: id,
                 lang: lang
             })
         ]);
@@ -567,6 +570,7 @@ export class AppTourService {
             content,
             isFirstDeal: checkIsFirstDeal
         })
+
     }
 
     async getTourReviewByIdOverview(

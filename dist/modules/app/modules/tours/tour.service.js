@@ -444,13 +444,14 @@ let AppTourService = class AppTourService {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const lang = nestjs_i18n_1.I18nContext.current().lang;
         const data = await this.tourModel.findOne({
-            slug: slug
+            slug: slug,
+            'deleted_at': null,
         });
         const curency_setting = await this.curency_service.serviceGetOne(curency);
         if (!data) {
             throw new common_1.NotFoundException();
         }
-        const id = data.id;
+        const id = data._id;
         const [schedule_beforce, price_before, service_before, weather, bookmark, checkIsFirstDeal, content] = await Promise.all([
             this.schedule_service.findByLangAndTourId(id),
             this.price_service.findByLangAndTourId(id),
@@ -459,7 +460,7 @@ let AppTourService = class AppTourService {
             this.bookmark_service.serviceCheckBookmark(id, user),
             this.order_service.getIsFirstDeal(user),
             this.tourContentModel.findOne({
-                tourId: data._id,
+                tourId: id,
                 lang: lang
             })
         ]);

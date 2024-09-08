@@ -456,6 +456,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
     async findOne(id: IdMongodb) {
         try {
             const lang = I18nContext.current().lang;
+            
             const tour: any = await this.tourModel.aggregate([
                 {
                     $match: {
