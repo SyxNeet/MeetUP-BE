@@ -90,7 +90,7 @@ let GoogleMapService = class GoogleMapService {
     }
     async handleGoogleReview(msg) {
         try {
-            const Apify_Client_Token = await this.configService.get("Apify_Client_Token");
+            const Apify_Client_Token = await this.configService.get("Apify_Client_Token_NEW");
             const infoTour = await this.tour_repository.findOneById(msg);
             if (infoTour?.widget_url) {
                 const client = new apify_client_1.ApifyClient({
@@ -122,7 +122,7 @@ let GoogleMapService = class GoogleMapService {
     }
     async getReview(id) {
         try {
-            const Apify_Client_Token = await this.configService.get("Apify_Client_Token");
+            const Apify_Client_Token = await this.configService.get("Apify_Client_Token_NEW");
             const infoTripadvisor = await this.tour_repository.findOneById(id);
             if (infoTripadvisor?.google_review_data?.defaultDatasetId) {
                 const dataCache = await this.cacheService.get(`tour-google-review-${id}-${infoTripadvisor?.google_review_data?.defaultDatasetId}`);
