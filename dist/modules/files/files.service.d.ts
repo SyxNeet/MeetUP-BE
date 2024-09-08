@@ -8,5 +8,5 @@ export declare class FilesService extends BaseServiceAbstract<Files> {
     private readonly configService;
     constructor(main_repository: FileRepositoryInterface, configService: ConfigService);
     uploadFile(file: any): Promise<ImageDtoType>;
-    s3_upload(file: any, bucket: any, name: any, mimetype: any, size: any): Promise<ImageDtoType>;
+    s3_upload(file: any, bucket: any, name: string, mimetype: any, size: any): Promise<ImageDtoType>;
 }

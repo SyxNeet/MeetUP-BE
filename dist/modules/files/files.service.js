@@ -18,7 +18,8 @@ const common_1 = require("@nestjs/common");
 const AWS = require("aws-sdk");
 const config_1 = require("@nestjs/config");
 const image_dto_1 = require("../shared/dto/image.dto");
-const slugify = require('slugify');
+const slugify_1 = require("slugify");
+const path = require("path");
 let FilesService = class FilesService extends base_abstract_service_1.BaseServiceAbstract {
     constructor(main_repository, configService) {
         super(main_repository);
@@ -28,13 +29,20 @@ let FilesService = class FilesService extends base_abstract_service_1.BaseServic
     async uploadFile(file) {
         const { originalname } = file;
         const AWS_S3_BUCKET = this.configService.get('AWS_S3_BUCKET');
-        return await this.s3_upload(file.buffer, AWS_S3_BUCKET, originalname, file.mimetype, file?.size ? file?.size : 0);
+        return await this.s3_upload(file.buffer, AWS_S3_BUCKET, originalname.toString(), file.mimetype, file?.size ? file?.size : 0);
     }
     async s3_upload(file, bucket, name, mimetype, size) {
-        const nameSlug = slugify(name, '_');
+        const extname = path.extname(name);
+        const nameFile = path.basename(name, extname);
+        const nameSlug = (0, slugify_1.default)(nameFile, {
+            remove: /[*+~.()'"!:@,]/g,
+            replacement: '-',
+            lower: true,
+            trim: true
+        });
         const params = {
             Bucket: bucket,
-            Key: Date.now() + nameSlug,
+            Key: encodeURI(nameSlug + extname),
             Body: file,
             ACL: 'public-read',
             ContentType: mimetype,
@@ -50,7 +58,7 @@ let FilesService = class FilesService extends base_abstract_service_1.BaseServic
             });
             let s3Response = await s3.upload(params).promise();
             const fileUpload = await this.main_repository.create({
-                storage: "6644622a3bfb0a157303edc2",
+                storage: "66ddb21f69ed0e05480c1b71",
                 path: s3Response?.Key,
                 info: s3Response,
                 type: mimetype,

@@ -1,11 +1,13 @@
 import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.service';
-import { Inject, Injectable } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import * as AWS from 'aws-sdk';
 import { Files } from './entities/files.entity';
 import { FileRepositoryInterface } from './interfaces/file.interface';
 import { ConfigService } from '@nestjs/config';
 import { ImageDtoType } from '@modules/shared/dto/image.dto';
-const slugify = require('slugify')
+import slugify from 'slugify';
+import * as path from 'path';
+import { urlencoded } from 'express';
 
 @Injectable()
 export class FilesService extends BaseServiceAbstract<Files> {
@@ -26,17 +28,26 @@ export class FilesService extends BaseServiceAbstract<Files> {
         return await this.s3_upload(
             file.buffer,
             AWS_S3_BUCKET,
-            originalname,
+            originalname.toString(),
             file.mimetype,
             file?.size ? file?.size : 0
         );
     }
 
-    async s3_upload(file, bucket, name, mimetype, size) {
-        const nameSlug = slugify(name, '_')
+    async s3_upload(file, bucket, name: string, mimetype, size) {
+        const extname = path.extname(name)
+        const nameFile = path.basename(name, extname);
+
+        const nameSlug = slugify(nameFile, {
+            remove: /[*+~.()'"!:@,]/g,
+            replacement: '-',
+            lower: true,
+            trim: true
+        })
+        
         const params = {
             Bucket: bucket,
-            Key: Date.now() + nameSlug,
+            Key: encodeURI(nameSlug + extname), // Date.now() + 
             Body: file,
             ACL: 'public-read',
             ContentType: mimetype,
@@ -52,7 +63,7 @@ export class FilesService extends BaseServiceAbstract<Files> {
             });
             let s3Response = await s3.upload(params).promise();
             const fileUpload = await this.main_repository.create({
-                storage: "6644622a3bfb0a157303edc2",
+                storage: "66ddb21f69ed0e05480c1b71",
                 path: s3Response?.Key,
                 info: s3Response,
                 type: mimetype,
