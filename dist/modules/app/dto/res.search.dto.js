@@ -10,14 +10,7 @@ class ResTourStyleList {
         const itemPrice = price ? price : 0;
         this.bookmark = bookmark ? bookmark : false;
         this.id = tour._id;
-        let content_detail_lang = {};
-        if (lang == default_lang) {
-            content_detail_lang = tour?.content.hasOwnProperty(`${lang}`) ? tour?.content[`${lang}`] : {};
-        }
-        else {
-            content_detail_lang = tour?.content.hasOwnProperty(`${lang}`) ? tour?.content[`${lang}`] : tour?.content[`${default_lang}`];
-        }
-        this.name = content?.name ? content?.name : content_detail_lang?.name;
+        this.name = content?.name ? content?.name : "";
         this.slug = tour.slug;
         this.created_at = tour.created_at;
         this.updated_at = tour.updated_at;
