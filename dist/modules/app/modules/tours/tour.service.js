@@ -692,7 +692,8 @@ let AppTourService = class AppTourService {
                 tourId: item?._id
             }),
             this.tourContentModel.findOne({
-                tourId: item?._id
+                tourId: item?._id,
+                lang: lang
             })
         ]);
         return new res_search_dto_1.ResTourStyleList(item, lang, default_lang, {

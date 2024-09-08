@@ -819,7 +819,8 @@ export class AppTourService {
                 tourId: item?._id
             }),
             this.tourContentModel.findOne({
-                tourId: item?._id
+                tourId: item?._id,
+                lang: lang
             })
         ])
         return new ResTourStyleList(item, lang, default_lang, {
