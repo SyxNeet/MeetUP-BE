@@ -1,10 +1,19 @@
 import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
+import { ToursService } from '@modules/tours/tours.service';
+import { Cache } from '@nestjs/cache-manager';
 export declare class GoogleMapService {
     private readonly httpService;
-    private readonly config_service;
-    constructor(httpService: HttpService, config_service: ConfigService);
+    private readonly configService;
+    private readonly tour_repository;
+    private readonly tourService;
+    private cacheService;
+    constructor(httpService: HttpService, configService: ConfigService, tour_repository: ToursRepositoryInterface, tourService: ToursService, cacheService: Cache);
     placesSearchGoogleText(textQuery: string): Promise<any>;
     getReviewGoogleByPlaceId(id: string): Promise<any>;
     placesSearchText(textQuery: string): Promise<any>;
+    handleGoogleReview(msg: any): Promise<void>;
+    getReview(id: IdMongodb): Promise<any>;
 }

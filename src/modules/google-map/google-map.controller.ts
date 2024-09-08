@@ -4,6 +4,7 @@ import {
     Get,
     Param,
     ParseIntPipe,
+    Post,
     Query,
     Request
 } from '@nestjs/common';
@@ -14,6 +15,7 @@ import { ConfigService } from '@nestjs/config';
 import { GetMapPlaceDto } from './dto/get-map.dto';
 import { catchError, firstValueFrom } from 'rxjs';
 import { AxiosError } from 'axios';
+import { RabbitMqService } from '@modules/rabbitmq/rabbitmq.service';
 
 const className = 'google-map';
 @ApiTags(className)
@@ -22,7 +24,8 @@ export class GoogleMapController {
     constructor(
         private config_service: ConfigService,
         private readonly mainService: GoogleMapService,
-        private readonly httpService: HttpService
+        private readonly httpService: HttpService,
+        private readonly rabbitMqService: RabbitMqService
     ) { }
 
     @Get()
@@ -45,4 +48,21 @@ export class GoogleMapController {
         return this.mainService.placesSearchText(queryText);
     }
 
+    @Get(":id")
+    async getGoogleReview(
+        @Param('id') id: string,
+        @Request() req
+    ): Promise<any> {
+        
+        return this.mainService.getReview(id);
+    }
+
+    @Post(":id")
+    async add(
+        @Param('id') id: string
+    ): Promise<any> {
+        await this.rabbitMqService.addQueueExchanges("tour", "google-map-review", id)
+
+        return true;
+    }
 }

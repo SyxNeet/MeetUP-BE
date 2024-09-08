@@ -263,6 +263,7 @@ export class AppTourService {
                     lang,
                     deleted_at: null
                 }
+                
                 const [data, count] = await Promise.all([
                     this.tourContentModel.find(searchContext, null, options).populate("tourId"),
                     this.tourContentModel.countDocuments(searchContext)
@@ -514,7 +515,7 @@ export class AppTourService {
             slug: slug
         })
         const curency_setting = await this.curency_service.serviceGetOne(curency);
-        if(!data){
+        if (!data) {
             throw new NotFoundException()
         }
         const id = data.id
@@ -581,16 +582,7 @@ export class AppTourService {
     async getTourReviewByGoogle(
         id: IdMongodb
     ) {
-        const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-        const lang = I18nContext.current().lang;
-        const tourInfo = await this.main_repository.findOneById(id)
-
-        // Lấy ratetour
-        if (tourInfo?.google_map_url?.id) {
-            return this.google_map_service.getReviewGoogleByPlaceId(tourInfo?.google_map_url?.id)
-        } else {
-            return new NotFoundException();
-        }
+        return this.google_map_service.getReview(id)
     }
 
     async getPrice(

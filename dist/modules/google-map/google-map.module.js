@@ -12,18 +12,32 @@ const config_1 = require("@nestjs/config");
 const google_map_controller_1 = require("./google-map.controller");
 const google_map_service_1 = require("./google-map.service");
 const axios_1 = require("@nestjs/axios");
+const tour_repository_1 = require("../shared/repositories/tour.repository");
+const mongoose_1 = require("@nestjs/mongoose");
+const tour_entity_1 = require("../shared/entities/tour.entity");
+const tours_module_1 = require("../tours/tours.module");
+const rabbitmq_module_1 = require("../rabbitmq/rabbitmq.module");
 let GoogleMapModule = class GoogleMapModule {
 };
 exports.GoogleMapModule = GoogleMapModule;
 exports.GoogleMapModule = GoogleMapModule = __decorate([
     (0, common_1.Module)({
         imports: [
+            mongoose_1.MongooseModule.forFeatureAsync([
+                {
+                    name: tour_entity_1.Tour.name,
+                    useFactory: tour_entity_1.TourSchemaFactory,
+                },
+            ]),
             config_1.ConfigModule,
-            axios_1.HttpModule
+            axios_1.HttpModule,
+            tours_module_1.ToursModule,
+            rabbitmq_module_1.RabbitMqModule,
         ],
         controllers: [google_map_controller_1.GoogleMapController],
         providers: [
-            google_map_service_1.GoogleMapService
+            google_map_service_1.GoogleMapService,
+            { provide: 'ToursRepositoryInterface', useClass: tour_repository_1.TourRepository },
         ],
         exports: [google_map_service_1.GoogleMapService]
     })

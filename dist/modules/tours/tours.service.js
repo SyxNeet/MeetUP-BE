@@ -483,7 +483,10 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                     });
                 });
             }
-            await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id);
+            await Promise.all([
+                await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id),
+                await this.rabbitMqService.addQueueExchanges("tour", "google-map-review", tour._id)
+            ]);
             return true;
         }
         catch (error) {
@@ -543,6 +546,9 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                 }
                 if (update_dto?.trip_advisor_url && update_dto?.trip_advisor_url != tour?.trip_advisor_url) {
                     await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id);
+                }
+                if (update_dto?.widget_url && update_dto?.widget_url != tour?.widget_url) {
+                    await this.rabbitMqService.addQueueExchanges("tour", "google-map-review", tour._id);
                 }
                 if (update_dto?.prices) {
                     const priceFirst = prices.length > 0 ? prices?.[0]?.price : 0;

@@ -720,8 +720,10 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                     })
                 })
             }
-
-            await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id)
+            await Promise.all([
+                await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id),
+                await this.rabbitMqService.addQueueExchanges("tour", "google-map-review", tour._id)
+            ])
             return true as any;
             // return await this.genContent(tour._id, lang);
         } catch (error) {
@@ -783,6 +785,9 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                 if (update_dto?.trip_advisor_url && update_dto?.trip_advisor_url != tour?.trip_advisor_url) {
                     await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id)
                 }
+                if (update_dto?.widget_url && update_dto?.widget_url != tour?.widget_url) {
+                    await this.rabbitMqService.addQueueExchanges("tour", "google-map-review", tour._id)
+                }
                 if (update_dto?.prices) {
                     const priceFirst = prices.length > 0 ? prices?.[0]?.price : 0;
                     dataUpdate[`price`] = priceFirst
@@ -797,7 +802,7 @@ export class ToursService extends BaseServiceAbstract<Tour> {
 
                     })
                 }
-                
+
                 if (dataUpdate) {
                     await this.main_repository.updateMo(id, dataUpdate as any);
                 }

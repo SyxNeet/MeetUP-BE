@@ -19,6 +19,7 @@ import { GetTourGiftDto } from './dto/req.tourgift.dto';
 import { AppTourService } from './tour.service';
 import { TripadvisorService } from '@modules/tripadvisor/tripadvisor.service';
 import { AuthService } from '@modules/auth/auth.service';
+import { GoogleMapService } from '@modules/google-map/google-map.service';
 
 const className = 'app';
 @ApiTags(className)
@@ -28,6 +29,7 @@ export class AppTourController {
         private readonly mainService: AppTourService,
         private readonly weather_service: ToursWeatherService,
         private readonly tripadvisor_service: TripadvisorService,
+        private readonly google_service: GoogleMapService,
         private readonly authService: AuthService,
 
     ) { }
@@ -112,7 +114,7 @@ export class AppTourController {
         @Query() query: ReviewOverviewDto,
         @Request() req
     ): Promise<any> {
-        return this.mainService.getTourReviewByGoogle(id);
+        return this.google_service.getReview(id);
     }
 
     @Get('tours/detail/:id/reviews-tripadvisor')

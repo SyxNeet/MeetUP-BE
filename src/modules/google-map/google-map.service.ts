@@ -1,15 +1,26 @@
 import { HttpService } from '@nestjs/axios';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AxiosError } from 'axios';
 import { catchError, firstValueFrom } from 'rxjs';
 import { ResMapPlaceList } from './dto/res.map.dto';
+import { IdMongodb } from '@modules/shared/types/common.type';
+import { ToursRepositoryInterface } from '@modules/tours/interfaces/tours.interface';
+import { ToursService } from '@modules/tours/tours.service';
+import { Cache, CACHE_MANAGER } from '@nestjs/cache-manager';
+import { RabbitSubscribe } from '@golevelup/nestjs-rabbitmq';
+import { ApifyClient } from 'apify-client';
 
 @Injectable()
 export class GoogleMapService {
     constructor(
         private readonly httpService: HttpService,
-        private readonly config_service: ConfigService,
+        private readonly configService: ConfigService,
+        @Inject('ToursRepositoryInterface')
+        private readonly tour_repository: ToursRepositoryInterface,
+        private readonly tourService: ToursService,
+        @Inject(CACHE_MANAGER)
+        private cacheService: Cache,
     ) {
     }
 
@@ -28,7 +39,7 @@ export class GoogleMapService {
         textQuery: string,
     ): Promise<any> {
         if (textQuery) {
-            const GOOGLE_MAP_API_KEY = this.config_service.get("GOOGLE_MAP_API_KEY")
+            const GOOGLE_MAP_API_KEY = this.configService.get("GOOGLE_MAP_API_KEY")
             const { data } = await firstValueFrom(
                 this.httpService.post(`https://places.googleapis.com/v1/places:searchText`, {
                     "textQuery": textQuery,
@@ -55,7 +66,7 @@ export class GoogleMapService {
     //     id: string,
     // ): Promise<any> {
     //     if (id) {
-    //         const GOOGLE_MAP_API_KEY = this.config_service.get("GOOGLE_MAP_API_KEY")
+    //         const GOOGLE_MAP_API_KEY = this.configService.get("GOOGLE_MAP_API_KEY")
     //         const { data } = await firstValueFrom(
     //             this.httpService.get(`https://places.googleapis.com/v1/places/` + id, {
     //                 headers: {
@@ -78,7 +89,7 @@ export class GoogleMapService {
         id: string,
     ): Promise<any> {
         if (id) {
-            const GOOGLE_MAP_API_KEY = this.config_service.get("GOOGLE_MAP_API_KEY")
+            const GOOGLE_MAP_API_KEY = this.configService.get("GOOGLE_MAP_API_KEY")
             const { data } = await firstValueFrom(
                 this.httpService.get(`https://places.googleapis.com/v1/places/` + id, {
                     headers: {
@@ -111,6 +122,80 @@ export class GoogleMapService {
                 return []
             }
         } else {
+            return []
+        }
+    }
+
+
+    @RabbitSubscribe({
+        exchange: 'tour',
+        routingKey: 'google-map-review',
+        queue: 'tour-google-map-review',
+    })
+    async handleGoogleReview(msg) {
+        try {
+            const Apify_Client_Token = await this.configService.get("Apify_Client_Token")
+            const infoTour = await this.tour_repository.findOneById(msg)
+            if (infoTour?.widget_url) {
+                const client = new ApifyClient({
+                    token: Apify_Client_Token,
+                });
+                const input = {
+                    "language": "en",
+                    "maxReviews": 100,
+                    "personalData": true,
+                    "startUrls": [
+                        {
+                            "url": infoTour?.widget_url
+                        }
+                    ]
+                };
+
+                const run = await client.actor("Xb8osYTtOjlsgI6k9").call(input);
+                // tien hanh tao moi
+                if (run?.defaultDatasetId) {
+                    await this.tour_repository.update(infoTour?._id, {
+                        google_review_data: {
+                            defaultDatasetId: run?.defaultDatasetId
+                        }
+                    })
+                }
+            }
+            // return new Nack(true);
+        } catch (error) {
+            console.log('error', error);
+        }
+    }
+
+    async getReview(id: IdMongodb) {
+        try {
+            const Apify_Client_Token = await this.configService.get("Apify_Client_Token")
+            const infoTripadvisor = await this.tour_repository.findOneById(id)
+            if (infoTripadvisor?.google_review_data?.defaultDatasetId) {
+                const dataCache = await this.cacheService.get(
+                    `tour-google-review-${id}-${infoTripadvisor?.google_review_data?.defaultDatasetId}`,
+                );
+                if (dataCache) {
+                    return dataCache;
+                } else {
+                    const { data } = await this.httpService.axiosRef.get(`https://api.apify.com/v2/datasets/${infoTripadvisor?.google_review_data?.defaultDatasetId}/items?token=${Apify_Client_Token}`);
+                    if (data) {
+                        await this.cacheService.set(
+                            `tour-google-review-${id}-${infoTripadvisor?.google_review_data?.defaultDatasetId}`,
+                            data,
+                            30 * 24 * 60 * 60 * 1000,
+                        );
+                        return data;
+                    } else {
+                        return []
+                    }
+                }
+            } else {
+                return []
+            }
+            // return new Nack(true);
+        } catch (error) {
+            console.log('error', error);
             return []
         }
     }

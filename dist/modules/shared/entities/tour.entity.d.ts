@@ -69,6 +69,7 @@ export declare class Tour extends BaseEntity {
     countReview: number;
     extra_service: object[];
     trip_advisor_data: Record<string, any>;
+    google_review_data: Record<string, any>;
     status: boolean;
     is_hot: boolean;
     widget_url: string;

@@ -26,12 +26,14 @@ const req_tourgift_dto_1 = require("./dto/req.tourgift.dto");
 const tour_service_1 = require("./tour.service");
 const tripadvisor_service_1 = require("../../../tripadvisor/tripadvisor.service");
 const auth_service_1 = require("../../../auth/auth.service");
+const google_map_service_1 = require("../../../google-map/google-map.service");
 const className = 'app';
 let AppTourController = class AppTourController {
-    constructor(mainService, weather_service, tripadvisor_service, authService) {
+    constructor(mainService, weather_service, tripadvisor_service, google_service, authService) {
         this.mainService = mainService;
         this.weather_service = weather_service;
         this.tripadvisor_service = tripadvisor_service;
+        this.google_service = google_service;
         this.authService = authService;
     }
     async getTourSettingsFillter(query) {
@@ -74,7 +76,7 @@ let AppTourController = class AppTourController {
         return this.mainService.getTourReviewByIdOverview(id, { limit, skip: parseInt(page) > 0 ? (parseInt(page) - 1) * parseInt(limit) : 0 });
     }
     async getTourReviewByGoogle(id, query, req) {
-        return this.mainService.getTourReviewByGoogle(id);
+        return this.google_service.getReview(id);
     }
     async getTourReviewByTripadvisor(id, query, req) {
         return this.tripadvisor_service.getReview(id);
@@ -248,6 +250,7 @@ exports.AppTourController = AppTourController = __decorate([
     __metadata("design:paramtypes", [tour_service_1.AppTourService,
         weather_service_1.ToursWeatherService,
         tripadvisor_service_1.TripadvisorService,
+        google_map_service_1.GoogleMapService,
         auth_service_1.AuthService])
 ], AppTourController);
 //# sourceMappingURL=tour.controller.js.map

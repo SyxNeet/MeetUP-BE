@@ -297,6 +297,11 @@ export class Tour extends BaseEntity {
     trip_advisor_data: Record<string, any>;
 
     @Prop({
+        type: SchemaTypes.Mixed,
+    })
+    google_review_data: Record<string, any>;
+
+    @Prop({
         type: Boolean,
     })
     status: boolean

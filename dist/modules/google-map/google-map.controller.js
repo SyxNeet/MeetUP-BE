@@ -20,16 +20,25 @@ const google_map_service_1 = require("./google-map.service");
 const axios_1 = require("@nestjs/axios");
 const config_1 = require("@nestjs/config");
 const get_map_dto_1 = require("./dto/get-map.dto");
+const rabbitmq_service_1 = require("../rabbitmq/rabbitmq.service");
 const className = 'google-map';
 let GoogleMapController = class GoogleMapController {
-    constructor(config_service, mainService, httpService) {
+    constructor(config_service, mainService, httpService, rabbitMqService) {
         this.config_service = config_service;
         this.mainService = mainService;
         this.httpService = httpService;
+        this.rabbitMqService = rabbitMqService;
     }
     async findAll(query, req) {
         const { queryText, type = "textquery" } = query;
         return this.mainService.placesSearchText(queryText);
+    }
+    async getGoogleReview(id, req) {
+        return this.mainService.getReview(id);
+    }
+    async add(id) {
+        await this.rabbitMqService.addQueueExchanges("tour", "google-map-review", id);
+        return true;
     }
 };
 exports.GoogleMapController = GoogleMapController;
@@ -42,11 +51,29 @@ __decorate([
     __metadata("design:paramtypes", [get_map_dto_1.GetMapPlaceDto, Object]),
     __metadata("design:returntype", Promise)
 ], GoogleMapController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.Get)(":id"),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:returntype", Promise)
+], GoogleMapController.prototype, "getGoogleReview", null);
+__decorate([
+    (0, common_1.Post)(":id"),
+    openapi.ApiResponse({ status: 201, type: Object }),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], GoogleMapController.prototype, "add", null);
 exports.GoogleMapController = GoogleMapController = __decorate([
     (0, swagger_1.ApiTags)(className),
     (0, common_1.Controller)(className),
     __metadata("design:paramtypes", [config_1.ConfigService,
         google_map_service_1.GoogleMapService,
-        axios_1.HttpService])
+        axios_1.HttpService,
+        rabbitmq_service_1.RabbitMqService])
 ], GoogleMapController);
 //# sourceMappingURL=google-map.controller.js.map
