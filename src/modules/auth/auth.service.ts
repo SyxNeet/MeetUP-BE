@@ -288,12 +288,35 @@ export class AuthService {
           const code = uid(6);
           const { data } = await firstValueFrom(this.httpService.post(`https://graph.facebook.com/v20.0/${this.config_service.get("WHATSAPP_PHONE_ID")}/messages`, {
             "messaging_product": "whatsapp",
-            "recipient_type": "individual",
             "to": sign_up_dto.phone.slice(1),
-            "type": "text",
-            "text": { // the text object
-              "preview_url": false,
-              "body": "Your OTP is " + code
+            "type": "template",
+            "template": {
+              "name": "send_code_login",
+              "language": {
+                "code": "en"
+              },
+              "components": [
+                {
+                  "type": "body",
+                  "parameters": [
+                    {
+                      "type": "text",
+                      "text": code
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "sub_type": "url",
+                  "index": 0,
+                  "parameters": [
+                    {
+                      "type": "text",
+                      "text": code
+                    }
+                  ]
+                }
+              ]
             }
           }, {
             headers: {
