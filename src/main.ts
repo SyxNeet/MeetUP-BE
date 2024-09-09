@@ -11,11 +11,11 @@ import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify
 // Import firebase-admin
 import * as admin from 'firebase-admin';
 import { firebase_config } from '@configs/configuration.config';
-import { json as expressJson, urlencoded as expressUrlEncoded } from 'express';
+import { json, urlencoded } from 'body-parser';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
-    cors: true
+    cors: true,
   });
   app.enableCors({
     origin: [
@@ -39,8 +39,8 @@ async function bootstrap() {
   //   prefix: '/public/'
   // });
   app.setGlobalPrefix(`api/${version}`);
-  app.use(expressJson({ limit: '50mb' }));
-  app.use(expressUrlEncoded({ limit: '50mb' }));
+  app.use(json({ limit: '5000mb' }));
+  app.use(urlencoded({ extended: true, limit: '5000mb' }));
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

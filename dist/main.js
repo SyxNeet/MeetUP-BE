@@ -10,7 +10,7 @@ const AllExceptionsFilter_1 = require("./utils/exception/AllExceptionsFilter");
 const nestjs_i18n_1 = require("nestjs-i18n");
 const admin = require("firebase-admin");
 const configuration_config_1 = require("./configs/configuration.config");
-const express_1 = require("express");
+const body_parser_1 = require("body-parser");
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule, {
         cors: true
@@ -31,8 +31,8 @@ async function bootstrap() {
         prefix: '/public/',
     });
     app.setGlobalPrefix(`api/${app_routes_1.version}`);
-    app.use((0, express_1.json)({ limit: '50mb' }));
-    app.use((0, express_1.urlencoded)({ limit: '50mb' }));
+    app.use((0, body_parser_1.json)({ limit: '5000mb' }));
+    app.use((0, body_parser_1.urlencoded)({ extended: true, limit: '5000mb' }));
     app.useGlobalPipes(new common_1.ValidationPipe({
         whitelist: true,
         transform: true
