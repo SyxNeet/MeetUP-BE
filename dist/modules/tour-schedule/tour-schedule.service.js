@@ -65,10 +65,10 @@ let TourScheduleService = class TourScheduleService extends base_abstract_servic
             throw error;
         }
     }
-    async findByLangAndTourId(idTour) {
+    async findByLangAndTourId(idTour, projection, options) {
         return await this.main_repository.findAllNoCount({
             tourId: idTour,
-        });
+        }, projection, options);
     }
 };
 exports.TourScheduleService = TourScheduleService;

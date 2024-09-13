@@ -1139,7 +1139,11 @@ export class ToursService extends BaseServiceAbstract<Tour> {
             service_before
         ] = await Promise.all([
             // this.content_service.findByLangAndTourId(tour_before._id, lang),
-            this.schedule_service.findByLangAndTourId(data._id),
+            this.schedule_service.findByLangAndTourId(data._id, null, {
+                sort: {
+                    created_at: 1
+                }
+            }),
             this.price_service.findByLangAndTourId(data._id),
             this.service_service.findByLangAndTourId(data._id),
         ]);

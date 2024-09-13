@@ -13,5 +13,5 @@ export declare class TourScheduleService extends BaseServiceAbstract<TourSchedul
     update_by(id: IdMongodb, update_dto: UpdateTourScheduleDto, user: any): Promise<TourSchedule>;
     delete(id: IdMongodb, user: any): Promise<boolean>;
     permanentlyDelete(id: IdMongodb, user: any): Promise<boolean>;
-    findByLangAndTourId(idTour: IdMongodb): Promise<TourSchedule[]>;
+    findByLangAndTourId(idTour: IdMongodb, projection?: string, options?: any): Promise<TourSchedule[]>;
 }

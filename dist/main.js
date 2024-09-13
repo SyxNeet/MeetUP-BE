@@ -13,7 +13,7 @@ const configuration_config_1 = require("./configs/configuration.config");
 const body_parser_1 = require("body-parser");
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule, {
-        cors: true
+        cors: true,
     });
     app.enableCors({
         origin: [

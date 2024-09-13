@@ -97,9 +97,11 @@ export class TourScheduleService extends BaseServiceAbstract<TourSchedule> {
         }
     }
 
-    async findByLangAndTourId(idTour: IdMongodb) {
+    async findByLangAndTourId(idTour: IdMongodb, projection?: string, options?: any) {
         return await this.main_repository.findAllNoCount({
             tourId: idTour,
-        });
+        }, projection, options);
     }
+
+
 }

@@ -44,7 +44,7 @@ export class FilesService extends BaseServiceAbstract<Files> {
             lower: true,
             trim: true
         })
-        
+
         const params = {
             Bucket: bucket,
             Key: encodeURI(nameSlug + extname), // Date.now() + 

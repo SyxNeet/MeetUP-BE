@@ -882,7 +882,11 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
     async genContentParse(data, lang) {
         const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
         const [schedule_beforce, price_before, service_before] = await Promise.all([
-            this.schedule_service.findByLangAndTourId(data._id),
+            this.schedule_service.findByLangAndTourId(data._id, null, {
+                sort: {
+                    created_at: 1
+                }
+            }),
             this.price_service.findByLangAndTourId(data._id),
             this.service_service.findByLangAndTourId(data._id),
         ]);
