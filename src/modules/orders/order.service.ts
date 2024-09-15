@@ -303,7 +303,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
     let extension = [];
     if (orderDetail?.extension && orderDetail?.extension.length > 0) {
       for await (const item of orderDetail?.extension) {
-        if (item?.style == 'gift') {
+        if (item?.type == 'service') {
           const itemInfo = await this.tourService_service.findOneById(item?.id);
           let content_detail_lang: any = {};
           if (lang == default_lang) {
@@ -324,6 +324,17 @@ export class OrderService extends BaseServiceAbstract<Order> {
             discount: item?.discount ? item?.discount : 0,
             name: content_detail_lang?.name,
             unit: content_detail_lang?.unit,
+          });
+        } else if (item?.type == 'service-customize') {
+          extension.push({
+            id: item?.id,
+            style: item?.type,
+            price: item?.price,
+            quality: item?.quality,
+            total: item?.total,
+            discount: item?.discount ? item?.discount : 0,
+            name: item?.name,
+            unit: item?.unit,
           });
         } else {
           const itemInfo = await this.gift_repository.findOneById(item?.id);

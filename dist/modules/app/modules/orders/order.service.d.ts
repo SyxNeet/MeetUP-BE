@@ -56,11 +56,22 @@ export declare class AppOrderService {
     }>;
     getPriceService(id: IdMongodb, quality: number, type: string): Promise<{
         id: IdMongodb;
+        name: string;
+        unit: string;
         type: string;
         quality: number;
         price: number;
         total: number;
         discount: number;
+    } | {
+        id: IdMongodb;
+        type: string;
+        quality: number;
+        price: number;
+        total: number;
+        discount: number;
+        name?: undefined;
+        unit?: undefined;
     }>;
     getIsFirstDeal(user: any): Promise<boolean>;
     updateIPNOrder(pay_data: any): Promise<"responsecode=1&desc=confirm-success" | "responsecode=0&desc=confirm-fail">;

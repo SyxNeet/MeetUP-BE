@@ -104,6 +104,16 @@ class ExtensionLineItem {
     id: IdMongodb;
 
     @Prop({
+        type: String
+    })
+    name: string;
+
+    @Prop({
+        type: String
+    })
+    unit: string;
+
+    @Prop({
         required: true,
         type: Number
     })

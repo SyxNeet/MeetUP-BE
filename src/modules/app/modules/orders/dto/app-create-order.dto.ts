@@ -34,6 +34,10 @@ export class AppCreateOrderDto {
     @IsArray()
     extension: any[];
 
+    @IsOptional()
+    @IsArray()
+    extensionPrivate: any[];
+
     @IsNotEmpty()
     @IsString()
     pick_up: string;

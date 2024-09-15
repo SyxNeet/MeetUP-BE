@@ -107,7 +107,7 @@ __decorate([
 ], LineItem.prototype, "discount", void 0);
 class ExtensionLineItem {
     static _OPENAPI_METADATA_FACTORY() {
-        return { type: { required: true, type: () => String }, id: { required: true, type: () => Object }, quality: { required: true, type: () => Number }, price: { required: true, type: () => Number }, total: { required: true, type: () => Number }, discount: { required: true, type: () => Number } };
+        return { type: { required: true, type: () => String }, id: { required: true, type: () => Object }, name: { required: true, type: () => String }, unit: { required: true, type: () => String }, quality: { required: true, type: () => Number }, price: { required: true, type: () => Number }, total: { required: true, type: () => Number }, discount: { required: true, type: () => Number } };
     }
 }
 __decorate([
@@ -124,6 +124,18 @@ __decorate([
     }),
     __metadata("design:type", Object)
 ], ExtensionLineItem.prototype, "id", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String
+    }),
+    __metadata("design:type", String)
+], ExtensionLineItem.prototype, "name", void 0);
+__decorate([
+    (0, mongoose_1.Prop)({
+        type: String
+    }),
+    __metadata("design:type", String)
+], ExtensionLineItem.prototype, "unit", void 0);
 __decorate([
     (0, mongoose_1.Prop)({
         required: true,

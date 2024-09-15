@@ -46,6 +46,8 @@ declare class LineItem {
 declare class ExtensionLineItem {
     type: string;
     id: IdMongodb;
+    name: string;
+    unit: string;
     quality: number;
     price: number;
     total: number;

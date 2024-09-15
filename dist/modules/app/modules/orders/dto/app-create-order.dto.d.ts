@@ -5,6 +5,7 @@ export declare class AppCreateOrderDto {
     product_id: string;
     line_item: any[];
     extension: any[];
+    extensionPrivate: any[];
     pick_up: string;
     address: string;
     name: string;

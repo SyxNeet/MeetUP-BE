@@ -125,6 +125,20 @@ export class AppOrderService {
                     total += item.total;
                     extension.push(item);
                 }
+                if (body?.extensionPrivate) {
+                    for await (const item of body?.extensionPrivate) {
+                        extension.push({
+                            id: item.id,
+                            type: "service-customize",
+                            name: item.name,
+                            quality: item.quality,
+                            price: item.price,
+                            total: item.price * item.quality,
+                            discount: 0
+                        });
+                        total += item.price * item.quality;
+                    }
+                }
 
                 const curency_setting = await this.curencyService.serviceGetOne('vnd');
                 orderDetail.line_item = line_item;
@@ -511,6 +525,8 @@ export class AppOrderService {
             total = priceProduct * quality;
             return {
                 id: id,
+                name: priceInfoItem.content['en'].name,
+                unit: priceInfoItem.content['en'].unit,
                 type: type,
                 quality: quality,
                 price: price,
