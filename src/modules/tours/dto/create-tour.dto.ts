@@ -22,11 +22,11 @@ import { CreateTourScheduleDto } from './create-tour-schedule.dto';
 import { CreateTourServiceDto } from './create-tour-service.dto';
 
 export class CreateTourDto {
-	@IsNotEmpty()
+	@IsOptional()
 	@IsArray()
 	location_go: string[];
 
-	@IsNotEmpty()
+	@IsOptional()
 	@IsObject()
 	destination: object;
 
