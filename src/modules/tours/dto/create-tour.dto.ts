@@ -27,7 +27,6 @@ export class CreateTourDto {
 	location_go: string[];
 
 	@IsOptional()
-	@IsObject()
 	destination: object;
 
 	@IsNotEmpty()
