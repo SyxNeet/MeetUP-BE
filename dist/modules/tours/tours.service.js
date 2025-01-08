@@ -424,7 +424,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                 }),
                 infoOther: infoOther,
                 author: user?._id,
-                vendorId: typeof vendorId == "string" ? vendorId : (vendorId?.id ? vendorId?.id : vendorId?._id)
+                vendorId: typeof vendorId == "string" && vendorId != "" ? vendorId : (vendorId?.id ? vendorId?.id : "6636ffce26ef61aee20172e2")
             });
             await this.createContent({
                 tourId: tour._id,

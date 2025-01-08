@@ -656,9 +656,10 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                 // },
                 infoOther: infoOther,
                 author: user?._id,
-                vendorId: typeof vendorId == "string" ? vendorId : (vendorId?.id ? vendorId?.id : vendorId?._id)
+                vendorId: typeof vendorId == "string" && vendorId != "" ? vendorId : (vendorId?.id ? vendorId?.id : "6636ffce26ef61aee20172e2")
                 //   role: user_role,
             });
+
 
             // Content
             await this.createContent({

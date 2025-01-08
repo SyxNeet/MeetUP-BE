@@ -25,13 +25,12 @@ class CreateTourDto {
 }
 exports.CreateTourDto = CreateTourDto;
 __decorate([
-    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsArray)(),
     __metadata("design:type", Array)
 ], CreateTourDto.prototype, "location_go", void 0);
 __decorate([
-    (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.IsObject)(),
+    (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Object)
 ], CreateTourDto.prototype, "destination", void 0);
 __decorate([
@@ -186,7 +185,6 @@ __decorate([
 ], CreateTourDto.prototype, "video_url", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsObject)(),
     __metadata("design:type", Object)
 ], CreateTourDto.prototype, "google_map_url", void 0);
 __decorate([
