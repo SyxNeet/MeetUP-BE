@@ -19,7 +19,7 @@ import { JwtAccessTokenGuard } from '../auth/guards/jwt-access-token.guard';
 import { Roles } from 'src/decorators/roles.decorator';
 import { HttpExceptionFilter } from 'src/utils/exception/http-exception.filter';
 import { AllExceptionsFilter } from 'src/utils/exception/AllExceptionsFilter';
-import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/Policies.guard';
+import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/policies.guard';
 import { AppAbility } from '@Acl/casl-ability.factory';
 import { Action, IdMongodb } from '@modules/shared/types/common.type';
 import { ToursReviewService } from './tours-review.service';

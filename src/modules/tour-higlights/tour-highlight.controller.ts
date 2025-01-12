@@ -18,7 +18,7 @@ import { CreateTourHighlightDto } from './dto/create-tour-highlight.dto';
 import { JwtAccessTokenGuard } from '../auth/guards/jwt-access-token.guard';
 import { Action, IdMongodb } from '@modules/shared/types/common.type';
 import { AppAbility } from '@Acl/casl-ability.factory';
-import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/Policies.guard';
+import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/policies.guard';
 import { UpdateTourHighlightDto } from './dto/update-tour-highlight.dto';
 
 const className = 'tour-highlight';

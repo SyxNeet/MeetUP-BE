@@ -18,7 +18,7 @@ import { CreateTourScheduleDto } from './dto/create-tour-schedule.dto';
 import { JwtAccessTokenGuard } from '../auth/guards/jwt-access-token.guard';
 import { Action, IdMongodb } from '@modules/shared/types/common.type';
 import { AppAbility } from '@Acl/casl-ability.factory';
-import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/Policies.guard';
+import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/policies.guard';
 import { UpdateTourScheduleDto } from './dto/update-tour-schedule.dto';
 
 const className = 'tour-schedule';

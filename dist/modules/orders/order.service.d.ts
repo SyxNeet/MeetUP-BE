@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { CaslAbilityFactory } from '@Acl/casl-ability.factory';
 import { BaseServiceAbstract } from '@modules/shared/services/base.abstract.service';
 import { IdMongodb } from '@modules/shared/types/common.type';

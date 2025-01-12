@@ -22,6 +22,7 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
+/// <reference types="mongoose/types/inferrawdoctype" />
 import { ConfigService } from '@nestjs/config';
 import { Tour } from '../shared/entities/tour.entity';
 import { ToursRepositoryInterface } from './interfaces/tours.interface';
