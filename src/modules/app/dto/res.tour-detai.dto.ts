@@ -62,7 +62,7 @@ export class ResTourById {
         this.numberOfDays = tour.numberOfDays;
         this.numberOfNights = tour.numberOfNights;
         this.location_go = tour?.location_go.map((item: any) => ({
-            name: item.displayName,
+            name: item?.displayName,
             formatted_address: item.formatted_address,
             lat: item?.geometry?.location?.lat,
             lng: item?.geometry?.location?.lng,
@@ -70,7 +70,7 @@ export class ResTourById {
             price_convert: (item?.price || 0) * transfer
         }));
         this.destination = {
-            name: tour?.destination.displayName,
+            name: tour?.destination?.displayName,
             formatted_address: tour?.destination.formatted_address,
             lat: tour?.destination?.geometry?.location?.lat,
             lng: tour?.destination?.geometry?.location?.lng,
@@ -199,7 +199,7 @@ export class ResTourById {
 
 
         this.overview = {
-            pick_up: tour?.location_go.map((item: any) => item.displayName),
+            pick_up: tour?.location_go.map((item: any) => item?.displayName),
             group_size: {
                 min: tour?.min_client,
                 max: tour?.max_client,
