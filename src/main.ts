@@ -15,21 +15,21 @@ import { json, urlencoded } from 'body-parser';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
-    cors: false,
+    cors: true,
   });
-  // app.enableCors({
-  //   // origin: [
-  //   //   'http://localhost:3000',
-  //   //   'http://localhost:8081',
-  //   //   'https://meetup-backend-7.vercel.app',
-  //   //   'https://partner.meetuptravel.com',
-  //   //   'https://admin.meetuptravel.com',
-  //   //   'https://meetup.travel',
-  //   //   'https://xx-gamma.vercel.app'
-  //   // ],
-  //   methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
-  //   credentials: true,
-  // });
+  app.enableCors({
+    // origin: [
+    //   'http://localhost:3000',
+    //   'http://localhost:8081',
+    //   'https://meetup-backend-7.vercel.app',
+    //   'https://partner.meetuptravel.com',
+    //   'https://admin.meetuptravel.com',
+    //   'https://meetup.travel',
+    //   'https://xx-gamma.vercel.app'
+    // ],
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    credentials: true,
+  });
   app.useStaticAssets(join(__dirname, '..', 'public'), {
     prefix: '/public/',
   });
