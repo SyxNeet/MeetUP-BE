@@ -15,7 +15,7 @@ import { json, urlencoded } from 'body-parser';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
-    // cors: true,
+    cors: false,
   });
   // app.enableCors({
   //   // origin: [
