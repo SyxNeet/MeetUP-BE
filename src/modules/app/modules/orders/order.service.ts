@@ -628,14 +628,14 @@ export class AppOrderService {
                         // provider_code: userInfo?.provider_code ? userInfo?.provider_code : null,
                         data_pay: pay_data,
                     });
-                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
+                    // await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
                     return 'responsecode=1&desc=confirm-success';
                 } else {
                     await this.main_repository.update(orderId._id, {
                         status: 'payfail',
                         data_pay: pay_data,
                     });
-                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
+                    // await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
                     return 'responsecode=1&desc=confirm-success';
                 }
 

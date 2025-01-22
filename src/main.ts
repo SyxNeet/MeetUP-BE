@@ -41,8 +41,11 @@ async function bootstrap() {
   //   prefix: '/public/'
   // });
   app.setGlobalPrefix(`api/${version}`);
-  app.use(json({ limit: '5000mb' }));
-  app.use(urlencoded({ extended: true, limit: '5000mb' }));
+  // app.use(json({ limit: '5000mb' }));
+  // app.use(urlencoded({ extended: true, limit: '5000mb' }));
+
+  app.useBodyParser('json', { limit: '5000mb' }); // Thay '10mb' bằng giới hạn bạn mong muốn
+  app.useBodyParser('urlencoded', { limit: '5000mb', extended: true });
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
