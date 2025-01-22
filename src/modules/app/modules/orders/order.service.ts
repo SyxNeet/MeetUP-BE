@@ -762,7 +762,7 @@ export class AppOrderService {
                         status: 'success',
                         data_pay: pay_data,
                     });
-                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
+                    // await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
                     if (orderId?.callback) {
                         const urlCallback = orderId?.callback.replace("{orderId}", orderId.code)
                         return res.redirect(urlCallback);
@@ -775,7 +775,7 @@ export class AppOrderService {
                         status: 'payfail',
                         data_pay: pay_data,
                     });
-                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
+                    // await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
                     if (orderId?.callback) {
                         const urlCallback = orderId?.callback.replace("{orderId}", orderId.code)
                         return res.redirect(urlCallback);
