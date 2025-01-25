@@ -174,9 +174,9 @@ export class AppOrderService {
                         user
                     },
                 );
-                if (body?.status === EStatusOrder.success) {
-                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", infoCreate._id)
-                }
+                // if (body?.status === EStatusOrder.success) {
+                //     await this.rabbitMqService.addQueueExchanges("order", "order-mail", infoCreate._id)
+                // }
                 if (user?.isFirstOrder) {
                     await Promise.all([
                         // this.commissionService.createCommission({
@@ -628,14 +628,14 @@ export class AppOrderService {
                         // provider_code: userInfo?.provider_code ? userInfo?.provider_code : null,
                         data_pay: pay_data,
                     });
-                    // await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
                     return 'responsecode=1&desc=confirm-success';
                 } else {
                     await this.main_repository.update(orderId._id, {
                         status: 'payfail',
                         data_pay: pay_data,
                     });
-                    // await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
                     return 'responsecode=1&desc=confirm-success';
                 }
 
@@ -762,7 +762,7 @@ export class AppOrderService {
                         status: 'success',
                         data_pay: pay_data,
                     });
-                    // await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
                     if (orderId?.callback) {
                         const urlCallback = orderId?.callback.replace("{orderId}", orderId.code)
                         return res.redirect(urlCallback);
@@ -775,7 +775,7 @@ export class AppOrderService {
                         status: 'payfail',
                         data_pay: pay_data,
                     });
-                    // await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id)
                     if (orderId?.callback) {
                         const urlCallback = orderId?.callback.replace("{orderId}", orderId.code)
                         return res.redirect(urlCallback);

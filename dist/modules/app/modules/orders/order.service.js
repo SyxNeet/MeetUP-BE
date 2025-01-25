@@ -146,9 +146,6 @@ let AppOrderService = class AppOrderService {
                     curency,
                     user
                 });
-                if (body?.status === status_enum_1.EStatusOrder.success) {
-                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", infoCreate._id);
-                }
                 if (user?.isFirstOrder) {
                     await Promise.all([
                         this.userService.updateFirstDeal(user)
@@ -518,6 +515,7 @@ let AppOrderService = class AppOrderService {
                         status: 'success',
                         data_pay: pay_data,
                     });
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id);
                     return 'responsecode=1&desc=confirm-success';
                 }
                 else {
@@ -525,6 +523,7 @@ let AppOrderService = class AppOrderService {
                         status: 'payfail',
                         data_pay: pay_data,
                     });
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id);
                     return 'responsecode=1&desc=confirm-success';
                 }
             }
@@ -643,6 +642,7 @@ let AppOrderService = class AppOrderService {
                         status: 'success',
                         data_pay: pay_data,
                     });
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id);
                     if (orderId?.callback) {
                         const urlCallback = orderId?.callback.replace("{orderId}", orderId.code);
                         return res.redirect(urlCallback);
@@ -656,6 +656,7 @@ let AppOrderService = class AppOrderService {
                         status: 'payfail',
                         data_pay: pay_data,
                     });
+                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", orderId._id);
                     if (orderId?.callback) {
                         const urlCallback = orderId?.callback.replace("{orderId}", orderId.code);
                         return res.redirect(urlCallback);
