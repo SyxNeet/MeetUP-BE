@@ -14,7 +14,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ToursController = void 0;
 const openapi = require("@nestjs/swagger");
-const Policies_guard_1 = require("../auth/guards/Policies.guard");
+const policies_guard_1 = require("../auth/guards/policies.guard");
 const common_type_1 = require("../shared/types/common.type");
 const tour_type_entity_1 = require("../tour-type/entities/tour.type.entity");
 const common_1 = require("@nestjs/common");
@@ -105,8 +105,8 @@ __decorate([
 __decorate([
     (0, common_1.Patch)(':id'),
     (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(Policies_guard_1.PoliciesGuard),
-    (0, Policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Update, tour_type_entity_1.TourType)),
+    (0, common_1.UseGuards)(policies_guard_1.PoliciesGuard),
+    (0, policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Update, tour_type_entity_1.TourType)),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, common_1.Param)('id')),
@@ -119,8 +119,8 @@ __decorate([
 __decorate([
     (0, common_1.Put)(':id'),
     (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(Policies_guard_1.PoliciesGuard),
-    (0, Policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Update, tour_type_entity_1.TourType)),
+    (0, common_1.UseGuards)(policies_guard_1.PoliciesGuard),
+    (0, policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Update, tour_type_entity_1.TourType)),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: require("../shared/entities/tour.entity").Tour }),
     __param(0, (0, common_1.Param)('id')),
@@ -132,8 +132,8 @@ __decorate([
 __decorate([
     (0, common_1.Delete)(':id'),
     (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(Policies_guard_1.PoliciesGuard),
-    (0, Policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Delete, tour_type_entity_1.TourType)),
+    (0, common_1.UseGuards)(policies_guard_1.PoliciesGuard),
+    (0, policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Delete, tour_type_entity_1.TourType)),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Boolean }),
     __param(0, (0, common_1.Param)('id')),
@@ -145,8 +145,8 @@ __decorate([
 __decorate([
     (0, common_1.Delete)('permanently/:id'),
     (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(Policies_guard_1.PoliciesGuard),
-    (0, Policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Delete, tour_type_entity_1.TourType)),
+    (0, common_1.UseGuards)(policies_guard_1.PoliciesGuard),
+    (0, policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Delete, tour_type_entity_1.TourType)),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Boolean }),
     __param(0, (0, common_1.Param)('id')),

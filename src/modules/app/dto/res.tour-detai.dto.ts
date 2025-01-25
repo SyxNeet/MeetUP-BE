@@ -57,7 +57,8 @@ export class ResTourById {
         }
         this.created_at = tour?.created_at;
         this.updated_at = tour?.updated_at;
-        this.max_client = tour?.max_client;
+        this.max_client = 1000;
+        // this.max_client = tour?.max_client;
         this.min_client = tour?.min_client;
         this.numberOfDays = tour?.numberOfDays;
         this.numberOfNights = tour?.numberOfNights;

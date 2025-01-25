@@ -21,7 +21,7 @@ const tour_schedule_entity_1 = require("./entities/tour.schedule.entity");
 const create_tour_schedule_dto_1 = require("./dto/create-tour-schedule.dto");
 const jwt_access_token_guard_1 = require("../auth/guards/jwt-access-token.guard");
 const common_type_1 = require("../shared/types/common.type");
-const Policies_guard_1 = require("../auth/guards/Policies.guard");
+const policies_guard_1 = require("../auth/guards/policies.guard");
 const update_tour_schedule_dto_1 = require("./dto/update-tour-schedule.dto");
 const className = 'tour-schedule';
 let TourScheduleController = class TourScheduleController {
@@ -88,8 +88,8 @@ __decorate([
 __decorate([
     (0, common_1.Patch)(':id'),
     (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(Policies_guard_1.PoliciesGuard),
-    (0, Policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Update, tour_schedule_entity_1.TourSchedule)),
+    (0, common_1.UseGuards)(policies_guard_1.PoliciesGuard),
+    (0, policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Update, tour_schedule_entity_1.TourSchedule)),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: require("./entities/tour.schedule.entity").TourSchedule }),
     __param(0, (0, common_1.Param)('id')),
@@ -102,8 +102,8 @@ __decorate([
 __decorate([
     (0, common_1.Delete)(':id'),
     (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(Policies_guard_1.PoliciesGuard),
-    (0, Policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Delete, tour_schedule_entity_1.TourSchedule)),
+    (0, common_1.UseGuards)(policies_guard_1.PoliciesGuard),
+    (0, policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Delete, tour_schedule_entity_1.TourSchedule)),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Boolean }),
     __param(0, (0, common_1.Param)('id')),
@@ -115,8 +115,8 @@ __decorate([
 __decorate([
     (0, common_1.Delete)('permanently/:id'),
     (0, swagger_1.ApiBearerAuth)(),
-    (0, common_1.UseGuards)(Policies_guard_1.PoliciesGuard),
-    (0, Policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Delete, tour_schedule_entity_1.TourSchedule)),
+    (0, common_1.UseGuards)(policies_guard_1.PoliciesGuard),
+    (0, policies_guard_1.CheckPolicies)((ability) => ability.can(common_type_1.Action.Delete, tour_schedule_entity_1.TourSchedule)),
     (0, common_1.UseGuards)(jwt_access_token_guard_1.JwtAccessTokenGuard),
     openapi.ApiResponse({ status: 200, type: Boolean }),
     __param(0, (0, common_1.Param)('id')),

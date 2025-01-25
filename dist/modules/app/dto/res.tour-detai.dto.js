@@ -16,23 +16,23 @@ class ResTourById {
         else {
             content_detail_lang = tour?.content.hasOwnProperty(`${lang}`) ? tour?.content[`${lang}`] : tour?.content[`${default_lang}`];
         }
-        this.created_at = tour.created_at;
-        this.updated_at = tour.updated_at;
-        this.max_client = tour.max_client;
-        this.min_client = tour.min_client;
-        this.numberOfDays = tour.numberOfDays;
-        this.numberOfNights = tour.numberOfNights;
+        this.created_at = tour?.created_at;
+        this.updated_at = tour?.updated_at;
+        this.max_client = 1000;
+        this.min_client = tour?.min_client;
+        this.numberOfDays = tour?.numberOfDays;
+        this.numberOfNights = tour?.numberOfNights;
         this.location_go = tour?.location_go.map((item) => ({
-            name: item.displayName,
-            formatted_address: item.formatted_address,
+            name: item?.displayName,
+            formatted_address: item?.formatted_address,
             lat: item?.geometry?.location?.lat,
             lng: item?.geometry?.location?.lng,
             price: item?.price || 0,
             price_convert: (item?.price || 0) * transfer
         }));
         this.destination = {
-            name: tour?.destination.displayName,
-            formatted_address: tour?.destination.formatted_address,
+            name: tour?.destination?.displayName,
+            formatted_address: tour?.destination?.formatted_address,
             lat: tour?.destination?.geometry?.location?.lat,
             lng: tour?.destination?.geometry?.location?.lng,
         };
@@ -112,8 +112,8 @@ class ResTourById {
                     price: i?.price,
                     price_convert: i?.price * transfer,
                     children: i?.children ? i?.children.map(ik => ({
-                        number: ik.number,
-                        price: ik.price,
+                        number: ik?.number,
+                        price: ik?.price,
                         price_convert: ik?.price * transfer,
                     })) : [],
                 };
@@ -145,12 +145,12 @@ class ResTourById {
         this.widget_url = tour?.widget_url;
         this.subtitle = [];
         this.overview = {
-            pick_up: tour?.location_go.map((item) => item.displayName),
+            pick_up: tour?.location_go.map((item) => item?.displayName),
             group_size: {
                 min: tour?.min_client,
                 max: tour?.max_client,
             },
-            travel_type: tour?.travel_type ? tour.travel_type.map((item) => item?.name) : [],
+            travel_type: tour?.travel_type ? tour?.travel_type.map((item) => item?.name) : [],
             lang: []
         };
         this.lang = [];
@@ -163,20 +163,20 @@ class ResTourById {
         }
         tour.langs.map((item) => {
             this.overview.lang.push({
-                name: item.name,
-                slug: item.slug
+                name: item?.name,
+                slug: item?.slug
             });
             this.lang.push({
-                name: item.name,
-                slug: item.slug
+                name: item?.name,
+                slug: item?.slug
             });
             this.subtitle.push({
-                title: item.name + " tour guide",
+                title: item?.name + " tour guide",
                 type: "extension",
             });
         });
         this.included = [];
-        tour?.utilitiesIncluded && tour.utilitiesIncluded.map(item => {
+        tour?.utilitiesIncluded && tour?.utilitiesIncluded.map(item => {
             this.included.push({
                 type: "utilitiesIncluded",
                 item: item
@@ -188,7 +188,7 @@ class ResTourById {
                 item: item
             });
         });
-        tour?.exclusionUtility && tour.exclusionUtility.map(item => {
+        tour?.exclusionUtility && tour?.exclusionUtility.map(item => {
             this.included.push({
                 type: "exclusionUtility",
                 item: item
