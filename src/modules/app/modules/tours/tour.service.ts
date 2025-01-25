@@ -828,7 +828,7 @@ export class AppTourService {
             curency: curency_setting,
             price: item?.price,
             bookmark,
-            content: {...contentGet, },
+            content: {...contentGet, max_client: 1000},
             gift: listGift ? listGift.map(item => new ResGiftInListTour(item, lang, default_lang)) : []
         })
     }
