@@ -36,6 +36,8 @@ export class TripadvisorService {
                 const client = new ApifyClient({
                     token: Apify_Client_Token,
                 });
+                console.log('Apify_Client_Token',Apify_Client_Token);
+                console.log('infoTripadvisor?.trip_advisor_url',infoTripadvisor?.trip_advisor_url);
                 const input = {
                     "startUrls": [
                         {
