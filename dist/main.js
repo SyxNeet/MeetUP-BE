@@ -10,13 +10,13 @@ const AllExceptionsFilter_1 = require("./utils/exception/AllExceptionsFilter");
 const nestjs_i18n_1 = require("nestjs-i18n");
 const admin = require("firebase-admin");
 const configuration_config_1 = require("./configs/configuration.config");
-const body_parser_1 = require("body-parser");
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule, {
         cors: true,
     });
     app.enableCors({
         origin: [
+            'http://localhost:3000',
             'http://localhost:8081',
             'https://meetup-backend-7.vercel.app',
             'https://partner.meetuptravel.com',
@@ -31,8 +31,8 @@ async function bootstrap() {
         prefix: '/public/',
     });
     app.setGlobalPrefix(`api/${app_routes_1.version}`);
-    app.use((0, body_parser_1.json)({ limit: '5000mb' }));
-    app.use((0, body_parser_1.urlencoded)({ extended: true, limit: '5000mb' }));
+    app.useBodyParser('json', { limit: '5000mb' });
+    app.useBodyParser('urlencoded', { limit: '5000mb', extended: true });
     app.useGlobalPipes(new common_1.ValidationPipe({
         whitelist: true,
         transform: true

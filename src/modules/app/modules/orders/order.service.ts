@@ -174,9 +174,9 @@ export class AppOrderService {
                         user
                     },
                 );
-                if (body?.status === EStatusOrder.success) {
-                    await this.rabbitMqService.addQueueExchanges("order", "order-mail", infoCreate._id)
-                }
+                // if (body?.status === EStatusOrder.success) {
+                //     await this.rabbitMqService.addQueueExchanges("order", "order-mail", infoCreate._id)
+                // }
                 if (user?.isFirstOrder) {
                     await Promise.all([
                         // this.commissionService.createCommission({

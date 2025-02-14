@@ -17,7 +17,7 @@ import { CreateLangDto } from './dto/create-lang.dto';
 import { JwtAccessTokenGuard } from '../auth/guards/jwt-access-token.guard';
 import { Action, IdMongodb } from '@modules/shared/types/common.type';
 import { AppAbility } from '@Acl/casl-ability.factory';
-import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/Policies.guard';
+import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/policies.guard';
 import { UpdateLangDto } from './dto/update-lang.dto';
 import { Lang } from './entities/lang.entity';
 

@@ -1,5 +1,5 @@
 import { AppAbility } from '@Acl/casl-ability.factory';
-import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/Policies.guard';
+import { CheckPolicies, PoliciesGuard } from '@modules/auth/guards/policies.guard';
 import { Action, IdMongodb } from '@modules/shared/types/common.type';
 import { TourType } from '@modules/tour-type/entities/tour.type.entity';
 import {

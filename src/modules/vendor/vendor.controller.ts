@@ -2,7 +2,7 @@ import { AppAbility } from '@Acl/casl-ability.factory';
 import {
   CheckPolicies,
   PoliciesGuard,
-} from '@modules/auth/guards/Policies.guard';
+} from '@modules/auth/guards/policies.guard';
 import { Action, IdMongodb } from '@modules/shared/types/common.type';
 import {
   Body,

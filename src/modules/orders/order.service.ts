@@ -809,7 +809,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
 
       // Send Admin
       actioSendMail.push(this.emailService.sendMailOrder({
-        to: "meetupltdmarketing@gmail.com",
+        to: "vn.meetup.travel@gmail.com",
         data: dataActionMail,
         code: "Email_New_Order_Admin"
       }))
