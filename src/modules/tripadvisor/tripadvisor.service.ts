@@ -29,7 +29,7 @@ export class TripadvisorService {
     })
     async handleTripadvisor(msg) {
         console.log('msg',msg);
-        try {
+        // try {
             const Apify_Client_Token = await this.configService.get("Apify_Client_Token")
             const infoTripadvisor = await this.tour_repository.findOneById(msg)
             if (infoTripadvisor?.trip_advisor_url) {
@@ -59,9 +59,9 @@ export class TripadvisorService {
                 }
             }
             // return new Nack(true);
-        } catch (error) {
-            console.log('error', error);
-        }
+        // } catch (error) {
+        //     console.log('error', error);
+        // }
     }
 
     async getReview(id: IdMongodb) {
