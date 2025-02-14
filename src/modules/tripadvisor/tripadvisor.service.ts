@@ -41,7 +41,8 @@ export class TripadvisorService {
                 const input = {
                     "startUrls": [
                         {
-                            "url": infoTripadvisor?.trip_advisor_url
+                            "url": infoTripadvisor?.trip_advisor_url,
+                            "method": "GET"
                         }
                     ],
                     "max_results": 100
