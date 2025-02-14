@@ -159,6 +159,10 @@ export class CreateTourDto {
 	trip_advisor_url: string
 
 	@IsOptional()
+	@IsBoolean()
+	update_trip_advisor_url: boolean
+
+	@IsOptional()
 	@IsString()
 	widget_url: string
 

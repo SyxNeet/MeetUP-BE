@@ -28,6 +28,7 @@ export class TripadvisorService {
         queue: 'tour',
     })
     async handleTripadvisor(msg) {
+        console.log('msg',msg);
         try {
             const Apify_Client_Token = await this.configService.get("Apify_Client_Token")
             const infoTripadvisor = await this.tour_repository.findOneById(msg)
