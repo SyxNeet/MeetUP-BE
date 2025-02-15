@@ -673,7 +673,7 @@ let OrderService = class OrderService extends base_abstract_service_1.BaseServic
                 }));
             }
             actioSendMail.push(this.emailService.sendMailOrder({
-                to: "meetupltdmarketing@gmail.com",
+                to: "vn.meetup.travel@gmail.com",
                 data: dataActionMail,
                 code: "Email_New_Order_Admin"
             }));

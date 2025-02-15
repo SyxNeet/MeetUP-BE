@@ -29,6 +29,11 @@ let GoogleMapService = class GoogleMapService {
         this.tour_repository = tour_repository;
         this.tourService = tourService;
         this.cacheService = cacheService;
+        const token = this.configService.get('Apify_Client_Token_NEW');
+        if (!token) {
+            throw new Error('Apify Token is missing in .env file');
+        }
+        this.client = new apify_client_1.ApifyClient({ token });
     }
     async placesSearchGoogleText(textQuery) {
         if (textQuery) {
@@ -90,12 +95,8 @@ let GoogleMapService = class GoogleMapService {
     }
     async handleGoogleReview(msg) {
         try {
-            const Apify_Client_Token = await this.configService.get("Apify_Client_Token_NEW");
             const infoTour = await this.tour_repository.findOneById(msg);
             if (infoTour?.widget_url) {
-                const client = new apify_client_1.ApifyClient({
-                    token: Apify_Client_Token,
-                });
                 const input = {
                     "language": "en",
                     "maxReviews": 100,
@@ -106,7 +107,7 @@ let GoogleMapService = class GoogleMapService {
                         }
                     ]
                 };
-                const run = await client.actor("Xb8osYTtOjlsgI6k9").call(input);
+                const run = await this.client.actor("Xb8osYTtOjlsgI6k9").call(input);
                 if (run?.defaultDatasetId) {
                     await this.tour_repository.update(infoTour?._id, {
                         google_review_data: {

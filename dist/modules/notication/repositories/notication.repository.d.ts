@@ -22,7 +22,6 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import { FilterQuery, Model } from 'mongoose';
 import { FindAllResponse } from '@modules/shared/types/common.type';
 import { Notication, NoticationDocument } from '@modules/shared/entities/notication.entity';

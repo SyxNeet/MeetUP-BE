@@ -13,6 +13,7 @@ import { ApifyClient } from 'apify-client';
 
 @Injectable()
 export class GoogleMapService {
+    private client: ApifyClient;
     constructor(
         private readonly httpService: HttpService,
         private readonly configService: ConfigService,
@@ -22,6 +23,12 @@ export class GoogleMapService {
         @Inject(CACHE_MANAGER)
         private cacheService: Cache,
     ) {
+        const token = this.configService.get<string>('Apify_Client_Token_NEW');
+        if (!token) {
+            throw new Error('Apify Token is missing in .env file');
+        }
+
+        this.client = new ApifyClient({ token });
     }
 
     // async findAll(
@@ -134,12 +141,8 @@ export class GoogleMapService {
     })
     async handleGoogleReview(msg) {
         try {
-            const Apify_Client_Token = await this.configService.get("Apify_Client_Token_NEW")
             const infoTour = await this.tour_repository.findOneById(msg)
             if (infoTour?.widget_url) {
-                const client = new ApifyClient({
-                    token: Apify_Client_Token,
-                });
                 const input = {
                     "language": "en",
                     "maxReviews": 100,
@@ -151,7 +154,7 @@ export class GoogleMapService {
                     ]
                 };
 
-                const run = await client.actor("Xb8osYTtOjlsgI6k9").call(input);
+                const run = await this.client.actor("Xb8osYTtOjlsgI6k9").call(input);
                 // tien hanh tao moi
                 if (run?.defaultDatasetId) {
                     await this.tour_repository.update(infoTour?._id, {

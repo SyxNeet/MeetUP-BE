@@ -27,24 +27,27 @@ let TripadvisorService = class TripadvisorService {
         this.tourService = tourService;
         this.configService = configService;
         this.cacheService = cacheService;
+        const token = this.configService.get('Apify_Client_Token');
+        if (!token) {
+            throw new Error('Apify Token is missing in .env file');
+        }
+        this.client = new apify_client_1.ApifyClient({ token });
     }
     async handleTripadvisor(msg) {
+        console.log('msg', msg);
         try {
-            const Apify_Client_Token = await this.configService.get("Apify_Client_Token");
             const infoTripadvisor = await this.tour_repository.findOneById(msg);
             if (infoTripadvisor?.trip_advisor_url) {
-                const client = new apify_client_1.ApifyClient({
-                    token: Apify_Client_Token,
-                });
                 const input = {
                     "startUrls": [
                         {
-                            "url": infoTripadvisor?.trip_advisor_url
+                            "url": infoTripadvisor?.trip_advisor_url,
+                            "method": "GET"
                         }
                     ],
                     "max_results": 100
                 };
-                const run = await client.actor("LdYxkaOc31nTqXDki").call(input);
+                const run = await this.client.actor("LdYxkaOc31nTqXDki").call(input);
                 if (run?.defaultDatasetId) {
                     await this.tour_repository.update(infoTripadvisor?._id, {
                         trip_advisor_data: {

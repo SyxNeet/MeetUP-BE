@@ -10,6 +10,7 @@ import { IdMongodb } from '@modules/shared/types/common.type';
 
 @Injectable()
 export class TripadvisorService {
+    private client: ApifyClient;
     constructor(
         @Inject('ToursRepositoryInterface')
         private readonly tour_repository: ToursRepositoryInterface,
@@ -19,7 +20,12 @@ export class TripadvisorService {
         @Inject(CACHE_MANAGER)
         private cacheService: Cache,
     ) {
+        const token = this.configService.get<string>('Apify_Client_Token');
+        if (!token) {
+            throw new Error('Apify Token is missing in .env file');
+        }
 
+        this.client = new ApifyClient({ token });
     }
 
     @RabbitSubscribe({
@@ -28,16 +34,10 @@ export class TripadvisorService {
         queue: 'tour',
     })
     async handleTripadvisor(msg) {
-        console.log('msg',msg);
-        // try {
-            const Apify_Client_Token = await this.configService.get("Apify_Client_Token")
+        console.log('msg', msg);
+        try {
             const infoTripadvisor = await this.tour_repository.findOneById(msg)
             if (infoTripadvisor?.trip_advisor_url) {
-                const client = new ApifyClient({
-                    token: Apify_Client_Token,
-                });
-                console.log('Apify_Client_Token',Apify_Client_Token);
-                console.log('infoTripadvisor?.trip_advisor_url',infoTripadvisor?.trip_advisor_url);
                 const input = {
                     "startUrls": [
                         {
@@ -48,7 +48,7 @@ export class TripadvisorService {
                     "max_results": 100
                 };
 
-                const run = await client.actor("LdYxkaOc31nTqXDki").call(input);
+                const run = await this.client.actor("LdYxkaOc31nTqXDki").call(input);
                 // tien hanh tao moi
                 if (run?.defaultDatasetId) {
                     await this.tour_repository.update(infoTripadvisor?._id, {
@@ -59,9 +59,9 @@ export class TripadvisorService {
                 }
             }
             // return new Nack(true);
-        // } catch (error) {
-        //     console.log('error', error);
-        // }
+        } catch (error) {
+            console.log('error', error);
+        }
     }
 
     async getReview(id: IdMongodb) {

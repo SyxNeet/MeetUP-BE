@@ -10,6 +10,7 @@ export declare class TripadvisorService {
     private readonly tourService;
     private readonly configService;
     private cacheService;
+    private client;
     constructor(tour_repository: ToursRepositoryInterface, httpService: HttpService, tourService: ToursService, configService: ConfigService, cacheService: Cache);
     handleTripadvisor(msg: any): Promise<void>;
     getReview(id: IdMongodb): Promise<any>;

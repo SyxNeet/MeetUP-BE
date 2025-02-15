@@ -22,7 +22,6 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import { ResTourStyleList } from '@modules/app/dto/res.search.dto';
 import { ResTourById } from '@modules/app/dto/res.tour-detai.dto';
 import { RelatedDto, SearchDto } from '@modules/app/dto/search.dto';

@@ -40,4 +40,4 @@ exports.PoliciesGuard = PoliciesGuard = __decorate([
     __metadata("design:paramtypes", [core_1.Reflector,
         casl_ability_factory_1.CaslAbilityFactory])
 ], PoliciesGuard);
-//# sourceMappingURL=Policies.guard.js.map
+//# sourceMappingURL=policies.guard.js.map

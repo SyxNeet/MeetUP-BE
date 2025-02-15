@@ -22,7 +22,6 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-/// <reference types="mongoose/types/inferrawdoctype" />
 import { HydratedDocument } from 'mongoose';
 import { BaseEntity } from '../base/base.entity';
 import { EStatus } from '../enums/status.enum';
