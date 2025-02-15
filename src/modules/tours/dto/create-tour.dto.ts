@@ -163,6 +163,10 @@ export class CreateTourDto {
 	update_trip_advisor_url: boolean
 
 	@IsOptional()
+	@IsBoolean()
+	update_google_map_url: boolean
+
+	@IsOptional()
 	@IsString()
 	widget_url: string
 
