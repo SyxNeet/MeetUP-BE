@@ -642,6 +642,8 @@ export class AppOrderService {
             } else {
                 return 'responsecode=0&desc=confirm-fail';
             }
+        } else if (orderId && orderId?.status == 'success') {
+            return 'responsecode=1&desc=confirm-success';
         } else {
             return 'responsecode=0&desc=confirm-fail';
         }
