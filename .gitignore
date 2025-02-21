@@ -33,4 +33,5 @@ lerna-debug.log*
 !.vscode/extensions.json
 # env files
 .env
+dist
 yarn.lock
