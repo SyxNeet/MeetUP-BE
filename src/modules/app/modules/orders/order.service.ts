@@ -797,6 +797,9 @@ export class AppOrderService {
             return {
                 message: 'success',
             };
+        } else if (orderId?.callback) {
+            const urlCallback = orderId?.callback.replace("{orderId}", orderId.code)
+            return res.redirect(urlCallback);
         } else {
             throw new NotFoundException();
         }
