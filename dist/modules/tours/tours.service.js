@@ -551,7 +551,7 @@ let ToursService = class ToursService extends base_abstract_service_1.BaseServic
                 if (update_dto?.trip_advisor_url && update_dto?.update_trip_advisor_url == true) {
                     await this.rabbitMqService.addQueueExchanges("tour", "tripadvisor", tour._id);
                 }
-                if (update_dto?.widget_url && update_dto?.widget_url != tour?.widget_url) {
+                if (update_dto?.widget_url && update_dto?.update_google_map_url == true) {
                     await this.rabbitMqService.addQueueExchanges("tour", "google-map-review", tour._id);
                 }
                 if (update_dto?.prices) {

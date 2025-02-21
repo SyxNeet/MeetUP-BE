@@ -670,6 +670,16 @@ let AppOrderService = class AppOrderService {
                 throw new common_1.ForbiddenException();
             }
         }
+        else if (orderId
+            && orderId?.status == 'success') {
+            if (orderId?.callback) {
+                const urlCallback = orderId?.callback.replace("{orderId}", orderId.code);
+                return res.redirect(urlCallback);
+            }
+            return {
+                message: 'success',
+            };
+        }
         else {
             throw new common_1.NotFoundException();
         }

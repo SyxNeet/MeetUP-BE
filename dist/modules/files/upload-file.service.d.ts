@@ -1,4 +1,3 @@
-/// <reference types="multer" />
 import { ConfigService } from '@nestjs/config';
 import { UploadFileServiceAbstract } from './abstract/upload-file.abstract.service';
 export declare class UploadFileServiceS3 implements UploadFileServiceAbstract {

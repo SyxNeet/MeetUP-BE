@@ -727,6 +727,7 @@ export class AppOrderService {
                 type: "onepay"
             })
         ])
+
         if (orderId
             && orderId?.status != 'success'
         ) {
@@ -787,6 +788,15 @@ export class AppOrderService {
             } else {
                 throw new ForbiddenException();
             }
+        } else if (orderId
+            && orderId?.status == 'success') {
+            if (orderId?.callback) {
+                const urlCallback = orderId?.callback.replace("{orderId}", orderId.code)
+                return res.redirect(urlCallback);
+            }
+            return {
+                message: 'success',
+            };
         } else {
             throw new NotFoundException();
         }

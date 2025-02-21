@@ -18,7 +18,7 @@ exports.RabbitMqModule = RabbitMqModule = __decorate([
     (0, common_1.Module)({
         imports: [
             config_1.ConfigModule,
-            nestjs_rabbitmq_1.RabbitMQModule.forRootAsync(nestjs_rabbitmq_1.RabbitMQModule, {
+            nestjs_rabbitmq_1.RabbitMQModule.forRootAsync({
                 imports: [config_1.ConfigModule],
                 useFactory: async (configService) => ({
                     exchanges: [

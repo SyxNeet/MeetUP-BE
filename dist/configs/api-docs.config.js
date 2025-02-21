@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.configSwagger = void 0;
+exports.configSwagger = configSwagger;
 const swagger_1 = require("@nestjs/swagger");
 const api_documentation_credentials = {
     name: 'admin',
@@ -51,5 +51,4 @@ function configSwagger(app) {
         customfavIcon: '/swagger.ico',
     });
 }
-exports.configSwagger = configSwagger;
 //# sourceMappingURL=api-docs.config.js.map
