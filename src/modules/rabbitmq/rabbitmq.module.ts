@@ -5,7 +5,7 @@ import { RabbitMqService } from './rabbitmq.service';
 @Module({
     imports: [
         ConfigModule,
-        RabbitMQModule.forRootAsync({
+        RabbitMQModule.forRootAsync(RabbitMQModule, {
             imports: [ConfigModule],
             useFactory: async (configService: ConfigService) => ({
                 exchanges: [
