@@ -749,14 +749,14 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                 let dataContentUpdate: any = {};
                 if (name) {
                     dataUpdate[`content.${lang}.name`] = name;
-                    if (lang == default_lang) {
-                        const slug = slugify(name.toLowerCase() || "", {
-                            remove: /[*+~.()'"!:@,/]/g,
-                            lower: true,
-                            trim: true
-                        })
-                        dataUpdate[`slug`] = slug;
-                    }
+                    // if (lang == default_lang) {
+                    //     const slug = slugify(name.toLowerCase() || "", {
+                    //         remove: /[*+~.()'"!:@,/]/g,
+                    //         lower: true,
+                    //         trim: true
+                    //     })
+                    //     dataUpdate[`slug`] = slug;
+                    // }
                 }
                 if (description) {
                     dataUpdate[`content.${lang}.description`] = description;
@@ -1256,18 +1256,18 @@ export class ToursService extends BaseServiceAbstract<Tour> {
                 ...data,
                 tourId
             }, "en", "en"),
-            this.createContentTranslate({
-                ...data,
-                tourId
-            }, "vi", "vn"),
-            this.createContentTranslate({
-                ...data,
-                tourId
-            }, "zh", "cn"),
-            this.createContentTranslate({
-                ...data,
-                tourId
-            }, "ko", "kr")
+            // this.createContentTranslate({
+            //     ...data,
+            //     tourId
+            // }, "vi", "vn"),
+            // this.createContentTranslate({
+            //     ...data,
+            //     tourId
+            // }, "zh", "cn"),
+            // this.createContentTranslate({
+            //     ...data,
+            //     tourId
+            // }, "ko", "kr")
         ])
 
     }
