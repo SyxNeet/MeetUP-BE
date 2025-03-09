@@ -636,7 +636,9 @@ export class OrderService extends BaseServiceAbstract<Order> {
   //   }
   // }
 
-
+  async onModuleInit() {
+    this.handleEmailNewOrder("67cc1f14b89cc533f8a85a45")
+  }
 
   @RabbitSubscribe({
     exchange: 'order',
@@ -681,13 +683,16 @@ export class OrderService extends BaseServiceAbstract<Order> {
 <td><strong>${orderInfo?.product_id?.numberOfDays > 1 ? `${orderInfo?.product_id?.numberOfDays} days` : `${orderInfo?.product_id?.numberOfDays} day`} ${orderInfo?.product_id?.numberOfNights > 0 ? (orderInfo?.product_id?.numberOfNights > 1 ? ` - ${orderInfo?.product_id?.numberOfNights} nights` : ` - ${orderInfo?.product_id?.numberOfNights} night`) : ""}</strong></td>
 </tr>`;
 
-      for await (const item of orderInfo?.line_item) {
-        const priceInfo = await this.tourPrice_service.findOneById(item.id);
-        contentTable += `<tr>
-        <td>${priceInfo?.content[default_lang]?.name ? priceInfo?.content[default_lang]?.name : ""}</td>
-          <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.price ? item?.price : 0, "USD", "USD")}</td>
-        </tr>`;
+      if (orderInfo?.line_item) {
+        for await (const item of orderInfo?.line_item) {
+          const priceInfo = await this.tourPrice_service.findOneById(item.id);
+          contentTable += `<tr>
+    <td>${priceInfo?.content[default_lang]?.name ? priceInfo?.content[default_lang]?.name : ""}</td>
+      <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.price ? item?.price : 0, "USD", "USD")}</td>
+    </tr>`;
+        }
       }
+
       contentTable += `<tr>
       <td >Message</td>
       <td><strong>${orderInfo?.messager ? orderInfo?.messager : ""}</strong></td>
@@ -696,21 +701,24 @@ export class OrderService extends BaseServiceAbstract<Order> {
       let contentService = ``;
       let contentGift = "";
 
-      for await (const item of orderInfo?.extension) {
-        if (item?.type == "service") {
-          const serviceInfo = await this.tourService_service.findOneById(item.id);
-          contentService += `<tr>
-          <td >${serviceInfo?.content[default_lang]?.name || ""}</td>
-          <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.price ? item?.price : 0, "USD", "USD")}</td>
-          </tr>`;
-        } else if (item?.type == "gift") {
-          const giftInfo = await this.gift_repository.findOneById(item.id);
-          contentGift += `<tr>
-          <td >${giftInfo?.content[default_lang]?.name || ""}</td>
-          <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.total ? item?.total : 0, "USD", "USD")}(${utilsFormatNumber(item?.price ? item?.price : 0, "USD", "USD")})</td>
-          </tr>`;
+      if(orderInfo?.extension){
+        for await (const item of orderInfo?.extension) {
+          if (item?.type == "service") {
+            const serviceInfo = await this.tourService_service.findOneById(item.id);
+            contentService += `<tr>
+            <td >${serviceInfo?.content[default_lang]?.name || ""}</td>
+            <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.price ? item?.price : 0, "USD", "USD")}</td>
+            </tr>`;
+          } else if (item?.type == "gift") {
+            const giftInfo = await this.gift_repository.findOneById(item.id);
+            contentGift += `<tr>
+            <td >${giftInfo?.content[default_lang]?.name || ""}</td>
+            <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.total ? item?.total : 0, "USD", "USD")}(${utilsFormatNumber(item?.price ? item?.price : 0, "USD", "USD")})</td>
+            </tr>`;
+          }
         }
       }
+      
       contentTable += `<tr>
       <td colspan='2' 
       style="background-color:rgb(15,81,93);text-align: left;"
