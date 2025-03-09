@@ -636,9 +636,6 @@ export class OrderService extends BaseServiceAbstract<Order> {
   //   }
   // }
 
-  async onModuleInit() {
-    this.handleEmailNewOrder("67cc1f14b89cc533f8a85a45")
-  }
 
   @RabbitSubscribe({
     exchange: 'order',
