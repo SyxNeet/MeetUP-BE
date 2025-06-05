@@ -815,7 +815,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
       // Send Admin
       actioSendMail.push(this.emailService.sendMailOrder({
         to: "vn.meetup.travel@gmail.com",
-        cc: "booking.meetup.travel@gmail.com",
+        cc: "booking@meetup.travel",
         data: dataActionMail,
         code: "Email_New_Order_Admin"
       }))
