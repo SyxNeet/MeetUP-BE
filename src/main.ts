@@ -21,6 +21,7 @@ async function bootstrap() {
     origin: [
       'http://localhost:3000',
       'http://localhost:8081',
+      'http://localhost:8082',
       'https://meetup-backend-7.vercel.app',
       'https://partner.meetuptravel.com',
       'https://admin.meetuptravel.com',
