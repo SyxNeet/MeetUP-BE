@@ -1,8 +1,8 @@
-import { ObjectId } from "mongoose";
+import { ObjectId } from 'mongoose';
 
 export enum SORT_TYPE {
-	'DESC' = 'desc',
-	'ASC' = 'acs',
+  'DESC' = 'desc',
+  'ASC' = 'acs',
 }
 
 export type FindAllResponse<T> = { count: number; items: T[] };
@@ -15,21 +15,20 @@ export type PaginateParams = { offset: number; limit: number };
 
 export type IdMongodb = string | ObjectId;
 
-
 export enum LANGUAGES {
-	ENGLISH = 'English',
-	FRENCH = 'French',
-	JAPANESE = 'Japanese',
-	KOREAN = 'Korean',
-	SPANISH = 'Spanish',
-	VN = 'Vietnamese',
+  ENGLISH = 'English',
+  FRENCH = 'French',
+  JAPANESE = 'Japanese',
+  KOREAN = 'Korean',
+  SPANISH = 'Spanish',
+  VN = 'Vietnamese',
 }
 
 export enum Action {
-	Manage = 'manage',
-	Create = 'create',
-	Read = 'read',
-	Update = 'update',
-	Delete = 'delete',
-	PerDelete = 'permanentlyDelete',
+  Manage = 'manage',
+  Create = 'create',
+  Read = 'read',
+  Update = 'update',
+  Delete = 'delete',
+  PerDelete = 'permanentlyDelete',
 }

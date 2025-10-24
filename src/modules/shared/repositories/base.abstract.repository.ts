@@ -70,21 +70,21 @@ export abstract class BaseRepositoryAbstract<T extends BaseEntity>
 
   async update(id: string, dto: Partial<T>): Promise<T> {
     await this.model
-      .updateOne({ _id: id, deleted_at: null } as any, dto, { new: true })
+      .updateOne({ _id: id, deleted_at: null } as any, dto)
       .exec();
     return await this.model.findById(id).exec();
   }
 
   async active(id: string): Promise<T> {
     await this.model
-      .updateOne({ _id: id } as any, { deleted_at: null }, { new: true })
+      .updateOne({ _id: id } as any, { deleted_at: null })
       .exec();
     return await this.model.findById(id).exec();
   }
 
   async updateCondition(condition: FilterQuery<T>, dto: Partial<T>): Promise<boolean> {
     await this.model
-      .updateMany({ ...condition }, dto, { new: true })
+      .updateMany({ ...condition }, dto)
       .exec();
     return true
   };

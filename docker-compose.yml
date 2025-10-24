@@ -1,18 +1,164 @@
 version: '3.8'
 
 services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: meetup_mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${DATABASE_USERNAME:-admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${DATABASE_PASSWORD:-1234@bcdE.}
+      MONGO_INITDB_DATABASE: ${DATABASE_NAME:-meetup}
+    volumes:
+      - mongodb_data:/data/db
+      - ./backup:/backup
+    networks:
+      - meetup_network
+
+  # Redis Cache
   redis:
     image: redis:latest
-    container_name: redis_server
+    container_name: meetup_redis
     restart: always
     ports:
       - "6379:6379"
     environment:
-      - REDIS_PASSWORD=1234@bcdE.
-    command: ["redis-server", "--requirepass", "1234@bcdE."]
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-1234@bcdE.}
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:-1234@bcdE.}"]
     volumes:
       - redis_data:/data
+    networks:
+      - meetup_network
+
+  # NestJS Application (Production)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: meetup_api
+    restart: always
+    ports:
+      - "${PORT:-5000}:5000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=${NODE_ENV:-production}
+      - PORT=${PORT:-5000}
+      - DATABASE_HOST=${DATABASE_HOST:-mongodb}
+      - DATABASE_PORT=${DATABASE_PORT:-27017}
+      - DATABASE_USERNAME=${DATABASE_USERNAME:-admin}
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD:-password}
+      - DATABASE_NAME=${DATABASE_NAME:-meetup}
+      - DATABASE_URI=${DATABASE_URI:-mongodb://admin:password@mongodb:27017/meetup?authSource=admin}
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-1234@bcdE.}
+      - FALLBACK_LANGUAGE=${FALLBACK_LANGUAGE:-en}
+    volumes:
+      - ./public:/app/public
+    depends_on:
+      - mongodb
+      - redis
+    networks:
+      - meetup_network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5000/api/v1/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Nginx Proxy Manager
+  nginx-proxy-manager:
+    image: 'jc21/nginx-proxy-manager:latest'
+    container_name: meetup_nginx_proxy_manager
+    restart: always
+    ports:
+      - "80:80"      # HTTP
+      - "81:81"      # Admin Web Interface
+      - "443:443"    # HTTPS
+    environment:
+      - DB_MYSQL_HOST=db
+      - DB_MYSQL_PORT=3306
+      - DB_MYSQL_USER=npm
+      - DB_MYSQL_PASSWORD=npm
+      - DB_MYSQL_NAME=npm
+    volumes:
+      - nginx_proxy_manager_data:/data
+      - nginx_proxy_manager_letsencrypt:/etc/letsencrypt
+    depends_on:
+      - db
+    networks:
+      - meetup_network
+    profiles:
+      - proxy
+
+  # MySQL Database for Nginx Proxy Manager
+  db:
+    image: 'mysql:8.0'
+    container_name: meetup_nginx_proxy_manager_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 'npm'
+      MYSQL_DATABASE: 'npm'
+      MYSQL_USER: 'npm'
+      MYSQL_PASSWORD: 'npm'
+    volumes:
+      - nginx_proxy_manager_db_data:/var/lib/mysql
+    networks:
+      - meetup_network
+    profiles:
+      - proxy
+
+  # Development service (optional)
+  app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: meetup_api_dev
+    restart: always
+    ports:
+      - "5001:5000"
+    environment:
+      - NODE_ENV=development
+      - PORT=5000
+      - DATABASE_HOST=mongodb
+      - DATABASE_PORT=27017
+      - DATABASE_USERNAME=${DATABASE_USERNAME:-admin}
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD:-password}
+      - DATABASE_NAME=${DATABASE_NAME:-meetup}
+      - DATABASE_URI=mongodb://admin:password@mongodb:27017/meetup?authSource=admin
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-1234@bcdE.}
+      - FALLBACK_LANGUAGE=en
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./public:/app/public
+    depends_on:
+      - mongodb
+      - redis
+    networks:
+      - meetup_network
+    profiles:
+      - dev
 
 volumes:
+  mongodb_data:
+    driver: local
   redis_data:
     driver: local
+  nginx_proxy_manager_data:
+    driver: local
+  nginx_proxy_manager_letsencrypt:
+    driver: local
+  nginx_proxy_manager_db_data:
+    driver: local
+
+networks:
+  meetup_network:
+    driver: bridge
