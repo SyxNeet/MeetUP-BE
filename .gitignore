@@ -34,6 +34,5 @@ lerna-debug.log*
 # env files
 .env
 dist
-yarn.lock
 
 backup/*
