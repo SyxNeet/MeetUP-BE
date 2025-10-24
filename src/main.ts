@@ -25,7 +25,8 @@ async function bootstrap() {
       'https://partner.meetuptravel.com',
       'https://admin.meetuptravel.com',
       'https://meetup.travel',
-      'https://xx-gamma.vercel.app'
+      'https://xx-gamma.vercel.app',
+      'https://meetup-cms.vercel.app',
     ],
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
     credentials: true,
