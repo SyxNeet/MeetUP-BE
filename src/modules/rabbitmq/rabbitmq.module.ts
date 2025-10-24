@@ -22,7 +22,7 @@ import { RabbitMqService } from './rabbitmq.service';
             type: 'fanout',
           },
         ],
-        uri: configService.get<string>('RABBIT_MQ'),
+        uri: configService.get<string>('rabbitmq.uri'),
         timeout: 10000,
         channels: {
           // ['subscribe-refreshToken-' + process.env.IDSAN]: {
