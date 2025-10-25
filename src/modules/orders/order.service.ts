@@ -48,7 +48,6 @@ export class OrderService extends BaseServiceAbstract<Order> {
     private tour_service: ToursService,
     private configService: ConfigService,
     private readonly emailService: EmailService,
-
   ) {
     super(main_repository);
   }
@@ -59,16 +58,43 @@ export class OrderService extends BaseServiceAbstract<Order> {
 
     if (!endDate && !!startDate) {
       to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
-      from = dayjs(endDate).startOf('month').subtract(1, 'day').hour(7).minute(0).second(0).toDate();
-    } if (!!startDate && !endDate) {
-      from = dayjs(startDate).subtract(1, 'day').hour(7).minute(0).second(0).toDate();
-      to = dayjs(startDate).endOf('month').add(1, 'day').hour(17).minute(0).second(0).toDate();
-    } if (!!startDate && !!endDate) {
+      from = dayjs(endDate)
+        .startOf('month')
+        .subtract(1, 'day')
+        .hour(7)
+        .minute(0)
+        .second(0)
+        .toDate();
+    }
+    if (!!startDate && !endDate) {
+      from = dayjs(startDate)
+        .subtract(1, 'day')
+        .hour(7)
+        .minute(0)
+        .second(0)
+        .toDate();
+      to = dayjs(startDate)
+        .endOf('month')
+        .add(1, 'day')
+        .hour(17)
+        .minute(0)
+        .second(0)
+        .toDate();
+    }
+    if (!!startDate && !!endDate) {
       if (dayjs(startDate).diff(endDate, 'days') > 31) {
-        throw new BadRequestException('The time period you selected exceeds the limit of 1 month', 'limit-day');
+        throw new BadRequestException(
+          'The time period you selected exceeds the limit of 1 month',
+          'limit-day',
+        );
       }
       to = dayjs(endDate).add(1, 'day').hour(17).minute(0).second(0).toDate();
-      from = dayjs(startDate).subtract(1, 'day').hour(16).minute(0).second(0).toDate();
+      from = dayjs(startDate)
+        .subtract(1, 'day')
+        .hour(16)
+        .minute(0)
+        .second(0)
+        .toDate();
     }
     // if (!dateFrom && !dateTo) {
     //   to = dayjs().endOf('month').format('YYYY-MM-DD');
@@ -177,21 +203,19 @@ export class OrderService extends BaseServiceAbstract<Order> {
       });
     }
 
-    pipelineData = [
-      ...pipeline
-    ]
+    pipelineData = [...pipeline];
     if (orderBy && order) {
       pipelineData.push({
         $sort: {
-          [orderBy]: order === "asc" ? 1 : -1
-        }
-      })
+          [orderBy]: order === 'asc' ? 1 : -1,
+        },
+      });
     } else {
       pipelineData.push({
         $sort: {
-          updated_at: -1
-        }
-      })
+          updated_at: -1,
+        },
+      });
     }
     pipelineData.push(
       {
@@ -199,8 +223,8 @@ export class OrderService extends BaseServiceAbstract<Order> {
       },
       {
         $limit: Number(limit),
-      }
-    )
+      },
+    );
 
     pipelineCount = [
       ...pipeline,
@@ -220,50 +244,55 @@ export class OrderService extends BaseServiceAbstract<Order> {
   }
 
   async findOne(id: IdMongodb) {
-    const data: any = await this.orderModel.findById(id).populate('customer_id').populate('provider_code').populate('vendorId');
+    const data: any = await this.orderModel
+      .findById(id)
+      .populate('customer_id')
+      .populate('provider_code')
+      .populate('vendorId');
     if (data) {
-
       const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
       const lang = I18nContext.current().lang;
       return this.orderInfo(data.toJSON(), {
         default_lang,
         lang,
-        curency: "VND"
-      })
+        curency: 'VND',
+      });
     } else {
-      throw new NotFoundException()
+      throw new NotFoundException();
     }
   }
 
   async transactionByCode(code: string) {
     const data: any = await this.transactionModel.find({
-      vpc_OrderInfo: code
+      vpc_OrderInfo: code,
     });
     if (data) {
-      return data.map(item => ({
+      return data.map((item) => ({
         vpc_OrderInfo: item?.vpc_OrderInfo,
         vpc_Amount: item?.data?.vpc_Amount,
         vpc_Command: item?.data?.vpc_Command,
         vpc_Message: item?.data?.vpc_Message,
         vpc_TxnResponseCode: item?.data?.vpc_TxnResponseCode,
         created_at: item?.created_at,
-      }))
+      }));
     } else {
-      throw new NotFoundException()
+      throw new NotFoundException();
     }
   }
 
   async orderInfo(orderContent, other): Promise<Order> {
     const { curency, lang, default_lang } = other;
     let orderDetail: any = {
-      ...orderContent
+      ...orderContent,
     };
     const curency_setting = await this.curency_service.serviceGetOne(curency);
     const tourInfo = await this.tour_service.findOne(orderDetail?.product_id);
     if (tourInfo) {
       orderDetail.info = {
         ...tourInfo,
-        images: tourInfo?.images ? tourInfo?.images.map((i: any) => new ImageDtoType(i)) : [],
+        images: tourInfo?.images
+          ? tourInfo?.images.map((i: any) => new ImageDtoType(i))
+          : [],
         provider: {
           ...tourInfo?.vendorId,
           website: tourInfo?.vendorId?.website
@@ -454,7 +483,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
 
   async serviceGetOneByCode(code: string): Promise<Order> {
     return this.main_repository.findOneByCondition({
-      code: code.toLowerCase()
+      code: code.toLowerCase(),
     });
   }
 
@@ -467,14 +496,16 @@ export class OrderService extends BaseServiceAbstract<Order> {
   async serviceGetInfo(orderContent, other): Promise<Order> {
     const { curency, lang, default_lang } = other;
     let orderDetail: any = {
-      ...orderContent
+      ...orderContent,
     };
     const curency_setting = await this.curency_service.serviceGetOne(curency);
     const tourInfo = await this.tour_service.findOne(orderDetail?.product_id);
     if (tourInfo) {
       orderDetail.info = {
         ...tourInfo,
-        images: tourInfo?.images ? tourInfo?.images.map((i: any) => new ImageDtoType(i)) : [],
+        images: tourInfo?.images
+          ? tourInfo?.images.map((i: any) => new ImageDtoType(i))
+          : [],
         provider: {
           ...tourInfo?.vendorId,
           website: tourInfo?.vendorId?.website
@@ -583,8 +614,6 @@ export class OrderService extends BaseServiceAbstract<Order> {
     return orderDetail;
   }
 
-
-
   // async updateIPNOrder(pay_data) {
   //   const code = pay_data.vpc_OrderInfo;
   //   const orderId = await this.main_repository.findOneByCondition({
@@ -636,7 +665,6 @@ export class OrderService extends BaseServiceAbstract<Order> {
   //   }
   // }
 
-
   @RabbitSubscribe({
     exchange: 'order',
     routingKey: 'order-email',
@@ -645,23 +673,22 @@ export class OrderService extends BaseServiceAbstract<Order> {
   async handleEmailNewOrder(msg) {
     try {
       const default_lang = this.configService.getOrThrow('FALLBACK_LANGUAGE');
-      const orderInfo = await this.orderModel.findById(msg)
-        .populate([
-          "product_id",
-          "provider_code",
-          "vendorId"
-        ]);
+      const orderInfo = await this.orderModel
+        .findById(msg)
+        .populate(['product_id', 'provider_code', 'vendorId']);
 
       let contentTable = `<table style="border-collapse: collapse; border-width: 1px;" border="1">
       <colgroup> <col style="width:25%"> <col style="width:75%"> </colgroup>
       <thead><tr><th scope="col" colspan='2'
       style="background-color:rgb(15,81,93);text-align: left;"
       ><span style="color:rgb(255,255,255);font-family: Poppins,sans-serif;">`;
-      contentTable += orderInfo?.product_id?.content[default_lang]?.name + `</span></th></tr></thead><tbody>`;
+      contentTable +=
+        orderInfo?.product_id?.content[default_lang]?.name +
+        `</span></th></tr></thead><tbody>`;
 
       contentTable += `<tr>
 <td >Tour name</td>
-<td><strong>${orderInfo?.product_id?.content[default_lang]?.name || ""}</strong></td>
+<td><strong>${orderInfo?.product_id?.content[default_lang]?.name || ''}</strong></td>
 </tr>`;
       contentTable += `<tr>
   <td >Name</td>
@@ -673,49 +700,51 @@ export class OrderService extends BaseServiceAbstract<Order> {
 </tr>`;
       contentTable += `<tr>
   <td >Pickup</td>
-  <td>${orderInfo?.date} from ${orderInfo?.pick_up} to ${typeof orderInfo?.product_id?.destination == 'string' ? orderInfo?.product_id?.destination : (orderInfo?.product_id?.destination?.formattedAddress ? orderInfo?.product_id?.destination?.formattedAddress : "")}</td>
+  <td>${orderInfo?.date} from ${orderInfo?.pick_up} to ${typeof orderInfo?.product_id?.destination == 'string' ? orderInfo?.product_id?.destination : orderInfo?.product_id?.destination?.formattedAddress ? orderInfo?.product_id?.destination?.formattedAddress : ''}</td>
 </tr>`;
       contentTable += `<tr>
 <td >Tour duration</td>
-<td><strong>${orderInfo?.product_id?.numberOfDays > 1 ? `${orderInfo?.product_id?.numberOfDays} days` : `${orderInfo?.product_id?.numberOfDays} day`} ${orderInfo?.product_id?.numberOfNights > 0 ? (orderInfo?.product_id?.numberOfNights > 1 ? ` - ${orderInfo?.product_id?.numberOfNights} nights` : ` - ${orderInfo?.product_id?.numberOfNights} night`) : ""}</strong></td>
+<td><strong>${orderInfo?.product_id?.numberOfDays > 1 ? `${orderInfo?.product_id?.numberOfDays} days` : `${orderInfo?.product_id?.numberOfDays} day`} ${orderInfo?.product_id?.numberOfNights > 0 ? (orderInfo?.product_id?.numberOfNights > 1 ? ` - ${orderInfo?.product_id?.numberOfNights} nights` : ` - ${orderInfo?.product_id?.numberOfNights} night`) : ''}</strong></td>
 </tr>`;
 
       if (orderInfo?.line_item) {
         for await (const item of orderInfo?.line_item) {
           const priceInfo = await this.tourPrice_service.findOneById(item.id);
           contentTable += `<tr>
-    <td>${priceInfo?.content[default_lang]?.name ? priceInfo?.content[default_lang]?.name : ""}</td>
-      <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.price ? item?.price : 0, "USD", "USD")}</td>
+    <td>${priceInfo?.content[default_lang]?.name ? priceInfo?.content[default_lang]?.name : ''}</td>
+      <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.price ? item?.price : 0, 'USD', 'USD')}</td>
     </tr>`;
         }
       }
 
       contentTable += `<tr>
       <td >Message</td>
-      <td><strong>${orderInfo?.messager ? orderInfo?.messager : ""}</strong></td>
+      <td><strong>${orderInfo?.messager ? orderInfo?.messager : ''}</strong></td>
       </tr>`;
 
       let contentService = ``;
-      let contentGift = "";
+      let contentGift = '';
 
-      if(orderInfo?.extension){
+      if (orderInfo?.extension) {
         for await (const item of orderInfo?.extension) {
-          if (item?.type == "service") {
-            const serviceInfo = await this.tourService_service.findOneById(item.id);
+          if (item?.type == 'service') {
+            const serviceInfo = await this.tourService_service.findOneById(
+              item.id,
+            );
             contentService += `<tr>
-            <td >${serviceInfo?.content[default_lang]?.name || ""}</td>
-            <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.price ? item?.price : 0, "USD", "USD")}</td>
+            <td >${serviceInfo?.content[default_lang]?.name || ''}</td>
+            <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.price ? item?.price : 0, 'USD', 'USD')}</td>
             </tr>`;
-          } else if (item?.type == "gift") {
+          } else if (item?.type == 'gift') {
             const giftInfo = await this.gift_repository.findOneById(item.id);
             contentGift += `<tr>
-            <td >${giftInfo?.content[default_lang]?.name || ""}</td>
-            <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.total ? item?.total : 0, "USD", "USD")}(${utilsFormatNumber(item?.price ? item?.price : 0, "USD", "USD")})</td>
+            <td >${giftInfo?.content[default_lang]?.name || ''}</td>
+            <td>${utilsFormatNumber(item?.quality)} x ${utilsFormatNumber(item?.total ? item?.total : 0, 'USD', 'USD')}(${utilsFormatNumber(item?.price ? item?.price : 0, 'USD', 'USD')})</td>
             </tr>`;
           }
         }
       }
-      
+
       contentTable += `<tr>
       <td colspan='2' 
       style="background-color:rgb(15,81,93);text-align: left;"
@@ -731,7 +760,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
 
       contentTable += `<tr>
       <td >Provisional</td>
-      <td>${utilsFormatNumber(orderInfo?.total ? orderInfo?.total : 0, "USD", "USD")} (${orderInfo?.price?.total_convert_vn ? utilsFormatNumber(orderInfo?.price?.total_convert_vn, "VND", "VND") : 0})</td>
+      <td>${utilsFormatNumber(orderInfo?.total ? orderInfo?.total : 0, 'USD', 'USD')} (${orderInfo?.price?.total_convert_vn ? utilsFormatNumber(orderInfo?.price?.total_convert_vn, 'VND', 'VND') : 0})</td>
       </tr>`;
       contentTable += `<tr>
       <td >Service charge</td>
@@ -739,11 +768,11 @@ export class OrderService extends BaseServiceAbstract<Order> {
       </tr>`;
       contentTable += `<tr>
       <td >Total Amount</td>
-      <td><strong>${utilsFormatNumber(orderInfo?.total ? orderInfo?.total : 0, "USD", "USD")} (${orderInfo?.price?.total_convert_vn ? utilsFormatNumber(orderInfo?.price?.total_convert_vn, "VND", "VND") : 0})</strong></td>
+      <td><strong>${utilsFormatNumber(orderInfo?.total ? orderInfo?.total : 0, 'USD', 'USD')} (${orderInfo?.price?.total_convert_vn ? utilsFormatNumber(orderInfo?.price?.total_convert_vn, 'VND', 'VND') : 0})</strong></td>
       </tr>`;
-      contentTable += '</tbody></table>'
+      contentTable += '</tbody></table>';
 
-      let actioSendMail: any = []
+      let actioSendMail: any = [];
       // Send User
       let dataActionMail: any = {
         tour_name: orderInfo?.product_id?.content[default_lang]?.name,
@@ -772,7 +801,7 @@ export class OrderService extends BaseServiceAbstract<Order> {
           aff_hotline1: orderInfo?.provider_code?.hotline?.hotline1,
           aff_hotline2: orderInfo?.provider_code?.hotline?.hotline2,
           aff_hotline3: orderInfo?.provider_code?.hotline?.hotline3,
-        }
+        };
       }
       if (orderInfo?.vendorId) {
         dataActionMail = {
@@ -783,42 +812,50 @@ export class OrderService extends BaseServiceAbstract<Order> {
           vendor_hotline1: orderInfo?.vendorId?.hotline?.hotline1,
           vendor_hotline2: orderInfo?.vendorId?.hotline?.hotline2,
           vendor_hotline3: orderInfo?.vendorId?.hotline?.hotline3,
-        }
+        };
       }
 
       if (orderInfo?.email) {
-        actioSendMail.push(this.emailService.sendMailOrder({
-          to: orderInfo?.email,
-          data: dataActionMail,
-          code: "Email_New_Order_User"
-        }))
+        actioSendMail.push(
+          this.emailService.sendMailOrder({
+            to: orderInfo?.email,
+            data: dataActionMail,
+            code: 'Email_New_Order_User',
+          }),
+        );
       }
 
       // Send Vendor
       if (orderInfo?.vendorId?.email) {
-        actioSendMail.push(this.emailService.sendMailOrder({
-          to: orderInfo?.vendorId?.email,
-          data: dataActionMail,
-          code: "Email_New_Order_Vendor"
-        }))
+        actioSendMail.push(
+          this.emailService.sendMailOrder({
+            to: orderInfo?.vendorId?.email,
+            data: dataActionMail,
+            code: 'Email_New_Order_Vendor',
+          }),
+        );
       }
 
       // Send Aff
       if (orderInfo?.provider_code?.email) {
-        actioSendMail.push(this.emailService.sendMailOrder({
-          to: orderInfo?.provider_code?.email,
-          data: dataActionMail,
-          code: "Email_New_Order_Aff"
-        }))
+        actioSendMail.push(
+          this.emailService.sendMailOrder({
+            to: orderInfo?.provider_code?.email,
+            data: dataActionMail,
+            code: 'Email_New_Order_Aff',
+          }),
+        );
       }
 
       // Send Admin
-      actioSendMail.push(this.emailService.sendMailOrder({
-        to: "vn.meetup.travel@gmail.com",
-        cc: "booking@meetup.travel",
-        data: dataActionMail,
-        code: "Email_New_Order_Admin"
-      }))
+      actioSendMail.push(
+        this.emailService.sendMailOrder({
+          to: 'vn.meetup.travel@gmail.com',
+          cc: 'booking@meetup.travel',
+          data: dataActionMail,
+          code: 'Email_New_Order_Admin',
+        }),
+      );
 
       Promise.all(actioSendMail);
       // return new Nack(true);
@@ -829,7 +866,6 @@ export class OrderService extends BaseServiceAbstract<Order> {
     }
   }
 }
-
 
 // tour_name
 // user_name
