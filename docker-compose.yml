@@ -15,6 +15,7 @@ services:
     volumes:
       - mongodb_data:/data/db
       - ./backup:/backup
+      - ./init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js
     networks:
       - meetup_network
 
